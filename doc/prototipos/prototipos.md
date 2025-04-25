@@ -6,12 +6,27 @@
 
 ```mermaid
 flowchart TD
-    A[Index] --- B[Login]
-    A --- C[Cadastro]
-    C --- B
-    B --- D[Página 1]
-    B --- E[Página 2]
-    B --- F[Página 3]
+    A[Início] --- B[Cadastro]
+    A --- C[Login]
+    B --- C
+    C --- D[Elabore um roteiro]
+    C --- E[Meus roteiros]
+    C --- F[Minhas avaliações]
+    A --- G[Buscar]
+    G --- H[Roteiros]
+    G --- I[Hospedagem]
+    G --- J[Restaurantes]
+    G --- K[Transporte]
+    A --- L[Descobrir]
+    C --- M[Compartilhe sua viagem]
+    C --- N[Publicar uma foto]
+    L --- O[Praia]
+    L --- P[Cultura]
+    L --- Q[Gastronomia]
+    A --- R[Sobre]
+    R --- S[Quem somos]
+    R --- T[Fale Conosco]
+    R --- U[Segurança]
 ```
 
 ## A. Tela 1: Index
