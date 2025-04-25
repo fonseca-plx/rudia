@@ -1,4 +1,4 @@
-# Rudiá
+# ✈️ Rudiá
 
 <img src="marca_grafica.png" width="600" height="170"/>
 
@@ -34,11 +34,11 @@ O Rudiá é um roteirizador de viagens turísticas, o qual abrange toda a área 
 
 <br>
 
-## 📞 Contatos da Equipe
+## 📞 Canais de Comunicação
 
 | Descrição | Plataforma |
 |-----------|------------|
-| Canal para troca de informações entre **os membros da equipe de desenvolvimento** | [![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/DDI+DDD+SEU_NUMERO_WHATSAPP) |
+| Canal para troca de informações entre **os membros da equipe de desenvolvimento** | ![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white) |
 | Canal para troca de informações entre **os membros da equipe de desenvolvimento** e **o orientador** | [![Telegram](https://img.shields.io/badge/Telegram-000?style=for-the-badge&logo=telegram&logoColor=2CA5E0)](https://t.me/SEUUSERNAME) |
 
 <br>
@@ -48,9 +48,7 @@ O Rudiá é um roteirizador de viagens turísticas, o qual abrange toda a área 
 | Dias | Horários |
 |------|----------|
 | Segunda-Feira | 15:00h - 17:00h |
-| Quarta-Feira | 15:00h - 17:00h |
-| Quinta-Feira | 10:30h - 12:00h |
-| Sexta-Feira | 15:00h - 17:00h |
+| Quinta-Feira | 10:30h - 12:00h e 15:45h - 17:00h|
 
 > Reuniões em sua maioria realizadas pelo Google Meet
 
