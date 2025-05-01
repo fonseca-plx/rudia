@@ -50,20 +50,21 @@ Texto...
 | F02 | Criaçao de Roteiros Rápidos | Algoritmo de construção de roteiros baseado em perguntas sobre as etapas da viagem | Alta |
 | F03 | Criação de Roteiros Completos | Escolhas feitas pelo usuário de cada etapa da viagem baseada em filtros aplicados | Alta |
 | F04 | Filtro e Ordenação | Permitir o usuário a filtragem e a organização na busca das informações fornecidas na aplicação | Alta |
-| F05 | Sistema de Mídia Social | Permitir o usuário compartilhar fotos e comentários de suas experiências de viagem com a comunidade do aplicativo | Média |
-| F06 | Catálogo de Fotos | Permitir o usuário descobrir novas localidades por meio de um album de fotos com pequenas descrições sobre os locais | Média |
-| F07 | Sistema de Avaliação de UX | Sistema que permita o usuário avaliar a experiência de seus roteiros de maneira singular ou completa | Alta |
-| F08 | Fechamento de Serviços pela Aplicação | Fazer a conexão direta entre os serviços de terceiros informados na aplicação e o usuário | Média |
-| F09 | Personalização de Perfil | Permitir o usuário logado de definir suas preferencias das informações fornecidas pela aplicação | Alta |
-| F10 | Sistema de Denuncia | Os usuários podem fazer denuncias sobre serviços informados na aplicação e de postagens feitas por outros usuários com conteúdo nocivo | Alta |
-| F10 | Destaque Cultural | Usa cards de destaque para rotas turísticas que exploram aspectos históricos e culturais, como também a culinária do Rio Grande do Norte | Média |
-| F11 | - | - | - |  
+| F05 | Sistema de Mídia Social | Permitir o usuário compartilhar fotos e comentários de suas experiências de viagem e interagir com outros usuários da comunidade | Alta |
+| F06 | Sistema de Denuncia | Os usuários podem fazer denuncias sobre as postagens feitas por outros usuários com conteúdo nocivo | Alta |
+| F07 | Catálogo de Fotos | Permitir o usuário descobrir novas localidades por meio de um album de fotos com pequenas descrições sobre os locais | Média |
+| F08 | Sistema de Avaliação de UX | Sistema que permita o usuário avaliar a experiência de seus roteiros de maneira singular ou completa e também fazer denuncias sobre os serviços | Alta |
+| F09 | Fechamento de Serviços pela Aplicação | Fazer a conexão direta entre os serviços de terceiros informados na aplicação e o usuário | Média |
+| F10 | Cadastro de Clientes Parceiros | Permitir clientes cadastrarem seus serviços e estabelcimento no site | Média |
+| F11 | Personalização de Perfil | Permitir o usuário logado de definir suas preferencias das informações fornecidas pela aplicação | Alta |
+| F12 | Destaque Cultural | Usa cards de destaque para rotas turísticas que exploram aspectos históricos e culturais, como também a culinária do Rio Grande do Norte | Média |
+| F13 | - | - | - |  
 
 ## 9. Requisitos não-funcionais
 
 | Código              |  Nome               |          Descrição  |  Categoria          |  Classificação      |
 | :-----------------: | :-----------------: | :-----------------: | :-----------------: | :-----------------: |
-| NF01 | Criptografia de Dados | Os dados sensíveis do usuário na aplicação devem ser criptografados  | Segurança | Obrigatório |
+| NF01 | Criptografia de Dados | Os dados sensíveis do usuário na aplicação devem ser criptografados e usando como base a Lei de Proteção de Dados (LPD) | Segurança | Obrigatório |
 | NF02 | Responsividade da Aplicação | A aplicação deve ser compativel com os dispositivos moveis | Compatibilidade | Obrigatório |
 | NF03 | Analise de Postagens | Remoção de postagens feitas pelos usuários que possuem conteúdo nocivo | Segurança | Obrigatório |
 | NF04 | Criação de Sessões | Criação de sessões para salvamento de dados de perfil do usuário | - | Obrigatório |
