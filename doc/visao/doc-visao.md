@@ -24,11 +24,16 @@ O Rudiá é um roteirizador de viagens turísticas, o qual abrange toda a área 
 
 | Nome                |  Descrição          | Responsabilidade    |
 | -----------------   | -----------------   | -----------------   |
-| ? | - | - |
+| 🔍 Visitante | Usuário de acesso primário à aplicação | Acesso limitado à aplicação podendo visualizar o feed com as principais postagens da comunidade, o catálogo de descobertas de atrações para viagem e realizar busca das informações sobre as etapas do roteiro de viagem podendo cria um **Roteiro Rápido** e um **Roteiro Completo** sem a opção de salvamento |
+| 👤 Membro | Usuário que possui uma sessão com acesso completo à parte da aplicação para usuários padrão | Acesso completo à parte da aplicação para usuários padrão podendo visualizar o feed com as postagens da comunidade e interagir com os membros fazendo ou comentando nas postagens, também visualizar o catálogo de descobertas de atrações para as viagens, realizar a busca das informações sobre as etapas do roteiro de viagem além de conseguir criar **Roteiros Rápidos** e **Roteiros Completos** com a opção de salvamento, poder fazer uma avaliação completo sobre a experiência na aplicação e nos seus roteiros de viagens e ter acesso a personalização e dados do seu perfil com suas preferências na aplicação |
+| 🤝 Parceiro | Usuário que possui uma sessão com acesso completo à parte da aplicação para usuários parceiros | Acesso completo à parte da aplicação para usuários parceiro podendo fazer o cadastro de seus estabelecimentos ou seus serviços para serem visualizados na aplicação de usuário padrão, além do acesso as postagens e avaliações UX feitas pelos usuários sobre seus estabelecimentos e seus serviços. |
+| 🛠️ Administrador | Usuário que administra as partes da aplicação | Responsável por atualizar e cadastrar as informações do conteúdo de viagem, como localidades e serviços, e também monitorar as publicações e avaliações feitas pelos usuários |
 
 ## 4. Descrição do ambiente dos usuários
 
-Texto...
+A aplicação está inserida no contexto cotidiano onde os usuários utilizam de seus aparelhos desktop, notebook ou celular com acesso à rede para pesquisar e planejar uma viagem. Normalmente, os usuários encontram-se dispersos e frustados devido as diversas partes de uma viagem que devem ser organizadas, como hospedagem, transporte, lazer e alimentação, e que dependem de mais de uma aplicação para fazer a filtragem de todas as informações disponiveis para cada uma delas. Com isso, a aplicação deve unir todos as partes da viagem criando um roteiro sendo possivel filtra todas as informações disponibilizando várias possibilidades de planejamento aos usuários.
+
+Por outro lado, os usuários parceiros que são pequenos, médios e grandes empreendedores que disponibilizam de serviços e estabelecimentos fazem divulgações em aplicações diversas e padronizada para um tipo especifico de serviço sem ligação com as demais etapas importantes de uma viagem.
 
 ## 5. Principais necessidades dos usuários
 
@@ -64,7 +69,7 @@ Texto...
 
 | Código              |  Nome               |          Descrição  |  Categoria          |  Classificação      |
 | :-----------------: | :-----------------: | :-----------------: | :-----------------: | :-----------------: |
-| NF01 | Criptografia de Dados | Os dados sensíveis do usuário na aplicação devem ser criptografados e usando como base a Lei de Proteção de Dados (LPD) | Segurança | Obrigatório |
+| NF01 | Criptografia de Dados | Os dados sensíveis do usuário na aplicação devem ser criptografados usando como base a Lei de Proteção de Dados (LPD) | Segurança | Obrigatório |
 | NF02 | Responsividade da Aplicação | A aplicação deve ser compativel com os dispositivos moveis | Compatibilidade | Obrigatório |
 | NF03 | Analise de Postagens | Remoção de postagens feitas pelos usuários que possuem conteúdo nocivo | Segurança | Obrigatório |
 | NF04 | Criação de Sessões | Criação de sessões para salvamento de dados de perfil do usuário | - | Obrigatório |
