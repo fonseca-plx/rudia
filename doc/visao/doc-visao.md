@@ -4,7 +4,7 @@
 
 | Data                | Versão              | Descrição           | Autores             |
 | :-----------------: | :-----------------: | :-----------------: | :-----------------: |
-| 26/04/2025 | 1.0 | Versão inicial |  João Vitor Bezerra e Pedro Lucas Xavier |
+| 26/04/2025          | 1.0                 | Versão inicial      |  João Vitor Bezerra e Pedro Lucas Xavier |
 
 
 ## 1. Objetivo do projeto
@@ -13,12 +13,12 @@ O Rudiá é um roteirizador de viagens turísticas, o qual abrange toda a área 
 
 ## 2. Descrição do problema
 
-|                         |     |
-| ----------------------- | --- |
-| **Problema**            | ... |
-| **Afeta**               | ... |  
-| **Impacta**             | ... |
-| **Solução**             | ... | 
+|     |     |
+| --- | --- |
+| **Problema**            | Ausência de soluções que proporcionem unidade, autonomia, segurança e organização no planejamento de viagens no estado do Rio Grande do Norte. |
+| **Afeta**               | São afetados por esse problema o setor do turismo norte riograndense (turistas, empreendedores e trabalhadores do setor) e, consequentemente, a economia local. |  
+| **Impacta**             | Espera-se um aumento na busca por destinos turísticos no estado do Rio Grande do Norte, não somente entre os mais conhecidos e divulgados, mas também entre locais pouco explorados e visitados. |
+| **Solução**             | Desenvolver uma aplicação que possibilite ao viajante planejar sua viajem de forma fácil e rápida, fornecendo dicas e sugestões que enriqueçam sua experiência turística, além de conectá-lo a outros viajantes, promovendo o compartilhamento de experiências, engajamento e conexão. |
 
 ## 3. Descrição dos usuários 
 
@@ -31,13 +31,15 @@ O Rudiá é um roteirizador de viagens turísticas, o qual abrange toda a área 
 
 ## 4. Descrição do ambiente dos usuários
 
-A aplicação está inserida no contexto cotidiano onde os usuários utilizam de seus aparelhos desktop, notebook ou celular com acesso à rede para pesquisar e planejar uma viagem. Normalmente, os usuários encontram-se dispersos e frustados devido as diversas partes de uma viagem que devem ser organizadas, como hospedagem, transporte, lazer e alimentação, e que dependem de mais de uma aplicação para fazer a filtragem de todas as informações disponiveis para cada uma delas. Com isso, a aplicação deve unir todos as partes da viagem criando um roteiro sendo possivel filtra todas as informações disponibilizando várias possibilidades de planejamento aos usuários.
+A aplicação está inserida no contexto cotidiano onde **os usuários membros** utilizam de seus aparelhos desktop, notebook ou celular com acesso à rede para pesquisar e planejar uma viagem. Além disso, a maioria dos usuários utilizam das redes sociais para compartilhar os momentos de suas viagens com outros usuários. Normalmente, os usuários encontram-se dispersos e frustados devido as diversas partes da viagem que devem ser organizadas, como hospedagem, transporte, lazer e alimentação, e que dependem de mais de uma aplicação para fazer a filtragem de todas as informações disponiveis para cada uma delas. Com isso, a aplicação deve unir todos as partes da viagem criando um roteiro e sendo possivel filtra todas as informações disponibilizando várias possibilidades de planejamento aos usuários e possibilitando a esse usuário o compartilhamento com uma comunidade de membros de suas experiências. 
 
-Por outro lado, os usuários parceiros que são pequenos, médios e grandes empreendedores que disponibilizam de serviços e estabelecimentos fazem divulgações em aplicações diversas e padronizada para um tipo especifico de serviço sem ligação com as demais etapas importantes de uma viagem.
+Por outro lado, **os usuários parceiros** que são pequenos, médios e grandes empreendedores que disponibilizam de serviços e estabelecimentos fazem divulgações em aplicações diversas e padronizadas para um tipo especifico de serviço sem ligação com as demais etapas importantes de uma viagem. A aplicação nesse contexto deve disponibilizar um espaço para a divulgação desses serviços e cativar os usuário há analisar as mais diversas combinações daquele serviço com as demais etapas da viagem.
 
 ## 5. Principais necessidades dos usuários
 
-Texto...
+**Os usuários membros** buscam uma aplicação prática e rápida para o planejamento de sua viagem a qual disponibilize da criação de roteiros que unifique todas as etapas importantes da viagem de maneira personalizada com filtros que seguem as preferências do usuário. Também é esperado que os usuários possam compartilhar com os demais membros da comunidade suas experiências e seus roteiros.
+
+**Os usuários parceiros** buscam uma aplicação que disponibilize a funcionalidade de divulgação com o controle de informações de acesso e análises dos usuários sobre seus serviços. Além disso, buscam atrair mais público cativados com diversas combinações de roteiros que inclua esses serviços gerando um maior engajamento e um crescimento de sua empresa.
 
 ## 6. Alternativas concorrentes
 
