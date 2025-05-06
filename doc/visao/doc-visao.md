@@ -27,19 +27,19 @@ O Rudiá é um roteirizador de viagens turísticas, o qual abrange toda a área 
 | 🔍 Visitante | Usuário de acesso primário à aplicação | Acesso limitado à aplicação podendo visualizar o feed com as principais postagens da comunidade, o catálogo de descobertas de atrações para viagem e realizar busca das informações sobre as etapas do roteiro de viagem podendo cria um **Roteiro Rápido** e um **Roteiro Completo** sem a opção de salvamento |
 | 👤 Membro | Usuário que possui uma sessão com acesso completo à parte da aplicação para usuários padrão | Acesso completo à parte da aplicação para usuários padrão podendo visualizar o feed com as postagens da comunidade e interagir com os membros fazendo ou comentando nas postagens, também visualizar o catálogo de descobertas de atrações para as viagens, realizar a busca das informações sobre as etapas do roteiro de viagem além de conseguir criar **Roteiros Rápidos** e **Roteiros Completos** com a opção de salvamento, poder fazer uma avaliação completo sobre a experiência na aplicação e nos seus roteiros de viagens e ter acesso a personalização e dados do seu perfil com suas preferências na aplicação |
 | 🤝 Parceiro | Usuário que possui uma sessão com acesso completo à parte da aplicação para usuários parceiros | Acesso completo à parte da aplicação para usuários parceiro podendo fazer o cadastro de seus estabelecimentos ou seus serviços para serem visualizados na aplicação de usuário padrão, além do acesso as postagens e avaliações UX feitas pelos usuários sobre seus estabelecimentos e seus serviços. |
-| 🛠️ Administrador | Usuário que administra as partes da aplicação | Responsável por atualizar e cadastrar as informações do conteúdo de viagem, como localidades e serviços, e também monitorar as publicações e avaliações feitas pelos usuários |
+| 🛠️ Administrador | Usuário que administra as partes da aplicação | Responsável por atualizar e cadastrar as informações do conteúdo de viagem das páginas de busca, como localidades e serviços, e também monitorar as publicações e avaliações feitas pelos usuários |
 
 ## 4. Descrição do ambiente dos usuários
 
-A aplicação está inserida no contexto cotidiano onde **os usuários membros** utilizam de seus aparelhos desktop, notebook ou celular com acesso à rede para pesquisar e planejar uma viagem. Além disso, a maioria dos usuários utilizam das redes sociais para compartilhar os momentos de suas viagens com outros usuários. Normalmente, os usuários encontram-se dispersos e frustados devido as diversas partes da viagem que devem ser organizadas, como hospedagem, transporte, lazer e alimentação, e que dependem de mais de uma aplicação para fazer a filtragem de todas as informações disponiveis para cada uma delas. Com isso, a aplicação deve unir todos as partes da viagem criando um roteiro e sendo possivel filtra todas as informações disponibilizando várias possibilidades de planejamento aos usuários e possibilitando a esse usuário o compartilhamento com uma comunidade de membros de suas experiências. 
+A aplicação está inserida no contexto cotidiano onde **os usuários membros** utilizam de seus aparelhos desktop, notebook ou celular com acesso à rede para pesquisar e planejar uma viagem. Além disso, a maioria dos usuários utilizam das redes sociais para compartilhar os momentos de suas viagens com outros usuários. Normalmente, os usuários encontram-se dispersos e frustados devido as diversas partes da viagem que devem ser organizadas, como hospedagem, transporte, lazer e alimentação, e que dependem de mais de uma aplicação para fazer a filtragem de todas as informações disponiveis para cada uma delas. Com isso, a aplicação deve unir todos as partes da viagem sendo criado um roteiro com possibilidade de filtragem das informações disponibilizando várias possibilidades de planejamento aos usuários e também podendo esse usuário fazer o compartilhamento com a comunidade de membros de suas experiências. 
 
-Por outro lado, **os usuários parceiros** que são pequenos, médios e grandes empreendedores que disponibilizam de serviços e estabelecimentos fazem divulgações em aplicações diversas e padronizadas para um tipo especifico de serviço sem ligação com as demais etapas importantes de uma viagem. A aplicação nesse contexto deve disponibilizar um espaço para a divulgação desses serviços e cativar os usuário há analisar as mais diversas combinações daquele serviço com as demais etapas da viagem.
+Por outro lado, **os usuários parceiros** são pequenos, médios e grandes empreendedores que disponibilizam de serviços que, normalmente, já são divulgados em aplicações diversas e padronizadas para um tipo especifico de serviço não realizando uma ligação direta com as demais etapas de elaboração de uma viagem. Além disso, por causa da divulgação dispersa torna-se dificil analisar e obter uma totalidade dos acessos e comentários dos clientes sobre esses serviços. A aplicação nesse contexto propõem um espaço para a divulgação desses serviços que cativa os usuário com as mais diversas combinações daquele serviço com as demais etapas da viagem, além de disponibilizar as analises de acessos e comentários dos usuários membros sobre os serviços prestados pelos usuários parceiros.
 
 ## 5. Principais necessidades dos usuários
 
-**Os usuários membros** buscam uma aplicação prática e rápida para o planejamento de sua viagem a qual disponibilize da criação de roteiros que unifique todas as etapas importantes da viagem de maneira personalizada com filtros que seguem as preferências do usuário. Também é esperado que os usuários possam compartilhar com os demais membros da comunidade suas experiências e seus roteiros.
+**Os usuários membros** buscam uma aplicação prática e rápida para o planejamento de sua viagem a qual disponibilize da criação de roteiros que unifique todas as etapas de elaboração da viagem de maneira personalizada por meio de filtros que seguem as preferências do usuário. Também é esperado que os usuários possam compartilhar suas experiências e seus roteiros e realizar comentários com os demais membros da comunidade.
 
-**Os usuários parceiros** buscam uma aplicação que disponibilize a funcionalidade de divulgação com o controle de informações de acesso e análises dos usuários sobre seus serviços. Além disso, buscam atrair mais público cativados com diversas combinações de roteiros que inclua esses serviços gerando um maior engajamento e um crescimento de sua empresa.
+**Os usuários parceiros** buscam uma aplicação que disponibilize a funcionalidade de divulgação de seus serviços e que disponha de análises de acesso e comentários dos usuários membros sobre esses serviços. Além disso, buscam ampliar o seu público com uma alternativa inovadora que busca cativa os usuários membros com a criação de roteiros completos com diversas combinações do serviço prestado com as demais etapas da viagem.
 
 ## 6. Alternativas concorrentes
 
@@ -51,30 +51,34 @@ Texto...
 
 ## 8. Requisitos funcionais
 
-| Código              | Nome                | Descrição           | Prioridade          |
-| :-----------------: | :-----------------: | :-----------------: | :-----------------: |
-| F01 | Sistema de Cadastro de Usuário | Sistema de cadastro e login usando nome de usuário (username) e senha | Alta |
-| F02 | Criaçao de Roteiros Rápidos | Algoritmo de construção de roteiros baseado em perguntas sobre as etapas da viagem | Alta |
-| F03 | Criação de Roteiros Completos | Escolhas feitas pelo usuário de cada etapa da viagem baseada em filtros aplicados | Alta |
-| F04 | Filtro e Ordenação | Permitir o usuário a filtragem e a organização na busca das informações fornecidas na aplicação | Alta |
-| F05 | Sistema de Mídia Social | Permitir o usuário compartilhar fotos e comentários de suas experiências de viagem e interagir com outros usuários da comunidade | Alta |
-| F06 | Sistema de Denuncia | Os usuários podem fazer denuncias sobre as postagens feitas por outros usuários com conteúdo nocivo | Alta |
-| F07 | Catálogo de Fotos | Permitir o usuário descobrir novas localidades por meio de um album de fotos com pequenas descrições sobre os locais | Média |
-| F08 | Sistema de Avaliação de UX | Sistema que permita o usuário avaliar a experiência de seus roteiros de maneira singular ou completa e também fazer denuncias sobre os serviços | Alta |
-| F09 | Fechamento de Serviços pela Aplicação | Fazer a conexão direta entre os serviços de terceiros informados na aplicação e o usuário | Média |
-| F10 | Cadastro de Clientes Parceiros | Permitir clientes cadastrarem seus serviços e estabelcimento no site | Média |
-| F11 | Personalização de Perfil | Permitir o usuário logado de definir suas preferencias das informações fornecidas pela aplicação | Alta |
-| F12 | Destaque Cultural | Usa cards de destaque para rotas turísticas que exploram aspectos históricos e culturais, como também a culinária do Rio Grande do Norte | Média |
-| F13 | - | - | - |  
+| Código              | Nome                | Descrição           | Prioridade          | Usuário de Referência |
+| :-----------------: | :-----------------: | :-----------------: | :-----------------: | :-------------------: |
+| F01 | Sistema de Cadastro de Usuários Membros | Permitir o **usuário visitante** realizar o cadastro utilizando de nome (username), e-mail e senha para obter acesso ao **perfil de membro** na aplicação | Alta | Visitante |
+| F02 | Sistema de Cadastro de Usuários Parceiros | Permitir o **usuário visitante** realizar o cadastro utilizando de nome (pessoa ou empresa), e-mail, senha e CPF da pessoa (Pessoa Física) ou CNPJ da empresa (Pessoa Jurídica) para obter acesso ao **perfil de parceiro** na aplicação | Média | Visitante |
+| F03 | Sistema de Login | Permitir o **usuário visitante** de entra em um sessão com a conta de perfil criada (**usuário membro** ou **usuário parceiro**) | Alta | Visitante |
+| F04 | Personalização de Perfil de Usuário Membro | Permitir o **usuário membro** após abrir sessão definir suas preferencias das informações fornecidas pela aplicação e dos dados de seu perfil | Alta | Membro |
+| F05 | Personalização de Perfil de Usuário Parceiro | Permitir o **usuário parceiro** após abrir sessão definir as informações da empresa ou pessoa e também detalhamento do serviços prestados | Média | Parceiro |
+| F06 | Criaçao de Roteiros Rápidos | Permitir o **usuário membro** criar roteiros rápidos por meio de perguntas sobre as etapas da viagem que seram analisadas por um algoritmo de construção de roteiro | Alta | Membro |
+| F07 | Criação de Roteiros Completos | Permitir o **usuário membro** analisar e escolher as informações filtradas com suas preferencias para cada etapa da viagem elaborando de maneira autoral seu próprio roteiro | Alta | Membro |
+| F08 | Filtro e Ordenação | Permitir o **usuário membro** de filtrar e de organizar as informações fornecidas na aplicação nas páginas de busca | Alta | Membro |
+| F09 | Sistema de Mídia Social | Permitir o **usuário membro** compartilhar fotos e comentários de suas experiências de viagem além de seus roteiros e interagir com outros usuários da comunidade por meio de suas publicações | Alta | Membro |
+| F10 | Sistema de Denuncia | Permitir os **usuários membros** realizar denuncias sobre as postagens feitas por outros **usuários membros** que dispõem de conteúdo nocivo | Alta | Membro |
+| F11 | Catálogo de Fotos | Permitir o **usuário membro** buscar novas localidades e serviços por meio de um album de fotos com pequenas descrições | Alta | Membro |
+| F12 | Sistema de Avaliação de UX | Permitir o **usuário membro** avaliar a experiência de seus roteiros de maneira singular (cada etapa) ou completa (roteiro compelto) e também realizar denuncias sobre os serviços | Alta | Membro |
+| F13 | Fechamento de Serviços pela Aplicação | Permitir a conexão direta entre os serviços dos **usuários parceiros** informados na aplicação e o **usuário membro** | Média | Parceiro |
+| F14 | Cadastro de Serviços | Permitir os **usuários parceiros** cadastrarem os seus serviços na aplicação, disponibilizando as informações necessárias aos **usuários membros** | Média | Parceiro |
+| F15 | Interação com Membros | Permitir os **usuários parceiros** realizar iterações com postagens que referenciam seus serviços e também realizar postagens de divulgação para os **usuários membros** | Média | Parceiro |
+| F16 | - | - | - |  
 
 ## 9. Requisitos não-funcionais
 
 | Código              |  Nome               |          Descrição  |  Categoria          |  Classificação      |
 | :-----------------: | :-----------------: | :-----------------: | :-----------------: | :-----------------: |
-| NF01 | Criptografia de Dados | Os dados sensíveis do usuário na aplicação devem ser criptografados usando como base a Lei de Proteção de Dados (LPD) | Segurança | Obrigatório |
-| NF02 | Responsividade da Aplicação | A aplicação deve ser compativel com os dispositivos moveis | Compatibilidade | Obrigatório |
-| NF03 | Analise de Postagens | Remoção de postagens feitas pelos usuários que possuem conteúdo nocivo | Segurança | Obrigatório |
-| NF04 | Criação de Sessões | Criação de sessões para salvamento de dados de perfil do usuário | - | Obrigatório |
-| NF05 | Modo Offline | Permitir o usuário obter informações específicas do roteiro de viagem sem a necessidade de conexão a internet | - | Obrigatório |
-| NF06 | Compartilhamento de Localização | Permitir acesso pela aplicação à localização em tempo real do usuário | Segurança | Obrigatório |
-| NF07 | - | - | - | - | 
+| NF01 | Criptografia de Dados | Os dados sensíveis dos usuários (**membro** ou **parceiro**) na aplicação devem ser criptografados | Segurança | Obrigatório |
+| NF02 | Lei de Proteção de Dados (LPD) | Os dados fornecidos pelos usuários devem está conforme a LPD | Segurança | Obrigatório |
+| NF03 | Responsividade da Aplicação | A aplicação deve ser compativel com os dispositivos moveis | Compatibilidade | Obrigatório |
+| NF04 | Analise de Postagens | Remoção de postagens feitas pelos usuários (**membro** ou **parceiro**) que possuem conteúdo nocivo para à comunidade | Segurança | Obrigatório |
+| NF05 | Criação de Sessões | Criação de sessões para salvamento de dados de perfil dos usuários (**membro** ou **parceiro**) | - | Obrigatório |
+| NF06 | Modo Offline | Permitir o **usuário membro** obter informações específicas do roteiro de viagem sem a necessidade de conexão a internet | Compatibilidade | Obrigatório |
+| NF07 | Compartilhamento de Localização | Permitir acesso pela aplicação à localização em tempo real do **usuário membro** | Segurança | Obrigatório |
+| NF08 | - | - | - | - | 
