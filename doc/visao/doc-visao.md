@@ -43,11 +43,17 @@ Por outro lado, **os usuários parceiros** são pequenos, médios e grandes empr
 
 ## 6. Alternativas concorrentes
 
-Texto...
+**Booking.com, Trip.com, Hoteis.com, Expedia** - conecta o turista ao prestador de serviço (hospedagem, voos, aluguel de carros, etc.), utilizando a infraestrutura do site para fechar as reservas dos serviços e tratar as demais questões relacionadas (cancelamento, reembolso, etc.). Funciona como um marketplace de viagens. Também possibilita ao usuário fazer um comparativo de preços dos serviços desejados e aos prestadores de serviço a possibilidade de colocar o seu serviço em evidência frente a outros serviços, por meio de anúncios pagos.
+
+**Tripadvisor** - planejador de viagens que conecta o usuário a outros viajantes, promovendo o compartilhamento de experiências de viagens. Também possibilita ao usuário descobrir opções de lazer, gastronomia, excursões, etc. no local desejado. Os usuários podem avaliar os serviços contratados e compartilhar fotos e comentários sobre suas experiências.
+
+**Trivago** - mecanismo de metabusca que compara preços e ofertas de acomodações fornecidos por vários sites de reservas no mundo todo, incluindo agências de viagens online, redes de hotéis ou acomodações independentes. O usuário utiliza o trivago para comparar preços dos serviços e realiza a reserva no site de sua preferência.
 
 ## 7. Visão geral do produto
 
-Texto...
+A aplicação Rudiá possui uma proposta inovadora que busca como principal objetivo a praticidade e a rapidez na elaboração de roteiros de viagem personalizados para cada usuário, sendo a unificação de todas as etapas de uma viagem realizadas em uma única aplicação. A Rudiá também propõem um ambiente interativo entre os usuários membros disponibilizando através de um sistema de mídia social o compartilhamento das aventuras turisticas no Rio Grande do Norte de maneira singular por cada usuário. A Rudiá destaca-se por sair dos padrões de aplicativos de turismo que abordam cada etapa da viagem de maneira singular disponibilizando informações de hospedagem, transporte, lazer, alimentação e turismo em todo o Rio Grande do Norte.
+
+Além disso, a Rudiá também inclui as parcerias com pequenos, médios e grandes empreendedores, disponibilizando uma plataforma de divulgação de serviços e possibilitando uma interatividade direta entre os prestadores de serviços e os clientes no sistema de mídia social da Rudiá. A aplicação também disponibiliza as analises de acesso e comentários feitos pelos usuários fornecendo uma total dimensão do engajamento do serviço em todo RN. A inovadora ideia de roterização completa da viagem também enaltece os serviços dos usuários parceiros que possuem combinações diversas com todas as etapas da viagem.
 
 ## 8. Requisitos funcionais
 
