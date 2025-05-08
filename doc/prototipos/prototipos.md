@@ -41,20 +41,24 @@ flowchart TD
     G --- c[Página do feed]
 ```
 
-## A. Tela 1: Index
+## Protótipos de tela
+
+### Link para o Figma: https://www.figma.com/design/4LHqCSivmd9WjvfWaOOAe7/Rudi%C3%A1---Wireframes?node-id=9-2
+
+### A. Tela 1: Index
 
 ![image](https://github.com/user-attachments/assets/77de2758-a0d7-4e70-b7ed-37330a477aab)
 
 
-## B. Tela 2: Descobrir
+### B. Tela 2: Descobrir
 
 ![image](https://github.com/user-attachments/assets/cfde89dd-8d15-41fb-aabd-2636066110b4)
 
-## C. Tela 3: Comunidade
+### C. Tela 3: Comunidade
 
 ![image](https://github.com/user-attachments/assets/4c2f2aae-6974-4cca-880f-41478fc78385)
 
-## D. Tela 4: Meu perfil
+### D. Tela 4: Meu perfil
 
 ![image](https://github.com/user-attachments/assets/550b8a32-ee7a-44f1-a0e6-9d1fb8337322)
 
