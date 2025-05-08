@@ -43,8 +43,25 @@ flowchart TD
 
 ## A. Tela 1: Index
 
-> Obs. Substituir pela captura das imagens, sejam elas provenientes do Figma (anexar também o link para o Figma) ou já em HTML e CSS...
+![image](https://github.com/user-attachments/assets/77de2758-a0d7-4e70-b7ed-37330a477aab)
 
-## B. Tela 2: Login
 
-> Obs. Substituir pela captura das imagens, sejam elas provenientes do Figma (anexar também o link para o Figma) ou já em HTML e CSS...
+## B. Tela 2: Descobrir
+
+![image](https://github.com/user-attachments/assets/cfde89dd-8d15-41fb-aabd-2636066110b4)
+
+## C. Tela 3: Comunidade
+
+![image](https://github.com/user-attachments/assets/4c2f2aae-6974-4cca-880f-41478fc78385)
+
+## D. Tela 4: Meu perfil
+
+![image](https://github.com/user-attachments/assets/550b8a32-ee7a-44f1-a0e6-9d1fb8337322)
+
+
+
+
+
+
+
+
