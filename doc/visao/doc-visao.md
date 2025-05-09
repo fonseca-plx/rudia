@@ -27,7 +27,7 @@ O Rudiá é um roteirizador de viagens turísticas, o qual abrange toda a área 
 | 🔍 Visitante | Usuário de acesso primário à aplicação | Acesso limitado à aplicação podendo visualizar o feed com as principais postagens da comunidade, o catálogo de descobertas de atrações para viagem e realizar busca das informações sobre as etapas do roteiro de viagem podendo cria um **Roteiro Rápido** e um **Roteiro Completo** sem a opção de salvamento |
 | 👤 Membro | Usuário que possui uma sessão com acesso completo à parte da aplicação para usuários padrão | Acesso completo à parte da aplicação para usuários padrão podendo visualizar o feed com as postagens da comunidade e interagir com os membros fazendo ou comentando nas postagens, também visualizar o catálogo de descobertas de atrações para as viagens, realizar a busca das informações sobre as etapas do roteiro de viagem além de conseguir criar **Roteiros Rápidos** e **Roteiros Completos** com a opção de salvamento, poder fazer uma avaliação completo sobre a experiência na aplicação e nos seus roteiros de viagens e ter acesso a personalização e dados do seu perfil com suas preferências na aplicação |
 | 🤝 Parceiro | Usuário que possui uma sessão com acesso completo à parte da aplicação para usuários parceiros | Acesso completo à parte da aplicação para usuários parceiro podendo fazer o cadastro de seus estabelecimentos ou seus serviços para serem visualizados na aplicação de usuário padrão, além do acesso as postagens e avaliações UX feitas pelos usuários sobre seus estabelecimentos e seus serviços. |
-| 🛠️ Administrador | Usuário que administra as partes da aplicação | Responsável por atualizar e cadastrar as informações do conteúdo de viagem das páginas de busca, como localidades e serviços, e também monitorar as publicações e avaliações feitas pelos usuários |
+| 🛠️ Administrador | Usuário que administra as partes da aplicação | Responsável por atualizar as informações do conteúdo de viagem das páginas de busca, como localidades e serviços, e também monitorar as publicações e avaliações feitas pelos usuários |
 
 ## 4. Descrição do ambiente dos usuários
 
@@ -69,12 +69,11 @@ Além disso, a Rudiá também inclui as parcerias com pequenos, médios e grande
 | F08 | Filtro e Ordenação | Permitir o **usuário membro** de filtrar e de organizar as informações fornecidas na aplicação nas páginas de busca | Alta | Membro |
 | F09 | Sistema de Mídia Social | Permitir o **usuário membro** compartilhar fotos e comentários de suas experiências de viagem além de seus roteiros e interagir com outros usuários da comunidade por meio de suas publicações | Alta | Membro |
 | F10 | Sistema de Denuncia | Permitir os **usuários membros** realizar denuncias sobre as postagens feitas por outros **usuários membros** que dispõem de conteúdo nocivo | Alta | Membro |
-| F11 | Catálogo de Fotos | Permitir o **usuário membro** buscar novas localidades e serviços por meio de um album de fotos com pequenas descrições | Alta | Membro |
-| F12 | Sistema de Avaliação de UX | Permitir o **usuário membro** avaliar a experiência de seus roteiros de maneira singular (cada etapa) ou completa (roteiro compelto) e também realizar denuncias sobre os serviços | Alta | Membro |
-| F13 | Fechamento de Serviços pela Aplicação | Permitir a conexão direta entre os serviços dos **usuários parceiros** informados na aplicação e o **usuário membro** | Média | Parceiro |
-| F14 | Cadastro de Serviços | Permitir os **usuários parceiros** cadastrarem os seus serviços na aplicação, disponibilizando as informações necessárias aos **usuários membros** | Média | Parceiro |
-| F15 | Interação com Membros | Permitir os **usuários parceiros** realizar iterações com postagens que referenciam seus serviços e também realizar postagens de divulgação para os **usuários membros** | Média | Parceiro |
-| F16 | - | - | - |  
+| F11 | Busca Avançada | Permitir o **usuário membro** buscar novas localidades e serviços por meio de um album de fotos com pequenas descrições | Alta | Membro |
+| F12 | Sistema de Avaliação de Roteiros | Permitir o **usuário membro** avaliar a experiência de seus roteiros de maneira singular (cada etapa) ou completa (roteiro compelto) e também realizar denuncias sobre os serviços | Alta | Membro |
+| F13 | Cadastro de Serviços | Permitir os **usuários parceiros** cadastrarem os seus serviços na aplicação, disponibilizando as informações necessárias aos **usuários membros** | Média | Parceiro |
+| F14 | Interação entre Usuários | Permitir os **usuários parceiros** realizar iterações com postagens que referenciam seus serviços e também realizar postagens de divulgação para os **usuários membros** | Média | Parceiro |
+| F15 | - | - | - |  
 
 ## 9. Requisitos não-funcionais
 
