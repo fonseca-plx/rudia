@@ -8,27 +8,32 @@
 flowchart TD
     A[Início] --- B[Criar Roteiro]
     B --- C[Roteiro rápido]
-    B --- D[Roteiro completo]
+    C --- D[Roteiro personalizado]
     A --- E[Buscar]
-    E --- F[Página de busca]
     A --- G[Feed]
     A --- J[Descobrir]
-    J --- K[Álbum de fotos]
     A --- N[Cadastro]
     A --- O[Login]
     N --- O
-    O --- P[Minha conta]
+    O --- P[Usuário Membro]
+    O --- F[Usuário Parceiro]
     O --- Q[Publicar]
     O --- B
     O --- E
     O --- G
     O --- J
     O --- I
-    P --- R[Meus dados]
-    P --- S[Meus roteiros]
-    P --- T[Minhas publicações]
-    P --- U[Seguindo]
-    P --- V[Sair]
+    P --- P0[Minha Conta]
+    P0 --- R[Meus dados]
+    P0 --- S[Meus roteiros]
+    P0 --- T[Minhas publicações]
+    P0 --- U[Favoritos]
+    P0 --- V[Sair]
+    F --- F0[Minha Conta]
+    F0 --- F1[Meus dados]
+    F0 --- F2[Anunciar serviço]
+    F0 --- F3[Meus serviços]
+    F0 --- F4[Sair]
     Q --- X[Avaliação]
     Q --- W[Comentário]
     Q --- Y[Mídia]
@@ -38,7 +43,6 @@ flowchart TD
     I --- M[Dúvidas]
     I --- a[Privacidade]
     I --- b[Segurança]
-    G --- c[Página do feed]
 ```
 
 ## Protótipos de tela
