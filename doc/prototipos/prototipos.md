@@ -2,33 +2,36 @@
 
 ## Mapa do Site
 
-> Obs.: propõem-se a utilização de alguma ferramenta que possibilite a representação textual do diagrama. como o seguinte exemplo:
-
 ```mermaid
 flowchart TD
     A[Início] --- B[Criar Roteiro]
     B --- C[Roteiro rápido]
-    B --- D[Roteiro completo]
+    C --- D[Roteiro personalizado]
     A --- E[Buscar]
-    E --- F[Página de busca]
     A --- G[Feed]
     A --- J[Descobrir]
-    J --- K[Álbum de fotos]
     A --- N[Cadastro]
     A --- O[Login]
     N --- O
-    O --- P[Minha conta]
+    O --- P[Usuário Membro]
+    O --- F[Usuário Parceiro]
     O --- Q[Publicar]
     O --- B
     O --- E
     O --- G
     O --- J
     O --- I
-    P --- R[Meus dados]
-    P --- S[Meus roteiros]
-    P --- T[Minhas publicações]
-    P --- U[Seguindo]
-    P --- V[Sair]
+    P --- P0[Minha Conta]
+    P0 --- R[Meus dados]
+    P0 --- S[Meus roteiros]
+    P0 --- T[Minhas publicações]
+    P0 --- U[Favoritos]
+    P0 --- V[Sair]
+    F --- F0[Minha Conta]
+    F0 --- F1[Meus dados]
+    F0 --- F2[Anunciar serviço]
+    F0 --- F3[Meus serviços]
+    F0 --- F4[Sair]
     Q --- X[Avaliação]
     Q --- W[Comentário]
     Q --- Y[Mídia]
@@ -38,34 +41,38 @@ flowchart TD
     I --- M[Dúvidas]
     I --- a[Privacidade]
     I --- b[Segurança]
-    G --- c[Página do feed]
 ```
 
 ## Protótipos de tela
 
-### Link para o Figma: https://www.figma.com/design/4LHqCSivmd9WjvfWaOOAe7/Rudi%C3%A1---Wireframes?node-id=9-2
+[Link para o projeto no Figma](https://www.figma.com/design/4LHqCSivmd9WjvfWaOOAe7/Rudi%C3%A1---Wireframes?node-id=9-2)
 
 ### A. Tela 1: Index
 
-![image](https://github.com/user-attachments/assets/77de2758-a0d7-4e70-b7ed-37330a477aab)
-
+![Index](https://github.com/user-attachments/assets/94863616-5d77-4914-8693-f33b9768b76e)
 
 ### B. Tela 2: Descobrir
 
-![image](https://github.com/user-attachments/assets/cfde89dd-8d15-41fb-aabd-2636066110b4)
+![Descobrir](https://github.com/user-attachments/assets/ea0cd4f7-375d-4088-951b-7ff8953fadd5)
 
 ### C. Tela 3: Comunidade
 
-![image](https://github.com/user-attachments/assets/4c2f2aae-6974-4cca-880f-41478fc78385)
+![Feed](https://github.com/user-attachments/assets/4871c880-a851-4c24-87f2-491c3d545ba0)
 
-### D. Tela 4: Meu perfil
+### D. Tela 4: Cadastro
 
-![image](https://github.com/user-attachments/assets/550b8a32-ee7a-44f1-a0e6-9d1fb8337322)
+![Login](https://github.com/user-attachments/assets/7015ac64-3a25-424d-9ab6-daa217bb0aae)
+![Login #2](https://github.com/user-attachments/assets/8039d8a9-2865-4275-8e81-eba12a74f600)
 
+### D. Tela 5: Buscar
 
+![Resultados - Barra](https://github.com/user-attachments/assets/162035aa-2c4c-4da6-b884-8a030a0a0467)
+![Resultados - Página](https://github.com/user-attachments/assets/a91c563f-fa69-4116-8319-37a11597377c)
 
+### D. Tela 6: Minha conta (usuário padrão)
 
+![Minha Conta](https://github.com/user-attachments/assets/a10d39e4-f322-47ce-8b7f-98b8bdc5595e)
 
+### D. Tela 7: Minha conta (usuário parceiro)
 
-
-
+![Usuário Parceiro](https://github.com/user-attachments/assets/8dd52894-f9e0-4eed-9d07-e409a708f7bf)
