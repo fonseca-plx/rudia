@@ -70,7 +70,7 @@ Além disso, a Rudiá também inclui as parcerias com pequenos, médios e grande
 | F09 | Sistema de Mídia Social | Permitir o **usuário membro** compartilhar fotos e comentários de suas experiências de viagem além de seus roteiros e interagir com outros usuários da comunidade por meio de suas publicações | Alta | Membro |
 | F10 | Sistema de Denuncia | Permitir os **usuários membros** realizar denuncias sobre as postagens feitas por outros **usuários membros** que dispõem de conteúdo nocivo | Alta | Membro |
 | F11 | Busca Avançada | Permitir o **usuário membro** buscar novas localidades e serviços por meio de um album de fotos com pequenas descrições | Alta | Membro |
-| F12 | Sistema de Avaliação de Roteiros | Permitir o **usuário membro** avaliar a experiência de seus roteiros de maneira singular (cada etapa) ou completa (roteiro compelto) e também realizar denuncias sobre os serviços | Alta | Membro |
+| F12 | Sistema de Avaliação de Roteiros | Permitir o **usuário membro** avaliar a experiência de seus roteiros de maneira singular (cada etapa) ou completa (roteiro completo) e também realizar denuncias sobre os serviços | Alta | Membro |
 | F13 | Cadastro de Serviços | Permitir os **usuários parceiros** cadastrarem os seus serviços na aplicação, disponibilizando as informações necessárias aos **usuários membros** | Média | Parceiro |
 | F14 | Interação entre Usuários | Permitir os **usuários parceiros** realizar iterações com postagens que referenciam seus serviços e também realizar postagens de divulgação para os **usuários membros** | Média | Parceiro |
 | F15 | - | - | - |  
