@@ -39,7 +39,7 @@ O Rudiá é um roteirizador de viagens turísticas, o qual abrange toda a área 
 | Descrição | Plataforma |
 |-----------|------------|
 | Canal para troca de informações entre **os membros da equipe de desenvolvimento** | ![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white) |
-| Canal para troca de informações entre **os membros da equipe de desenvolvimento** e **o orientador** | [![Telegram](https://img.shields.io/badge/Telegram-000?style=for-the-badge&logo=telegram&logoColor=2CA5E0)](https://t.me/SEUUSERNAME) |
+| Canal para troca de informações entre **os membros da equipe de desenvolvimento** e **o orientador** | ![Telegram](https://img.shields.io/badge/Telegram-000?style=for-the-badge&logo=telegram&logoColor=2CA5E0) |
 
 <br>
 
