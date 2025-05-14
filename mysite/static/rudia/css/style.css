@@ -1,3 +1,17 @@
-.container-rudia {
-    padding: 0 235px 0 235px;
+.navbar-logo {
+    width: 100px;
+}
+
+.navbar-icone-buscar {
+    background: none;
+    border: none;
+}
+
+.navbar-botao-login {
+    text-decoration: none;
+    border: solid 1px black;
+    border-radius: 16px;
+    padding: 4px 14px;
+    font-size: 16px;
+    color: black;
 }

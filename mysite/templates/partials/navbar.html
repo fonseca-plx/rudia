@@ -1,9 +1,50 @@
 {% load static %}
 
-<div class="navbar">
-    <div class="container-rudia">
-        <a href="{% url 'index' %}" class="navbar-brand">
-            <img src="{% static 'rudia/img/Logo_Rudia.png' %}" alt="Logo do Rudiá">
-        </a>
+<div class="container-sm">
+  <nav class="navbar navbar-expand-lg bg-light">
+    <a href="{% url 'index' %}" class="navbar-brand">
+      <img class="navbar-logo" src="{% static 'rudia/img/Logo_Rudia.png' %}" alt="Logo do Rudiá">
+    </a>
+
+    <!-- Botão hamburguer para dispositivos móveis -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Alternar navegação">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    
+    <!-- Menu -->
+    <div class="collapse navbar-collapse justify-content-between align-items-center w-100 gap-5" id="navbarNav">
+
+        <!-- INICIO Campo de busca -->
+        <form action="/buscar/" method="GET" class="d-flex ms-auto me-3">
+            <input type="text" name="busca" id="busca" placeholder="Pesquise em todo o site"
+            class="form-control form-control-sm">
+            <button class="navbar-icone-buscar" type="submit">
+                <i class="bi bi-search"></i>
+          </button>
+        </form>
+
+        <!-- Menu -->
+        <div class="navbar-menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="#">Criar Roteiro</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Descobrir</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Comunidade</a>
+                </li>
+            </ul>
+        </div>
+      
+      <!-- Botão Login/cadastro -->
+      <div class="botoes-login-cadastro">
+          <a href="{% url 'login' %}" class="navbar-botao-login">Entrar</a>
+      </div>
     </div>
+
+  </nav>
 </div>
