@@ -35,5 +35,40 @@
         <a href="{% url 'login' %}" class="navbar-botao-login">Entrar</a>
     </div>
 
+    <!-- Botão Hamburguinho -->
+    <div class="botao-hamburguinho">
+      <button onclick="menuShow()" class="icon-hamburguinho"><i id="iconMenu" class="bi bi-list"></i></button>
+    </div>
   </nav>
+
+</div>
+
+<!-- Menu Dispositivos móveis -->
+<div class="menu-mobile bg-success">
+    <div class="navbar-formulario-pesquisa-mobile">
+    <form action="/buscar/" method="GET">
+      <div class="pesquisa-container-mobile">
+        
+        <!-- Input -->
+        <input class="navbar-campo-pesquisa-mobile" type="text" name="busca" id="busca" placeholder="Pesquise em todo o site">
+        
+        <!-- Lupinha de pesquisa -->
+        <button class="navbar-icone-buscar-mobile" type="submit">
+            <i class="bi bi-search"></i>
+        </button>
+
+      </div>
+    </form>
+    </div>
+
+    <ul class="menu-lista-itens-mobile">
+        <li class="menu-item"> <a class="menu-itens-mobile" href="#">Criar Roteiro</a> </li>
+        <li class="menu-item"> <a class="menu-itens-mobile" href="#">Descobrir</a> </li>
+        <li class="menu-item"> <a class="menu-itens-mobile" href="#">Comunidade</a> </li>
+    </ul>
+
+    <!-- Botão Login/cadastro -->
+    <div class="botoes-login-cadastro-mobile">
+        <a href="{% url 'login' %}" class="navbar-botao-login-mobile">Entrar</a>
+    </div>
 </div>
