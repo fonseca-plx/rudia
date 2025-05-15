@@ -2,7 +2,7 @@
 
 ## 1. Diagrama de Casos de Uso
 
-Imagem...
+![CDU - Rudiá](cdu/cdu_rudia.png)
 
 ## 2. Listagem dos detalhamentos dos casos de uso
 
