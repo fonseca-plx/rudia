@@ -2,7 +2,8 @@
 
 ## 1. Diagrama de Casos de Uso
 
-![CDU - Rudiá](cdu_rudia.png)
+![Diagrama CDU - Rudiá](diagrama_cdu_rudia_1.0.png)
+### [Documento Astah - Diagrama CDU - Rudiá](diagrama_cdu_rudia_1.0.asta)
 
 ## 2. Listagem dos detalhamentos dos casos de uso
 
