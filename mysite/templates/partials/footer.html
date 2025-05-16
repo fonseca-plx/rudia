@@ -2,7 +2,7 @@
 
 <footer class="bg-success text-white pt-4">
     <div class="container">
-        <div class="row">
+        <div class="row pt-4">
             <div class="col-4 col-lg-2 col-md-4">
                 <h3 style="font-size: 1rem; font-weight: 600;">Seção 1</h3>
                 <ul class="list-unstyled small">
@@ -57,8 +57,12 @@
                 </ul>
             </div>
         </div>
-        <div class="row">
-
+        <div class="row pb-4">
+            <div class="col-12">
+                <a href="{% url 'index' %}">
+                    <img class="footer-logo" src="{% static 'rudia/img/Logo_Rudia.png' %}" alt="Logo do Rudiá">
+                </a>
+            </div>
         </div>
     </div>
 </footer>

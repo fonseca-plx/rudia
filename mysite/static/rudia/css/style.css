@@ -187,3 +187,9 @@
 
 /************ FOOTER ************/
 
+.footer-logo {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 150px;
+}
