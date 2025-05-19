@@ -1,0 +1,52 @@
+
+
+.titulo-banner {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: black;
+}
+
+.subtitulo-banner {
+    font-size: 1.25rem;
+    font-weight: normal;
+    width: 50%;
+    margin: 0 0 56px;
+}
+
+.links-banner {
+    text-decoration: none;
+    color: black;
+    padding: 4px 8px;
+}
+
+.links-banner:hover {
+    color: #E56C00;
+    transition: 300ms;
+}
+
+.banner-pesquisa-container {
+    position: relative;
+    width: 426px;
+    margin-top: 24px;
+}
+
+.banner-campo-pesquisa {
+    width: 100%;
+    padding: 8px 35px 8px 15px;
+    border: solid 1px black;
+    border-radius: 16px;
+    background-color: transparent;
+}
+.banner-campo-pesquisa::placeholder {
+    text-align: center;
+}
+.banner-icone-buscar {
+    position: absolute;
+    right: 10px;
+    top: 2px;
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: black;
+}
