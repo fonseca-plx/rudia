@@ -2,30 +2,33 @@
 {% load static %}
 
 {% block content %}
-    <div class="container d-flex flex-column align-items-center justify-content-center" style="height: 440px;">
-        <h1 class="titulo-banner text-center">Preparado para a sua próxima viagem?</h1>
-        <h2 class="subtitulo-banner text-center px-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Minima quasi id recusandae ipsa?</h2>
+    <div class="imagem-fundo">
+        <div class="container d-flex flex-column align-items-center justify-content-center" style="height: 464px;">
+            <h1 class="titulo-banner text-center">Preparado para a sua próxima viagem?</h1>
+            <h2 class="subtitulo-banner text-center px-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Minima quasi id recusandae ipsa?</h2>
 
-        <nav class="w-100">
-            <ul class="d-flex list-unstyled justify-content-center gap-2 gap-md-3 mb-0 px-3">
-                <li><a href="#temporario" class="links-banner">Tudo</a></li>
-                <li><a href="#temporario" class="links-banner">Cidades</a></li>
-                <li><a href="#temporario" class="links-banner">Hospedagem</a></li>
-                <li><a href="#temporario" class="links-banner">Lazer</a></li>
-                <li><a href="#temporario" class="links-banner">Roteiros</a></li>
-            </ul>
-        </nav>
+            <!--
+            <nav class="w-100">
+                <ul class="d-flex list-unstyled justify-content-center gap-2 gap-md-3 mb-0 px-3">
+                    <li><a href="#temporario" class="links-banner">Tudo</a></li>
+                    <li><a href="#temporario" class="links-banner">Cidades</a></li>
+                    <li><a href="#temporario" class="links-banner">Hospedagem</a></li>
+                    <li><a href="#temporario" class="links-banner">Lazer</a></li>
+                    <li><a href="#temporario" class="links-banner">Roteiros</a></li>
+                </ul>
+            </nav>
+            -->
 
-        <form action="/buscar/" method="GET">
-            <div class="banner-pesquisa-container">
-                <!-- Input -->
-                <input class="banner-campo-pesquisa" type="text" name="busca" id="busca" placeholder="Para onde voĉe quer ir?">
-                <!-- Lupinha de pesquisa -->
-                <button class="banner-icone-buscar" type="submit">
-                    <i class="bi bi-search"></i>
-                </button>
-            </div>
-        </form>
-
+            <form action="/buscar/" method="GET">
+                <div class="banner-pesquisa-container">
+                    <!-- Input -->
+                    <input class="banner-campo-pesquisa" type="text" name="busca" id="busca" placeholder="Para onde você quer ir?">
+                    <!-- Lupinha de pesquisa -->
+                    <button class="banner-icone-buscar" type="submit">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </form>
+        </div> 
     </div>
 {% endblock content %}

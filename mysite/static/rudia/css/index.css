@@ -1,18 +1,25 @@
 
 
+.imagem-fundo {
+    background-image: url("../img/paisagem1.jpg"); /* Caminho relativo */
+    background-size: cover;
+    background-position: center;
+}
+
 .titulo-banner {
     font-size: 2.5rem;
     font-weight: bold;
-    color: black;
+    color: white;
 }
 
 .subtitulo-banner {
     font-size: 1.25rem;
     font-weight: normal;
     width: 50%;
-    margin: 0 0 56px;
+    color: white;
 }
 
+/*
 .links-banner {
     text-decoration: none;
     color: black;
@@ -23,6 +30,7 @@
     color: #E56C00;
     transition: 300ms;
 }
+*/
 
 .banner-pesquisa-container {
     position: relative;
@@ -32,21 +40,22 @@
 
 .banner-campo-pesquisa {
     width: 100%;
-    padding: 8px 35px 8px 15px;
-    border: solid 1px black;
-    border-radius: 16px;
-    background-color: transparent;
+    padding: 6px 35px 6px 15px;
+    border: solid 2px #E56C00;
+    border-radius: 24px;
+    background-color: white;
 }
 .banner-campo-pesquisa::placeholder {
     text-align: center;
+    color: #e56b00a1;
 }
 .banner-icone-buscar {
     position: absolute;
     right: 10px;
-    top: 2px;
-    font-size: 24px;
+    top: 4px;
+    font-size: 20px;
     background: none;
     border: none;
     cursor: pointer;
-    color: black;
+    color: #E56C00;
 }
