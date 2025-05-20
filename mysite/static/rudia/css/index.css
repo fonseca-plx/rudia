@@ -59,3 +59,67 @@
     cursor: pointer;
     color: #E56C00;
 }
+
+/********* Secoes do Site *********/
+
+.secao-rudia {
+    margin: 6% 0;
+}
+
+
+/* Roteiros da Comunidade */
+.titulo-secao {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+.ver-mais {
+    font-size: 0.875rem;
+    font-weight: normal;
+    margin: 0;
+}
+.link-ver-mais {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    color: inherit;
+}
+.flechinha-ver-mais {
+    font-size: 1.25rem;
+}
+
+
+/*  */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+}
+.grid-item {
+    background-color: hsl(0, 0%, 93%);
+    display: flex;
+}
+.item2 {
+    grid-column: span 2;
+}
+.item3 {
+    grid-row: span 2;
+}
+
+
+.card-secao {
+    height: 240px;
+}
+.card-secao-imagem {
+    height: 154px;
+}
+.card-secao-imagem-card3 {
+    height: 436px;
+}
+.card-tittle {
+    font-size: 18px;
+    font-weight: normal;
+}
+.estrelinhas i {
+    color: #e56c00;
+}

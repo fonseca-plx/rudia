@@ -3,7 +3,7 @@
 
 {% block content %}
     <div class="imagem-fundo">
-        <div class="container d-flex flex-column align-items-center justify-content-center" style="height: 464px;">
+        <div class="container-personalizado d-flex flex-column align-items-center justify-content-center" style="height: 464px;">
             <h1 class="titulo-banner text-center">Preparado para a sua próxima viagem?</h1>
             <h2 class="subtitulo-banner text-center px-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Minima quasi id recusandae ipsa?</h2>
 
@@ -31,4 +31,103 @@
             </form>
         </div> 
     </div>
+
+    <!-- Roteiros da Comunidade -->
+    <section class="container-personalizado secao-rudia">
+        <div class="secao-e-ver-mais d-flex justify-content-between">
+            <h3 class="titulo-secao">Roteiros da Comunidade</h3>
+
+            <h4 class="ver-mais">
+                <a href="#" class="link-ver-mais"> Ver mais
+                    <i class="bi bi-arrow-right-short flechinha-ver-mais"></i>
+                </a>
+            </h4>
+        </div>
+
+        <!-- Aqui que devem ser colocados os cards-->
+         <div class="mt-4">
+            <div class="grid-container">
+                <div class="card card-secao">
+                    <img class="card-img-top card-secao-imagem" src="{% static 'rudia/img/pipa.jpg' %}" alt="Praia de Pipa">
+                    <div class="card-body">
+                        <h5 class="card-tittle">Praia de pipa</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-secao item2">
+                    <img class="card-img-top card-secao-imagem" src="{% static 'rudia/img/pipa.jpg' %}" alt="Praia de Pipa">
+                    <div class="card-body">
+                        <h5 class="card-tittle">Praia de pipa</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card item3">
+                    <img class="card-img-top card-secao-imagem-card3" src="{% static 'rudia/img/pipa.jpg' %}" alt="Praia de Pipa">
+                    <div class="card-body">
+                        <h5 class="card-tittle">Praia de pipa</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-secao">
+                    <img class="card-img-top card-secao-imagem" src="{% static 'rudia/img/pipa.jpg' %}" alt="Praia de Pipa">
+                    <div class="card-body">
+                        <h5 class="card-tittle">Praia de pipa</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-secao">
+                    <img class="card-img-top card-secao-imagem" src="{% static 'rudia/img/pipa.jpg' %}" alt="Praia de Pipa">
+                    <div class="card-body">
+                        <h5 class="card-tittle">Praia de pipa</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-secao">
+                    <img class="card-img-top card-secao-imagem" src="https://avatars.githubusercontent.com/u/182047578?v=4" alt="Praia de Pipa">
+                    <div class="card-body">
+                        <h5 class="card-tittle">Mano João</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
 {% endblock content %}
