@@ -2,6 +2,7 @@
 {% load static %}
 
 {% block content %}
+    <!-- Banner -->
     <div class="imagem-fundo">
         <div class="container-personalizado d-flex flex-column align-items-center justify-content-center" style="height: 464px;">
             <h1 class="titulo-banner text-center">Preparado para a sua próxima viagem?</h1>
@@ -43,12 +44,11 @@
                 </a>
             </h4>
         </div>
-
         <!-- Aqui que devem ser colocados os cards -->
         <div class="mt-4">
             <div class="grid-container">
                 <div class="card card-secao">
-                    <img class="card-img-top card-secao-imagem" src="{% static 'rudia/img/pipa.jpg' %}" alt="Praia de Pipa">
+                    <div class="card-secao-imagem"></div>
                     <div class="card-body">
                         <h5 class="card-tittle">Praia de pipa</h5>
                         <div class="estrelinhas">
@@ -60,8 +60,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="card card-secao item2">
-                    <img class="card-img-top card-secao-imagem" src="{% static 'rudia/img/pipa.jpg' %}" alt="Praia de Pipa">
+                <div class="card card-secao card-horizontal">
+                    <div class="card-secao-imagem"></div>
                     <div class="card-body">
                         <h5 class="card-tittle">Praia de pipa</h5>
                         <div class="estrelinhas">
@@ -73,21 +73,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="card item3">
-                    <img class="card-img-top card-secao-imagem-card3" src="{% static 'rudia/img/pipa.jpg' %}" alt="Praia de Pipa">
-                    <div class="card-body">
-                        <h5 class="card-tittle">Praia de pipa</h5>
-                        <div class="estrelinhas">
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star"></i>
-                        </div>
-                    </div>
-                </div>
-                <div class="card card-secao">
-                    <img class="card-img-top card-secao-imagem" src="{% static 'rudia/img/pipa.jpg' %}" alt="Praia de Pipa">
+                <div class="card card-vertical">
+                    <div class="card-secao-imagem card-secao-imagem-vertical"></div>
                     <div class="card-body">
                         <h5 class="card-tittle">Praia de pipa</h5>
                         <div class="estrelinhas">
@@ -100,7 +87,7 @@
                     </div>
                 </div>
                 <div class="card card-secao">
-                    <img class="card-img-top card-secao-imagem" src="{% static 'rudia/img/pipa.jpg' %}" alt="Praia de Pipa">
+                    <div class="card-secao-imagem"></div>
                     <div class="card-body">
                         <h5 class="card-tittle">Praia de pipa</h5>
                         <div class="estrelinhas">
@@ -113,7 +100,20 @@
                     </div>
                 </div>
                 <div class="card card-secao">
-                    <img class="card-img-top card-secao-imagem" src="https://avatars.githubusercontent.com/u/182047578?v=4" alt="Praia de Pipa">
+                    <div class="card-secao-imagem"></div>
+                    <div class="card-body">
+                        <h5 class="card-tittle">Praia de pipa</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-secao">
+                    <div class="card-secao-imagem"></div>
                     <div class="card-body">
                         <h5 class="card-tittle">Mano João</h5>
                         <div class="estrelinhas">
@@ -149,6 +149,102 @@
             <div class="col-lg-3 col-md-12 d-flex align-items-center justify-content-center">
                 <div class="botoes-cadastro-cadastro-bannerzinho">
                     <a href="{% url 'login' %}" class="navbar-botao-cadastro-bannerzinho">Cadastre-se</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lugares mais Populares -->
+    <section class="container-personalizado secao-rudia">
+        <div class="secao-e-ver-mais d-flex justify-content-between">
+            <h3 class="titulo-secao">Lugares mais Populares</h3>
+
+            <h4 class="ver-mais">
+                <a href="#" class="link-ver-mais"> Ver mais
+                    <i class="bi bi-arrow-right-short flechinha-ver-mais"></i>
+                </a>
+            </h4>
+        </div>
+        <!-- Aqui que devem ser colocados os cards -->
+        <div class="mt-4">
+            <div class="grid-container">
+                <div class="card card-secao">
+                    <div class="card-secao-imagem"></div>
+                    <div class="card-body">
+                        <h5 class="card-tittle">Praia de pipa</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-vertical">
+                    <div class="card-secao-imagem card-secao-imagem-vertical"></div>
+                    <div class="card-body">
+                        <h5 class="card-tittle">Praia de pipa</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-secao">
+                    <div class="card-secao-imagem"></div>
+                    <div class="card-body">
+                        <h5 class="card-tittle">Praia de pipa</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-secao">
+                    <div class="card-secao-imagem"></div>
+                    <div class="card-body">
+                        <h5 class="card-tittle">Praia de pipa</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-secao">
+                    <div class="card-secao-imagem"></div>
+                    <div class="card-body">
+                        <h5 class="card-tittle">Praia de pipa</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-secao card-horizontal">
+                    <div class="card-secao-imagem"></div>
+                    <div class="card-body">
+                        <h5 class="card-tittle">Mano João</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

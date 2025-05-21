@@ -99,10 +99,10 @@
     background-color: hsl(0, 0%, 93%);
     display: flex;
 }
-.item2 {
+.card-horizontal {
     grid-column: span 2;
 }
-.item3 {
+.card-vertical {
     grid-row: span 2;
 }
 
@@ -112,8 +112,9 @@
 }
 .card-secao-imagem {
     height: 154px;
+    background-color: #d9d9d9;
 }
-.card-secao-imagem-card3 {
+.card-secao-imagem-vertical {
     height: 436px;
 }
 .card-tittle {
