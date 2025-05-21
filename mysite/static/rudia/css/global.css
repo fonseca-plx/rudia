@@ -20,6 +20,21 @@ body {
 }
 
 /************ INICIO Navbar ************/
+.posicao-relativa-se-index {
+    position: relative;
+}
+.posicao-absoluta-se-index {
+    position: absolute;
+    width: 98%;
+    padding: 0 1rem 0 1rem;
+    margin-top: 10px;
+    border-radius: 16px;
+    background-color: white;
+}
+.margin-se-index {
+    margin-top: 50px;
+}
+
 .navbar-personalizada {
     height: 64px;
     display: flex;

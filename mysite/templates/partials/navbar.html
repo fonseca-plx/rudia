@@ -1,7 +1,8 @@
 {% load static %}
 
-<div class="container-personalizado">
-  <nav class="navbar-personalizada">
+
+<div class="container-personalizado {% if pagina_index %}posicao-relativa-se-index{% endif %}">
+  <nav class="navbar-personalizada {% if pagina_index %}posicao-absoluta-se-index{% endif %}">
     <!-- Logo -->
     <a href="{% url 'index' %}">
       <img class="navbar-logo" src="{% static 'rudia/img/Logo_Rudia.png' %}" alt="Logo do Rudiá">
@@ -45,20 +46,21 @@
 
 <!-- Menu Dispositivos móveis -->
 <div class="menu-mobile bg-success">
-    <div class="navbar-formulario-pesquisa-mobile">
-    <form action="/buscar/" method="GET">
-      <div class="pesquisa-container-mobile">
-        
-        <!-- Input -->
-        <input class="navbar-campo-pesquisa-mobile" type="text" name="busca" id="busca" placeholder="Pesquise em todo o site">
-        
-        <!-- Lupinha de pesquisa -->
-        <button class="navbar-icone-buscar-mobile" type="submit">
-            <i class="bi bi-search"></i>
-        </button>
+  <div class="container-personalizado">
+    <div class="navbar-formulario-pesquisa-mobile {% if pagina_index %}margin-se-index{% endif %}">
+      <form action="/buscar/" method="GET">
+        <div class="pesquisa-container-mobile">
+          
+          <!-- Input -->
+          <input class="navbar-campo-pesquisa-mobile" type="text" name="busca" id="busca" placeholder="Pesquise em todo o site">
+          
+          <!-- Lupinha de pesquisa -->
+          <button class="navbar-icone-buscar-mobile" type="submit">
+              <i class="bi bi-search"></i>
+          </button>
 
-      </div>
-    </form>
+        </div>
+      </form>
     </div>
 
     <ul class="menu-lista-itens-mobile">
@@ -71,4 +73,5 @@
     <div class="botoes-login-cadastro-mobile">
         <a href="{% url 'login' %}" class="navbar-botao-login-mobile">Entrar</a>
     </div>
+  </div>
 </div>
