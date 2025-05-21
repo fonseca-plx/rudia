@@ -1,7 +1,7 @@
 
 
 .imagem-fundo {
-    background-image: url("../img/paisagem1.jpg"); /* Caminho relativo */
+    background-image: url("../img/paisagem1-G.jpg"); /* Caminho relativo */
     background-size: cover;
     background-position: center;
 }
@@ -122,4 +122,12 @@
 }
 .estrelinhas i {
     color: #e56c00;
+}
+
+
+/* Bannerzinho do A do Rudiá */
+.container-a-do-rudia {
+    height: 220px;
+    background-color: #ffe3cc;
+    border-radius: 10px;
 }
