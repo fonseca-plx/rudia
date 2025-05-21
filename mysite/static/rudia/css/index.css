@@ -130,4 +130,57 @@
     height: 220px;
     background-color: #ffe3cc;
     border-radius: 10px;
+
+}
+.imagem-bannerzinho {
+    padding-left: 0;
+    padding-right: 0;
+}
+/* Botão de login */
+.navbar-botao-cadastro-bannerzinho {
+    text-decoration: none;
+    border: solid 1px #e56c00;
+    border-radius: 10px;
+    padding: 8px 19px;
+    color: white;
+    display: inline-block;  
+    transition: all 500ms ease;  
+    transform-origin: center; 
+    box-sizing: border-box; 
+    background-color: #e56c00;
+}
+.navbar-botao-cadastro-bannerzinho:hover {
+    background-color: #c25b02;
+    transform: scale(1.05);
+}
+
+
+/********* @media *********/
+@media (max-width: 991.98px) {
+  .container-a-do-rudia {
+    position: relative;
+    overflow: hidden;
+    height: 300px;
+  }
+  
+  .imagem-bannerzinho {
+    position: absolute;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  .imagem-bannerzinho img {
+    width: 180px;
+    object-fit: cover;
+  }
+  
+  .textos-bannerzinho, 
+  .botoes-cadastro-cadastro-bannerzinho {
+    position: relative;
+    z-index: 1;
+  }
+
+  .textos-bannerzinho p {
+    padding: 1rem 2rem 0 2rem;
+  }
 }
