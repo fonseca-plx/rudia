@@ -4,21 +4,23 @@
 - **Atores secundários**: Administrador	 
 - **Resumo**: Registro de submissões de proposta de parcerias comerciais
 - **Pré-condição**: O visitante deve estar de acordo com as políticas e termos de uso da plataforma 
-- **Pós-Condição**: A proposta de parceria e submetida e aguarda a análise por parte dos administradores
+- **Pós-Condição**: A proposta de parceria é submetida e aguarda a análise por parte dos administradores
 
 ## Fluxo Principal
 | Ações do ator | Ações do sistema |
 | :-----------------: | :-----------------: | 
 | 0 - na tela inicial, o visitante navega até o rodapé e clica na opção 'torne-se um parceiro' | - |  
-| - | 1 - o sistema exibe a página de proposta de parcerias e fornece o formulário de submissão de proposta de parceria | 
+| - | 1 - o sistema exibe a página de proposta de parcerias e fornece o formulário de submissão de proposta de parceria |
+| 2 - o visitante preenche o formulário e submete a proposta de parceria | - |
+| - | 3 - a submissão é realizada e os dados fornecidos são persistidos |  
 
-## Fluxo Alternativo I - ...
+## Fluxo Alternativo I - Dados Inválidos
 | Ações do ator | Ações do sistema |
 | :-----------------: |:-----------------: | 
 | 1.1 - ... | |  
 | | 1.2 - ... |
 
-## Fluxo Alternativo II - ...
+## Fluxo Alternativo II - Dados já Persistidos
 | Ações do ator | Ações do sistema |
 | :-----------------: | :-----------------: | 
 | 2.1 - ... | |  
