@@ -1,4 +1,4 @@
-# CDU002. Analisar Proposta de Parceria
+# CDU003. Analisar Proposta de Parceria
 
 - **Ator principal**: Administrador
 - **Atores secundários**: -
