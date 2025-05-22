@@ -36,13 +36,13 @@ body {
 }
 
 .navbar-personalizada {
-    height: 64px;
+    height: 54px;
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 .navbar-logo {
-    width: 120px;
+    width: 90px;
 }
 
 /* Barra de pesquisa */
@@ -51,7 +51,7 @@ body {
     display: inline-block;
 }
 .navbar-campo-pesquisa {
-    padding: 2px 35px 2px 15px;
+    padding: 5px 85px 5px 15px;
     border: solid 1px black;
     border-radius: 16px;
     background-color: transparent;
@@ -59,7 +59,7 @@ body {
 .navbar-icone-buscar {
     position: absolute;
     right: 10px;
-    top: 2px;
+    top: 5px;
     background: none;
     border: none;
     cursor: pointer;
@@ -189,7 +189,7 @@ body {
         height: 48px;
     }
     .navbar-logo {
-        width: 100px;
+        width: 80px;
     } 
     .menu-lista-itens-mobile {
         list-style-type: none;  /* Tira as bolinhas dos itens da lista */
