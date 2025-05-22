@@ -29,14 +29,9 @@ body {
     padding: 0 1rem 0 1rem;
     margin-top: 10px;
     border-radius: 16px;
-    /*
+
     background-color: white;
-    */
-    background: rgba(255, 255, 255, 0.6);
-    box-shadow: 0 4px 24px rgba(0,0,0,0.08); 
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    opacity: 1;
+
 }
 .margin-se-index {
     margin-top: 50px;
@@ -100,7 +95,7 @@ body {
     text-decoration: none;
     border: solid 1px #e56c00;
     border-radius: 10px;
-    padding: 8px 19px;
+    padding: 6px 18px;
     color: white;
     display: inline-block;  
     transition: all 500ms ease;  
