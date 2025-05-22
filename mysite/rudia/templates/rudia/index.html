@@ -1,0 +1,332 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block content %}
+    <!-- Banner -->
+    <div class="imagem-fundo">
+        <div class="container-personalizado d-flex flex-column align-items-center justify-content-center" style="height: 528px;">
+            <h1 class="titulo-banner text-center">Preparado para a sua próxima viagem?</h1>
+            <h2 class="subtitulo-banner text-center px-3">Crie um roteiro perfeito para um viagem inesquecível!</h2>
+            <h3 class="subtitulo-banner text-center">Comece nos dizendo o seu destino.</h3>
+
+            <!--
+            <nav class="w-100">
+                <ul class="d-flex list-unstyled justify-content-center gap-2 gap-md-3 mb-0 px-3">
+                    <li><a href="#temporario" class="links-banner">Tudo</a></li>
+                    <li><a href="#temporario" class="links-banner">Cidades</a></li>
+                    <li><a href="#temporario" class="links-banner">Hospedagem</a></li>
+                    <li><a href="#temporario" class="links-banner">Lazer</a></li>
+                    <li><a href="#temporario" class="links-banner">Roteiros</a></li>
+                </ul>
+            </nav>
+            -->
+
+            <form action="/buscar/" method="GET">
+                <div class="banner-pesquisa-container">
+                    <!-- Input -->
+                    <input class="banner-campo-pesquisa" type="text" name="busca" id="busca" placeholder="Para onde você quer ir?">
+                    <!-- Lupinha de pesquisa -->
+                    <button class="banner-icone-buscar" type="submit">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </form>
+        </div> 
+    </div>
+
+    <!-- Roteiros da Comunidade -->
+    <section class="container-personalizado secao-rudia">
+        <div class="secao-e-ver-mais d-flex justify-content-between">
+            <h3 class="titulo-secao">Roteiros da Comunidade</h3>
+
+            <h4 class="ver-mais">
+                <a href="#" class="link-ver-mais"> Ver mais
+                    <i class="bi bi-arrow-right-short flechinha-ver-mais"></i>
+                </a>
+            </h4>
+        </div>
+        <!-- Aqui que devem ser colocados os cards -->
+        <div class="mt-4">
+            <div class="grid-container">
+                <div class="card card-secao">
+                    <div class="card-secao-imagem"></div>
+                    <div class="card-body">
+                        <h5 class="card-tittle">Nome do Local</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-secao card-horizontal">
+                    <div class="card-secao-imagem"></div>
+                    <div class="card-body">
+                        <h5 class="card-tittle">Nome do Local</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-vertical">
+                    <div class="card-secao-imagem card-secao-imagem-vertical"></div>
+                    <div class="card-body">
+                        <h5 class="card-tittle">Nome do Local</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-secao">
+                    <div class="card-secao-imagem"></div>
+                    <div class="card-body">
+                        <h5 class="card-tittle">Nome do Local</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-secao">
+                    <div class="card-secao-imagem"></div>
+                    <div class="card-body">
+                        <h5 class="card-tittle">Nome do Local</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-secao">
+                    <div class="card-secao-imagem"></div>
+                    <div class="card-body">
+                        <h5 class="card-tittle">Nome do Local</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bannerzinho do A do Rudiá -->
+    <section class="container-personalizado secao-rudia">
+        <div class="row container-a-do-rudia">
+            <!-- Azinho laranja da lateral -->
+            <div class="col-lg-3 imagem-bannerzinho">
+                <img src="{% static 'rudia/img/AdoRudia.png' %}" alt="">
+            </div>
+
+            <!-- Textos do bannerzinho -->
+            <div class="col-lg-6 col-md-12 textos-bannerzinho text-center d-flex align-items-center">
+                <div>
+                    <h3 style="font-size: 2.5rem;">Viaje da melhor forma!</h3>
+                    <p style="font-size: 1rem; margin-bottom: 0;">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et.</p>
+                </div>
+            </div>
+
+            <!-- Botão Login/cadastro -->
+            <div class="col-lg-3 col-md-12 d-flex align-items-center justify-content-center">
+                <div class="botoes-cadastro-cadastro-bannerzinho">
+                    <a href="{% url 'login' %}" class="navbar-botao-cadastro-bannerzinho">Cadastre-se</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lugares mais Populares -->
+    <section class="container-personalizado secao-rudia">
+        <div class="secao-e-ver-mais d-flex justify-content-between">
+            <h3 class="titulo-secao">Lugares mais Populares</h3>
+
+            <h4 class="ver-mais">
+                <a href="#" class="link-ver-mais"> Ver mais
+                    <i class="bi bi-arrow-right-short flechinha-ver-mais"></i>
+                </a>
+            </h4>
+        </div>
+        <!-- Aqui que devem ser colocados os cards -->
+        <div class="mt-4">
+            <div class="grid-container">
+                <div class="card card-secao">
+                    <div class="card-secao-imagem"></div>
+                    <div class="card-body">
+                        <h5 class="card-tittle">Nome do Local</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-vertical">
+                    <div class="card-secao-imagem card-secao-imagem-vertical"></div>
+                    <div class="card-body">
+                        <h5 class="card-tittle">Nome do Local</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-secao">
+                    <div class="card-secao-imagem"></div>
+                    <div class="card-body">
+                        <h5 class="card-tittle">Nome do Local</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-secao">
+                    <div class="card-secao-imagem"></div>
+                    <div class="card-body">
+                        <h5 class="card-tittle">Nome do Local</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-secao">
+                    <div class="card-secao-imagem"></div>
+                    <div class="card-body">
+                        <h5 class="card-tittle">Nome do Local</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-secao card-horizontal">
+                    <div class="card-secao-imagem"></div>
+                    <div class="card-body">
+                        <h5 class="card-tittle">Nome do Local</h5>
+                        <div class="estrelinhas">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- o que estão dizendo -->
+    <section class="container-personalizado secao-rudia">
+        <div class="secao-oque-estao-dizendo">
+            <div class="secao-e-ver-mais d-flex justify-content-between">
+            <h3 class="titulo-secao">O que estão dizendo</h3>
+
+            <h4 class="ver-mais">
+                <a href="#" class="link-ver-mais"> Ver mais
+                    <i class="bi bi-arrow-right-short flechinha-ver-mais"></i>
+                </a>
+            </h4>
+        </div>
+
+        <div class="mt-4">
+            <div class="row">
+                <!-- 1º Card -->
+                <div class="col-lg-6 col-md-6 col-sm-12">
+                    <div class="card-estao-dizendo">
+                        <div class="cabecalho-usuario">
+                            <!-- Avatar do usuário -->
+                            <div class="avatar-usuario"></div>
+                            
+                            <div class="info-usuario">
+                                <h4 class="nome-usuario">UserName</h4>
+                                <p class="data-postagem">há 2 dias</p>
+                            </div>
+                        </div>
+
+                        <div class="conteudo-postagem">
+                            <div class="comentario-usuario">
+                                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit...</p>
+                            </div>
+
+                            <!-- Imagem do post -->
+                            <div class="imagem-postagem"></div>
+
+                            <div class="interacoes">
+                                <!-- Botão de like-->
+                                <i class="icone-coracao bi bi-heart-fill"> 158</i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2º Card -->
+                 <div class="col-lg-6 col-md-6 col-sm-12">
+                    <div class="card-estao-dizendo">
+                        <div class="cabecalho-usuario">
+                            <!-- Avatar do usuário -->
+                            <div class="avatar-usuario"></div>
+                            
+                            <div class="info-usuario">
+                                <h4 class="nome-usuario">UserName</h4>
+                                <p class="data-postagem">há 2 dias</p>
+                            </div>
+                        </div>
+
+                        <div class="conteudo-postagem">
+                            <div class="comentario-usuario">
+                                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit...</p>
+                            </div>
+
+                            <!-- Imagem do post -->
+                            <div class="imagem-postagem"></div>
+
+                            <div class="interacoes">
+                                <!-- Botão de like-->
+                                <i class="icone-coracao bi bi-heart-fill"> 158</i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+{% endblock content %}

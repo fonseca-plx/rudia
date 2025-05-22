@@ -1,0 +1,250 @@
+/************ Fontes ************/
+@import url('https://fonts.googleapis.com/css2?family=REM:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=REM:ital,wght@0,100..900;1,100..900&display=swap');
+
+/************ Container Personalizado  ************/
+.container-personalizado {
+    width: 100%;
+    padding-right: var(--bs-gutter-x, 0.75rem);
+    padding-left: var(--bs-gutter-x, 0.75rem);
+    margin-right: auto;
+    margin-left: auto;
+}
+
+/************ TAGS ************/
+body {
+    font-family: "Noto Sans", sans-serif;
+    font-size: 0.875rem;  /* Isso é equivalente a 14px */
+    font-style: normal;
+    background-color: #f2f2ed;
+}
+
+/************ INICIO Navbar ************/
+.posicao-relativa-se-index {
+    position: relative;
+}
+.posicao-absoluta-se-index {
+    position: absolute;
+    width: 98%;
+    padding: 0 1rem 0 1rem;
+    margin-top: 10px;
+    border-radius: 16px;
+
+    background-color: white;
+
+}
+.margin-se-index {
+    margin-top: 50px;
+}
+
+.navbar-personalizada {
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.navbar-logo {
+    width: 90px;
+}
+
+/* Barra de pesquisa */
+.pesquisa-container {
+    position: relative;
+    display: inline-block;
+}
+.navbar-campo-pesquisa {
+    padding: 5px 85px 5px 15px;
+    border: solid 1px black;
+    border-radius: 16px;
+    background-color: transparent;
+}
+.navbar-icone-buscar {
+    position: absolute;
+    right: 10px;
+    top: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: black;
+}
+
+/* Munu */
+.menu-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.menu-lista-itens {
+    list-style-type: none;  /* Tira as bolinhas dos itens da lista */
+    padding: 0;   /* ajusta a posição do item apos tirar a bolinha */
+    margin: 0;
+    display: flex;
+}
+.menu-itens {
+    text-decoration: none;  /* Tira o sublinhado */
+    color: black;
+    padding: 8px 14px;
+    font-weight: normal;
+}
+.menu-itens:hover {
+    color: green;
+}
+
+/* Botão de login */
+.navbar-botao-login {
+    text-decoration: none;
+    border: solid 1px #e56c00;
+    border-radius: 10px;
+    padding: 6px 18px;
+    color: white;
+    display: inline-block;  
+    transition: all 500ms ease;  
+    transform-origin: center; 
+    box-sizing: border-box; 
+    background-color: #e56c00;
+}
+.navbar-botao-login:hover {
+    background-color: #c25b02;
+    transform: scale(1.05);
+}
+
+/* Botão do hamburguinho */
+.botao-hamburguinho {
+    display: none;
+}
+
+/* FIM Navbar */
+
+
+
+/* INICIO Menu Mobile */
+.menu-mobile {
+    display: none !important; /* Por padrão, o a sidebar deve ficar invisivel */
+    padding: 20px;
+}
+.menu-item {
+    margin-bottom: 15px;
+}
+.menu-itens-mobile {
+    text-decoration: none;  /* Tira o sublinhado */
+    color: white;
+    padding: 8px 20%;
+}
+.botoes-login-cadastro-mobile{
+    width: 100%;
+    text-align: center;
+    margin-top: 30px;
+}
+.navbar-botao-login-mobile {
+    text-decoration: none;
+    border: solid 1px white;
+    border-radius: 16px;
+    padding: 8px 42%;
+    font-size: 16px;
+    color: white;
+    background-color: transparent;
+}
+.navbar-botao-login-mobile:hover {
+    border: solid 1px green;
+    background-color: green;
+    transition: 500ms;
+}
+
+/* Barra de pesquisa */
+.pesquisa-container-mobile {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+.navbar-campo-pesquisa-mobile {
+    padding: 5px 35px 5px 15px;
+    border: solid 1px black;
+    border-radius: 16px;
+    background-color: white;
+    width: 100%;
+}
+.navbar-icone-buscar-mobile {
+    position: absolute;
+    right: 10px;
+    top: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: black;
+}
+
+
+/************ FOOTER ************/
+
+.footer-logo {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 120px;
+}
+
+
+/************ @Media ************/
+/* Navbar mobile */
+@media (max-width: 768px) {
+    .navbar-personalizada {
+        height: 48px;
+    }
+    .navbar-logo {
+        width: 80px;
+    } 
+    .menu-lista-itens-mobile {
+        list-style-type: none;  /* Tira as bolinhas dos itens da lista */
+        padding: 0;   /* ajusta a posição do item apos tirar a bolinha */
+        margin: 0;
+        text-align: center;
+        padding-top: 25px;
+    }
+    .botao-hamburguinho {
+        display: block;  /* fazer o hamburguinho aparecer */
+        cursor: pointer;
+    }
+    .icon-hamburguinho {
+        background-color: transparent !important;
+        border: none !important;
+        font-size: 32px;
+    }
+    .botoes-login-cadastro {
+        display: none !important; /* Desaparecer com o botão de login */
+    }
+    .menu-container {
+        display: none;  /* Desaparecer com o menu desktop */
+    }
+    .navbar-formulario-pesquisa {
+        display: none;  /* Desaparecer com a barra de pesquisa */
+    }
+    .open {
+        display: block !important;
+    }
+}
+/* Container Personalizado */
+@media (min-width: 576px) {
+  .container-personalizado {
+    max-width: 540px;
+  }
+}
+@media (min-width: 768px) {
+  .container-personalizado {
+    max-width: 720px;
+  }
+}
+@media (min-width: 992px) {
+  .container-personalizado {
+    max-width: 900px;
+  }
+}
+@media (min-width: 1200px) {
+  .container-personalizado {
+    max-width: 960px;
+  }
+}
+@media (min-width: 1400px) {
+  .container-personalizado {
+    max-width: 960px;
+  }
+}
