@@ -15,8 +15,9 @@
 .subtitulo-banner {
     font-size: 1.25rem;
     font-weight: normal;
-    width: 50%;
+    width: 80%;
     color: white;
+    font-weight: 500;
 }
 
 /*
@@ -40,7 +41,7 @@
 
 .banner-campo-pesquisa {
     width: 100%;
-    padding: 6px 35px 6px 15px;
+    padding: 8px 35px 8px 15px;
     border: solid 2px #E56C00;
     border-radius: 24px;
     background-color: white;
@@ -52,7 +53,7 @@
 .banner-icone-buscar {
     position: absolute;
     right: 10px;
-    top: 4px;
+    top: 6px;
     font-size: 20px;
     background: none;
     border: none;
