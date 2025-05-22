@@ -1,16 +1,16 @@
-# CDU002. Nome... 
+# CDU002. Submeter Proposta de Parceria 
 
-- **Ator principal**: ...
-- **Atores secundários**: ...	 
-- **Resumo**: ...
-- **Pré-condição**: ...
-- **Pós-Condição**: ...
+- **Ator principal**: Visitante
+- **Atores secundários**: Administrador	 
+- **Resumo**: Registro de submissões de proposta de parcerias comerciais
+- **Pré-condição**: O visitante deve estar de acordo com as políticas e termos de uso da plataforma 
+- **Pós-Condição**: A proposta de parceria e submetida e aguarda a análise por parte dos administradores
 
 ## Fluxo Principal
 | Ações do ator | Ações do sistema |
 | :-----------------: | :-----------------: | 
-| 1 - ... | |  
-| | 2 - ... | 
+| 0 - na tela inicial, o visitante navega até o rodapé e clica na opção 'torne-se um parceiro' | - |  
+| - | 1 - o sistema exibe a página de proposta de parcerias e fornece o formulário de submissão de proposta de parceria | 
 
 ## Fluxo Alternativo I - ...
 | Ações do ator | Ações do sistema |
