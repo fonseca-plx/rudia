@@ -12,19 +12,18 @@
 | 0 - na tela inicial, o visitante navega até o rodapé e clica na opção 'torne-se um parceiro' | - |  
 | - | 1 - o sistema exibe a página de proposta de parcerias e fornece o formulário de submissão de proposta de parceria |
 | 2 - o visitante preenche o formulário e submete a proposta de parceria | - |
-| - | 3 - a submissão é realizada e os dados fornecidos são persistidos |  
+| - | 3 - a submissão é realizada e um link de acompanhamento é enviado por e-mail ao proponente |
+| - | 4 - a lista de submissões é atualizada e os dados fornecidos são persistidos |
 
 ## Fluxo Alternativo I - Dados Inválidos
 | Ações do ator | Ações do sistema |
-| :-----------------: |:-----------------: | 
-| 1.1 - ... | |  
-| | 1.2 - ... |
+| :-----------------: | :-----------------: | 
+| - | 3.1 - o sistema informa que um ou mais dados (e-mail, cpf, cnpj, etc.) é/são inválido(s) e solicita a correção (retorna ao passo 2) | 
 
 ## Fluxo Alternativo II - Dados já Persistidos
 | Ações do ator | Ações do sistema |
 | :-----------------: | :-----------------: | 
-| 2.1 - ... | |  
-| | 2.2 - ... |  
+| - | 3.2 - o sistema informa que um ou mais dados (e-mail, cpf, cnpj, etc.) já está/estão registrados e solicita a correção (retorna ao passo 2) |  
 
 > Obs. as seções a seguir apenas serão utilizadas na segunda unidade do PDSWeb (segundo orientações do gerente do projeto).
 
