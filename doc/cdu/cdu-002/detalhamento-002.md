@@ -12,7 +12,7 @@
 | 0 - na tela inicial, o visitante navega até o rodapé e clica na opção 'torne-se um parceiro' | - |  
 | - | 1 - o sistema exibe a página de proposta de parcerias e fornece o formulário de submissão de proposta de parceria |
 | 2 - o visitante preenche o formulário e submete a proposta de parceria | - |
-| - | 3 - a submissão é realizada e um link de acompanhamento é enviado por e-mail ao proponente |
+| - | 3 - a submissão é realizada e um link de acompanhamento é enviado por e-mail ao proponente com o status da proposta 'em análise' |
 | - | 4 - a lista de submissões é atualizada e os dados fornecidos são persistidos |
 
 ## Fluxo Alternativo I - Dados Inválidos
