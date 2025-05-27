@@ -13,7 +13,7 @@
 | - | 1 - o sistema exibe a página de proposta de parcerias e fornece o formulário de submissão de proposta de parceria |
 | 2 - o visitante preenche o formulário e submete a proposta de parceria | - |
 | - | 3 - a submissão é realizada e um link de acompanhamento é enviado por e-mail ao proponente com o status da proposta 'em análise' |
-| - | 4 - a lista de submissões é atualizada e os dados fornecidos são persistidos |
+| - | 4 - a lista de submissões é atualizada incluindo a nova submissão e os dados fornecidos são persistidos |
 
 ## Fluxo Alternativo I - Dados Inválidos
 | Ações do ator | Ações do sistema |

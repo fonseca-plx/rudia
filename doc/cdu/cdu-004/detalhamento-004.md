@@ -12,10 +12,10 @@
 | 0 - na tela inicial, o ator seleciona o campo de texto 'para onde você quer ir' e responde a pergunta inicial do questionário | - |  
 | - | 1 - o sistema exibe a página de roteiro rápido com um fluxo de perguntas que devem ser respondidas de forma sequencial |
 | 2 - o ator responde as perguntas do questionário | - |
-| - | 3 - o sistema exibe as respostas fornecidas pelo ator para confirmar a criação do roteiro |
+| - | 3 - o sistema exibe as respostas fornecidas pelo ator e solicita confirmação para seguir com a criação do roteiro |
 | 4 - o ator confirma as informções | - |
-| - | 5 - o sistema cria 3 opções de roteiro baseando-se nas respostas fornecidas pelo ator e concede a opção de personalizar roteiro |
-| 6 - o ator escolhe uma das 3 opções sugeridas | - | 
+| - | 5 - o sistema cria 3 opções de roteiro para escolha baseando-se nas respostas fornecidas pelo ator e concede a opção de personalizar roteiro |
+| 6 - o ator escolhe uma das 3 opções sugeridas | - |
 
 ## Fluxo Alternativo I - Editar respostas
 | Ações do ator | Ações do sistema |
