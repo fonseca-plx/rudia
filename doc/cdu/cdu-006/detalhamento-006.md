@@ -13,7 +13,7 @@
 | - | 1 - o sistema exibe a página de cadastro de novos serviços e fornece o formulário de submissão de novos serviços |
 | 2 - o visitante preenche o formulário e submete o novo serviço | - | 
 | - | 3 - a submissão é realizada e um documento contendo um código de validação é enviado via correios para o endereço informado no formulário | 
-| - | 4 - a lista de submissões de serviço é atualizada, incluindo o novo serviço e o status da proposta fica como 'aguardando confirmação de endereço' | 
+| - | 4 - a lista de serviços em análise é atualizada, incluindo o novo serviço e o status da proposta fica como 'aguardando confirmação de endereço' | 
 
 ## Fluxo Alternativo I - Novos Serviços
 | Ações do ator | Ações do sistema |
