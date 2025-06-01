@@ -1,8 +1,8 @@
 {% load static %}
 
 
-<div class="container-personalizado {% if pagina_index %}posicao-relativa-se-index{% endif %}">
-  <nav class="navbar-personalizada {% if pagina_index %}posicao-absoluta-se-index{% endif %}">
+<div class="container-personalizado" style="position: relative;">
+  <nav class="navbar-personalizada navbar-absoluta">
     <!-- Logo -->
     <a href="{% url 'index' %}">
       <img class="navbar-logo" src="{% static 'rudia/img/Logo_Rudia.png' %}" alt="Logo do Rudiá">
@@ -47,7 +47,7 @@
 <!-- Menu Dispositivos móveis -->
 <div class="menu-mobile bg-success">
   <div class="container-personalizado">
-    <div class="navbar-formulario-pesquisa-mobile {% if pagina_index %}margin-se-index{% endif %}">
+    <div class="navbar-formulario-pesquisa-mobile margin-top">
       <form action="/buscar/" method="GET">
         <div class="pesquisa-container-mobile">
           
