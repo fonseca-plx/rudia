@@ -4,43 +4,25 @@
 
 ```mermaid
 flowchart TD
-    A[Início] --- B[Criar Roteiro]
-    B --- C[Roteiro rápido]
-    C --- D[Roteiro personalizado]
-    A --- E[Buscar]
-    A --- G[Feed]
-    A --- J[Descobrir]
-    A --- N[Cadastro]
-    A --- O[Login]
+    A["Início"] --- B["Criar Roteiro"] & E["Buscar"] & G["Comunidade"] & J["Descobrir"] & N["Cadastro"] & O["Login"] & I["Sobre"] & AA["Roteiros"] & AB["Serviços"] & AC["Parcerias"]
+    B --- C["Roteiro rápido"]
+    C --- D["Roteiro personalizado"]
     N --- O
-    O --- P[Usuário Membro]
-    O --- F[Usuário Parceiro]
-    O --- Q[Publicar]
-    O --- B
-    O --- E
-    O --- G
-    O --- J
-    O --- I
-    P --- P0[Minha Conta]
-    P0 --- R[Meus dados]
-    P0 --- S[Meus roteiros]
-    P0 --- T[Minhas publicações]
-    P0 --- U[Favoritos]
-    P0 --- V[Sair]
-    F --- F0[Minha Conta]
-    F0 --- F1[Meus dados]
-    F0 --- F2[Anunciar serviço]
-    F0 --- F3[Meus serviços]
-    F0 --- F4[Sair]
-    Q --- X[Avaliação]
-    Q --- W[Comentário]
-    Q --- Y[Mídia]
-    Q --- H[Localização]
-    A --- I[Sobre]
-    I --- L[Quem somos]
-    I --- M[Dúvidas]
-    I --- a[Privacidade]
-    I --- b[Segurança]
+    E --- AA & AB
+    J --- AA & AB
+    G --- H["Publicar"] & H1["Avaliar"] & H2["Denunciar"] & H3["Comentar"]
+    H --- O
+    H1 --- O
+    H2 --- O
+    H3 --- O
+    AC --- AD["Torne-se um Parceiro"]
+    AD --- F2
+    O --- P["Rudiero"] & F["Parceiro"]
+    P --- P0["Minha Conta"]
+    P0 --- R["Meus dados"] & S["Meus roteiros"] & T["Minhas publicações"] & U["Favoritos"] & V["Sair"]
+    F --- F0["Minha Conta"]
+    F0 --- F1["Meus dados"] & F2["Submeter serviço"] & F3["Meus serviços"] & F4["Sair"]
+    I --- L["Quem somos"] & M["Dúvidas"] & a["Privacidade"] & b["Segurança"]
 ```
 
 ## Protótipos de tela
