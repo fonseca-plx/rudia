@@ -1,7 +1,7 @@
 # CDU004. Criar Roteiro Rápido
 
 - **Ator principal**: Visitante, Membro
-- **Atores secundários**: -	 
+- **Atores secundários**: Parceiro
 - **Resumo**: Elaboração de roteiro por meio de respostas a um breve questionário
 - **Pré-condição**: -
 - **Pós-Condição**: Roteiro criado com sucesso com as sugestões baseadas nas respostas fornecidas pelo ator
