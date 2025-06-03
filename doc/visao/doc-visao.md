@@ -5,6 +5,7 @@
 | Data                | Versão              | Descrição           | Autores                                  |
 | :-----------------: | :-----------------: | :-----------------: | :--------------------------------------: |
 | 26/04/2025          | 1.0                 | Versão inicial      |  João Vitor Bezerra e Pedro Lucas Xavier |
+| 31/05/2025          | 2.0                 | Atualizando RFs e Usuários     |  João Vitor Bezerra |
 
 ## 1. Objetivo do projeto
 
