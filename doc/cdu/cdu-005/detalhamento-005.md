@@ -1,7 +1,7 @@
 # CDU005. Criar Roteiro Personalizado
 
 - **Ator principal**: Membro
-- **Atores secundários**: -	 
+- **Atores secundários**: Parceiro 
 - **Resumo**: Elaboração de roteiro personalizado a partir de sugestões de roteiros criados pelo sistema e roteiros criados pela comunidade 
 - **Pré-condição**: O membro deve realizar buscas dentro das opções de serviços já registradas no sistema
 - **Pós-Condição**: Roteiro criado com sucesso e salvo na lista de roteiros do membro
