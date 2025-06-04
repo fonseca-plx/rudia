@@ -7,6 +7,9 @@
 
 {% block content %}
     <div class="centralizado-tela">
+
+
+
         <section class="row loginCadastro">
 
             <div class="col imagem-cadastro">
@@ -18,31 +21,51 @@
                     <img class="login-logo-rudia" src="{% static 'rudia/img/Logo_Rudia.png' %}" alt="">
                 </div>
                 
-                <form action="{% url 'index' %}" method="post">
-                    {% csrf_token %}
-                    <h1>Cadastre-se e aproveite as vantagens</h1>
-                    <div class="mb-3 mt-3">
+                <!-- <form action="{% url 'index' %}" method="post"> -->
+                <form id="login-form">
+
+                    <p id="mini-email" style="font-size: 1rem; display: none;"></p>
+                    <h1 id="titulo-da-etapa">Cadastre-se e aproveite as vantagens</h1>
+
+                    <!-- Parte 1: Email -->
+                    <div class="mb-3 mt-3" id="parte1-email">
                         <label for="email" class="form-label"><span style="font-weight: bold;">E-mail</span></label>
                         <input type="email" class="form-control entrar-campo-pesquisa" id="email" name="email" placeholder="seuemail@exemplo.com" required>
                     </div>
 
-                    <button type="submit" class="btn btn-dark w-100 btn-rounded">Continuar</button>
+                    <!-- Parte 2: Senha -->
+                    <div class="mb-3 mt-3" id="parte2-senha" style="display: none;">
+                        <label for="senha" class="form-label"><span style="font-weight: bold;">Senha</span></label>
+                        <input type="password" class="form-control entrar-campo-pesquisa" name="senha" id="senha" placeholder="Crie uma senha">
+                        
+                        <div id="requisitos-criar-senha">
+                            <p>A senha deve ser, pelo menos:</p>
+                            <ul class="lista-requisitos-senha">
+                                <li>10 caracters</li>
+                                <li>1 letra minuscula</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-dark w-100 btn-rounded" id="botao-continuar">Continuar</button>
                 </form>
 
-                <div class="continue-com">
-                    <div class="tracinho"></div>
-                    <p>ou continue com</p>
-                    <div class="tracinho"></div>
-                </div>
+                <div id="login-com-redes-sociais">
+                    <div class="continue-com">
+                        <div class="tracinho"></div>
+                        <p>ou continue com</p>
+                        <div class="tracinho"></div>
+                    </div>
 
-                <div class="botoes-login-redes-sociais">
-                    <button class="btn-rede-social">
-                        <i class="bi bi-google google"></i> <span>Google</span>
-                    </button>
+                    <div class="botoes-login-redes-sociais">
+                        <button class="btn-rede-social">
+                            <i class="bi bi-google google"></i> <span>Google</span>
+                        </button>
 
-                    <button class="btn-rede-social">
-                        <i class="bi bi-facebook facebook"></i> <span>Facebook</span>
-                    </button>
+                        <button class="btn-rede-social">
+                            <i class="bi bi-facebook facebook"></i> <span>Facebook</span>
+                        </button>
+                    </div>
                 </div>
 
                 <p class="termos">Ao criar uma conta, você concorda com a nossa Política de privacidade e os nossos Termos de uso.</p>
@@ -50,6 +73,8 @@
 
         </section>
     </div>
+
+    
 {% endblock content %}
 
 
