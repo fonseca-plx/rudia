@@ -1,6 +1,7 @@
 # Modelo de Domínio
 
-Descrição e imagem do diagrama de classes de domínio...
+![Diagrama de Domínio - Rudiá](diagrama_dominio_rudia_1.0.png)
+### [Documento Astah - Diagrama de Domínio - Rudiá](diagrama_dominio_rudia_1.0.drawio)
 
 ## Glossário (sugestão)
 
