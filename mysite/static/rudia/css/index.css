@@ -212,6 +212,12 @@
 
 /********* @media *********/
 @media (max-width: 991.98px) {
+
+    .grid-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+    }
   .container-a-do-rudia {
     position: relative;
     overflow: hidden;
@@ -237,5 +243,18 @@
 
   .textos-bannerzinho p {
     padding: 1rem 2rem 0 2rem;
+  }
+
+    .card-horizontal {
+    grid-column: span 1 !important;
+  }
+
+  .card-vertical {
+    grid-row: auto !important;
+    height: auto;
+  }
+
+  .card-secao-imagem-vertical {
+    height: 154px;
   }
 }

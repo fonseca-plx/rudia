@@ -1,0 +1,164 @@
+
+
+.centralizado-tela {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: white;
+}
+
+.loginCadastro {
+    height: 620px;
+    width: 1000px;
+    margin: 2rem;
+    display: flex;
+}
+
+.imagem-cadastro {
+    height: 100%;
+    width: 480px;
+    border-radius: 16px;
+
+    & > img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: cover;
+        display: block;
+        border-radius: 16px;
+    }
+}
+
+.login-logo-rudia {
+    width: 90px;
+}
+.area-cadastro {
+    height: 100%;
+    position: relative;
+}
+.area-cadastro h1 {
+    font-size: 2rem;
+    font-weight: bold;
+}
+.entrar-campo-pesquisa {
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+    border-radius: 12px;
+
+    &::placeholder {
+        font-size: 1.3rem;
+        color: #A3A2A2;
+    }
+}
+.btn-rounded {
+    border-radius: 16px;
+    padding: 10px 14px;
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.continue-com {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+
+    & > .tracinho {
+        width: 25%;
+        height: 2px;
+        background-color: #A3A2A2;
+    }
+
+    & > p {
+        font-size: 1rem;
+        color: #A3A2A2;
+        margin: 0 1rem 0 1rem;
+    }
+}
+
+.botoes-login-redes-sociais {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 3rem;
+    gap: 1rem;
+}
+.btn-rede-social {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px 24px;
+    border: none;
+    border: 1px solid black;
+    border-radius: 8px;
+    background-color: transparent;
+    transition: all 0.3s ease;
+
+    &:hover {
+        background-color: #f0f0f0;
+    }
+
+    & > i {
+        font-size: 1.5rem;
+        margin-right: 5px;
+    }
+
+    & > .google {
+        color: rgb(224, 1, 1);
+    }
+
+    & > .facebook {
+        color: blue;
+    }
+
+    & > span {
+        font-size: 1.3rem;
+        font-weight: 500;
+    }
+
+}
+
+.termos {
+    position: absolute;
+    bottom: 0px;
+    font-size: 0.8rem;
+}
+
+/* requeisios para criar a senha */
+#requisitos-criar-senha {
+    padding: 1.3rem 0 1.3rem 0;
+}
+.requisitos-criar-senha p {
+    font-size: 1rem;
+    font-weight: 500;
+}
+.lista-requisitos-senha {
+    margin-bottom: 2rem;
+}
+.lista-requisitos-senha li {
+    font-size: 0.85rem;
+    color: #A3A2A2;
+}
+
+
+/* @media */
+@media (max-width: 991.98px) {
+    .imagem-cadastro {
+        display: none;
+    }
+    .btn-rede-social span {
+        font-size: 0.8rem;
+    }
+    .btn-rounded {
+        border-radius: 16px;
+        padding: 10px 14px;
+        font-size: 1rem;
+        font-weight: 500;
+    }
+    .entrar-campo-pesquisa::placeholder {
+        font-size: 1rem;
+        color: #A3A2A2;
+    }
+}

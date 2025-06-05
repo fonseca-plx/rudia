@@ -20,10 +20,8 @@ body {
 }
 
 /************ INICIO Navbar ************/
-.posicao-relativa-se-index {
-    position: relative;
-}
-.posicao-absoluta-se-index {
+
+.navbar-absoluta {
     position: absolute;
     width: 98%;
     padding: 0 1rem 0 1rem;
@@ -33,7 +31,7 @@ body {
     background-color: white;
 
 }
-.margin-se-index {
+.margin-top {
     margin-top: 50px;
 }
 
