@@ -14,7 +14,11 @@
 
 /* principal */
 .principal {
-    margin-top: 140px;
+    margin-top: 130px;
+}
+
+.etapas-parceiro {
+    margin-top: 110px;
 }
 
 .etapas-parceiro>h4 {
@@ -27,7 +31,25 @@
 
 /* inicio do formulario */
 .formulario-dados-parceiro {
+    padding: 30px;
+    width: 506px;
     background-color: white;
     border: solid 1px #d9d9d9;
     border-radius: 12px;
+}
+
+.formulario-dados-parceiro h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 14px 0 20px 0;
+}
+
+.input-alto {
+    height: 50px;
+    border-radius: 12px !important;
+
+    &::placeholder {
+        font-size: 1.2rem;
+        color: #A3A2A2;
+    }
 }
