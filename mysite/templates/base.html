@@ -5,43 +5,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Rudiá{% endblock title %}</title>
-        
+    
+    <!-------------------- CSS BOOTSTRAP -------------------->
     <!-- Icones Bootstrap -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="{% static 'rudia/bootstrap/css/bootstrap.min.css' %}">
 
-    <!-- CSS index Personalizado -->
+    <!-------------------- CSS PERSONALIZADO -------------------->
+    <!-- index -->
     <link rel="stylesheet" href="{% static 'rudia/css/index.css' %}">
-    <!-- CSS login Personalizado -->
+    <!-- login -->
     <link rel="stylesheet" href="{% static 'rudia/css/login.css' %}">
-    <!-- CSS global Personalizado -->
+    <!-- cadastro de parceiro -->
+    <link rel="stylesheet" href="{% static 'rudia/css/cadastro_parceiro.css' %}">
+    <!-- global -->
     <link rel="stylesheet" href="{% static 'rudia/css/global.css' %}">
 </head>
 <body>
-    <!-- HEADER -->
-    <!-- NAVBAR -->
-    <!-- HEADER + NAVBAR CSS Puro -->
-    {% block navbar %}
-        {% include 'partials/navbar.html' %}
-    {% endblock navbar %}
+    <header>
+        {% block navbar %}
+            {% include 'partials/navbar.html' %}
+        {% endblock navbar %}
+    </header>
 
     <!-- MAIN -->
-    <!-- BLOCO DO CONTEÚDO PRINCIPAL -->
-    <!-- MAIN CSS + Framework Bootstrap -->
-    {% block content %}
-    
-    {% endblock content %}
+    <main class="content-wrapper {% block content-wrapper-class %}{% endblock %}">
+        {% block content %}
+        
+        {% endblock content %}
+    </main>
 
-    <!-- FOOTER -->
-    <!-- BLOCO DO RODAPÉ DO SITE -->
-    <!-- FOOTER CSS Puro -->
-    {% block footer %}
-        {% include "partials/footer.html" %}
-    {% endblock footer %}
+    <footer>
+        {% block footer %}
+            {% include "partials/footer.html" %}
+        {% endblock footer %}
+    </footer>
     
     <!-- Bootstrap JS -->
     <script src="{% static 'rudia/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <!-- JavaScript Personalizado -->
     <script src="{% static 'rudia/js/global.js' %}"></script>
     <script src="{% static 'rudia/js/login.js' %}"></script>
 </body>

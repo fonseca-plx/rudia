@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block content %}
+<div class="cadastro-parceiro">
+    <div class="container-personalizado">
+        <div class="titulo-e-subtitulo-cadastrar-parceiro">
+            <h1 class="titulo-pagina-parceiro" >Torne-se um Parceiro Rudiá e divulgue seu negócio conosco!</h1>
+            <h2 class="subtitulo-pagina-parceiro">Preencha o formulário a seguir com seus dados pessoais e com as informações sobre o seu negócio</h2>
+        </div>
+
+        <div class="principal d-flex justify-content-between align-itens-center">
+            <div class="etapas-parceiro">
+                <h4>Etapas para se tornar um Parceiro Rudiá:</h4>
+                <ul class="list-unstyled">
+                    <li class="d-flex align-items-start mb-2"><i class="bi bi-check-lg text-success me-2"></i>Preencha seus dados pessoais</li>
+                    <li class="d-flex align-items-start mb-2"><i class="bi bi-check-lg text-success me-2"></i>Preencha os dados da sua empresa</li>
+                    <li class="d-flex align-items-start mb-2"><i class="bi bi-check-lg text-success me-2"></i>Acompanhe o status da sua proposta por e-mail</li>
+                    <li class="d-flex align-items-start mb-2"><i class="bi bi-check-lg text-success me-2"></i>Após análise sua conta de parceiro será criada</li>
+                </ul>
+            </div>
+
+
+            <div class="formulario-dados-parceiro">
+                <form method="get" class="p-3">
+                    <h3>Dados Pessoais</h3>
+
+                </form>
+            </div>
+        </div>
+            
+    </div>
+</div>
+{% endblock content %}
+
+
+{% block footer %}
+{% endblock footer %}

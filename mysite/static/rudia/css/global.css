@@ -11,6 +11,15 @@
     margin-left: auto;
 }
 
+.content-wrapper {
+    padding-top: 80px; /* altura da sua navbar + gap que você quer */
+}
+
+/* se quiser garantir que sem a classe, o index não tenha padding */
+.content-wrapper.no-padding-top {
+    padding-top: 0;
+}
+
 /************ TAGS ************/
 body {
     font-family: "Noto Sans", sans-serif;
