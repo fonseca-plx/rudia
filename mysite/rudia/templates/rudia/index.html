@@ -331,29 +331,42 @@
                 
                 <!-- Lado direito - Formulário -->
                 <div class="lado-direito">
-                    <h2>Etapa 1: Sobre a Viagem</h2>
-                    
-                    <div class="wizard-form">
-                        <div class="form-group">
-                            <label for="destino">Para onde você quer viajar?</label>
-                            <input type="text" name="destino" id="destino" class="form-control" placeholder="Digite seu destino">
-                        </div>
+
+                    <!-- Progresso no topo à direita -->
+                    <div class="wizard-progress d-flex justify-content-center">
+                        <span class="step-indicator active"><i class="bi bi-compass"></i></span>
+                        <span class="step-indicator"><i class="bi bi-map"></i></span>
+                        <span class="step-indicator"><i class="bi bi-geo-alt"></i></span>
+                        <span class="step-indicator"><i class="bi bi-flag"></i></span>
+                    </div>
+
+                    <div class="centered-content">
+                        <h2 class="text-center">Etapa 1: Sobre a Viagem</h2>
                         
-                        <div class="form-group">
-                            <label for="diasViagem">Quantos dias de viagem?</label>
-                            <input type="number" name="diasViagem" id="diasViagem" class="form-control" placeholder="Número de dias" min="1">
-                        </div>
-                        
-                        <div class="form-group">
-                            <label>Quais dias da semana você estará viajando?</label>
-                            <div class="weekdays">
-                                <button type="button" class="weekday-btn" data-day="dom">Dom</button>
-                                <button type="button" class="weekday-btn" data-day="seg">Seg</button>
-                                <button type="button" class="weekday-btn" data-day="ter">Ter</button>
-                                <button type="button" class="weekday-btn" data-day="qua">Qua</button>
-                                <button type="button" class="weekday-btn" data-day="qui">Qui</button>
-                                <button type="button" class="weekday-btn" data-day="sex">Sex</button>
-                                <button type="button" class="weekday-btn" data-day="sab">Sab</button>
+                        <div class="wizard-form">
+                            <div class="lado-a-lado-wizard">
+                                <div class="form-group">
+                                    <label for="destino">Para onde você quer viajar?</label>
+                                    <input type="text" name="destino" id="destino" class="form-control" placeholder="Digite seu destino">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="diasViagem">Quantos dias de viagem?</label>
+                                    <input type="range" name="diasViagem" id="diasViagem" class="form-range" min="1">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Quais dias da semana você estará viajando?</label>
+                                <div class="weekdays">
+                                    <button type="button" class="weekday-btn" data-day="dom">Dom</button>
+                                    <button type="button" class="weekday-btn" data-day="seg">Seg</button>
+                                    <button type="button" class="weekday-btn" data-day="ter">Ter</button>
+                                    <button type="button" class="weekday-btn" data-day="qua">Qua</button>
+                                    <button type="button" class="weekday-btn" data-day="qui">Qui</button>
+                                    <button type="button" class="weekday-btn" data-day="sex">Sex</button>
+                                    <button type="button" class="weekday-btn" data-day="sab">Sab</button>
+                                </div>
                             </div>
                         </div>
                     </div>
