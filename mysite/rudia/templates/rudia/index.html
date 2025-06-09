@@ -11,24 +11,12 @@
             <h2 class="subtitulo-banner text-center px-3">Crie um roteiro perfeito para um viagem inesquecível!</h2>
             <h3 class="subtitulo-banner text-center">Comece nos dizendo o seu destino.</h3>
 
-            <!--
-            <nav class="w-100">
-                <ul class="d-flex list-unstyled justify-content-center gap-2 gap-md-3 mb-0 px-3">
-                    <li><a href="#temporario" class="links-banner">Tudo</a></li>
-                    <li><a href="#temporario" class="links-banner">Cidades</a></li>
-                    <li><a href="#temporario" class="links-banner">Hospedagem</a></li>
-                    <li><a href="#temporario" class="links-banner">Lazer</a></li>
-                    <li><a href="#temporario" class="links-banner">Roteiros</a></li>
-                </ul>
-            </nav>
-            -->
-
-            <form action="/buscar/" method="GET">
+            <form method="GET">
                 <div class="banner-pesquisa-container">
                     <!-- Input -->
                     <input class="banner-campo-pesquisa" type="text" name="busca" id="busca" placeholder="Para onde você quer ir?">
                     <!-- Lupinha de pesquisa -->
-                    <button class="banner-icone-buscar" type="submit">
+                    <button class="banner-icone-buscar" type="button" id="abrirWizard">
                         <i class="bi bi-search"></i>
                     </button>
                 </div>
@@ -329,5 +317,54 @@
         </div>
 
     </section>
+
+    <!-- wizard personaizado -->
+    <!-- wizard overlay para funcionar como modal -->
+    <div class="wizard-overlay d-none">
+        <div class="wizard-container">
+            <!-- Conteúdo principal -->
+            <div class="wizard-content">
+                <!-- Lado esquerdo - Imagem -->
+                <div class="lado-esquerdo">
+                    <img src="{% static 'rudia/img/praiaLegal.jpeg' %}" alt="Imagem de viagem">
+                </div>
+                
+                <!-- Lado direito - Formulário -->
+                <div class="lado-direito">
+                    <h2>Etapa 1: Sobre a Viagem</h2>
+                    
+                    <div class="wizard-form">
+                        <div class="form-group">
+                            <label for="destino">Para onde você quer viajar?</label>
+                            <input type="text" name="destino" id="destino" class="form-control" placeholder="Digite seu destino">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="diasViagem">Quantos dias de viagem?</label>
+                            <input type="number" name="diasViagem" id="diasViagem" class="form-control" placeholder="Número de dias" min="1">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Quais dias da semana você estará viajando?</label>
+                            <div class="weekdays">
+                                <button type="button" class="weekday-btn" data-day="dom">Dom</button>
+                                <button type="button" class="weekday-btn" data-day="seg">Seg</button>
+                                <button type="button" class="weekday-btn" data-day="ter">Ter</button>
+                                <button type="button" class="weekday-btn" data-day="qua">Qua</button>
+                                <button type="button" class="weekday-btn" data-day="qui">Qui</button>
+                                <button type="button" class="weekday-btn" data-day="sex">Sex</button>
+                                <button type="button" class="weekday-btn" data-day="sab">Sab</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="wizard-actions">
+                        <button class="btn btn-primary next-btn">Próximo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
 
 {% endblock content %}
