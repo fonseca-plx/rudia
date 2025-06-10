@@ -335,9 +335,10 @@
                     <!-- Progresso no topo à direita -->
                     <div class="wizard-progress d-flex justify-content-center">
                         <span class="step-indicator active" data-step="1"><i class="bi bi-compass"></i></span>
-                        <span class="step-indicator" data-step="2"><i class="bi bi-map"></i></span>
-                        <span class="step-indicator" data-step="3"><i class="bi bi-geo-alt"></i></span>
-                        <span class="step-indicator" data-step="4"><i class="bi bi-flag"></i></span>
+                        <span class="step-indicator" data-step="2"><i class="bi bi-stars"></i></span>
+                        <span class="step-indicator" data-step="3"><i class="bi bi-clock"></i></span>
+                        <span class="step-indicator" data-step="4"><i class="bi bi-briefcase"></i></span>
+                        <span class="step-indicator" data-step="5"><i class="bi bi-flag"></i></span>
                     </div>
 
                     <!-- Etapas -->
@@ -378,15 +379,54 @@
 
                         <!-- Etapa 2 -->
                         <div class="wizard-step step-2">
-                            <h2 class="text-center">Etapa 2: Informações Pessoais</h2>
+                            <h2 class="text-center">Etapa 2: Seu Estilo e Preferências</h2>
                             <div class="wizard-form">
                                 <div class="form-group">
-                                    <label for="nome">Seu nome:</label>
-                                    <input type="text" id="nome" class="form-control" placeholder="Digite seu nome">
+                                    <label for="estilo">O que você quer ver/fazer na viagem?</label>
+                                    <select name="estilo" id="estilo" class="form-control">
+                                        <option value="">Selecionar</option>
+                                        <option value="natureza">Natureza</option>
+                                        <option value="cultura">Cultura</option>
+                                        <option value="gastronomia">Gastronomia</option>
+                                        <option value="aventura">Aventura</option>
+                                        <option value="relaxamento">Relaxamento</option>
+                                    </select>
                                 </div>
+
                                 <div class="form-group">
-                                    <label for="email">Seu e-mail:</label>
-                                    <input type="email" id="email" class="form-control" placeholder="Digite seu e-mail">
+                                    <label>Você prefere atrações mais:</label>
+                                    <div class="row">
+                                        <div class="col">
+                                            <input type="radio" id="atracao-tranquila" name="atracoes" value="tranquilas" class="btn-check">
+                                            <label for="atracao-tranquila" class="btn btn-outline-primary w-100">Tranquilas</label>
+                                        </div>
+                                        <div class="col">
+                                            <input type="radio" id="atracao-animada" name="atracoes" value="animadas" class="btn-check">
+                                            <label for="atracao-animada" class="btn btn-outline-primary w-100">Animadas</label>
+                                        </div>
+                                        <div class="col">
+                                            <input type="radio" id="atracao-mista" name="atracoes" value="mistas" class="btn-check">
+                                            <label for="atracao-mista" class="btn btn-outline-primary w-100">Uma mistura</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Qual sua faixa de orçamento?</label>
+                                    <div class="row">
+                                        <div class="col">
+                                            <input type="radio" id="orcamento-economico" name="orcamento" value="economico" class="btn-check">
+                                            <label for="orcamento-economico" class="btn btn-outline-secondary w-100">Econômico</label>
+                                        </div>
+                                        <div class="col">
+                                            <input type="radio" id="orcamento-intermediario" name="orcamento" value="intermediario" class="btn-check">
+                                            <label for="orcamento-intermediario" class="btn btn-outline-secondary w-100">Intermediário</label>
+                                        </div>
+                                        <div class="col">
+                                            <input type="radio" id="orcamento-premium" name="orcamento" value="premium" class="btn-check">
+                                            <label for="orcamento-premium" class="btn btn-outline-secondary w-100">Premium</label>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div class="wizard-actions">
@@ -396,11 +436,46 @@
 
                         <!-- Etapa 3 -->
                         <div class="wizard-step step-3">
-                            <h2 class="text-center">Etapa 3: Preferências de Viagem</h2>
+                            <h2 class="text-center">Etapa 3: Tempo Disponível e Companhia</h2>
                             <div class="wizard-form">
                                 <div class="form-group">
-                                    <label for="preferencias">O que você gosta de fazer?</label>
-                                    <input type="text" id="preferencias" class="form-control" placeholder="Praias, Cultura, Aventura, etc.">
+                                    <label>Em quais horários do dia você quer passear?</label>
+                                    <div class="row">
+                                        <div class="col">
+                                            <input type="radio" id="horario-manha" name="horario" value="manha" class="btn-check">
+                                            <label for="horario-manha" class="btn btn-outline-info w-100">Manhã</label>
+                                        </div>
+                                        <div class="col">
+                                            <input type="radio" id="horario-tarde" name="horario" value="tarde" class="btn-check">
+                                            <label for="horario-tarde" class="btn btn-outline-info w-100">Tarde</label>
+                                        </div>
+                                        <div class="col">
+                                            <input type="radio" id="horario-noite" name="horario" value="noite" class="btn-check">
+                                            <label for="horario-noite" class="btn btn-outline-info w-100">Noite</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Com quem vai viajar?</label>
+                                    <div class="row">
+                                        <div class="col">
+                                            <input type="radio" id="companhia-sozinho" name="companhia" value="sozinho" class="btn-check">
+                                            <label for="companhia-sozinho" class="btn btn-outline-dark w-100">Sozinho</label>
+                                        </div>
+                                        <div class="col">
+                                            <input type="radio" id="companhia-casal" name="companhia" value="casal" class="btn-check">
+                                            <label for="companhia-casal" class="btn btn-outline-dark w-100">Casal</label>
+                                        </div>
+                                        <div class="col">
+                                            <input type="radio" id="companhia-familia" name="companhia" value="familia" class="btn-check">
+                                            <label for="companhia-familia" class="btn btn-outline-dark w-100">Família</label>
+                                        </div>
+                                        <div class="col">
+                                            <input type="radio" id="companhia-amigos" name="companhia" value="amigos" class="btn-check">
+                                            <label for="companhia-amigos" class="btn btn-outline-dark w-100">Amigos</label>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div class="wizard-actions">
@@ -408,21 +483,74 @@
                             </div>
                         </div>
 
-                        <!-- Etapa 4 (Resumo) -->
+                        <!-- Etapa 4 -->
                         <div class="wizard-step step-4">
+                            <h2 class="text-center">Etapa 4: Logística</h2>
+                            <div class="wizard-form">
+                                <div class="form-group">
+                                    <label>Você já tem hospedagem?</label>
+                                    <div class="row mb-2">
+                                        <div class="col">
+                                            <input type="radio" id="hospedagem-sim" name="hospedagem" value="sim" class="btn-check">
+                                            <label for="hospedagem-sim" class="btn btn-outline-success w-100">Sim</label>
+                                        </div>
+                                        <div class="col">
+                                            <input type="radio" id="hospedagem-nao" name="hospedagem" value="nao" class="btn-check">
+                                            <label for="hospedagem-nao" class="btn btn-outline-danger w-100">Não</label>
+                                        </div>
+                                    </div>
+                                    <input type="text" id="hospedagem-detalhe" class="form-control" placeholder="Se sim: onde? Se não: preferência (hotel, pousada, etc.)">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Como pretende se locomover?</label>
+                                    <select id="transporte" class="form-control">
+                                        <option value="">Selecionar</option>
+                                        <option value="publico">Transporte público</option>
+                                        <option value="uber">Uber / Táxi</option>
+                                        <option value="carro">Carro alugado</option>
+                                        <option value="ape">A pé</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Quer sugestões de onde comer?</label>
+                                    <select id="alimentacao" class="form-control">
+                                        <option value="">Selecionar</option>
+                                        <option value="regional">Comida regional</option>
+                                        <option value="frutosdomar">Frutos do mar</option>
+                                        <option value="vegana">Vegana</option>
+                                        <option value="semgluten">Sem glúten</option>
+                                        <option value="sempreferencia">Tanto faz</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="wizard-actions">
+                                <button class="btn btn-primary next-btn" data-next="5">Próximo</button>
+                            </div>
+                        </div>
+
+                        <!-- Etapa 5 (Resumo) -->
+                        <div class="wizard-step step-5">
                             <h2 class="text-center">Resumo da Viagem</h2>
                             <div class="wizard-form">
                                 <p><strong>Destino:</strong> <span id="resumo-destino"></span></p>
                                 <p><strong>Dias de viagem:</strong> <span id="resumo-diasViagem"></span></p>
                                 <p><strong>Dias da semana:</strong> <span id="resumo-diasSemana"></span></p>
-                                <p><strong>Nome:</strong> <span id="resumo-nome"></span></p>
-                                <p><strong>E-mail:</strong> <span id="resumo-email"></span></p>
-                                <p><strong>Preferências:</strong> <span id="resumo-preferencias"></span></p>
+                                <p><strong>Estilo e preferências:</strong> <span id="resumo-estilo"></span></p>
+                                <p><strong>Atrações preferidas:</strong> <span id="resumo-atracoes"></span></p>
+                                <p><strong>Faixa de orçamento:</strong> <span id="resumo-orcamento"></span></p>
+                                <p><strong>Horários para passear:</strong> <span id="resumo-horario"></span></p>
+                                <p><strong>Companhia:</strong> <span id="resumo-companhia"></span></p>
+                                <p><strong>Hospedagem:</strong> <span id="resumo-hospedagem"></span></p>
+                                <p><strong>Locomoção:</strong> <span id="resumo-transporte"></span></p>
+                                <p><strong>Sugestões de alimentação:</strong> <span id="resumo-alimentacao"></span></p>
                             </div>
                             <div class="wizard-actions">
                                 <button class="btn btn-success" id="finalizarWizard">Finalizar</button>
                             </div>
                         </div>
+
                     </div>
                 </div>
             </div>

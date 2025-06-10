@@ -306,7 +306,7 @@
 /* perguntas do lado direito */
 .wizard-content h2 {
     color: #333;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
     font-size: 1.25rem;
     font-weight: bold;
 }
@@ -315,40 +315,43 @@
     padding: 4px 0 4px 16px;
 }
 .form-group {
-    margin-bottom: 32px;
+    margin-bottom: 30px;
 }
 .form-group label {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     font-weight: 500;
     color: #444;
 }
 .form-control {
     width: 100%;
-    padding: 10px 15px;
+    padding: 8px 12px;
     border: 1px solid #ddd;
     border-radius: 6px;
-    font-size: 16px;
+    font-size: 14px;
+    height: 32px;
 }
 .form-control:focus {
     outline: none;
     border-color: #ff6600;
     box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
 }
+
 .weekdays {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
 }
 .weekday-btn {
-    padding: 8px 12px;
+    padding: 6px 10px;
     background-color: transparent;
     border: 1px solid #ddd;
     border-radius: 12px;
     cursor: pointer;
     transition: all 0.2s ease;
-    font-size: 14px;
+    font-size: 13px;
     color: #555;
+    line-height: 1.2;
 }
 .weekday-btn:hover {
     background-color: #ff6600;
@@ -362,29 +365,56 @@
 .wizard-actions {
     display: flex;
     justify-content: flex-end;
+    margin-top: 10px;
 }
 .next-btn,
 #finalizarWizard {
-    padding: 8px 14px;
+    padding: 6px 12px;
     background-color: #ff6600;
     color: white;
     border: none;
     border-radius: 6px;
-    font-size: 16px;
+    font-size: 14px;
     cursor: pointer;
     transition: background-color 0.2s ease;
+    height: 32px;
+    line-height: 1;
 }
 .next-btn:hover,
 #finalizarWizard:hover {
     background-color: #e65c00;
 }
 
-/* controle de etapas */
+/* Controle de etapas */
 .wizard-step {
     display: none;
 }
 .wizard-step.active {
     display: block;
+}
+
+/* Inputs tipo rádio e checkbox estilizados para ficar mais compactos */
+.wizard-steps .form-group .row input[type="radio"],
+.wizard-steps .form-group .row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+/* Labels dos radios para ficarem com menos espaçamento vertical */
+.wizard-steps .form-group .row label {
+    margin-bottom: 4px;
+    padding: 4px 8px;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+}
+
+
+/* ajuste no resumo */
+.wizard-form p {
+    margin-bottom: 0.5rem;
 }
 
 
