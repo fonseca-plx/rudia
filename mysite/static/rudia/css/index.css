@@ -226,11 +226,10 @@
     opacity: 0;
     visibility: hidden;
     transition: all 0.3s ease;
-    
-    &.active {
-        opacity: 1;
-        visibility: visible;
-    }
+}
+.wizard-overlay.active {
+    opacity: 1;
+    visibility: visible;
 }
 
 /* container principal do wizard */
@@ -238,7 +237,7 @@
     background-color: #fff;
     width: 90%;
     max-width: 800px;
-    height: 480px;
+    height: 520px;
     border-radius: 24px;
     overflow: hidden;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
@@ -267,7 +266,7 @@
     flex-direction: column;
 }
 
-/* Prograsso das etapas */
+/* progresso das etapas */
 .wizard-progress {
     margin-bottom: 32px;
     gap: 16px;
@@ -285,12 +284,11 @@
     font-size: 20px;
     color: #555;
     cursor: pointer;
-    
-    &.active {
-        border-color: #ff6600;
-        background-color: #ffe6cc;
-        color: #ff6600;
-    }
+}
+.step-indicator.active {
+    border-color: #ff6600;
+    background-color: #ffe6cc;
+    color: #ff6600;
 }
 
 /* perguntas do lado direito */
@@ -323,12 +321,11 @@
     border: 1px solid #ddd;
     border-radius: 6px;
     font-size: 16px;
-    
-    &:focus {
-        outline: none;
-        border-color: #ff6600;
-        box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
-    }
+}
+.form-control:focus {
+    outline: none;
+    border-color: #ff6600;
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
 }
 .weekdays {
     display: flex;
@@ -344,22 +341,22 @@
     transition: all 0.2s ease;
     font-size: 14px;
     color: #555;
-
-    &:hover {
-        background-color: #ff6600;
-        color: white;
-    }
-    &.active {
-        background-color: #ff6600;
-        color: white;
-        border-color: #ff6600;
-    }
+}
+.weekday-btn:hover {
+    background-color: #ff6600;
+    color: white;
+}
+.weekday-btn.active {
+    background-color: #ff6600;
+    color: white;
+    border-color: #ff6600;
 }
 .wizard-actions {
     display: flex;
     justify-content: flex-end;
 }
-.next-btn {
+.next-btn,
+#finalizarWizard {
     padding: 8px 14px;
     background-color: #ff6600;
     color: white;
@@ -368,11 +365,20 @@
     font-size: 16px;
     cursor: pointer;
     transition: background-color 0.2s ease;
-    
-    &:hover {
-        background-color: #ff6600;
-    }
 }
+.next-btn:hover,
+#finalizarWizard:hover {
+    background-color: #e65c00;
+}
+
+/* controle de etapas */
+.wizard-step {
+    display: none;
+}
+.wizard-step.active {
+    display: block;
+}
+
 
 /********* @media *********/
 @media (max-width: 991.98px) {
