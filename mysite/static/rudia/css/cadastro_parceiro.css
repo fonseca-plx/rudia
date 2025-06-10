@@ -1,12 +1,12 @@
-.titulo-e-subtitulo-cadastrar-parceiro {
+.titulo-e-subtitulo-cadastrar-parceiro, .titulo-e-subtitulo-cadastrar-empresa {
     margin-top: 4%;
 }
-.titulo-pagina-parceiro {
+.titulo-pagina-parceiro, .titulo-pagina-empresa {
     font-size: 1.9rem;
     font-weight: bold;
     text-align: center;
 }
-.subtitulo-pagina-parceiro {
+.subtitulo-pagina-parceiro, .subtitulo-pagina-empresa {
     font-size: 1rem;
     font-weight: normal;
     text-align: center;

@@ -16,17 +16,43 @@
 }
 
 .imagem-cadastro {
+    position: relative; /* para o figcaption se posicionar relativamente */
     height: 100%;
     width: 480px;
     border-radius: 16px;
+    padding: 0 !important;
+    margin-right: 40px;
+    overflow: hidden; /* cortar tudo que ultrapassa o container */
+}
 
-    & > img {
-        max-width: 100%;
-        max-height: 100%;
-        object-fit: cover;
-        display: block;
-        border-radius: 16px;
-    }
+.imagem-cadastro > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 16px;
+}
+
+.figcaption-login {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 45%;
+    box-sizing: border-box;
+    padding: 20px;
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.figcaption-login h3 {
+    font-size: 1.25rem;
 }
 
 .login-logo-rudia {

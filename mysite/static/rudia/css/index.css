@@ -298,11 +298,7 @@
     font-size: 1.25rem;
     font-weight: bold;
 }
-.lado-a-lado-wizard {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
+
 #destino {
     padding: 4px 0 4px 16px;
 }

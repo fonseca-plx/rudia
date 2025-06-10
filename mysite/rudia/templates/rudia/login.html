@@ -11,9 +11,19 @@
 
         <section class="row loginCadastro">
 
-            <div class="col imagem-cadastro">
-                <img src="{% static 'rudia/img/praiaLegal.jpeg' %}" alt="">
-            </div>
+            <figure class="col imagem-cadastro" style="position: relative;">
+                <img src="{% static 'rudia/img/praiaLegal.jpeg' %}" alt="imagem do login do rudia">
+                <figcaption class="figcaption-login">
+                    <div class="conteudo-imagem-login-usuario">
+                        <h3 style="font-size: 1.25rem; font-weight: bold;">Vantagens de ser um Rudiero:</h3>
+                        <ul class="list-unstyled">
+                            <li class="d-flex align-items-start mb-2"><i class="bi bi-check-lg text-success me-2"></i>Crie e salve seus roteiros</li>
+                            <li class="d-flex align-items-start mb-2"><i class="bi bi-check-lg text-success me-2"></i>Receba dicas e ofertas exclusivas</li>
+                            <li class="d-flex align-items-start mb-2"><i class="bi bi-check-lg text-success me-2"></i>Compartilhe suas experiências com a comunidade</li>
+                        </ul>
+                    </div>
+                </figcaption>
+            </figure>
             
             <div class="col area-cadastro">
                 <div class="logo-cadastro mb-5">
@@ -75,8 +85,6 @@
 
     
 {% endblock content %}
-
-
 
 {% block footer %}
 {% endblock footer %}

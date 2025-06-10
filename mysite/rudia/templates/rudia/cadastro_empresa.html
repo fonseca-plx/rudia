@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block content %}
+<div class="cadastro-empresa">
+    <div class="container-personalizado">
+        <div class="titulo-e-subtitulo-cadastrar-empresa">
+            <h1 class="titulo-pagina-empresa">A Rudiá abre as portas para a sua empresa!</h1>
+            <h2 class="subtitulo-pagina-empresa">Fale-nos um pouco sobre a sua empresa para que possamos posiciona-la da melhor forma em nossa plataforma</h2>
+        </div>
+
+            <div class="formulario-dados-empresa">
+                <form method="get">
+                    <!-- Categoria -->
+                    <div class="mb-3">
+                        <label for="categoria" class="form-label fw-bold">Categoria</label>
+                        <select name="categoria" id="categoria" class="form-select input-alto">
+                            <option value="">Selecione a categoria</option>
+                            <option value="loja">Loja</option>
+                            <option value="servico">Serviço</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+
+                    <div class="row">
+                        <!-- CNPJ -->
+                        <div class="col-lg-6 col-sm-12">
+                            <label for="CNPJ" class="form-label fw-bold">CNPJ</label>
+                            <input type="CNPJ" class="form-control input-alto" id="CNPJ" name="CNPJ" placeholder="Digite o CNPJ da sua empresa">
+                        </div>
+
+                        <!-- razão Social -->
+                        <div class="col-lg-6 col-sm-12">
+                            <label for="razaoSocial" class="form-label fw-bold">Razão Social</label>
+                            <input type="text" class="form-control input-alto" id="razaoSocial" name="razaoSocial" placeholder="Digite a razão social da sua empresa">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- CPF -->
+                        <div class="col-lg-6 col-sm-12">
+                            <label for="CPF" class="form-label fw-bold">CPF</label>
+                            <input type="text" class="form-control input-alto" id="CPF" name="CPF" placeholder="Digite seu CPF">
+                        </div>
+
+                        <!-- Endereço -->
+                        <div class="col-lg-6 col-sm-12">
+                            <label for="endereço" class="form-label fw-bold">Endereço</label>
+                            <input type="text" class="form-control input-alto" id="endereço" name="endereço" placeholder="Digite a rua/avenida do endereço da sua empresa">
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>        
+</div>
+{% endblock content %}
+
+
+{% block footer %}
+{% endblock footer %}

@@ -190,6 +190,13 @@ body {
     width: 120px;
 }
 
+/************ index e cadastro empresa ************/
+.lado-a-lado-wizard, .lado-a-lado-empresa {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
 
 /************ @Media ************/
 /* Navbar mobile */

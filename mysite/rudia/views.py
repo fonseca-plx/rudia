@@ -8,3 +8,6 @@ def login(request):
 
 def cadastroParceiro(request):
     return render(request, 'rudia/cadastro_parceiro.html')
+
+def cadastroEmpresa(request):
+    return render(request, 'rudia/cadastro_empresa.html')
