@@ -34,11 +34,20 @@
 */
 
 .banner-pesquisa-container {
-    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 426px;
     margin-top: 24px;
 }
-
+.banner-pesquisa-container button{
+    padding: 8px 24px;
+    border: none;
+    border-radius: 12px;
+    background-color: #ff6600;
+    color: white;
+}
+/*
 .banner-campo-pesquisa {
     width: 100%;
     padding: 8px 35px 8px 15px;
@@ -60,6 +69,7 @@
     cursor: pointer;
     color: #E56C00;
 }
+*/
 
 /********* Secoes do Site *********/
 
