@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block content-wrapper-class %}no-padding-top{% endblock %}
 
 {% block content %}
     <!-- Banner -->
@@ -10,28 +11,15 @@
             <h2 class="subtitulo-banner text-center px-3">Crie um roteiro perfeito para um viagem inesquecível!</h2>
             <h3 class="subtitulo-banner text-center">Comece nos dizendo o seu destino.</h3>
 
-            <!--
-            <nav class="w-100">
-                <ul class="d-flex list-unstyled justify-content-center gap-2 gap-md-3 mb-0 px-3">
-                    <li><a href="#temporario" class="links-banner">Tudo</a></li>
-                    <li><a href="#temporario" class="links-banner">Cidades</a></li>
-                    <li><a href="#temporario" class="links-banner">Hospedagem</a></li>
-                    <li><a href="#temporario" class="links-banner">Lazer</a></li>
-                    <li><a href="#temporario" class="links-banner">Roteiros</a></li>
-                </ul>
-            </nav>
-            -->
-
-            <form action="/buscar/" method="GET">
+            <form method="GET">
                 <div class="banner-pesquisa-container">
-                    <!-- Input -->
-                    <input class="banner-campo-pesquisa" type="text" name="busca" id="busca" placeholder="Para onde você quer ir?">
-                    <!-- Lupinha de pesquisa -->
-                    <button class="banner-icone-buscar" type="submit">
-                        <i class="bi bi-search"></i>
+                    <button type="button" id="abrirWizard">
+                        Gerar roteiro rápido
+                        <i style="margin-left: 10px; font-size: 20px; font-weight: bold;" class="bi bi-arrow-right"></i>
                     </button>
                 </div>
             </form>
+
         </div> 
     </div>
 
@@ -328,5 +316,117 @@
         </div>
 
     </section>
+
+    <!-- wizard personalizado -->
+    <!-- wizard overlay para funcionar como modal -->
+    <div class="wizard-overlay d-none">
+        <div class="wizard-container">
+            <!-- Conteúdo principal -->
+            <div class="wizard-content">
+
+                <!-- Lado esquerdo - Imagem -->
+                <div class="lado-esquerdo">
+                    <img src="{% static 'rudia/img/praiaLegal.jpeg' %}" alt="Imagem de viagem">
+                </div>
+                
+                <!-- Lado direito - Formulário -->
+                <div class="lado-direito">
+
+                    <!-- Progresso no topo à direita -->
+                    <div class="wizard-progress d-flex justify-content-center">
+                        <span class="step-indicator active" data-step="1"><i class="bi bi-compass"></i></span>
+                        <span class="step-indicator" data-step="2"><i class="bi bi-map"></i></span>
+                        <span class="step-indicator" data-step="3"><i class="bi bi-geo-alt"></i></span>
+                        <span class="step-indicator" data-step="4"><i class="bi bi-flag"></i></span>
+                    </div>
+
+                    <!-- Etapas -->
+                    <div class="wizard-steps">
+                        <!-- Etapa 1 -->
+                        <div class="wizard-step step-1 active">
+                            <h2 class="text-center">Etapa 1: Sobre a Viagem</h2>
+                            <div class="wizard-form">
+                                <div class="lado-a-lado-wizard">
+                                    <div class="form-group">
+                                        <label for="destino">Para onde você quer viajar?</label>
+                                        <input type="text" name="destino" id="destino" class="form-control" placeholder="Digite seu destino">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="diasViagem">Quantos dias de viagem?</label>
+                                        <input type="range" name="diasViagem" id="diasViagem" class="form-range" min="1" max="30">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Quais dias da semana você estará viajando?</label>
+                                    <div class="weekdays">
+                                        <button type="button" class="weekday-btn" data-day="dom">Dom</button>
+                                        <button type="button" class="weekday-btn" data-day="seg">Seg</button>
+                                        <button type="button" class="weekday-btn" data-day="ter">Ter</button>
+                                        <button type="button" class="weekday-btn" data-day="qua">Qua</button>
+                                        <button type="button" class="weekday-btn" data-day="qui">Qui</button>
+                                        <button type="button" class="weekday-btn" data-day="sex">Sex</button>
+                                        <button type="button" class="weekday-btn" data-day="sab">Sab</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="wizard-actions">
+                                <button class="btn btn-primary next-btn" data-next="2">Próximo</button>
+                            </div>
+                        </div>
+
+                        <!-- Etapa 2 -->
+                        <div class="wizard-step step-2">
+                            <h2 class="text-center">Etapa 2: Informações Pessoais</h2>
+                            <div class="wizard-form">
+                                <div class="form-group">
+                                    <label for="nome">Seu nome:</label>
+                                    <input type="text" id="nome" class="form-control" placeholder="Digite seu nome">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Seu e-mail:</label>
+                                    <input type="email" id="email" class="form-control" placeholder="Digite seu e-mail">
+                                </div>
+                            </div>
+                            <div class="wizard-actions">
+                                <button class="btn btn-primary next-btn" data-next="3">Próximo</button>
+                            </div>
+                        </div>
+
+                        <!-- Etapa 3 -->
+                        <div class="wizard-step step-3">
+                            <h2 class="text-center">Etapa 3: Preferências de Viagem</h2>
+                            <div class="wizard-form">
+                                <div class="form-group">
+                                    <label for="preferencias">O que você gosta de fazer?</label>
+                                    <input type="text" id="preferencias" class="form-control" placeholder="Praias, Cultura, Aventura, etc.">
+                                </div>
+                            </div>
+                            <div class="wizard-actions">
+                                <button class="btn btn-primary next-btn" data-next="4">Próximo</button>
+                            </div>
+                        </div>
+
+                        <!-- Etapa 4 (Resumo) -->
+                        <div class="wizard-step step-4">
+                            <h2 class="text-center">Resumo da Viagem</h2>
+                            <div class="wizard-form">
+                                <p><strong>Destino:</strong> <span id="resumo-destino"></span></p>
+                                <p><strong>Dias de viagem:</strong> <span id="resumo-diasViagem"></span></p>
+                                <p><strong>Dias da semana:</strong> <span id="resumo-diasSemana"></span></p>
+                                <p><strong>Nome:</strong> <span id="resumo-nome"></span></p>
+                                <p><strong>E-mail:</strong> <span id="resumo-email"></span></p>
+                                <p><strong>Preferências:</strong> <span id="resumo-preferencias"></span></p>
+                            </div>
+                            <div class="wizard-actions">
+                                <button class="btn btn-success" id="finalizarWizard">Finalizar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
 {% endblock content %}

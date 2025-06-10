@@ -11,6 +11,15 @@
     margin-left: auto;
 }
 
+.content-wrapper {
+    padding-top: 80px; /* altura da sua navbar + gap que você quer */
+}
+
+/* se quiser garantir que sem a classe, o index não tenha padding */
+.content-wrapper.no-padding-top {
+    padding-top: 0;
+}
+
 /************ TAGS ************/
 body {
     font-family: "Noto Sans", sans-serif;
@@ -179,6 +188,13 @@ body {
     margin-left: auto;
     margin-right: auto;
     width: 120px;
+}
+
+/************ index e cadastro empresa ************/
+.lado-a-lado-wizard, .lado-a-lado-empresa {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 

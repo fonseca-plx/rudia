@@ -22,6 +22,5 @@ document.getElementById("login-form").addEventListener("submit", function(event)
         parte = 2;
     } else {
         document.querySelector(".loginCadastro").style.display = "none";
-        // Aqui você pode fazer um POST real ou mostrar mensagem de sucesso
     }
 });

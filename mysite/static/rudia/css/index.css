@@ -34,11 +34,22 @@
 */
 
 .banner-pesquisa-container {
-    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 426px;
     margin-top: 24px;
 }
-
+.banner-pesquisa-container button{
+    padding: 8px 40px 10px 40px;
+    border: none;
+    border-radius: 12px;
+    background-color: #ff6600;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+}
+/*
 .banner-campo-pesquisa {
     width: 100%;
     padding: 8px 35px 8px 15px;
@@ -60,6 +71,7 @@
     cursor: pointer;
     color: #E56C00;
 }
+*/
 
 /********* Secoes do Site *********/
 
@@ -209,6 +221,172 @@
     font-style: normal;
     cursor: pointer;
 }
+
+
+/* Wizard Overlay */
+.wizard-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+.wizard-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* container principal do wizard */
+.wizard-container {
+    background-color: #fff;
+    width: 90%;
+    max-width: 800px;
+    height: 520px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+.wizard-content {
+    display: flex;
+    height: 100%;
+}
+
+/* lado esquerdo do wizard */
+.lado-esquerdo {
+    width: 36%;
+    max-width: 370px;
+}
+.lado-esquerdo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* lado direito do wizard */
+.lado-direito {
+    width: 70%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* progresso das etapas */
+.wizard-progress {
+    margin-bottom: 32px;
+    gap: 16px;
+}
+.step-indicator {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    border: 1px solid #555;
+    font-size: 20px;
+    color: #555;
+    cursor: pointer;
+}
+.step-indicator.active {
+    border-color: #ff6600;
+    background-color: #ffe6cc;
+    color: #ff6600;
+}
+
+/* perguntas do lado direito */
+.wizard-content h2 {
+    color: #333;
+    margin-bottom: 25px;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+#destino {
+    padding: 4px 0 4px 16px;
+}
+.form-group {
+    margin-bottom: 32px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #444;
+}
+.form-control {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+}
+.form-control:focus {
+    outline: none;
+    border-color: #ff6600;
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+}
+.weekdays {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.weekday-btn {
+    padding: 8px 12px;
+    background-color: transparent;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    color: #555;
+}
+.weekday-btn:hover {
+    background-color: #ff6600;
+    color: white;
+}
+.weekday-btn.active {
+    background-color: #ff6600;
+    color: white;
+    border-color: #ff6600;
+}
+.wizard-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+.next-btn,
+#finalizarWizard {
+    padding: 8px 14px;
+    background-color: #ff6600;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.next-btn:hover,
+#finalizarWizard:hover {
+    background-color: #e65c00;
+}
+
+/* controle de etapas */
+.wizard-step {
+    display: none;
+}
+.wizard-step.active {
+    display: block;
+}
+
 
 /********* @media *********/
 @media (max-width: 991.98px) {
