@@ -101,7 +101,7 @@ document.addEventListener("DOMContentLoaded", function() {
     // Finalizar
     document.getElementById("finalizarWizard").addEventListener("click", function() {
         console.log("Dados finais do wizard:", wizardData);
-        alert("Viagem concluída! Veja o console para detalhes.");
+        alert("Viagem concluída Coleguinha.");
         closeWizard();
     });
 });
