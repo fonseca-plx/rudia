@@ -2,7 +2,9 @@
 
 ## Diagrama ER
 
-> Texto e imagem do diagrama ER...
+![Diagrama ER - Rudiá](diagrama_er_rudia_2.0.png)
+
+### [Documento Drawio - Diagrama ER - Rudiá](diagrama_er_rudia_2.0.drawio)
 
 ## Modelo Relacional
 
