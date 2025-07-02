@@ -1,0 +1,1338 @@
+[
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 1,
+    "fields": {
+      "cidade": "Acari",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 2,
+    "fields": {
+      "cidade": "Açu",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 3,
+    "fields": {
+      "cidade": "Afonso Bezerra",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 4,
+    "fields": {
+      "cidade": "Água Nova",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 5,
+    "fields": {
+      "cidade": "Alexandria",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 6,
+    "fields": {
+      "cidade": "Almino Afonso",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 7,
+    "fields": {
+      "cidade": "Alto do Rodrigues",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 8,
+    "fields": {
+      "cidade": "Angicos",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 9,
+    "fields": {
+      "cidade": "Antônio Martins",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 10,
+    "fields": {
+      "cidade": "Apodi",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 11,
+    "fields": {
+      "cidade": "Areia Branca",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 12,
+    "fields": {
+      "cidade": "Arês",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 13,
+    "fields": {
+      "cidade": "Augusto Severo",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 14,
+    "fields": {
+      "cidade": "Baía Formosa",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 15,
+    "fields": {
+      "cidade": "Baraúna",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 16,
+    "fields": {
+      "cidade": "Barcelona",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 17,
+    "fields": {
+      "cidade": "Bento Fernandes",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 18,
+    "fields": {
+      "cidade": "Bodó",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 19,
+    "fields": {
+      "cidade": "Bom Jesus",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 20,
+    "fields": {
+      "cidade": "Brejinho",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 21,
+    "fields": {
+      "cidade": "Caiçara do Norte",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 22,
+    "fields": {
+      "cidade": "Caiçara do Rio do Vento",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 23,
+    "fields": {
+      "cidade": "Caicó",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 24,
+    "fields": {
+      "cidade": "Campo Redondo",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 25,
+    "fields": {
+      "cidade": "Canguaretama",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 26,
+    "fields": {
+      "cidade": "Caraúbas",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 27,
+    "fields": {
+      "cidade": "Carnaúba dos Dantas",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 28,
+    "fields": {
+      "cidade": "Carnaubais",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 29,
+    "fields": {
+      "cidade": "Ceará-Mirim",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 30,
+    "fields": {
+      "cidade": "Cerro Corá",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 31,
+    "fields": {
+      "cidade": "Coronel Ezequiel",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 32,
+    "fields": {
+      "cidade": "Coronel João Pessoa",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 33,
+    "fields": {
+      "cidade": "Cruzeta",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 34,
+    "fields": {
+      "cidade": "Currais Novos",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 35,
+    "fields": {
+      "cidade": "Doutor Severiano",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 36,
+    "fields": {
+      "cidade": "Encanto",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 37,
+    "fields": {
+      "cidade": "Equador",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 38,
+    "fields": {
+      "cidade": "Espírito Santo",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 39,
+    "fields": {
+      "cidade": "Extremoz",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 40,
+    "fields": {
+      "cidade": "Felipe Guerra",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 41,
+    "fields": {
+      "cidade": "Fernando Pedroza",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 42,
+    "fields": {
+      "cidade": "Florânia",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 43,
+    "fields": {
+      "cidade": "Francisco Dantas",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 44,
+    "fields": {
+      "cidade": "Frutuoso Gomes",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 45,
+    "fields": {
+      "cidade": "Galinhos",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 46,
+    "fields": {
+      "cidade": "Goianinha",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 47,
+    "fields": {
+      "cidade": "Governador Dix-Sept Rosado",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 48,
+    "fields": {
+      "cidade": "Grossos",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 49,
+    "fields": {
+      "cidade": "Guamaré",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 50,
+    "fields": {
+      "cidade": "Ielmo Marinho",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 51,
+    "fields": {
+      "cidade": "Ipanguaçu",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 52,
+    "fields": {
+      "cidade": "Ipueira",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 53,
+    "fields": {
+      "cidade": "Itajá",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 54,
+    "fields": {
+      "cidade": "Itaú",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 55,
+    "fields": {
+      "cidade": "Jaçanã",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 56,
+    "fields": {
+      "cidade": "Jandaíra",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 57,
+    "fields": {
+      "cidade": "Janduís",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 58,
+    "fields": {
+      "cidade": "Januário Cicco",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 59,
+    "fields": {
+      "cidade": "Japi",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 60,
+    "fields": {
+      "cidade": "Jardim de Angicos",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 61,
+    "fields": {
+      "cidade": "Jardim de Piranhas",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 62,
+    "fields": {
+      "cidade": "Jardim do Seridó",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 63,
+    "fields": {
+      "cidade": "João Câmara",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 64,
+    "fields": {
+      "cidade": "João Dias",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 65,
+    "fields": {
+      "cidade": "José da Penha",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 66,
+    "fields": {
+      "cidade": "Jucurutu",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 67,
+    "fields": {
+      "cidade": "Jundiá",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 68,
+    "fields": {
+      "cidade": "Lagoa d'Anta",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 69,
+    "fields": {
+      "cidade": "Lagoa de Pedras",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 70,
+    "fields": {
+      "cidade": "Lagoa de Velhos",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 71,
+    "fields": {
+      "cidade": "Lagoa Nova",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 72,
+    "fields": {
+      "cidade": "Lagoa Salgada",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 73,
+    "fields": {
+      "cidade": "Lajes",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 74,
+    "fields": {
+      "cidade": "Lajes Pintadas",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 75,
+    "fields": {
+      "cidade": "Lucrécia",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 76,
+    "fields": {
+      "cidade": "Luís Gomes",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 77,
+    "fields": {
+      "cidade": "Macaíba",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 78,
+    "fields": {
+      "cidade": "Macau",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 79,
+    "fields": {
+      "cidade": "Major Sales",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 80,
+    "fields": {
+      "cidade": "Marcelino Vieira",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 81,
+    "fields": {
+      "cidade": "Martins",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 82,
+    "fields": {
+      "cidade": "Maxaranguape",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 83,
+    "fields": {
+      "cidade": "Messias Targino",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 84,
+    "fields": {
+      "cidade": "Montanhas",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 85,
+    "fields": {
+      "cidade": "Monte Alegre",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 86,
+    "fields": {
+      "cidade": "Monte das Gameleiras",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 87,
+    "fields": {
+      "cidade": "Mossoró",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 88,
+    "fields": {
+      "cidade": "Natal",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 89,
+    "fields": {
+      "cidade": "Nísia Floresta",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 90,
+    "fields": {
+      "cidade": "Nova Cruz",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 91,
+    "fields": {
+      "cidade": "Olho-d'Água do Borges",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 92,
+    "fields": {
+      "cidade": "Ouro Branco",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 93,
+    "fields": {
+      "cidade": "Paraná",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 94,
+    "fields": {
+      "cidade": "Paraú",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 95,
+    "fields": {
+      "cidade": "Parazinho",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 96,
+    "fields": {
+      "cidade": "Parelhas",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 97,
+    "fields": {
+      "cidade": "Parnamirim",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 98,
+    "fields": {
+      "cidade": "Passa e Fica",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 99,
+    "fields": {
+      "cidade": "Passagem",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 100,
+    "fields": {
+      "cidade": "Patu",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 101,
+    "fields": {
+      "cidade": "Pau dos Ferros",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 102,
+    "fields": {
+      "cidade": "Pedra Grande",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 103,
+    "fields": {
+      "cidade": "Pedra Preta",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 104,
+    "fields": {
+      "cidade": "Pedro Avelino",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 105,
+    "fields": {
+      "cidade": "Pedro Velho",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 106,
+    "fields": {
+      "cidade": "Pendências",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 107,
+    "fields": {
+      "cidade": "Pilões",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 108,
+    "fields": {
+      "cidade": "Poço Branco",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 109,
+    "fields": {
+      "cidade": "Portalegre",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 110,
+    "fields": {
+      "cidade": "Porto do Mangue",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 111,
+    "fields": {
+      "cidade": "Presidente Juscelino",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 112,
+    "fields": {
+      "cidade": "Pureza",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 113,
+    "fields": {
+      "cidade": "Rafael Fernandes",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 114,
+    "fields": {
+      "cidade": "Rafael Godeiro",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 115,
+    "fields": {
+      "cidade": "Riacho da Cruz",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 116,
+    "fields": {
+      "cidade": "Riacho de Santana",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 117,
+    "fields": {
+      "cidade": "Riachuelo",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 118,
+    "fields": {
+      "cidade": "Rio do Fogo",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 119,
+    "fields": {
+      "cidade": "Rodolfo Fernandes",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 120,
+    "fields": {
+      "cidade": "Ruy Barbosa",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 121,
+    "fields": {
+      "cidade": "Santa Cruz",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 122,
+    "fields": {
+      "cidade": "Santa Maria",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 123,
+    "fields": {
+      "cidade": "Santana do Matos",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 124,
+    "fields": {
+      "cidade": "Santana do Seridó",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 125,
+    "fields": {
+      "cidade": "Santo Antônio",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 126,
+    "fields": {
+      "cidade": "São Bento do Norte",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 127,
+    "fields": {
+      "cidade": "São Bento do Trairí",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 128,
+    "fields": {
+      "cidade": "São Fernando",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 129,
+    "fields": {
+      "cidade": "São Francisco do Oeste",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 130,
+    "fields": {
+      "cidade": "São Gonçalo do Amarante",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 131,
+    "fields": {
+      "cidade": "São João do Sabugi",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 132,
+    "fields": {
+      "cidade": "São José de Mipibu",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 133,
+    "fields": {
+      "cidade": "São José do Campestre",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 134,
+    "fields": {
+      "cidade": "São José do Seridó",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 135,
+    "fields": {
+      "cidade": "São Miguel",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 136,
+    "fields": {
+      "cidade": "São Miguel de Touros",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 137,
+    "fields": {
+      "cidade": "São Paulo do Potengi",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 138,
+    "fields": {
+      "cidade": "São Pedro",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 139,
+    "fields": {
+      "cidade": "São Rafael",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 140,
+    "fields": {
+      "cidade": "São Tomé",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 141,
+    "fields": {
+      "cidade": "São Vicente",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 142,
+    "fields": {
+      "cidade": "Senador Elói de Souza",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 143,
+    "fields": {
+      "cidade": "Senador Georgino Avelino",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 144,
+    "fields": {
+      "cidade": "Serra de São Bento",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 145,
+    "fields": {
+      "cidade": "Serra do Mel",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 146,
+    "fields": {
+      "cidade": "Serra Negra do Norte",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 147,
+    "fields": {
+      "cidade": "Serrinha",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 148,
+    "fields": {
+      "cidade": "Serrinha dos Pintos",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 149,
+    "fields": {
+      "cidade": "Severiano Melo",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 150,
+    "fields": {
+      "cidade": "Sítio Novo",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 151,
+    "fields": {
+      "cidade": "Taboleiro Grande",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 152,
+    "fields": {
+      "cidade": "Taipu",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 153,
+    "fields": {
+      "cidade": "Tangará",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 154,
+    "fields": {
+      "cidade": "Tenente Ananias",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 155,
+    "fields": {
+      "cidade": "Tenente Laurentino Cruz",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 156,
+    "fields": {
+      "cidade": "Tibau",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 157,
+    "fields": {
+      "cidade": "Tibau do Sul",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 158,
+    "fields": {
+      "cidade": "Timbaúba dos Batistas",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 159,
+    "fields": {
+      "cidade": "Touros",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 160,
+    "fields": {
+      "cidade": "Triunfo Potiguar",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 161,
+    "fields": {
+      "cidade": "Umarizal",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 162,
+    "fields": {
+      "cidade": "Upanema",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 163,
+    "fields": {
+      "cidade": "Várzea",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 164,
+    "fields": {
+      "cidade": "Venha-Ver",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 165,
+    "fields": {
+      "cidade": "Vera Cruz",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 166,
+    "fields": {
+      "cidade": "Viçosa",
+      "estado": "RN"
+    }
+  },
+  {
+    "model": "rudia.cidade_estado",
+    "pk": 167,
+    "fields": {
+      "cidade": "Vila Flor",
+      "estado": "RN"
+    }
+  }
+]
