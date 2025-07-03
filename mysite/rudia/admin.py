@@ -1,3 +1,16 @@
 from django.contrib import admin
+from .models import *
 
-# Register your models here.
+admin.site.register(Usuario)
+admin.site.register(Administrador)
+admin.site.register(Rudiero)
+admin.site.register(Parceiro)
+admin.site.register(Servico)
+admin.site.register(Horario)
+admin.site.register(ImagemServico)
+admin.site.register(CidadeEstado)
+admin.site.register(Tag)
+admin.site.register(Categoria)
+admin.site.register(Localidade)
+admin.site.register(ImagemLocalidade)    
+admin.site.register(Roteiro)    
