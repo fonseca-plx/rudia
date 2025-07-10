@@ -2,8 +2,8 @@
 
 ## 1. Diagrama de Casos de Uso
 
-![Diagrama CDU - Rudiá](diagrama_cdu_rudia_2.0.png)
-### [Documento Drawio - Diagrama CDU - Rudiá](diagrama_cdu_rudia_2.0.drawio)
+![Diagrama CDU - Rudiá](diagrama_cdu_rudia_2.5.png)
+### [Documento Drawio - Diagrama CDU - Rudiá](diagrama_cdu_rudia_2.5.drawio)
 
 ## 2. Listagem dos detalhamentos dos casos de uso
 
