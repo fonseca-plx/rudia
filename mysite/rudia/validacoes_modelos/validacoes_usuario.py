@@ -1,11 +1,13 @@
 from .operacoes_gerais import OperacoesValidacao
+from django.db import models
+from typing import Optional
 from dateutil.relativedelta import relativedelta
 from datetime import date
 import re
 
 class ValidacaoUsuario:
     @staticmethod
-    def validar_username(username:str, errors:dict) -> None:
+    def validar_username(username:str, errors:dict, id_update: Optional[int] = None) -> None:
         ''' Importações Necessárias para Validar Username '''
         from django.contrib.auth.models import User
 
@@ -27,7 +29,7 @@ class ValidacaoUsuario:
 
         if not username:
             OperacoesValidacao.adicionar_mensagens_erros('username', "O campo 'username' é obrigatório.", errors)
-        elif User.objects.filter(username=username).exists():
+        elif OperacoesValidacao.validar_unicidade({"username": username}, User, id_update):
             OperacoesValidacao.adicionar_mensagens_erros('username', "Já existi um usuário com esse username.", errors)
         elif username in RESERVADOS:
             OperacoesValidacao.adicionar_mensagens_erros('username', "Este username não está disponível.", errors)
@@ -48,7 +50,7 @@ class ValidacaoUsuario:
                 OperacoesValidacao.adicionar_mensagens_erros('username', "O username não pode conter apenas números.", errors)
 
     @staticmethod
-    def validar_email(email:str, errors:dict) -> None:
+    def validar_email(email:str, errors:dict, id_update: Optional[int] = None) -> None:
         ''' Importações Necessárias para Validar E-mail '''
         from django.contrib.auth.models import User
 
@@ -61,7 +63,7 @@ class ValidacaoUsuario:
         '''
         if not email:
             OperacoesValidacao.adicionar_mensagens_erros('email', "O campo 'email' é obrigatório.", errors)
-        elif User.objects.filter(email=email).exists():
+        elif OperacoesValidacao.validar_unicidade({"email": email}, User, id_update):
             OperacoesValidacao.adicionar_mensagens_erros('email', "Já existe um usuário com esse email.", errors)
         elif not re.match(r'^[\w\.-]+@[\w\.-]+\.\w+$', email):
                 OperacoesValidacao.adicionar_mensagens_erros('email', "O email deve ser um endereço de email válido.", errors)
@@ -119,7 +121,7 @@ class ValidacaoUsuario:
                 OperacoesValidacao.adicionar_mensagens_erros('nome', "O nome deve conter no máximo 150 caracteres.", errors)
     
     @staticmethod
-    def validar_telefone(telefone:str, errors:dict) -> None:
+    def validar_telefone(telefone:str, errors:dict, id_update: Optional[int] = None) -> None:
         ''' Importações Necessárias para Validar Telefone '''
         from rudia.models import Usuario, Administrador
 
@@ -129,7 +131,7 @@ class ValidacaoUsuario:
         2. Telefone deve conter exatamente 11 dígitos
         '''
         if telefone:
-            if Usuario.objects.filter(telefone=telefone).exists() or Administrador.objects.filter(telefone=telefone).exists():
+            if OperacoesValidacao.validar_unicidade({"telefone": telefone}, Usuario, id_update) or OperacoesValidacao.validar_unicidade({"telefone": telefone}, Administrador, id_update):
                 OperacoesValidacao.adicionar_mensagens_erros('telefone', "Já existi um usuário com esse telefone.", errors)
             elif not re.match(r'^\d{11}$', telefone):
                 OperacoesValidacao.adicionar_mensagens_erros('telefone', "O telefone deve conter exatamente 11 dígitos.", errors)
@@ -208,7 +210,7 @@ class ValidacaoUsuario:
             OperacoesValidacao.adicionar_mensagens_erros('status_parceria', "O status da parceria deve estar 'Em Análise', 'Aprovado' ou 'Reprovado'.", errors)
 
     @staticmethod
-    def validar_cidade(cidade, errors:dict) -> None:
+    def validar_cidade(cidade: type[models.Model], errors:dict) -> None:
         ''' Importações Necessárias para Validar Cidade '''
         from rudia.models import Cidade
 
@@ -217,13 +219,11 @@ class ValidacaoUsuario:
         1. Cidade é obrigatório
         2. Cidade deve existir
         '''
-        if not isinstance(cidade, Cidade):
-            OperacoesValidacao.adicionar_mensagens_erros('cidade', "A cidade deve ser uma cidade válida.", errors)
-        else:
-            OperacoesValidacao.validar_foreign_key("cidade", cidade, "cidade", Cidade, errors)
+        
+        OperacoesValidacao.validar_foreign_key("cidade", cidade, "cidade", Cidade, errors)
         
     @staticmethod
-    def validar_usuario(usuario, errors:dict) -> None:
+    def validar_usuario(usuario: type[models.Model], errors:dict) -> None:
         ''' Importações Necessárias para Validar Usuario '''
         from rudia.models import Usuario
     
@@ -233,9 +233,8 @@ class ValidacaoUsuario:
         2. Usuario deve existir
         3. Usuario não pode estar vinculado a um Rudiero ou a um Parceiro
         '''
-        if not isinstance(usuario, Usuario):
-            OperacoesValidacao.adicionar_mensagens_erros('usuario', "O usuario deve ser um usuario válido.", errors)
-        elif OperacoesValidacao.validar_foreign_key("usuario", usuario, "usuário", Usuario, errors):
+
+        if OperacoesValidacao.validar_foreign_key("usuario", usuario, "usuário", Usuario, errors):
             if usuario.is_rudiero:
                 OperacoesValidacao.adicionar_mensagens_erros('usuario', "O usuário já está vinculado a um Rudiero.", errors)
             if usuario.is_parceiro:

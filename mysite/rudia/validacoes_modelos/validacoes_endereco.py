@@ -10,9 +10,9 @@ class ValidacaoEndereco:
         2. CEP deve conter exatamente 8 dígitos
         '''
         if not cep:
-            OperacoesValidacao.adicionar_mensagens_erros('cep', "O campo 'cep' é obrigatório.", errors)
+            OperacoesValidacao.adicionar_mensagens_erros('cep', "O campo 'CEP' é obrigatório.", errors)
         elif not re.match(r'^\d{8}$', cep):
-            OperacoesValidacao.adicionar_mensagens_erros('cep', "O cep deve conter exatamente 8 dígitos.", errors)
+            OperacoesValidacao.adicionar_mensagens_erros('cep', "O CEP deve conter exatamente 8 dígitos.", errors)
     
     @staticmethod
     def validar_logradouro(logradouro:str, errors:dict) -> None:
@@ -73,4 +73,3 @@ class ValidacaoEndereco:
                 OperacoesValidacao.adicionar_mensagens_erros('complemento', "O complemento deve conter pelo menos 5 caracteres.", errors)
             if len(complemento) > 50:
                 OperacoesValidacao.adicionar_mensagens_erros('complemento', "O complemento deve conter no máximo 50 caracteres.", errors)
-

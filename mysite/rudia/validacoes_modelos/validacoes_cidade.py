@@ -1,9 +1,10 @@
 from rudia.validacoes_modelos.operacoes_gerais import OperacoesValidacao
+from typing import Optional
 import re
 
 class ValidacaoCidade:
     @staticmethod
-    def validar_nome_cidade(nome_cidade:str, estado:str, errors:dict) -> None:
+    def validar_nome_cidade(nome_cidade:str, estado:str, errors:dict, id_update: Optional[int] = None) -> None:
         from rudia.models import Cidade
         '''
         Validações de Cidade
@@ -15,7 +16,7 @@ class ValidacaoCidade:
         ValidacaoCidade.validar_estado(estado, errors)
         if not nome_cidade:
             OperacoesValidacao.adicionar_mensagens_erros('nome_cidade', "O campo 'cidade' é obrigatório.", errors)
-        elif Cidade.objects.filter(nome_cidade=nome_cidade, estado=estado).exclude(pk=id_atual).exists():
+        elif OperacoesValidacao.validar_unicidade({"nome_cidade": nome_cidade, "estado": estado}, Cidade, id_update):
             OperacoesValidacao.adicionar_mensagens_erros('nome_cidade', "Já existe uma cidade com esse nome vinculada a esse Estado.", errors)
         else:
             if not OperacoesValidacao.contem_apenas_lephn(nome_cidade):
@@ -29,8 +30,8 @@ class ValidacaoCidade:
     def validar_estado(estado:str, errors:dict) -> None:
         '''
         Validações de Estado
-        1. Sigla do estado é obrigatória
-        2. Sigla do estado deve conter exatamente 2 letras maiúsculas
+        1. Sigla do Estado é obrigatória
+        2. Sigla do Estado deve conter exatamente 2 letras maiúsculas
         '''
         if not estado:
             OperacoesValidacao.adicionar_mensagens_erros('estado', "O campo 'Estado' é obrigatório.", errors)
