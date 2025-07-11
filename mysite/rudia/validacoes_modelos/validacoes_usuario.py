@@ -14,38 +14,38 @@ class ValidacaoUsuario:
         1. Username é obrigatório
         2. Username deve ser único
         3. Username não pode ser um nome reservado
-        4. Username deve ter pelo menos 5 caracteres
-        5. Username deve ter no máximo 150 caracteres
-        6. Username não pode conter letras com acento
-        7. Username não pode conter caracteres especiais, exceto (como !, @, #, $, %, &, *, etc.)
-        8. Username não pode conter pontos ou espaços
-        9. Username não pode conter símbolos repetidos consecutivos, como '__'
-        10. Username não pode conter apenas números
-        11. Username deve conter pelo menos uma letra
+        4. Username deve conter pelo menos 5 caracteres
+        5. Username deve conter no máximo 150 caracteres
+        6. Username deve conter pelo menos 3 letras
+        7. Username não pode conter letras com acento
+        8. Username não pode conter caracteres especiais, exceto (como !, @, #, $, %, &, *, etc.)
+        9. Username não pode conter pontos ou espaços
+        10. Username não pode conter símbolos repetidos consecutivos, como '__'
+        11. Username não pode conter apenas números
         '''
         RESERVADOS = ['admin', 'root', 'support', 'login', 'cadastrar', 'user', 'null']
 
         if not username:
             OperacoesValidacao.adicionar_mensagens_erros('username', "O campo 'username' é obrigatório.", errors)
         elif User.objects.filter(username=username).exists():
-            OperacoesValidacao.adicionar_mensagens_erros('username', "Já existi um usuário com esse 'username'", errors)
+            OperacoesValidacao.adicionar_mensagens_erros('username', "Já existi um usuário com esse username.", errors)
         elif username in RESERVADOS:
-            OperacoesValidacao.adicionar_mensagens_erros('username', "Este 'username' não está disponível.", errors)
+            OperacoesValidacao.adicionar_mensagens_erros('username', "Este username não está disponível.", errors)
         else:
             if len(username) < 5:
-                OperacoesValidacao.adicionar_mensagens_erros('username', "O campo 'username' deve ter pelo menos 5 caracteres.", errors)
+                OperacoesValidacao.adicionar_mensagens_erros('username', "O username deve conter pelo menos 5 caracteres.", errors)
             if len(username) > 150:
-                OperacoesValidacao.adicionar_mensagens_erros('username', "O campo 'username' deve ter no máximo 150 caracteres.", errors)
+                OperacoesValidacao.adicionar_mensagens_erros('username', "O username deve conter no máximo 150 caracteres.", errors)
+            if len(re.findall(r'[a-zA-Z]', username)) < 3:
+                OperacoesValidacao.adicionar_mensagens_erros('username', "O username deve conter pelo menos 3 letras.", errors)
             if re.search(r'[^\x00-\x7F]', username):
-                OperacoesValidacao.adicionar_mensagens_erros('username', "O campo 'username' não pode conter acentos ou caracteres especiais diferentes de (!, @, #, $, %, &, *, etc.).", errors)
+                OperacoesValidacao.adicionar_mensagens_erros('username', "O username não pode conter acentos ou caracteres especiais diferentes de (!, @, #, $, %, &, *, etc.).", errors)
             if re.search(r'[.\s]', username):
-                OperacoesValidacao.adicionar_mensagens_erros('username', "O campo 'username' não pode conter pontos ou espaços.", errors)
+                OperacoesValidacao.adicionar_mensagens_erros('username', "O username não pode conter pontos ou espaços.", errors)
             if re.search(r'([^\w\s])\1', username):
-                OperacoesValidacao.adicionar_mensagens_erros('username', "O campo 'username' não pode conter símbolos repetidos consecutivos, como '__'.", errors)
+                OperacoesValidacao.adicionar_mensagens_erros('username', "O username não pode conter símbolos repetidos consecutivos, como '__'.", errors)
             if username.isdigit():     
-                OperacoesValidacao.adicionar_mensagens_erros('username', "O campo 'username' não pode conter apenas números.", errors)
-            if not re.search(r'[a-zA-Z]', username):
-                OperacoesValidacao.adicionar_mensagens_erros('username', "O campo 'username' deve conter pelo menos uma letra.", errors)
+                OperacoesValidacao.adicionar_mensagens_erros('username', "O username não pode conter apenas números.", errors)
 
     @staticmethod
     def validar_email(email:str, errors:dict) -> None:
@@ -57,24 +57,24 @@ class ValidacaoUsuario:
         1. Email é obrigatório
         2. Email deve ser único
         3. Email deve ser um endereço de email válido
-        4. Email deve ter no máximo 254 caracteres
+        4. Email deve conter no máximo 254 caracteres
         '''
         if not email:
             OperacoesValidacao.adicionar_mensagens_erros('email', "O campo 'email' é obrigatório.", errors)
         elif User.objects.filter(email=email).exists():
-            OperacoesValidacao.adicionar_mensagens_erros('email', "Já existe um usuário com esse 'email'.", errors)
+            OperacoesValidacao.adicionar_mensagens_erros('email', "Já existe um usuário com esse email.", errors)
         elif not re.match(r'^[\w\.-]+@[\w\.-]+\.\w+$', email):
-                OperacoesValidacao.adicionar_mensagens_erros('email', "O campo 'email' deve ser um endereço de email válido.", errors)
+                OperacoesValidacao.adicionar_mensagens_erros('email', "O email deve ser um endereço de email válido.", errors)
         elif len(email) > 254:
-            OperacoesValidacao.adicionar_mensagens_erros('email', "O campo 'email' deve ser ter no máximo 254 caracteres.", errors)
+            OperacoesValidacao.adicionar_mensagens_erros('email', "O email deve conter no máximo 254 caracteres.", errors)
             
     @staticmethod
     def validar_senha(senha:str, errors:dict) -> None:
         '''
         Validações de Senha
         1. Senha é obrigatória
-        2. Senha deve ter pelo menos 8 caracteres
-        3. Senha deve ter no maximo 128 caracteres
+        2. Senha deve conter pelo menos 8 caracteres
+        3. Senha deve conter no maximo 128 caracteres
         4. Senha deve conter pelo menos uma letra maiúscula
         5. Senha deve conter pelo menos uma letra minúscula
         6. Senha deve conter pelo menos um número
@@ -85,9 +85,9 @@ class ValidacaoUsuario:
             OperacoesValidacao.adicionar_mensagens_erros('senha', "O campo 'senha' é obrigatório.", errors)
         else:
             if len(senha) < 8:
-                OperacoesValidacao.adicionar_mensagens_erros('senha', "O campo 'senha' deve ter pelo menos 8 caracteres.", errors)
+                OperacoesValidacao.adicionar_mensagens_erros('senha', "A senha deve conter pelo menos 8 caracteres.", errors)
             if len(senha) > 128:
-                OperacoesValidacao.adicionar_mensagens_erros('senha', "O campo 'senha' deve ter no máximo 128 caracteres.", errors)
+                OperacoesValidacao.adicionar_mensagens_erros('senha', "A senha deve conter no máximo 128 caracteres.", errors)
             if not re.search(r'[A-Z]', senha):
                 OperacoesValidacao.adicionar_mensagens_erros('senha', "A senha deve conter pelo menos uma letra maiúscula.", errors)
             if not re.search(r'[a-z]', senha):
@@ -105,18 +105,18 @@ class ValidacaoUsuario:
         Validações de Nome
         1. Nome é obrigatório
         2. Nome deve conter apenas letras e espaços
-        3. Nome deve ter pelo menos 10 caracteres
-        4. Nome deve ter no máximo 150 caracteres
+        3. Nome deve conter pelo menos 10 caracteres
+        4. Nome deve conter no máximo 150 caracteres
         '''
         if not nome:
              OperacoesValidacao.adicionar_mensagens_erros('nome', "O campo 'nome' é obrigatório.", errors)
         else:
             if not OperacoesValidacao.contem_apenas_letras_e_espacos(nome):
-                OperacoesValidacao.adicionar_mensagens_erros('nome', "O campo 'nome' deve conter apenas letras e espaços.", errors)
+                OperacoesValidacao.adicionar_mensagens_erros('nome', "O nome deve conter apenas letras e espaços.", errors)
             if len(nome) < 10:
-                    OperacoesValidacao.adicionar_mensagens_erros('nome', "O campo 'nome' deve ter pelo menos 10 caracteres.", errors)
+                    OperacoesValidacao.adicionar_mensagens_erros('nome', "O nome deve conter pelo menos 10 caracteres.", errors)
             if len(nome) > 150:
-                OperacoesValidacao.adicionar_mensagens_erros('nome', "O campo 'nome' deve ter no máximo 150 caracteres.", errors)
+                OperacoesValidacao.adicionar_mensagens_erros('nome', "O nome deve conter no máximo 150 caracteres.", errors)
     
     @staticmethod
     def validar_telefone(telefone:str, errors:dict) -> None:
@@ -126,13 +126,13 @@ class ValidacaoUsuario:
         '''
         Validações de Telefone
         1. Telefone deve ser único
-        2. Telefone deve ter exatamente 11 dígitos
+        2. Telefone deve conter exatamente 11 dígitos
         '''
         if telefone:
             if Usuario.objects.filter(telefone=telefone).exists() or Administrador.objects.filter(telefone=telefone).exists():
-                OperacoesValidacao.adicionar_mensagens_erros('telefone', "Já existi um usuário com esse 'telefone'.", errors)
+                OperacoesValidacao.adicionar_mensagens_erros('telefone', "Já existi um usuário com esse telefone.", errors)
             elif not re.match(r'^\d{11}$', telefone):
-                OperacoesValidacao.adicionar_mensagens_erros('telefone', "O campo 'telefone' deve conter exatamente 11 dígitos.", errors)
+                OperacoesValidacao.adicionar_mensagens_erros('telefone', "O telefone deve conter exatamente 11 dígitos.", errors)
     
     @staticmethod
     def validar_sexo(sexo:str, errors:dict) -> None:
@@ -142,7 +142,7 @@ class ValidacaoUsuario:
         '''
         if sexo:
             if sexo not in ['Masculino', 'Feminino']:
-                OperacoesValidacao.adicionar_mensagens_erros('sexo', "O campo 'sexo' deve ser 'Masculino' ou 'Feminino'.", errors)
+                OperacoesValidacao.adicionar_mensagens_erros('sexo', "O sexo deve ser Masculino ou Feminino.", errors)
 
     @staticmethod
     def validar_data_nascimento(data_nascimento:date, errors:dict) -> None:
@@ -155,7 +155,7 @@ class ValidacaoUsuario:
         '''
         if data_nascimento:
             if not isinstance(data_nascimento, date):
-                OperacoesValidacao.adicionar_mensagens_erros('data_nascimento', "O campo 'data nascimento' deve ser uma data válida.", errors)
+                OperacoesValidacao.adicionar_mensagens_erros('data_nascimento', "A data nascimento deve ser uma data válida.", errors)
             else:
                 limite_maximo = date.today() - relativedelta(years=18)
                 limite_minimo = date.today() - relativedelta(years=120)
@@ -191,7 +191,7 @@ class ValidacaoUsuario:
         ValidacaoUsuario.validar_status_parceria(status_parceria, errors)
         if status_parceria in ['Aprovado', 'Reprovado']:
             if not observacao:
-                OperacoesValidacao.adicionar_mensagens_erros('observacao_status_parceria', "A observação é obrigatória quando o status do parceiro é 'Aprovado' ou 'Reprovado'.", errors)
+                OperacoesValidacao.adicionar_mensagens_erros('observacao_status_parceria', "A observação é obrigatória quando o status da parceria é 'Aprovado' ou 'Reprovado'.", errors)
             else:
                 if len(observacao) < 10:
                     OperacoesValidacao.adicionar_mensagens_erros('observacao_status_parceria', "A observação deve ter pelo menos 10 caracteres.", errors)
@@ -205,7 +205,7 @@ class ValidacaoUsuario:
         1. Status da parceria deve estar 'Em Análise', 'Aprovado' ou 'Reprovado'
         '''
         if status_parceria not in ['Em Análise', 'Aprovado', 'Reprovado']:
-            OperacoesValidacao.adicionar_mensagens_erros('status_parceria', "O status da parceria deve ser 'Em Análise', 'Aprovado' ou 'Reprovado'.", errors)
+            OperacoesValidacao.adicionar_mensagens_erros('status_parceria', "O status da parceria deve estar 'Em Análise', 'Aprovado' ou 'Reprovado'.", errors)
 
     @staticmethod
     def validar_cidade(cidade, errors:dict) -> None:
@@ -218,7 +218,7 @@ class ValidacaoUsuario:
         2. Cidade deve existir
         '''
         if not isinstance(cidade, Cidade):
-            OperacoesValidacao.adicionar_mensagens_erros('cidade', "O campo 'cidade' deve ser uma cidade válida.", errors)
+            OperacoesValidacao.adicionar_mensagens_erros('cidade', "A cidade deve ser uma cidade válida.", errors)
         else:
             OperacoesValidacao.validar_foreign_key("cidade", cidade, "cidade", Cidade, errors)
         
@@ -234,7 +234,7 @@ class ValidacaoUsuario:
         3. Usuario não pode estar vinculado a um Rudiero ou a um Parceiro
         '''
         if not isinstance(usuario, Usuario):
-            OperacoesValidacao.adicionar_mensagens_erros('usuario', "O campo 'usuario' deve ser um usuario válido.", errors)
+            OperacoesValidacao.adicionar_mensagens_erros('usuario', "O usuario deve ser um usuario válido.", errors)
         elif OperacoesValidacao.validar_foreign_key("usuario", usuario, "usuário", Usuario, errors):
             if usuario.is_rudiero:
                 OperacoesValidacao.adicionar_mensagens_erros('usuario', "O usuário já está vinculado a um Rudiero.", errors)

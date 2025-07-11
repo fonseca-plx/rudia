@@ -7,6 +7,7 @@ from rudia.validacoes_modelos.operacoes_gerais import OperacoesValidacao
 from rudia.validacoes_modelos.validacoes_usuario import ValidacaoUsuario
 from rudia.validacoes_modelos.validacoes_cidade import ValidacaoCidade
 from rudia.validacoes_modelos.validacoes_categoria_tag import ValidacaoCategoria, ValidacaoTag
+from rudia.validacoes_modelos.validacoes_endereco import ValidacaoEndereco
 
 # Modelos da Aplicação Rudiá
 
@@ -34,9 +35,9 @@ class Usuario(User):
         errors = {}
 
         ValidacaoUsuario.validar_username(self.username, errors)
+        ValidacaoUsuario.validar_nome(self.nome, errors)
         ValidacaoUsuario.validar_email(self.email, errors)
         ValidacaoUsuario.validar_senha(self.password, errors)
-        ValidacaoUsuario.validar_nome(self.nome, errors)
         ValidacaoUsuario.validar_telefone(self.telefone, errors)
         ValidacaoUsuario.validar_foto_perfil(self.foto_perfil, errors)
 
@@ -48,7 +49,7 @@ class Usuario(User):
         super().save(*args, **kwargs)
 
     def __str__(self):
-        return self.username
+        return f'@{self.username}'
 
     class Meta:
         verbose_name = 'Usuário'
@@ -80,9 +81,9 @@ class Administrador(User):
         errors = {}
 
         ValidacaoUsuario.validar_username(self.username, errors)
+        ValidacaoUsuario.validar_nome(self.nome, errors)
         ValidacaoUsuario.validar_email(self.email, errors)
         ValidacaoUsuario.validar_senha(self.password, errors)
-        ValidacaoUsuario.validar_nome(self.nome, errors)
         ValidacaoUsuario.validar_telefone(self.telefone, errors)
         ValidacaoUsuario.validar_sexo(self.sexo, errors)
         ValidacaoUsuario.validar_data_nascimento(self.data_nascimento, errors)
@@ -116,8 +117,7 @@ class Cidade(models.Model):
     def clean(self):
         errors = {}
         
-        ValidacaoCidade.validar_nome_cidade(self.nome_cidade, errors)
-        ValidacaoCidade.validar_estado(self.estado, errors)
+        ValidacaoCidade.validar_nome_cidade(self.nome_cidade, self.estado, errors)
 
         if errors:
             raise ValidationError(errors)
@@ -130,6 +130,7 @@ class Cidade(models.Model):
         return f"{self.cidade} - {self.estado}"
     
     class Meta:
+        constraints = [models.UniqueConstraint(fields=['nome_cidade', 'estado'], name='unique_cidade_por_estado')]
         verbose_name = 'Cidade'
         verbose_name_plural = 'Cidades'
         ordering = ['nome_cidade', 'estado']
@@ -240,16 +241,15 @@ class Tag(models.Model):
         return self.nome_tag
     
     class Meta:
-        unique_together = ('nome_tag', 'categoria')
+        constraints = [models.UniqueConstraint(fields=['nome_tag', 'categoria'], name='unique_tag_por_categoria')]
         verbose_name = 'Tag'
         verbose_name_plural = 'Tags'
         ordering = ['nome_tag']
-# ---------------------------------------------------------------------------------------
+
 class Endereco(models.Model):
     cep = models.CharField(max_length=8)
     logradouro = models.CharField(max_length=255)
     numero = models.CharField(max_length=10)
-    bairro = models.CharField(max_length=100)
     complemento = models.CharField(max_length=50, blank=True, null=True)
 
     ''' Algumas Propriedades para Auxiliar no Manuseio do Serviço '''
@@ -264,6 +264,10 @@ class Endereco(models.Model):
     def clean(self):
         errors ={}
 
+        ValidacaoEndereco.validar_cep(self.cep, errors)
+        ValidacaoEndereco.validar_logradouro(self.logradouro, errors)
+        ValidacaoEndereco.validar_numero(self.numero, errors)
+        ValidacaoEndereco.validar_complemento(self.complemento, errors)
 
         if errors:
             raise ValidationError(errors)
@@ -279,8 +283,7 @@ class Endereco(models.Model):
         verbose_name = 'Endereço'
         verbose_name_plural = 'Endereços'
         ordering = ['logradouro', 'numero']
-
-
+#----------------------------------------------------------------------
 class Servico(models.Model):
     cnpj = models.CharField(max_length=15, unique=True)
     nome_servico = models.CharField(max_length=100)
@@ -541,8 +544,6 @@ from datetime import date, time
 from decimal import Decimal
 import re
 
-
-
 class ValidacaoServico:
     @staticmethod
     def validar_cnpj(cnpj:str, errors:dict) -> None:
@@ -558,33 +559,6 @@ class ValidacaoServico:
             OperacoesValidacao.adicionar_mensagens_erros('cnpj', "Já existe um serviço com esse 'cnpj'.", errors)
         elif not re.match(r'^\d{14}$', cnpj):
             OperacoesValidacao.adicionar_mensagens_erros('cnpj', "O campo 'cnpj' deve conter exatamente 14 dígitos.", errors)
-    
-    @staticmethod
-    def validar_observacao_status_servico(observacao:str, status_servico:str, errors:dict) -> None:
-        '''
-        Validações de Observação de Status de Serviço
-        1. Observação é obrigatória quando o status do serviço é 'Aprovado' ou 'Reprovado'
-        2. Observação deve ter pelo menos 10 caracteres
-        3. Observação não pode ser muito longa (máximo de 500 caracteres)
-        '''
-        ValidacaoServico.validar_status_servico(status_servico, errors)
-        if status_servico in ['Aprovado', 'Reprovado']:
-            if not observacao:
-                OperacoesValidacao.adicionar_mensagens_erros('observacao_status_servico', "A observação é obrigatória quando o status do serviço é 'Aprovado' ou 'Reprovado'.", errors)
-            else:
-                if len(observacao) < 10:
-                    OperacoesValidacao.adicionar_mensagens_erros('observacao_status_servico', "A observação deve ter pelo menos 10 caracteres.", errors)
-                if len(observacao) > 500:
-                    OperacoesValidacao.adicionar_mensagens_erros('observacao_status_servico', "A observação não pode ter mais de 500 caracteres.", errors)
-    
-    @staticmethod
-    def validar_status_servico(status_servico:str, errors:dict) -> None:
-        '''
-        Validações de Status do Serviço
-        1. Status do serviço deve ser 'Em Análise', 'Aprovado' ou 'Reprovado'
-        '''
-        if status_servico not in ['Em Análise', 'Aprovado', 'Reprovado']:
-            OperacoesValidacao.adicionar_mensagens_erros('status_servico', "O status do serviço deve ser 'Em Análise', 'Aprovado' ou 'Reprovado'.", errors)
     
     @staticmethod
     def validar_nome_servico(nome_servico:str, errors:dict) -> None:
@@ -621,17 +595,6 @@ class ValidacaoServico:
             if len(descricao_servico) > 500:
                 OperacoesValidacao.adicionar_mensagens_erros('descricao_servico', "A descrição não pode ter mais de 500 caracteres.", errors)
     
-    
-    @staticmethod
-    def validar_capacidade_servico(capacidade_servico:int, errors:dict) -> None:
-        '''
-        Validações de Capacidade do Serviço
-        1. Capacidade do serviço deve ser um número inteiro positivo
-        '''
-        if capacidade_servico is not None:
-            if not isinstance(capacidade_servico, int) and capacidade_servico <= 0:
-                OperacoesValidacao.adicionar_mensagens_erros('capacidade', "A capacidade deve ser um número inteiro positivo.", errors)
-    
     @staticmethod
     def validar_codigo_servico(codigo_servico:str, errors:dict) -> None:
         '''
@@ -650,6 +613,16 @@ class ValidacaoServico:
                 OperacoesValidacao.adicionar_mensagens_erros('codigo_servico', "O campo 'código' deve conter # (inicio) e apenas letras maiúsculas e números.", errors)
             if len(codigo_servico) != 10:
                 OperacoesValidacao.adicionar_mensagens_erros('codigo_servico', "O campo 'código' deve ter exatamente 10 caracteres.", errors)
+
+    @staticmethod
+    def validar_capacidade_servico(capacidade_servico:int, errors:dict) -> None:
+        '''
+        Validações de Capacidade do Serviço
+        1. Capacidade do serviço deve ser um número inteiro positivo
+        '''
+        if capacidade_servico is not None:
+            if not isinstance(capacidade_servico, int) and capacidade_servico <= 0:
+                OperacoesValidacao.adicionar_mensagens_erros('capacidade', "A capacidade deve ser um número inteiro positivo.", errors)
     
     @staticmethod
     def validar_preco_servico(preco_minimo:Decimal, preco_maximo:Decimal, errors:dict) -> None:
@@ -671,6 +644,33 @@ class ValidacaoServico:
             if preco_minimo >= preco_maximo:
                 OperacoesValidacao.adicionar_mensagens_erros('preco_minimo', "O preço mínimo deve ser menor que o preço máximo.", errors)
     
+    @staticmethod
+    def validar_observacao_status_servico(observacao:str, status_servico:str, errors:dict) -> None:
+        '''
+        Validações de Observação de Status de Serviço
+        1. Observação é obrigatória quando o status do serviço é 'Aprovado' ou 'Reprovado'
+        2. Observação deve ter pelo menos 10 caracteres
+        3. Observação não pode ser muito longa (máximo de 500 caracteres)
+        '''
+        ValidacaoServico.validar_status_servico(status_servico, errors)
+        if status_servico in ['Aprovado', 'Reprovado']:
+            if not observacao:
+                OperacoesValidacao.adicionar_mensagens_erros('observacao_status_servico', "A observação é obrigatória quando o status do serviço é 'Aprovado' ou 'Reprovado'.", errors)
+            else:
+                if len(observacao) < 10:
+                    OperacoesValidacao.adicionar_mensagens_erros('observacao_status_servico', "A observação deve ter pelo menos 10 caracteres.", errors)
+                if len(observacao) > 500:
+                    OperacoesValidacao.adicionar_mensagens_erros('observacao_status_servico', "A observação não pode ter mais de 500 caracteres.", errors)
+    
+    @staticmethod
+    def validar_status_servico(status_servico:str, errors:dict) -> None:
+        '''
+        Validações de Status do Serviço
+        1. Status do serviço deve ser 'Em Análise', 'Aprovado' ou 'Reprovado'
+        '''
+        if status_servico not in ['Em Análise', 'Aprovado', 'Reprovado']:
+            OperacoesValidacao.adicionar_mensagens_erros('status_servico', "O status do serviço deve ser 'Em Análise', 'Aprovado' ou 'Reprovado'.", errors)
+
     @staticmethod
     def validar_parceiro(parceiro:Parceiro, errors:dict) -> None:
         '''

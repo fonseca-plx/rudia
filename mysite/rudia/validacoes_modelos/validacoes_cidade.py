@@ -3,23 +3,27 @@ import re
 
 class ValidacaoCidade:
     @staticmethod
-    def validar_nome_cidade(nome_cidade:str, errors:dict) -> None:
+    def validar_nome_cidade(nome_cidade:str, estado:str, errors:dict) -> None:
+        from rudia.models import Cidade
         '''
         Validações de Cidade
         1. Nome da cidade é obrigatório
-        2. Nome da cidade deve conter apenas letras e espaços
-        3. Nome da cidade deve ter pelo menos 2 caracteres
-        4. Nome da cidade deve ter no máximo 50 caracteres
+        2. Nome da cidade deve conter apenas letras, espaços, pontos, hífens e números
+        3. Nome da cidade deve conter pelo menos 2 caracteres
+        4. Nome da cidade deve conter no máximo 50 caracteres
         '''
+        ValidacaoCidade.validar_estado(estado, errors)
         if not nome_cidade:
-            OperacoesValidacao.adicionar_mensagens_erros('cidade', "O campo 'cidade' é obrigatório.", errors)
+            OperacoesValidacao.adicionar_mensagens_erros('nome_cidade', "O campo 'cidade' é obrigatório.", errors)
+        elif Cidade.objects.filter(nome_cidade=nome_cidade, estado=estado).exclude(pk=id_atual).exists():
+            OperacoesValidacao.adicionar_mensagens_erros('nome_cidade', "Já existe uma cidade com esse nome vinculada a esse Estado.", errors)
         else:
-            if not OperacoesValidacao.contem_apenas_letras_e_espacos(nome_cidade):
-                OperacoesValidacao.adicionar_mensagens_erros('nome_cidade', "O campo 'cidade' deve conter apenas letras e espaços.", errors)
+            if not OperacoesValidacao.contem_apenas_lephn(nome_cidade):
+                OperacoesValidacao.adicionar_mensagens_erros('nome_cidade', "O nome da cidade deve conter apenas letras, espaços, pontos, hífens e números.", errors)
             if len(nome_cidade) < 2:
-                OperacoesValidacao.adicionar_mensagens_erros('nome_cidade', "O campo 'cidade' deve ter pelo menos 2 caracteres.", errors)
+                OperacoesValidacao.adicionar_mensagens_erros('nome_cidade', "O nome da cidade deve conter pelo menos 2 caracteres.", errors)
             if len(nome_cidade) > 50:
-                OperacoesValidacao.adicionar_mensagens_erros('nome_cidade', "O campo 'cidade' deve ter no máximo 50 caracteres.", errors)
+                OperacoesValidacao.adicionar_mensagens_erros('nome_cidade', "O nome da cidade deve conter no máximo 50 caracteres.", errors)
     
     @staticmethod
     def validar_estado(estado:str, errors:dict) -> None:
@@ -29,7 +33,7 @@ class ValidacaoCidade:
         2. Sigla do estado deve conter exatamente 2 letras maiúsculas
         '''
         if not estado:
-            OperacoesValidacao.adicionar_mensagens_erros('estado', "O campo 'estado' é obrigatório.", errors)
+            OperacoesValidacao.adicionar_mensagens_erros('estado', "O campo 'Estado' é obrigatório.", errors)
         else:
             if not re.match(r'^[A-Z]{2}$', estado):
-                OperacoesValidacao.adicionar_mensagens_erros('estado', "O campo 'estado' deve conter exatamente 2 letras maiúsculas.", errors)
+                OperacoesValidacao.adicionar_mensagens_erros('estado', "O Estado deve conter exatamente 2 letras maiúsculas.", errors)
