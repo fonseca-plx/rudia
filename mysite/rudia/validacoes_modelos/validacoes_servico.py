@@ -29,15 +29,15 @@ class ValidacaoServico:
         '''
         Validações de Nome do Serviço
         1. Nome do serviço é obrigatório
-        2. Nome do serviço deve conter apenas letras e espaços
+        2. Nome do serviço deve conter apenas letras, espaços, pontos, hífens e números
         3. Nome do serviço deve conter pelo menos 10 caracteres
         4. Nome do serviço deve conter no máximo 100 caracteres
         '''
         if not nome_servico:
             OperacoesValidacao.adicionar_mensagens_erros('nome_servico', "O campo 'nome' é obrigatório.", errors)
         else:
-            if not OperacoesValidacao.contem_apenas_letras_e_espacos(nome_servico):
-                OperacoesValidacao.adicionar_mensagens_erros('nome_servico', "O nome do serviço deve conter apenas letras e espaços.", errors)
+            if not OperacoesValidacao.contem_apenas_lephn(nome_servico):
+                OperacoesValidacao.adicionar_mensagens_erros('nome_servico', "O nome do serviço deve conter apenas letras, espaços, pontos, hífens e números.", errors)
             if len(nome_servico) < 10:
                 OperacoesValidacao.adicionar_mensagens_erros('nome_servico', "O nome do serviço deve conter pelo menos 10 caracteres.", errors)
             if len(nome_servico) > 100:

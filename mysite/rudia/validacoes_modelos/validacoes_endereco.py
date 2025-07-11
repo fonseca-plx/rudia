@@ -1,4 +1,5 @@
 from rudia.validacoes_modelos.operacoes_gerais import OperacoesValidacao
+from typing import Optional
 import re
 
 class ValidacaoEndereco:
@@ -15,16 +16,24 @@ class ValidacaoEndereco:
             OperacoesValidacao.adicionar_mensagens_erros('cep', "O CEP deve conter exatamente 8 dígitos.", errors)
     
     @staticmethod
-    def validar_logradouro(logradouro:str, errors:dict) -> None:
+    def validar_logradouro(logradouro:str, numero:str, errors:dict, id_update: Optional[int] = None) -> None:
+        ''' Importações Necessárias para Validar Logradouro '''
+        from rudia.models import Endereco
+
         '''
         Validações de Logradouro
         1. Logradouro é obrigatório
-        2. Logradouro deve conter apenas letras, espaços, pontos, hífens e números
-        3. Logradouro deve conter pelo menos 10 caracteres
-        4. Logradouro deve conter no máximo 255 caracteres
+        2. Dois Endereços não podem ter o mesmo par de logradouro e número
+        3. Logradouro deve conter apenas letras, espaços, pontos, hífens e números
+        4. Logradouro deve conter pelo menos 10 caracteres
+        5. Logradouro deve conter no máximo 255 caracteres
         '''
+        ValidacaoEndereco.validar_numero(numero, errors)
+
         if not logradouro:
             OperacoesValidacao.adicionar_mensagens_erros('logradouro', "O campo 'logradouro' é obrigatório.", errors)
+        elif OperacoesValidacao.validar_unicidade({"logradouro": logradouro, "numero": numero}, Endereco, id_update):
+            OperacoesValidacao.adicionar_mensagens_erros('logradouro', "Já existi um endereço com esse par de logradouro e número")
         else:
             if not OperacoesValidacao.contem_apenas_lephn(logradouro):
                 OperacoesValidacao.adicionar_mensagens_erros('logradouro', "O logradouro deve conter apenas letras, espaços, pontos, hiféns e números.", errors)

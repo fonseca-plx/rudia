@@ -1,15 +1,16 @@
 from django.db import models
+from datetime import date
 from django.core.exceptions import ValidationError
 from django.contrib.auth.models import User
 
 ''' Importações das Classes de Validação de Modelo '''
-from rudia.validacoes_modelos.operacoes_gerais import OperacoesValidacao 
-from rudia.validacoes_modelos.validacoes_usuario import ValidacaoUsuario
-from rudia.validacoes_modelos.validacoes_servico import ValidacaoServico, ValidacaoHorario, ValidacaoImagemServico
-from rudia.validacoes_modelos.validacoes_cidade import ValidacaoCidade
-from rudia.validacoes_modelos.validacoes_categoria_tag import ValidacaoCategoria, ValidacaoTag
-from rudia.validacoes_modelos.validacoes_endereco import ValidacaoEndereco
-from rudia.validacoes_modelos.validacoes_localidade import ValidacaoLocalidade, ValidacaoImagemLocalidade
+from .validacoes_modelos.validacoes_usuario import ValidacaoUsuario
+from .validacoes_modelos.validacoes_servico import ValidacaoServico, ValidacaoHorario, ValidacaoImagemServico
+from .validacoes_modelos.validacoes_cidade import ValidacaoCidade
+from .validacoes_modelos.validacoes_categoria_tag import ValidacaoCategoria, ValidacaoTag
+from .validacoes_modelos.validacoes_endereco import ValidacaoEndereco
+from .validacoes_modelos.validacoes_localidade import ValidacaoLocalidade, ValidacaoImagemLocalidade
+from .validacoes_modelos.validacoes_roteiro import ValidacaoRoteiro
 
 # Modelos da Aplicação Rudiá
 
@@ -113,7 +114,7 @@ class Cidade(models.Model):
     ''' Algumas Propriedades para Auxiliar no Manuseio da Cidade/Estado '''
     @property
     def cidade_estado_formatado(self) -> str:
-        return f"{self.cidade}/{self.estado}"
+        return f"{self.nome_cidade}/{self.estado}"
 
     def clean(self):
         errors = {}
@@ -128,7 +129,7 @@ class Cidade(models.Model):
         super().save(*args, **kwargs)
 
     def __str__(self):
-        return f"{self.cidade} - {self.estado}"
+        return f"{self.nome_cidade} - {self.estado}"
     
     class Meta:
         constraints = [models.UniqueConstraint(fields=['nome_cidade', 'estado'], name='unique_cidade_estado')]
@@ -266,8 +267,7 @@ class Endereco(models.Model):
         errors ={}
 
         ValidacaoEndereco.validar_cep(self.cep, errors)
-        ValidacaoEndereco.validar_logradouro(self.logradouro, errors)
-        ValidacaoEndereco.validar_numero(self.numero, errors)
+        ValidacaoEndereco.validar_logradouro(self.logradouro, self.numero, errors, self.id)
         ValidacaoEndereco.validar_complemento(self.complemento, errors)
 
         if errors:
@@ -535,98 +535,3 @@ class Roteiro(models.Model):
         verbose_name = 'Roteiro'
         verbose_name_plural = 'Roteiros'
         ordering = ['rudiero__usuario__username']
-
-
-
-''' Classes de Validação dos Modelos '''
-from datetime import date
-from decimal import Decimal
-
-class ValidacaoRoteiro:
-    @staticmethod
-    def validar_nome_roteiro(nome_roteiro:str, errors:dict) -> None:
-        '''
-        Validações de Nome do Roteiro
-        1. Nome do roteiro é obrigatório
-        2. Nome do roteiro deve conter apenas letras e espaços
-        3. Nome do roteiro deve ter pelo menos 10 caracteres
-        4. Nome do roteiro deve ter no máximo 100 caracteres
-        '''
-        if not nome_roteiro:
-            OperacoesValidacao.adicionar_mensagens_erros('nome_roteiro', "O campo 'nome' é obrigatório.", errors)
-        else:
-            if not OperacoesValidacao.contem_apenas_letras_e_espacos(nome_roteiro):
-                OperacoesValidacao.adicionar_mensagens_erros('nome_roteiro', "O campo 'nome' deve conter apenas letras e espaços.", errors)
-            if len(nome_roteiro) < 10:
-                OperacoesValidacao.adicionar_mensagens_erros('nome_roteiro', "O campo 'nome' deve ter pelo menos 10 caracteres.", errors)
-            if len(nome_roteiro) > 100:
-                OperacoesValidacao.adicionar_mensagens_erros('nome_roteiro', "O campo 'nome' deve ter no máximo 100 caracteres.", errors)
-
-    @staticmethod
-    def validar_descricao_roteiro(descricao_roteiro:str, errors:dict) -> None:
-        '''
-        Validações de Descrição do Roteiro
-        1. Descrição do roteiro é obrigatória
-        2. Descrição do roteiro deve ter pelo menos 20 caracteres
-        3. Descrição do roteiro deve ter no máximo 500 caracteres
-        '''
-        if not descricao_roteiro:
-            OperacoesValidacao.adicionar_mensagens_erros('descricao_roteiro', "O campo 'descrição' é obrigatório.", errors)
-        else:
-            if len(descricao_roteiro) < 20:
-                OperacoesValidacao.adicionar_mensagens_erros('descricao_roteiro', "A descrição deve ter pelo menos 20 caracteres.", errors)
-            if len(descricao_roteiro) > 500:
-                OperacoesValidacao.adicionar_mensagens_erros('descricao_roteiro', "A descrição não pode ter mais de 500 caracteres.", errors)
-    
-    @staticmethod
-    def validar_orcamento_roteiro(orcamento_roteiro:Decimal, errors:dict) -> None:
-        '''
-        Validações de Orçamento do Roteiro
-        1. Orçamento do roteiro é obrigatório
-        2. Orçamento do roteiro deve ser um número positivo maior que zero
-        '''
-        if orcamento_roteiro is None:
-            OperacoesValidacao.adicionar_mensagens_erros('orcamento', "O campo 'orçamento' é obrigatório.", errors)
-        elif orcamento_roteiro <= 0:
-            OperacoesValidacao.adicionar_mensagens_erros('orcamento', "O orçamento deve ser um valor maior que zero.", errors)
-    
-    def validar_quantidade_pessoas(quantidade_pessoas:int, errors:dict) -> None:
-        '''
-        Validações de Quantidade de Pessoas do Roteiro
-        1. Quantidade de pessoas é obrigatória
-        2. Quantidade de pessoas deve ser um número inteiro positivo
-        '''
-        if quantidade_pessoas is None:
-            OperacoesValidacao.adicionar_mensagens_erros('quantidade_pessoas', "O campo 'quantidade de pessoas' é obrigatório.", errors)
-        elif not isinstance(quantidade_pessoas, int) or quantidade_pessoas <= 0:
-            OperacoesValidacao.adicionar_mensagens_erros('quantidade_pessoas', "A quantidade de pessoas deve ser um número inteiro positivo.", errors)
-    
-    @staticmethod
-    def validar_quantidade_dias(quantidade_dias:int, errors:dict) -> None:
-        '''
-        Validações de Quantidade de Dias do Roteiro
-        1. Quantidade de dias é obrigatória
-        2. Quantidade de dias deve ser um número inteiro positivo
-        '''
-        if quantidade_dias is None:
-            OperacoesValidacao.adicionar_mensagens_erros('quantidade_dias', "O campo 'quantidade de dias' é obrigatório.", errors)
-        elif not isinstance(quantidade_dias, int) or quantidade_dias <= 0:
-            OperacoesValidacao.adicionar_mensagens_erros('quantidade_dias', "A quantidade de dias deve ser um número inteiro positivo.", errors)
-    
-    @staticmethod
-    def validar_rudiero(rudiero:Rudiero, errors:dict) -> None:
-        '''
-        Validações da Chave Estrangeira Rudiero
-        1. Rudiero é obrigatório
-        2. Rudiero deve existir
-        '''
-        OperacoesValidacao.validar_foreign_key("rudiero", rudiero, "rudiero", Rudiero, errors)
-    
-    @staticmethod
-    def validar_localidade(localidade:Localidade, errors:dict) -> None:
-        '''
-        Validações da Chave Estrangeira Localidade
-        1. Localidade é obrigatória
-        2. Localidade deve existir
-        '''
-        OperacoesValidacao.validar_foreign_key("localidade", localidade, "localidade", Localidade, errors)
