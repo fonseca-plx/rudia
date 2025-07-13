@@ -8,8 +8,8 @@ app_name = "rudia"
 urlpatterns = [
     path('', views.index, name="index"),
     path('login/', views.login, name='login'),
-    path('cadastroParceiro/', views.cadastroParceiro, name='cadastroParceiro'),
-    path('cadastroEmpresa/', views.cadastroEmpresa, name='cadastroEmpresa'),
+    path('cadastroParceiro/', views.CadastrarParceiroView.as_view(), name='cadastro_parceiro'),
+    path('cadastroEmpresa/', views.cadastroEmpresa, name='cadastro_empresa'),
 ]
 
 if settings.DEBUG:
