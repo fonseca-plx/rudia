@@ -206,11 +206,11 @@ class ValidacaoUsuario:
         Validações de Status da Parceria
         1. Status da parceria deve estar 'Em Análise', 'Aprovado' ou 'Reprovado'
         '''
-        if status_parceria not in ['Em Análise', 'Aprovado', 'Reprovado']:
+        if status_parceria not in ['Em_Analise', 'Aprovado', 'Reprovado']:
             OperacoesValidacao.adicionar_mensagens_erros('status_parceria', "O status da parceria deve estar 'Em Análise', 'Aprovado' ou 'Reprovado'.", errors)
 
     @staticmethod
-    def validar_cidade(cidade: type[models.Model], errors:dict) -> None:
+    def validar_cidade(cidade: models.Model, errors:dict) -> None:
         ''' Importações Necessárias para Validar Cidade '''
         from rudia.models import Cidade
 
@@ -223,7 +223,7 @@ class ValidacaoUsuario:
         OperacoesValidacao.validar_foreign_key("cidade", cidade, "cidade", Cidade, errors)
         
     @staticmethod
-    def validar_usuario(usuario: type[models.Model], errors:dict) -> None:
+    def validar_usuario(usuario: models.Model, errors:dict, instancia_atual: models.Model = None) -> None:
         ''' Importações Necessárias para Validar Usuario '''
         from rudia.models import Usuario
     
@@ -235,7 +235,10 @@ class ValidacaoUsuario:
         '''
 
         if OperacoesValidacao.validar_foreign_key("usuario", usuario, "usuário", Usuario, errors):
-            if usuario.is_rudiero:
+            rudiero_vinculado = getattr(usuario, 'rudiero', None)
+            parceiro_vinculado = getattr(usuario, 'parceiro', None)
+
+            if rudiero_vinculado and rudiero_vinculado != instancia_atual:
                 OperacoesValidacao.adicionar_mensagens_erros('usuario', "O usuário já está vinculado a um Rudiero.", errors)
-            if usuario.is_parceiro:
+            if parceiro_vinculado and parceiro_vinculado != instancia_atual:
                 OperacoesValidacao.adicionar_mensagens_erros('usuario', "O usuário já está vinculado a um Parceiro.", errors)

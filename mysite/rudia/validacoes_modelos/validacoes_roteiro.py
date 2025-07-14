@@ -74,7 +74,7 @@ class ValidacaoRoteiro:
             OperacoesValidacao.adicionar_mensagens_erros('quantidade_dias', "A quantidade de dias deve ser um número inteiro positivo.", errors)
     
     @staticmethod
-    def validar_rudiero(rudiero: type[models.Model], errors:dict) -> None:
+    def validar_rudiero(rudiero: models.Model, errors:dict) -> None:
         ''' Importações Necessárias para Validar Rudiero '''
         from rudia.models import Rudiero
 
@@ -86,7 +86,7 @@ class ValidacaoRoteiro:
         OperacoesValidacao.validar_foreign_key("rudiero", rudiero, "rudiero", Rudiero, errors)
     
     @staticmethod
-    def validar_localidade(localidade: type[models.Model], errors:dict) -> None:
+    def validar_localidade(localidade: models.Model, errors:dict) -> None:
         ''' Importações Necessárias para Validar Localidade '''
         from rudia.models import Localidade
 

@@ -155,7 +155,7 @@ class Rudiero(models.Model):
         
         ValidacaoUsuario.validar_data_nascimento(self.data_nascimento, errors)
         ValidacaoUsuario.validar_sexo(self.sexo, errors)
-        ValidacaoUsuario.validar_usuario(self.usuario, errors)
+        ValidacaoUsuario.validar_usuario(self.usuario, errors, self)
         
         if errors:
             raise ValidationError(errors)
@@ -183,7 +183,7 @@ class Parceiro(models.Model):
 
         ValidacaoUsuario.validar_observacao_status_parceria(self.observacao_status_parceria, self.status_parceria, errors)
         ValidacaoUsuario.validar_cidade(self.cidade, errors)
-        ValidacaoUsuario.validar_usuario(self.usuario, errors)
+        ValidacaoUsuario.validar_usuario(self.usuario, errors, self)
 
         if errors:
             raise ValidationError(errors)
