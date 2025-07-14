@@ -6,7 +6,7 @@ from django.contrib.auth.models import User
 ''' Importações das Classes de Validação de Modelo '''
 from .validacoes_modelos.validacoes_usuario import ValidacaoUsuario
 from .validacoes_modelos.validacoes_servico import ValidacaoServico, ValidacaoHorario, ValidacaoImagemServico
-from .validacoes_modelos.validacoes_cidade import ValidacaoCidade
+from .validacoes_modelos.validacoes_cidade_estado import ValidacaoCidade, ValidacaoEstado
 from .validacoes_modelos.validacoes_categoria_tag import ValidacaoCategoria, ValidacaoTag
 from .validacoes_modelos.validacoes_endereco import ValidacaoEndereco
 from .validacoes_modelos.validacoes_localidade import ValidacaoLocalidade, ValidacaoImagemLocalidade
@@ -107,14 +107,44 @@ class Administrador(User):
         verbose_name_plural = 'Administradores'
         ordering = ['username']
 
+class Estado(models.Model):
+    nome_estado = models.CharField(max_length=25, unique=True)
+    sigla_estado = models.CharField(max_length=2, unique=True)
+
+    ''' Algumas Propriedades para Auxiliar no Manuseio do Estado '''
+    @property
+    def estado_formatado(self) -> str:
+        return f"{self.nome_estado} - {self.sigla_estado}"
+
+    def clean(self):
+        errors = {}
+
+        ValidacaoEstado.validar_par_nome_sigla(self.nome_estado, self.sigla_estado, errors, self.id)
+
+        if errors:
+            raise ValidationError(errors)
+    
+    def save(self, *args, **kwargs):
+        self.full_clean()
+        super().save(*args, **kwargs)
+    
+    def __str__(self):
+        return f"{self.nome_estado} - {self.sigla_estado}"
+
+    class Meta:
+        verbose_name = 'Estado'
+        verbose_name_plural = 'Estados'
+        ordering = ['nome_estado', 'sigla_estado']
+
+
 class Cidade(models.Model):
     nome_cidade = models.CharField(max_length=50)
-    estado = models.CharField(max_length=2)
+    estado = models.ForeignKey(Estado, on_delete=models.CASCADE, related_name='cidades')
 
-    ''' Algumas Propriedades para Auxiliar no Manuseio da Cidade/Estado '''
+    ''' Algumas Propriedades para Auxiliar no Manuseio da Cidade '''
     @property
-    def cidade_estado_formatado(self) -> str:
-        return f"{self.nome_cidade}/{self.estado}"
+    def cidade_formatada(self) -> str:
+        return f"{self.nome_cidade}/{self.estado.sigla_estado}"
 
     def clean(self):
         errors = {}
@@ -129,13 +159,13 @@ class Cidade(models.Model):
         super().save(*args, **kwargs)
 
     def __str__(self):
-        return f"{self.nome_cidade} - {self.estado}"
+        return f"{self.nome_cidade} - {self.estado.sigla_estado}"
     
     class Meta:
         constraints = [models.UniqueConstraint(fields=['nome_cidade', 'estado'], name='unique_cidade_estado')]
         verbose_name = 'Cidade'
         verbose_name_plural = 'Cidades'
-        ordering = ['nome_cidade', 'estado']
+        ordering = ['nome_cidade', 'estado__sigla_estado']
 
 class Rudiero(models.Model):
     data_nascimento = models.DateField(blank=True, null=True)
@@ -155,7 +185,7 @@ class Rudiero(models.Model):
         
         ValidacaoUsuario.validar_data_nascimento(self.data_nascimento, errors)
         ValidacaoUsuario.validar_sexo(self.sexo, errors)
-        ValidacaoUsuario.validar_usuario(self.usuario, errors)
+        ValidacaoUsuario.validar_usuario(self.usuario, errors, self)
         
         if errors:
             raise ValidationError(errors)
@@ -183,7 +213,7 @@ class Parceiro(models.Model):
 
         ValidacaoUsuario.validar_observacao_status_parceria(self.observacao_status_parceria, self.status_parceria, errors)
         ValidacaoUsuario.validar_cidade(self.cidade, errors)
-        ValidacaoUsuario.validar_usuario(self.usuario, errors)
+        ValidacaoUsuario.validar_usuario(self.usuario, errors, self)
 
         if errors:
             raise ValidationError(errors)
@@ -290,7 +320,7 @@ class Servico(models.Model):
     cnpj = models.CharField(max_length=14, unique=True)
     nome_servico = models.CharField(max_length=100)
     descricao_servico = models.TextField()
-    codigo_servico = models.CharField(max_length=10, unique=True)
+    codigo_servico = models.CharField(max_length=11, unique=True)
     capacidade = models.PositiveIntegerField(blank=True, null=True)
     preco_minimo = models.DecimalField(max_digits=10, decimal_places=2)
     preco_maximo = models.DecimalField(max_digits=10, decimal_places=2)

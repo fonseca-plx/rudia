@@ -68,8 +68,8 @@ class ValidacaoServico:
         Validações de Código do Serviço
         1. Código do serviço é obrigatório
         2. Código do servico é único
-        3. Código do serviço deve conter # (inicio) e apenas letras maiúsculas e números (#A2J4LMN3P5)
-        4. Código do serviço deve conter exatamente 10 caracteres
+        3. Código do serviço deve conter # (inicio) e apenas letras maiúsculas e números (#A2J4LMN3PF)
+        4. Código do serviço deve conter exatamente 11 caracteres
         '''
         if not codigo_servico:
             OperacoesValidacao.adicionar_mensagens_erros('codigo_servico', "O campo 'código' é obrigatório.", errors)
@@ -78,8 +78,8 @@ class ValidacaoServico:
         else:
             if not re.match(r'^#[A-Z0-9]+$', codigo_servico):
                 OperacoesValidacao.adicionar_mensagens_erros('codigo_servico', "O código do serviço deve conter # (inicio) e apenas letras maiúsculas e números.", errors)
-            if len(codigo_servico) != 10:
-                OperacoesValidacao.adicionar_mensagens_erros('codigo_servico', "O código do serviço deve conter exatamente 10 caracteres.", errors)
+            if len(codigo_servico) != 11:
+                OperacoesValidacao.adicionar_mensagens_erros('codigo_servico', "O código do serviço deve conter exatamente 11 caracteres.", errors)
 
     @staticmethod
     def validar_capacidade_servico(capacidade_servico:int, errors:dict) -> None:
@@ -139,7 +139,7 @@ class ValidacaoServico:
             OperacoesValidacao.adicionar_mensagens_erros('status_servico', "O status do serviço deve ser 'Em Análise', 'Aprovado' ou 'Reprovado'.", errors)
 
     @staticmethod
-    def validar_endereco(endereco: type[models.Model], errors:dict) -> None:
+    def validar_endereco(endereco: models.Model, errors:dict) -> None:
         ''' Importações Necessárias para Validar Endereço '''
         from rudia.models import Endereco
     
@@ -152,7 +152,7 @@ class ValidacaoServico:
         OperacoesValidacao.validar_foreign_key("endereco", endereco, "endereço", Endereco, errors)
     
     @staticmethod
-    def validar_cidade(cidade: type[models.Model], errors:dict) -> None:
+    def validar_cidade(cidade: models.Model, errors:dict) -> None:
         ''' Importações Necessárias para Validar Cidade '''
         from rudia.models import Cidade
     
@@ -165,7 +165,7 @@ class ValidacaoServico:
 
         
     @staticmethod
-    def validar_parceiro(parceiro: type[models.Model], errors:dict) -> None:
+    def validar_parceiro(parceiro: models.Model, errors:dict) -> None:
         ''' Importações Necessárias para Validar Parceiro '''
         from rudia.models import Parceiro
 
@@ -177,7 +177,7 @@ class ValidacaoServico:
         OperacoesValidacao.validar_foreign_key("parceiro", parceiro, "parceiro", Parceiro, errors)
     
     @staticmethod
-    def validar_categoria(categoria: type[models.Model], tags, errors:dict) -> None:
+    def validar_categoria(categoria: models.Model, tags, errors:dict) -> None:
         ''' Importações Necessárias para Validar Categoria '''
         from rudia.models import Categoria
 
@@ -193,7 +193,7 @@ class ValidacaoServico:
                 OperacoesValidacao.adicionar_mensagens_erros('tags', "Existem TAGs com categoria incompatível com o serviço", errors)
     
     @staticmethod
-    def validar_servico(servico: type[models.Model], errors:dict) -> None:
+    def validar_servico(servico: models.Model, errors:dict) -> None:
         ''' Importações Necessárias para Validar Serviço '''
         from rudia.models import Servico
 
@@ -214,7 +214,7 @@ class ValidacaoHorario:
         1. Dia da semana é obrigatório
         2. Dia da semana deve ser um dos dias válidos
         '''
-        DIAS_VALIDOS = ['Segunda-Feira', 'Terça-Feira', 'Quarta-Feira', 'Quinta-Feira', 'Sexta-Feira', 'Sábado', 'Domingo']
+        DIAS_VALIDOS = ['Segunda_Feira', 'Terca_Feira', 'Quarta_Feira', 'Quinta_Feira', 'Sexta_Feira', 'Sabado', 'Domingo']
         if not dia_semana:
             OperacoesValidacao.adicionar_mensagens_erros('dia_semana', "O campo 'dia da semana' é obrigatório.", errors)
         elif dia_semana not in DIAS_VALIDOS:

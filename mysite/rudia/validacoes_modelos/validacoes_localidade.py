@@ -39,7 +39,7 @@ class ValidacaoLocalidade:
                 OperacoesValidacao.adicionar_mensagens_erros('descricao_localidade', "A descrição da localidade deve conter no máximo 500 caracteres.", errors)
     
     @staticmethod
-    def validar_cidade(cidade: type[models.Model], errors:dict) -> None:
+    def validar_cidade(cidade: models.Model, errors:dict) -> None:
         ''' Importações Necessárias para Validar Cidade '''
         from rudia.models import Cidade
 
@@ -70,7 +70,7 @@ class ValidacaoImagemLocalidade:
                 OperacoesValidacao.adicionar_mensagens_erros('imagem_localidade', "O tamanho máximo da imagem da localidade é 5MB.", errors)
     
     @staticmethod
-    def validar_localidade(localidade: type[models.Model], errors:dict) -> None:
+    def validar_localidade(localidade: models.Model, errors:dict) -> None:
         ''' Importações Necessárias para Validar Localidade '''
         from rudia.models import Localidade
 

@@ -57,7 +57,7 @@ class ValidacaoTag:
                 OperacoesValidacao.adicionar_mensagens_erros('nome_tag', "O nome da TAG deve conter no máximo 20 caracteres.", errors)
     
     @staticmethod
-    def validar_categoria(categoria: type[models.Model], errors:dict) -> None:
+    def validar_categoria(categoria: models.Model, errors:dict) -> None:
         ''' Importações Necessárias para Validar Categoria '''
         from rudia.models import Categoria
 
