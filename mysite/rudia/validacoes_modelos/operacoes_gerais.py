@@ -1,5 +1,6 @@
 from django.db import models
 from typing import Optional
+from typing import Pattern
 import re
 
 class OperacoesValidacao:
@@ -18,6 +19,54 @@ class OperacoesValidacao:
     def contem_apenas_lephn(texto:str) -> bool:
         return re.fullmatch(r'[A-Za-zÀ-ÖØ-öø-ÿ0-9\s\.-]+', texto)
     
+    @staticmethod
+    def regex_estado(atributo:str) -> Pattern[str]:
+        ''' Validações para Nome e Sigla do Estado '''
+        if atributo == "nome_estado":
+            return re.compile(
+                r'^(Acre|Alagoas|Amapá|Amazonas|Bahia|Ceará|Distrito Federal|Espírito Santo|Goiás|Maranhão|Mato Grosso|Mato Grosso do Sul|Minas Gerais|Pará|Paraíba|Paraná|Pernambuco|Piauí|Rio de Janeiro|Rio Grande do Norte|Rio Grande do Sul|Rondônia|Roraima|Santa Catarina|São Paulo|Sergipe|Tocantins)$'
+            )
+        elif atributo == "sigla_estado":
+            return re.compile(
+                r'^(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO)$'
+            )
+        else:
+            return None
+    
+    @staticmethod
+    def dicionario_par_nome_sigla_estado() -> dict:
+        ''' Dicionario para Validação do Par Nome/Sigla do Estado '''
+        return {
+            "AC": "Acre",
+            "AL": "Alagoas",
+            "AP": "Amapá",
+            "AM": "Amazonas",
+            "BA": "Bahia",
+            "CE": "Ceará",
+            "DF": "Distrito Federal",
+            "ES": "Espírito Santo",
+            "GO": "Goiás",
+            "MA": "Maranhão",
+            "MT": "Mato Grosso",
+            "MS": "Mato Grosso do Sul",
+            "MG": "Minas Gerais",
+            "PA": "Pará",
+            "PB": "Paraíba",
+            "PR": "Paraná",
+            "PE": "Pernambuco",
+            "PI": "Piauí",
+            "RJ": "Rio de Janeiro",
+            "RN": "Rio Grande do Norte",
+            "RS": "Rio Grande do Sul",
+            "RO": "Rondônia",
+            "RR": "Roraima",
+            "SC": "Santa Catarina",
+            "SP": "São Paulo",
+            "SE": "Sergipe",
+            "TO": "Tocantins"
+        }
+    
+    @staticmethod
     def validar_unicidade(filter: dict, modelo: type[models.Model], id_excluir: Optional[int] = None) -> bool:
         '''
         Validar a Unicidade de Atributos (UNIQUE e UNIQUE GROUP)

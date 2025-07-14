@@ -68,8 +68,8 @@ class ValidacaoServico:
         Validações de Código do Serviço
         1. Código do serviço é obrigatório
         2. Código do servico é único
-        3. Código do serviço deve conter # (inicio) e apenas letras maiúsculas e números (#A2J4LMN3P5)
-        4. Código do serviço deve conter exatamente 10 caracteres
+        3. Código do serviço deve conter # (inicio) e apenas letras maiúsculas e números (#A2J4LMN3PF)
+        4. Código do serviço deve conter exatamente 11 caracteres
         '''
         if not codigo_servico:
             OperacoesValidacao.adicionar_mensagens_erros('codigo_servico', "O campo 'código' é obrigatório.", errors)
@@ -78,8 +78,8 @@ class ValidacaoServico:
         else:
             if not re.match(r'^#[A-Z0-9]+$', codigo_servico):
                 OperacoesValidacao.adicionar_mensagens_erros('codigo_servico', "O código do serviço deve conter # (inicio) e apenas letras maiúsculas e números.", errors)
-            if len(codigo_servico) != 10:
-                OperacoesValidacao.adicionar_mensagens_erros('codigo_servico', "O código do serviço deve conter exatamente 10 caracteres.", errors)
+            if len(codigo_servico) != 11:
+                OperacoesValidacao.adicionar_mensagens_erros('codigo_servico', "O código do serviço deve conter exatamente 11 caracteres.", errors)
 
     @staticmethod
     def validar_capacidade_servico(capacidade_servico:int, errors:dict) -> None:
