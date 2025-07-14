@@ -1873,7 +1873,7 @@
         <mxCell id="pRgpGOiEE5_BqXvv-xlK-7" value="(1,1)" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
           <mxGeometry x="900" y="2980" width="40" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="pRgpGOiEE5_BqXvv-xlK-9" value="Nome &lt;b&gt;(UG1)&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+        <mxCell id="pRgpGOiEE5_BqXvv-xlK-9" value="Nome &lt;b&gt;(U)&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;" parent="1" vertex="1">
           <mxGeometry x="810" y="3100" width="100" height="40" as="geometry" />
         </mxCell>
         <mxCell id="pRgpGOiEE5_BqXvv-xlK-10" value="" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" parent="1" source="pRgpGOiEE5_BqXvv-xlK-9" target="pRgpGOiEE5_BqXvv-xlK-1" edge="1">
@@ -1882,7 +1882,7 @@
             <mxPoint x="1020" y="3139.71" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="pRgpGOiEE5_BqXvv-xlK-11" value="Sigla &lt;b&gt;(UG1)&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+        <mxCell id="pRgpGOiEE5_BqXvv-xlK-11" value="Sigla &lt;b&gt;(U)&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;" parent="1" vertex="1">
           <mxGeometry x="930" y="3100" width="100" height="40" as="geometry" />
         </mxCell>
         <mxCell id="pRgpGOiEE5_BqXvv-xlK-13" value="" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" parent="1" source="pRgpGOiEE5_BqXvv-xlK-11" target="pRgpGOiEE5_BqXvv-xlK-1" edge="1">
