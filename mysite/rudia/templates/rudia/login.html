@@ -30,7 +30,7 @@
                     <img class="login-logo-rudia" src="{% static 'rudia/img/Logo_Rudia.png' %}" alt="">
                 </div>
                 
-                <!-- <form action="{% url 'index' %}" method="post"> -->
+                <!-- <form action="{% url 'rudia:index' %}" method="post"> -->
                 <form id="login-form">
 
                     <p id="mini-email" style="font-size: 1rem; display: none;"></p>
@@ -57,6 +57,10 @@
                     </div>
 
                     <button type="submit" class="btn btn-dark w-100 btn-rounded" id="botao-continuar">Continuar</button>
+
+                    <div class="p-2">
+                        <a href="{% url 'rudia:cadastro_rudiero' %}" class="text-green-600 underline hover:text-green-800">Crie sua conta</a>
+                    </div>
                 </form>
 
                 <div id="login-com-redes-sociais">

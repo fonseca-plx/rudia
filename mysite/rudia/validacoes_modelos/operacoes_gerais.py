@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 from typing import Optional
 from typing import Pattern
@@ -5,10 +6,16 @@ import re
 
 class OperacoesValidacao:
     @staticmethod
-    def adicionar_mensagens_erros(key:str, message:str, errors:dict) -> None:
+    def adicionar_mensagens_erros(key:str, mensagem:str, errors:dict) -> None:
         if key not in errors:
             errors[key] = []
-        errors[key].append(message)
+        errors[key].append(mensagem)
+
+    @staticmethod
+    def adicionar_erros_de_validation_error(validation_error: ValidationError, errors: dict) -> None:
+        for key, mensagens in validation_error.message_dict.items():
+            for mensagem in mensagens:
+                OperacoesValidacao.adicionar_mensagens_erros(key, mensagem, errors)
     
     @staticmethod
     def contem_apenas_letras_e_espacos(texto:str) -> bool:

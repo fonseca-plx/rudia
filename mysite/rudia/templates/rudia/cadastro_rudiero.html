@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+<!-- Carregar Arquivos Estáticos - CSS, JS, Imagens, Videos -->
+{% load static %}
+
+{% block title %}Cadastro - Rudia{% endblock title %}
+
+{% block navbar %}
+{% endblock navbar %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center">
+    <div class="w-full max-w-5xl flex bg-white shadow-lg rounded-lg overflow-hidden">
+        <!-- Lado esquerdo (imagem + vantagens) -->
+        <div class="w-1/2 relative hidden md:block">
+            <img src="{% static 'rudia/img/praiaLegal.jpeg' %}" alt="Imagem para cadastro" class="object-cover h-full w-full">
+            <div class="absolute bottom-0 bg-white/60 backdrop-blur-md p-10 w-full min-h-[500px] flex flex-col items-center justify-center">
+            <h3 class="text-lg font-semibold mb-2">Vantagens de ser um Rudiero:</h3>
+            <ul class="space-y-1 text-sm">
+                <li class="flex items-center space-x-2"><img src="{% static 'rudia/img/check.png' %}" alt="check">Crie e salve seus roteiros</li>
+                <li class="flex items-center space-x-2"><img src="{% static 'rudia/img/check.png' %}" alt="check">Receba dicas e ofertas exclusivas</li>
+                <li class="flex items-center space-x-2"><img src="{% static 'rudia/img/check.png' %}" alt="check">Compartilhe suas experiências com a comunidade</li>
+            </ul>
+            </div>
+        </div>
+
+        <!-- Lado direito (formulário) -->
+        <div class="w-full md:w-1/2 p-10">
+            <div class="mb-6">
+            <img src="{% static 'rudia/img/Logo_Rudia.png' %}" alt="Logo Rudia" class="h-6">
+            </div>
+
+            <h2 class="text-2xl font-bold mb-6">Cadastra-se e aproveite as vantagens</h2>
+
+            <form method="POST" action="{% url 'rudia:cadastro_rudiero' %}">
+                {% csrf_token %}
+                    <!-- Campo Username  -->
+                    <label for="username" class="block text-sm font-medium mb-1">Username</label>
+                    <input type="text" id="username" name="username" value="{{ data.username }}" placeholder="Digite seu nome de usuário"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500" />
+                    {% if errors.username %}
+                        {% for error in errors.username %}
+                            <p class="text-red-600 text-xs italic mb-2">{{ error }}</p>
+                        {% endfor %}
+                    {% endif %}
+
+                    <!-- Campo Nome -->
+                    <label for="nome" class="block text-sm font-medium mb-1">Nome</label>
+                    <input type="text" id="nome" name="nome" value="{{ data.nome }}" placeholder="Digite seu nome completo"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500" />
+                    {% if errors.nome %}
+                        {% for error in errors.nome %}
+                            <p class="text-red-600 text-xs italic mb-2">{{ error }}</p>
+                        {% endfor %}
+                    {% endif %}
+
+                    <!-- Campo E-mail -->
+                    <label for="email" class="block text-sm font-medium mb-1">E-mail</label>
+                    <input type="email" id="email" name="email" value="{{ data.email }}" placeholder="Digite seu endereço de e-mail"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500" />
+                    {% if errors.email %}
+                        {% for error in errors.email %}
+                            <p class="text-red-600 text-xs italic mb-2">{{ error }}</p>
+                        {% endfor %}
+                    {% endif %}
+
+                    <!-- Campo Senha -->
+                    <label for="senha" class="block text-sm font-medium mb-1">Senha</label>
+                    <input type="password" id="senha" name="senha" value="{{ data.senha }}" placeholder="Digite sua senha"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500" />
+                    {% if errors.senha %}
+                        {% for error in errors.senha %}
+                            <p class="text-red-600 text-xs italic mb-2">{{ error }}</p>
+                        {% endfor %}
+                    {% endif %}
+
+                    <!-- Campo Confirma Senha -->
+                    <label for="confirma_senha" class="block text-sm font-medium mb-1">Confirma Senha</label>
+                    <input type="password" id="confirma_senha" name="confirma_senha" value="{{ data.confirma_senha }}" placeholder="Confirme sua senha"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500" />
+                    {% if errors.confirma_senha %}
+                        {% for error in errors.confirma_senha %}
+                            <p class="text-red-600 text-xs italic mb-2">{{ error }}</p>
+                        {% endfor %}
+                    {% endif %}
+                            
+                    <input type="submit" value="Criar Conta" class="w-full bg-black text-white font-semibold py-3 rounded-md hover:bg-gray-800 transition">
+            </form>
+
+            <div class="my-6 flex items-center justify-center">
+            <hr class="flex-grow border-gray-300">
+            <span class="mx-4 text-sm text-gray-500">ou continue com</span>
+            <hr class="flex-grow border-gray-300">
+            </div>
+
+            <div class="flex gap-4">
+            <button class="flex items-center justify-center gap-2 border border-gray-300 rounded-md px-4 py-2 w-full hover:bg-gray-100 transition">
+                <img src="{% static 'rudia/img/logo_google.png' %}" class="h-5" alt="Google" />
+                Google
+            </button>
+            <button class="flex items-center justify-center gap-2 border border-gray-300 rounded-md px-4 py-2 w-full hover:bg-gray-100 transition">
+                <img src="{% static 'rudia/img/logo_facebook.png' %}" class="h-5" alt="Facebook" />
+                Facebook
+            </button>
+            </div>
+
+            <p class="text-xs text-gray-500 mt-6">
+            Ao criar uma conta, você concorda com a nossa <a href="#" class="underline">Política de privacidade</a> e os nossos <a href="#" class="underline">Termos de uso</a>.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+
+{% block footer %}
+{% endblock footer %}

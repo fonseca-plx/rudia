@@ -1,10 +1,14 @@
-# CDU001. Realizar Auto Cadastro de Usuário
+# CDU001. Realizar Auto Cadastro de Rudiero
 
 - **Ator principal**: Visitante
-- **Atores secundários**: Administrador 
-- **Resumo**: Visitante realiza auto cadastro no sistema
-- **Pré-condição**: O visitante não pode realizar o cadastro fornecendo dados já cadastradas no sistema
-- **Pós-Condição**: O visitante realiza seu cadastro com sucesso, tornando-se um membro
+- **Atores secundários**: -
+- **Resumo**: Visitante realiza o cadastro de acesso de Rudiero no sistema
+- **Pré-condição**:
+1. O Visitante não ter realizado o cadastro no sistema
+2. O Visitante deve acessar a tela de cadastro de Rudiero
+- **Pós-Condição**: 
+1. Criação e persistência da conta de Rudiero no sistema
+2. Redirecionado para a tela de login
 
 ## Fluxo Principal
 | Ações do ator | Ações do sistema |
@@ -12,27 +16,27 @@
 | 0 - na tela inicial, o visitante clica no botão 'entrar' | - |  
 | - | 1 - o sistema exibe o modal de login e cadastro |
 | 2 - o visitante clica no botão 'criar conta' | - |
-| - | 3 - na tela de cadastro, o sistema solicita o preenchimento do campo 'e-mail' |
-| 4 - o visitante preenche o campo 'e-mail' e clica em 'continuar' | - |
-| - | 5 - o sistema solicita a criação de uma senha para a nova conta |
-| 6 - o visitante preenche o campo 'senha' e clica em 'criar conta' | - |
-| - | 7 - o cadastro é realizado e um e-mail de verificação é enviado ao e-mail informado pelo visitante |
-| 8 - o visitante acessa seu e-mail e acessa o link para verificar sua conta | - |
-| - | 9 - a conta é verificada e os dados do cliente são persistidos |
+| - | 3 - na tela de cadastro, o sistema solicita o preenchimento dos campos 'username', 'nome', 'e-mail' e 'senha' |
+| 4 - o visitante preenche os campos com os dados solicitados e clica em 'criar conta' | - |
+| - | 5 - o cadastro é realizado e um e-mail de verificação é enviado ao e-mail informado pelo visitante |
+| 6 - o visitante acessa seu e-mail e acessa o link para verificar sua conta | - |
+| - | 7 - o sistema informa que o cadastro foi realizado, os dados do cliente são persistidos e acontece o redirecionamento para a tela de login |
 
-## Fluxo Alternativo I - E-mail já cadastrado
+## Fluxo Alternativo I - Dados já persistidos no sistema
 | Ações do ator | Ações do sistema |
 | :-----------------: | :-----------------: | 
-| - | 5.1 - o sistema informa que o e-mail fornecido já está registrado e solicita um novo e-mail (retorna ao passo 4) |
+| - | 4.1 - o sistema informa que os dados fornecidos ('username' e/ou 'e-mail') já estão registrados e solicita a correção (retorna ao passo 3) |
 
-## Fluxo Alternativo II - E-mail inválido
+## Fluxo Alternativo II - Dados inválidos
 | Ações do ator | Ações do sistema |
 | :-----------------: | :-----------------: | 
-| - | 5.2 - o sistema informa que o e-mail fornecido é inválido e solicita um novo e-mail (retorna ao passo 4) | 
+| - | 4.2 - o sistema informa que os dados fornecidos são inválidos e solicita a correção (retorna ao passo 3) |
 
 ## Diagrama de Interação (Sequência ou Comunicação)
 
-> Substituir pela imagem correspondente...
+![Diagrama de Sequência CDU 001 - Auto Cadastro de Rudiero](diagrama_sequencia_cdu_001.png)
+
+### [Documento Astah - Diagrama de Sequência CDU 001 - Rudiá](diagrama_sequencia_cdu_001.astah)
 
 ## Diagrama de Classes de Projeto
 
