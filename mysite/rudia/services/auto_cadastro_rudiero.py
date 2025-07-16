@@ -5,21 +5,23 @@ from django.db import transaction
 
 class AutoCadastroRudiero:
     @staticmethod
-    def validar_dados(username: str, nome: str, email: str, senha: str, confirm_senha:str):
+    def validar_dados(username: str, nome: str, email: str, senha: str, confirma_senha:str):
         # Dicionário com os Erros que podem ocorre no Cadastro
         errors = {}
+        print(errors)
 
         # Valida se senha e confirma senha são iguais
-        if senha != confirm_senha:
+        if senha != confirma_senha:
             OperacoesValidacao.adicionar_mensagens_erros('confirma_senha', "As senhas devem ser iguais", errors)
         
+        print(errors)
         with transaction.atomic():
             # Criando o Usuário com os dados informados no formúlario
             usuario = Usuario(username=username, email=email, nome=nome, password=senha)
 
-            # Validações dos atributos do Usuário criado
+            # Validações dos atributos do Usuário criado e salva o Usuário no banco de dados
             try:
-                usuario.full_clean()
+                usuario.save()
             except ValidationError as dict_errors:
                 OperacoesValidacao.adicionar_erros_de_validation_error(dict_errors, errors)
             
@@ -29,7 +31,7 @@ class AutoCadastroRudiero:
             # Criando o Rudiero e vinculando o usuário criado a ele
             rudiero = Rudiero(usuario=usuario)
 
-            #Validações dos atributos do Rudiero criado
+            # Validações dos atributos do Rudiero criado
             try:
                 rudiero.full_clean()
             except ValidationError as dict_errors:
@@ -39,6 +41,5 @@ class AutoCadastroRudiero:
             if errors:
                 raise ValidationError(errors)
             
-            # Se não tiver erros salva no banco de dados o Usuario e o Rudiero criados, respectivamente
-            usuario.save()
+            # Se não tiver erros salva no banco de dados do Rudiero criado
             rudiero.save()

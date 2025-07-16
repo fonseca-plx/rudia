@@ -1,14 +1,14 @@
 from django.views import View
-from django.shortcuts import render, redirect, HttpResponse
+from django.shortcuts import render, redirect
+from django.http import HttpRequest, HttpResponse
 from django.core.exceptions import ValidationError
 from rudia.services.auto_cadastro_rudiero import AutoCadastroRudiero
 
-
 class CadastroRudieroView(View):
-    def get(self, request):
+    def get(self, request: HttpRequest) -> HttpResponse:
         return render(request, "rudia/cadastro_rudiero.html")
 
-    def post(self, request):
+    def post(self, request: HttpRequest) -> HttpResponse:
         data = {
             "username": request.POST.get("username", ""),
             "nome": request.POST.get("nome", ""),
@@ -23,8 +23,8 @@ class CadastroRudieroView(View):
                 nome=data["nome"],
                 email=data["email"],
                 senha=data["senha"],
-                confirm_senha=data["confirma_senha"],
-            )
+                confirma_senha=data["confirma_senha"],
+            )    
 
             return redirect("rudia:login")
         except ValidationError as dict_errors:

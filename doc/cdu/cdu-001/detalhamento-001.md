@@ -36,7 +36,7 @@
 
 ![Diagrama de Sequência CDU 001 - Auto Cadastro de Rudiero](diagrama_sequencia_cdu_001.png)
 
-### [Documento Astah - Diagrama de Sequência CDU 001 - Rudiá](diagrama_sequencia_cdu_001.astah)
+### [Documento Astah - Diagramas de Sequências CDU 001 - Rudiá](diagrama_sequencia_cdu_001.astah)
 
 ## Diagrama de Classes de Projeto
 

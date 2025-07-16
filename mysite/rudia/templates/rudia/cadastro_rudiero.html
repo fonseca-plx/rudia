@@ -32,7 +32,7 @@
 
             <h2 class="text-2xl font-bold mb-6">Cadastra-se e aproveite as vantagens</h2>
 
-            <form method="POST" action="{% url 'rudia:cadastro_rudiero' %}">
+            <form method="POST">
                 {% csrf_token %}
                     <!-- Campo Username  -->
                     <label for="username" class="block text-sm font-medium mb-1">Username</label>
@@ -66,7 +66,7 @@
 
                     <!-- Campo Senha -->
                     <label for="senha" class="block text-sm font-medium mb-1">Senha</label>
-                    <input type="password" id="senha" name="senha" value="{{ data.senha }}" placeholder="Digite sua senha"
+                    <input type="password" id="senha" name="senha" placeholder="Digite sua senha"
                             class="w-full px-3 py-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500" />
                     {% if errors.senha %}
                         {% for error in errors.senha %}
@@ -76,7 +76,7 @@
 
                     <!-- Campo Confirma Senha -->
                     <label for="confirma_senha" class="block text-sm font-medium mb-1">Confirma Senha</label>
-                    <input type="password" id="confirma_senha" name="confirma_senha" value="{{ data.confirma_senha }}" placeholder="Confirme sua senha"
+                    <input type="password" id="confirma_senha" name="confirma_senha" placeholder="Confirme sua senha"
                             class="w-full px-3 py-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500" />
                     {% if errors.confirma_senha %}
                         {% for error in errors.confirma_senha %}
