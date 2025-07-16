@@ -16,10 +16,10 @@ class CadastrarParceiroService:
                 telefone=usuario_data['telefone'],
             )
             usuario.save()
-            cidade_estado = Cidade.objects.get(id=cidade_id)
+            cidade = Cidade.objects.get(id=cidade_id)
             parceiro = Parceiro(
                 usuario=usuario,
-                cidade_estado=cidade_estado,
+                cidade=cidade,
             )
             parceiro.save()
             return parceiro

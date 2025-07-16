@@ -1,13 +1,14 @@
 from django.shortcuts import render, redirect
 from django.views import View
 from .services.cadastrarparceiro import CadastrarParceiroService
-from .models import Cidade
+from .models import Cidade, Estado
 from django.http import HttpResponse
 
 class CadastrarParceiroView(View):
     def get(self, request):
         cidades = Cidade.objects.all()
-        return render(request, 'rudia/cadastro_parceiro.html', {'cidades': cidades})
+        estados = Estado.objects.all()
+        return render(request, 'rudia/cadastro_parceiro.html', {'cidades': cidades, 'estados': estados})
 
     def post(self, request):
         usuario_data = {

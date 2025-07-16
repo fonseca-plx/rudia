@@ -62,8 +62,8 @@
                             <label for="estado" class="form-label fw-bold">Estado</label>
                             <select class="form-select input-alto" id="estado" name="estado">
                                 <option selected disabled>UF</option>
-                                {% for cidade_estado in cidades %}
-                                    <option value="{{ cidade_estado.id }}">{{ cidade_estado.estado }}</option>
+                                {% for estado in estados %}
+                                    <option value="{{ estado.id }}">{{ estado.nome_estado }}</option>
                                 {% endfor %}
                             </select>
                         </div>
@@ -71,8 +71,8 @@
                             <label for="cidade" class="form-label fw-bold">Cidade</label>
                             <select class="form-select input-alto" id="cidade" name="cidade">
                                 <option selected disabled>Cidade</option>
-                                {% for cidade_estado in cidades %}
-                                    <option value="{{ cidade_estado.id }}">{{ cidade_estado.cidade }}</option>
+                                {% for cidade in cidades %}
+                                    <option value="{{ cidade.id }}">{{ cidade.nome_cidade }}</option>
                                 {% endfor %}
                             </select>
                         </div>
