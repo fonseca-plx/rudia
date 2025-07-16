@@ -1,0 +1,27 @@
+<form method="post" action="{% url 'login' %}" class="rudia-login-form">
+  {% csrf_token %}
+
+  <h2 class="login-title">Login de Rudiero :)</h2>
+
+  <div class="form-group">
+    <label class="input-label">Username</label>
+    {{ form.username }}
+  </div>
+
+  <div class="form-group">
+    <label class="input-label">Senha</label>
+    {{ form.password }}
+    <a href="#" class="forgot-password">Esqueceu a senha?</a>
+  </div>
+
+  <button type="submit" class="login-button">Fazer Login</button>
+
+  <div class="login-footer">
+    <p>Ainda não tem conta? <br>
+      <a href="{% url 'cadastroRudieiro' %}">Crie sua conta e seja um Rudiero agora mesmo!</a>
+    </p>
+
+    <p class="terms-text">Ao continuar, você concorda com a nossa <a href="#">Política de privacidade</a>
+      e os nossos <a href="#">Termos de uso</a>.</p>
+  </div>
+</form>
