@@ -1,0 +1,5 @@
+# rudia/forms.py
+from django.contrib.auth.forms import AuthenticationForm
+
+class RudiaAuthenticationForm(AuthenticationForm):
+    pass
