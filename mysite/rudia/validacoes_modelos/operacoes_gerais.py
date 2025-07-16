@@ -1,5 +1,6 @@
 from django.db import models
 from typing import Optional
+from typing import Pattern
 import re
 
 class OperacoesValidacao:
@@ -18,28 +19,94 @@ class OperacoesValidacao:
     def contem_apenas_lephn(texto:str) -> bool:
         return re.fullmatch(r'[A-Za-zÀ-ÖØ-öø-ÿ0-9\s\.-]+', texto)
     
-    def validar_unique(key:str, valor_atributo, nome_atributo:str, modelo: type[models.Model], errors: dict,  pk_excluir: Optional[int] = None) -> bool:
+    @staticmethod
+    def regex_estado(atributo:str) -> Pattern[str]:
+        ''' Validações para Nome e Sigla do Estado '''
+        if atributo == "nome_estado":
+            return re.compile(
+                r'^(Acre|Alagoas|Amapá|Amazonas|Bahia|Ceará|Distrito Federal|Espírito Santo|Goiás|Maranhão|Mato Grosso|Mato Grosso do Sul|Minas Gerais|Pará|Paraíba|Paraná|Pernambuco|Piauí|Rio de Janeiro|Rio Grande do Norte|Rio Grande do Sul|Rondônia|Roraima|Santa Catarina|São Paulo|Sergipe|Tocantins)$'
+            )
+        elif atributo == "sigla_estado":
+            return re.compile(
+                r'^(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO)$'
+            )
+        else:
+            return None
+    
+    @staticmethod
+    def dicionario_par_nome_sigla_estado() -> dict:
+        ''' Dicionario para Validação do Par Nome/Sigla do Estado '''
+        return {
+            "AC": "Acre",
+            "AL": "Alagoas",
+            "AP": "Amapá",
+            "AM": "Amazonas",
+            "BA": "Bahia",
+            "CE": "Ceará",
+            "DF": "Distrito Federal",
+            "ES": "Espírito Santo",
+            "GO": "Goiás",
+            "MA": "Maranhão",
+            "MT": "Mato Grosso",
+            "MS": "Mato Grosso do Sul",
+            "MG": "Minas Gerais",
+            "PA": "Pará",
+            "PB": "Paraíba",
+            "PR": "Paraná",
+            "PE": "Pernambuco",
+            "PI": "Piauí",
+            "RJ": "Rio de Janeiro",
+            "RN": "Rio Grande do Norte",
+            "RS": "Rio Grande do Sul",
+            "RO": "Rondônia",
+            "RR": "Roraima",
+            "SC": "Santa Catarina",
+            "SP": "São Paulo",
+            "SE": "Sergipe",
+            "TO": "Tocantins"
+        }
+    
+    @staticmethod
+    def validar_unicidade(filter: dict, modelo: type[models.Model], id_excluir: Optional[int] = None) -> bool:
         '''
-        Validar Atributos Únicos (UNIQUE)
+        Validar a Unicidade de Atributos (UNIQUE e UNIQUE GROUP)
         
-        key: Chave para o dicionário de erros
-        valor_atributo: Valor do atributo Unique a ser validado
-        nome_atributo: Nome do atributo Unique a ser validado
-        modelo: Modelo do atributo Unique a ser validado
-        errors: Dicionário para adicionar mensagens de erros
-        pk_excluir: ID da instância para excluir da busca (UPDATE)
+        filter: Dicionário contendo os valores do filtro (Nome_Atributo: Valor_Atributo)
+        modelo: Modelo Django do atributo(s) a ser(em) validado(s) 
+        id_excluir: ID da instância para excluir da busca (UPDATE)
         '''
 
-    def validar_unique_group() -> bool:
+        objeto = modelo.objects.filter(**filter)
+        if id_excluir:
+            objeto = objeto.exclude(pk=id_excluir)
+        
+        if objeto.exists():
+            return True
+        return False
     
     @staticmethod
     def validar_foreign_key(key:str, campo_valor, campo_nome: str, modelo: type[models.Model], errors: dict) -> bool:
+        '''
+        Validar Atributos que são Chave Estraneira (Foreign Key)
+        
+        key: Chave do Dicionário de Erros
+        campo_valor: Valor do Atributo a ser validado
+        campo_nome: Nome do Atributo a ser validado
+        modelo: Modelo Django do atributo a ser validado
+        errors: Dicionário para mensagens de erro
+        '''
+
         erro_nao_encontrado = True
-        if not campo_valor:
+    
+        if not isinstance(campo_valor, modelo):
             erro_nao_encontrado = False
-            OperacoesValidacao.adicionar_mensagens_erros(key, f"O campo '{campo_nome}' é obrigatório.", errors)
-        elif not hasattr(campo_valor, 'id') or not modelo.objects.filter(pk=campo_valor.id).exists():
-            erro_nao_encontrado = False
-            OperacoesValidacao.adicionar_mensagens_erros(key, f"O {campo_nome} especificado não existe.", errors)
+            OperacoesValidacao.adicionar_mensagens_erros(key, f"O {campo_nome} deve ser válido.", errors)
+        else:
+            if not campo_valor:
+                erro_nao_encontrado = False
+                OperacoesValidacao.adicionar_mensagens_erros(key, f"O campo '{campo_nome}' é obrigatório.", errors)
+            elif not hasattr(campo_valor, 'id') or not modelo.objects.filter(pk=campo_valor.id).exists():
+                erro_nao_encontrado = False
+                OperacoesValidacao.adicionar_mensagens_erros(key, f"O {campo_nome} especificado não existe.", errors)
         
         return erro_nao_encontrado

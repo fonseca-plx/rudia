@@ -1,13 +1,16 @@
 from django.db import models
+from datetime import date
 from django.core.exceptions import ValidationError
 from django.contrib.auth.models import User
 
 ''' Importações das Classes de Validação de Modelo '''
-from rudia.validacoes_modelos.operacoes_gerais import OperacoesValidacao 
-from rudia.validacoes_modelos.validacoes_usuario import ValidacaoUsuario
-from rudia.validacoes_modelos.validacoes_cidade import ValidacaoCidade
-from rudia.validacoes_modelos.validacoes_categoria_tag import ValidacaoCategoria, ValidacaoTag
-from rudia.validacoes_modelos.validacoes_endereco import ValidacaoEndereco
+from .validacoes_modelos.validacoes_usuario import ValidacaoUsuario
+from .validacoes_modelos.validacoes_servico import ValidacaoServico, ValidacaoHorario, ValidacaoImagemServico
+from .validacoes_modelos.validacoes_cidade_estado import ValidacaoCidade, ValidacaoEstado
+from .validacoes_modelos.validacoes_categoria_tag import ValidacaoCategoria, ValidacaoTag
+from .validacoes_modelos.validacoes_endereco import ValidacaoEndereco
+from .validacoes_modelos.validacoes_localidade import ValidacaoLocalidade, ValidacaoImagemLocalidade
+from .validacoes_modelos.validacoes_roteiro import ValidacaoRoteiro
 
 # Modelos da Aplicação Rudiá
 
@@ -34,11 +37,11 @@ class Usuario(User):
     def clean(self):
         errors = {}
 
-        ValidacaoUsuario.validar_username(self.username, errors)
+        ValidacaoUsuario.validar_username(self.username, errors, self.id)
         ValidacaoUsuario.validar_nome(self.nome, errors)
-        ValidacaoUsuario.validar_email(self.email, errors)
+        ValidacaoUsuario.validar_email(self.email, errors, self.id)
         ValidacaoUsuario.validar_senha(self.password, errors)
-        ValidacaoUsuario.validar_telefone(self.telefone, errors)
+        ValidacaoUsuario.validar_telefone(self.telefone, errors, self.id)
         ValidacaoUsuario.validar_foto_perfil(self.foto_perfil, errors)
 
         if errors:
@@ -80,11 +83,11 @@ class Administrador(User):
     def clean(self):
         errors = {}
 
-        ValidacaoUsuario.validar_username(self.username, errors)
+        ValidacaoUsuario.validar_username(self.username, errors, self.id)
         ValidacaoUsuario.validar_nome(self.nome, errors)
-        ValidacaoUsuario.validar_email(self.email, errors)
+        ValidacaoUsuario.validar_email(self.email, errors, self.id)
         ValidacaoUsuario.validar_senha(self.password, errors)
-        ValidacaoUsuario.validar_telefone(self.telefone, errors)
+        ValidacaoUsuario.validar_telefone(self.telefone, errors, self.id)
         ValidacaoUsuario.validar_sexo(self.sexo, errors)
         ValidacaoUsuario.validar_data_nascimento(self.data_nascimento, errors)
         ValidacaoUsuario.validar_foto_perfil(self.foto_perfil, errors)
@@ -104,20 +107,49 @@ class Administrador(User):
         verbose_name_plural = 'Administradores'
         ordering = ['username']
 
+class Estado(models.Model):
+    nome_estado = models.CharField(max_length=25, unique=True)
+    sigla_estado = models.CharField(max_length=2, unique=True)
+
+    ''' Algumas Propriedades para Auxiliar no Manuseio do Estado '''
+    @property
+    def estado_formatado(self) -> str:
+        return f"{self.nome_estado} - {self.sigla_estado}"
+
+    def clean(self):
+        errors = {}
+
+        ValidacaoEstado.validar_par_nome_sigla(self.nome_estado, self.sigla_estado, errors, self.id)
+
+        if errors:
+            raise ValidationError(errors)
+    
+    def save(self, *args, **kwargs):
+        self.full_clean()
+        super().save(*args, **kwargs)
+    
+    def __str__(self):
+        return f"{self.nome_estado} - {self.sigla_estado}"
+
+    class Meta:
+        verbose_name = 'Estado'
+        verbose_name_plural = 'Estados'
+        ordering = ['nome_estado', 'sigla_estado']
+
 
 class Cidade(models.Model):
     nome_cidade = models.CharField(max_length=50)
-    estado = models.CharField(max_length=2)
+    estado = models.ForeignKey(Estado, on_delete=models.CASCADE, related_name='cidades')
 
-    ''' Algumas Propriedades para Auxiliar no Manuseio da Cidade/Estado '''
+    ''' Algumas Propriedades para Auxiliar no Manuseio da Cidade '''
     @property
-    def cidade_estado_formatado(self) -> str:
-        return f"{self.cidade}/{self.estado}"
+    def cidade_formatada(self) -> str:
+        return f"{self.nome_cidade}/{self.estado.sigla_estado}"
 
     def clean(self):
         errors = {}
         
-        ValidacaoCidade.validar_nome_cidade(self.nome_cidade, self.estado, errors)
+        ValidacaoCidade.validar_nome_cidade(self.nome_cidade, self.estado, errors, self.id)
 
         if errors:
             raise ValidationError(errors)
@@ -127,13 +159,13 @@ class Cidade(models.Model):
         super().save(*args, **kwargs)
 
     def __str__(self):
-        return f"{self.cidade} - {self.estado}"
+        return f"{self.nome_cidade} - {self.estado.sigla_estado}"
     
     class Meta:
-        constraints = [models.UniqueConstraint(fields=['nome_cidade', 'estado'], name='unique_cidade_por_estado')]
+        constraints = [models.UniqueConstraint(fields=['nome_cidade', 'estado'], name='unique_cidade_estado')]
         verbose_name = 'Cidade'
         verbose_name_plural = 'Cidades'
-        ordering = ['nome_cidade', 'estado']
+        ordering = ['nome_cidade', 'estado__sigla_estado']
 
 class Rudiero(models.Model):
     data_nascimento = models.DateField(blank=True, null=True)
@@ -153,7 +185,7 @@ class Rudiero(models.Model):
         
         ValidacaoUsuario.validar_data_nascimento(self.data_nascimento, errors)
         ValidacaoUsuario.validar_sexo(self.sexo, errors)
-        ValidacaoUsuario.validar_usuario(self.usuario, errors)
+        ValidacaoUsuario.validar_usuario(self.usuario, errors, self)
         
         if errors:
             raise ValidationError(errors)
@@ -181,7 +213,7 @@ class Parceiro(models.Model):
 
         ValidacaoUsuario.validar_observacao_status_parceria(self.observacao_status_parceria, self.status_parceria, errors)
         ValidacaoUsuario.validar_cidade(self.cidade, errors)
-        ValidacaoUsuario.validar_usuario(self.usuario, errors)
+        ValidacaoUsuario.validar_usuario(self.usuario, errors, self)
 
         if errors:
             raise ValidationError(errors)
@@ -204,7 +236,7 @@ class Categoria(models.Model):
     def clean(self):
         errors = {}
         
-        ValidacaoCategoria.validar_nome_categoria(self.nome_categoria, errors)
+        ValidacaoCategoria.validar_nome_categoria(self.nome_categoria, errors, self.id)
 
         if errors:
             raise ValidationError(errors)
@@ -228,7 +260,7 @@ class Tag(models.Model):
     def clean(self):
         errors = {}
         
-        ValidacaoTag.validar_nome_tag(self.nome_tag, self.categoria, errors)
+        ValidacaoTag.validar_nome_tag(self.nome_tag, self.categoria, errors, self.id)
 
         if errors:
             raise ValidationError(errors)
@@ -241,7 +273,7 @@ class Tag(models.Model):
         return self.nome_tag
     
     class Meta:
-        constraints = [models.UniqueConstraint(fields=['nome_tag', 'categoria'], name='unique_tag_por_categoria')]
+        constraints = [models.UniqueConstraint(fields=['nome_tag', 'categoria'], name='unique_tag_categoria')]
         verbose_name = 'Tag'
         verbose_name_plural = 'Tags'
         ordering = ['nome_tag']
@@ -265,8 +297,7 @@ class Endereco(models.Model):
         errors ={}
 
         ValidacaoEndereco.validar_cep(self.cep, errors)
-        ValidacaoEndereco.validar_logradouro(self.logradouro, errors)
-        ValidacaoEndereco.validar_numero(self.numero, errors)
+        ValidacaoEndereco.validar_logradouro(self.logradouro, self.numero, errors, self.id)
         ValidacaoEndereco.validar_complemento(self.complemento, errors)
 
         if errors:
@@ -280,15 +311,16 @@ class Endereco(models.Model):
         return f"{self.logradouro}, {self.numero}"
     
     class Meta:
+        constraints = [models.UniqueConstraint(fields=['logradouro', 'numero'], name='unique_logradouro_numero')]
         verbose_name = 'Endereço'
         verbose_name_plural = 'Endereços'
         ordering = ['logradouro', 'numero']
-#----------------------------------------------------------------------
+
 class Servico(models.Model):
-    cnpj = models.CharField(max_length=15, unique=True)
+    cnpj = models.CharField(max_length=14, unique=True)
     nome_servico = models.CharField(max_length=100)
     descricao_servico = models.TextField()
-    codigo_servico = models.CharField(max_length=10, unique=True)
+    codigo_servico = models.CharField(max_length=11, unique=True)
     capacidade = models.PositiveIntegerField(blank=True, null=True)
     preco_minimo = models.DecimalField(max_digits=10, decimal_places=2)
     preco_maximo = models.DecimalField(max_digits=10, decimal_places=2)
@@ -321,22 +353,22 @@ class Servico(models.Model):
     def clean(self):
         errors = {}
         
-        ValidacaoServico.validar_cnpj(self.cnpj, errors)
+        ValidacaoServico.validar_cnpj(self.cnpj, errors, self.id)
         ValidacaoServico.validar_nome_servico(self.nome_servico, errors)
         ValidacaoServico.validar_descricao_servico(self.descricao_servico, errors)
-        ValidacaoServico.validar_codigo_servico(self.codigo_servico, errors)
+        ValidacaoServico.validar_codigo_servico(self.codigo_servico, errors, self.id)
         ValidacaoServico.validar_capacidade_servico(self.capacidade, errors)
         ValidacaoServico.validar_preco_servico(self.preco_minimo, self.preco_maximo, errors)
         ValidacaoServico.validar_observacao_status_servico(self.observacao_status_servico, self.status_servico, errors)
-        ValidacaoServico.validar_endereco_servico(self.endereco, errors)
-        ValidacaoServico.validar_cidade_servico(self.cidade, errors)
+        ValidacaoServico.validar_endereco(self.endereco, errors)
+        ValidacaoServico.validar_cidade(self.cidade, errors)
         ValidacaoServico.validar_parceiro(self.parceiro, errors)
-        ValidacaoServico.validar_categoria_servico(self.categoria, errors)
+        ValidacaoServico.validar_categoria(self.categoria, self.tags, errors)
 
         if errors:
             raise ValidationError(errors)
     
-    def save(self, *args, **kwargs):  
+    def save(self, *args, **kwargs):    
         self.full_clean()
         super().save(*args, **kwargs)
 
@@ -364,7 +396,7 @@ class Horario(models.Model):
         
         ValidacaoHorario.validar_dia_semana(self.dia_semana, error)
         ValidacaoHorario.validar_hora_inicio_fim(self.hora_inicio, self.hora_fim, error)
-        ValidacaoHorario.validar_servico(self.servico, error)
+        ValidacaoServico.validar_servico(self.servico, error)
 
         if error:
             raise ValidationError(error)
@@ -403,7 +435,7 @@ class ImagemServico(models.Model):
         error = {}
         
         ValidacaoImagemServico.validar_imagem_servico(self.imagem_servico, error)
-        ValidacaoImagemServico.validar_servico(self.servico, error)
+        ValidacaoServico.validar_servico(self.servico, error)
 
         if error:
             raise ValidationError(error)
@@ -423,14 +455,14 @@ class ImagemServico(models.Model):
 class Localidade(models.Model):
     nome_localidade = models.CharField(max_length=100, unique=True)
     descricao_localidade = models.TextField()
-    cidade_estado = models.ForeignKey(Cidade, on_delete=models.CASCADE, related_name='localidades')
+    cidade = models.ForeignKey(Cidade, on_delete=models.CASCADE, related_name='localidades')
 
     def clean(self):
         error = {}
         
         ValidacaoLocalidade.validar_nome_localidade(self.nome_localidade, error)
         ValidacaoLocalidade.validar_descricao_localidade(self.descricao_localidade, error)
-        ValidacaoLocalidade.validar_cidade_estado(self.cidade_estado, error)
+        ValidacaoLocalidade.validar_cidade(self.cidade, error)
 
         if error:
             raise ValidationError(error)
@@ -533,378 +565,3 @@ class Roteiro(models.Model):
         verbose_name = 'Roteiro'
         verbose_name_plural = 'Roteiros'
         ordering = ['rudiero__usuario__username']
-
-
-
-
-
-
-''' Classes de Validação dos Modelos '''
-from datetime import date, time
-from decimal import Decimal
-import re
-
-class ValidacaoServico:
-    @staticmethod
-    def validar_cnpj(cnpj:str, errors:dict) -> None:
-        '''
-        Validações de CNPJ
-        1. CNPJ é obrigatório
-        2. CNPJ deve ser único
-        3. CNPJ deve ter exatamente 14 dígitos
-        '''
-        if not cnpj:
-            OperacoesValidacao.adicionar_mensagens_erros('cnpj', "O campo 'cnpj' é obrigatório.", errors)
-        elif Servico.objects.filter(cnpj=cnpj).exists():
-            OperacoesValidacao.adicionar_mensagens_erros('cnpj', "Já existe um serviço com esse 'cnpj'.", errors)
-        elif not re.match(r'^\d{14}$', cnpj):
-            OperacoesValidacao.adicionar_mensagens_erros('cnpj', "O campo 'cnpj' deve conter exatamente 14 dígitos.", errors)
-    
-    @staticmethod
-    def validar_nome_servico(nome_servico:str, errors:dict) -> None:
-        '''
-        Validações de Nome do Serviço
-        1. Nome do serviço é obrigatório
-        2. Nome do serviço deve conter apenas letras e espaços
-        3. Nome do serviço deve ter pelo menos 10 caracteres
-        4. Nome do serviço deve ter no máximo 100 caracteres
-        '''
-        if not nome_servico:
-            OperacoesValidacao.adicionar_mensagens_erros('nome_servico', "O campo 'nome' é obrigatório.", errors)
-        else:
-            if not OperacoesValidacao.contem_apenas_letras_e_espacos(nome_servico):
-                OperacoesValidacao.adicionar_mensagens_erros('nome_servico', "O campo 'nome' deve conter apenas letras e espaços.", errors)
-            if len(nome_servico) < 10:
-                OperacoesValidacao.adicionar_mensagens_erros('nome_servico', "O campo 'nome' deve ter pelo menos 10 caracteres.", errors)
-            if len(nome_servico) > 100:
-                OperacoesValidacao.adicionar_mensagens_erros('nome_servico', "O campo 'nome' deve ter no máximo 100 caracteres.", errors)
-    
-    @staticmethod
-    def validar_descricao_servico(descricao_servico:str, errors:dict) -> None:
-        '''
-        Validações de Descrição do Serviço
-        1. Descrição do serviço é obrigatória
-        2. Descrição do serviço deve ter pelo menos 20 caracteres
-        3. Descrição do serviço deve ter no máximo 500 caracteres
-        '''
-        if not descricao_servico:
-            OperacoesValidacao.adicionar_mensagens_erros('descricao_servico', "O campo 'descrição' é obrigatório.", errors)
-        else:
-            if len(descricao_servico) < 20:
-                OperacoesValidacao.adicionar_mensagens_erros('descricao_servico', "A descrição deve ter pelo menos 20 caracteres.", errors)
-            if len(descricao_servico) > 500:
-                OperacoesValidacao.adicionar_mensagens_erros('descricao_servico', "A descrição não pode ter mais de 500 caracteres.", errors)
-    
-    @staticmethod
-    def validar_codigo_servico(codigo_servico:str, errors:dict) -> None:
-        '''
-        Validações de Código do Serviço
-        1. Código do serviço é obrigatório
-        2. Código do servico é único
-        3. Código do serviço deve conter # (inicio) e apenas letras maiúsculas e números (#A2J4LMN3P5)
-        4. Código do serviço deve ter exatamente 10 caracteres
-        '''
-        if not codigo_servico:
-            OperacoesValidacao.adicionar_mensagens_erros('codigo_servico', "O campo 'código' é obrigatório.", errors)
-        elif Servico.objects.filter(codigo=codigo_servico).exists():
-            OperacoesValidacao.adicionar_mensagens_erros('codigo_servico', "Já existe um serviço com esse 'código'.", errors)
-        else:
-            if not re.match(r'^#[A-Z0-9]+$', codigo_servico):
-                OperacoesValidacao.adicionar_mensagens_erros('codigo_servico', "O campo 'código' deve conter # (inicio) e apenas letras maiúsculas e números.", errors)
-            if len(codigo_servico) != 10:
-                OperacoesValidacao.adicionar_mensagens_erros('codigo_servico', "O campo 'código' deve ter exatamente 10 caracteres.", errors)
-
-    @staticmethod
-    def validar_capacidade_servico(capacidade_servico:int, errors:dict) -> None:
-        '''
-        Validações de Capacidade do Serviço
-        1. Capacidade do serviço deve ser um número inteiro positivo
-        '''
-        if capacidade_servico is not None:
-            if not isinstance(capacidade_servico, int) and capacidade_servico <= 0:
-                OperacoesValidacao.adicionar_mensagens_erros('capacidade', "A capacidade deve ser um número inteiro positivo.", errors)
-    
-    @staticmethod
-    def validar_preco_servico(preco_minimo:Decimal, preco_maximo:Decimal, errors:dict) -> None:
-        '''
-        Validações de Preço do Serviço
-        1. Preço mínimo e máximo são obrigatórios
-        2. Preço mínimo e máximo devem ser números positivos maiores que zero
-        3. Preço mínimo deve ser menor ou igual ao preço máximo
-        '''
-        if preco_minimo is None:
-            OperacoesValidacao.adicionar_mensagens_erros('preco_minimo', "O campo 'preço mínimo' é obrigatório.", errors)
-        elif preco_maximo is None:
-            OperacoesValidacao.adicionar_mensagens_erros('preco_maximo', "O campo 'preço máximo' é obrigatório.", errors)
-        else:
-            if preco_minimo < 0:
-                OperacoesValidacao.adicionar_mensagens_erros('preco_minimo', "O preço mínimo deve ser um valor maior ou igual a zero.", errors)
-            if preco_maximo <= 0:
-                OperacoesValidacao.adicionar_mensagens_erros('preco_maximo', "O preço máximo deve ser um valor maior que zero.", errors)
-            if preco_minimo >= preco_maximo:
-                OperacoesValidacao.adicionar_mensagens_erros('preco_minimo', "O preço mínimo deve ser menor que o preço máximo.", errors)
-    
-    @staticmethod
-    def validar_observacao_status_servico(observacao:str, status_servico:str, errors:dict) -> None:
-        '''
-        Validações de Observação de Status de Serviço
-        1. Observação é obrigatória quando o status do serviço é 'Aprovado' ou 'Reprovado'
-        2. Observação deve ter pelo menos 10 caracteres
-        3. Observação não pode ser muito longa (máximo de 500 caracteres)
-        '''
-        ValidacaoServico.validar_status_servico(status_servico, errors)
-        if status_servico in ['Aprovado', 'Reprovado']:
-            if not observacao:
-                OperacoesValidacao.adicionar_mensagens_erros('observacao_status_servico', "A observação é obrigatória quando o status do serviço é 'Aprovado' ou 'Reprovado'.", errors)
-            else:
-                if len(observacao) < 10:
-                    OperacoesValidacao.adicionar_mensagens_erros('observacao_status_servico', "A observação deve ter pelo menos 10 caracteres.", errors)
-                if len(observacao) > 500:
-                    OperacoesValidacao.adicionar_mensagens_erros('observacao_status_servico', "A observação não pode ter mais de 500 caracteres.", errors)
-    
-    @staticmethod
-    def validar_status_servico(status_servico:str, errors:dict) -> None:
-        '''
-        Validações de Status do Serviço
-        1. Status do serviço deve ser 'Em Análise', 'Aprovado' ou 'Reprovado'
-        '''
-        if status_servico not in ['Em Análise', 'Aprovado', 'Reprovado']:
-            OperacoesValidacao.adicionar_mensagens_erros('status_servico', "O status do serviço deve ser 'Em Análise', 'Aprovado' ou 'Reprovado'.", errors)
-
-    @staticmethod
-    def validar_parceiro(parceiro:Parceiro, errors:dict) -> None:
-        '''
-        Validações da Chave Estrangeira Parceiro
-        1. Parceiro é obrigatório
-        2. Parceiro deve existir
-        '''
-        OperacoesValidacao.validar_foreign_key("parceiro", parceiro, "parceiro", Parceiro, errors)
-
-class ValidacaoHorario:
-    @staticmethod
-    def validar_dia_semana(dia_semana:str, errors:dict) -> None:
-        '''
-        Validações de Dia da Semana
-        1. Dia da semana é obrigatório
-        2. Dia da semana deve ser um dos dias válidos
-        '''
-        DIAS_VALIDOS = ['Segunda-Feira', 'Terça-Feira', 'Quarta-Feira', 'Quinta-Feira', 'Sexta-Feira', 'Sábado', 'Domingo']
-        if not dia_semana:
-            OperacoesValidacao.adicionar_mensagens_erros('dia_semana', "O campo 'dia da semana' é obrigatório.", errors)
-        elif dia_semana not in DIAS_VALIDOS:
-            OperacoesValidacao.adicionar_mensagens_erros('dia_semana', "O dia da semana deve ser Segunda-Feira, Terça-Feira, Quarta-Feira, Quinta-Feira, Sexta-Feira, Sábado ou Domingo.", errors)
-
-    @staticmethod
-    def validar_hora_inicio_fim(hora_inicio:time, hora_fim:time, errors:dict) -> None:
-        '''
-        Validações de Hora de Início e Fim
-        1. Hora de início e fim são obrigatórias
-        2. Hora de início e fim devem ser horários válidos
-        3. Hora de início deve ser menor que a hora de fim
-        '''
-        if not hora_inicio:
-            OperacoesValidacao.adicionar_mensagens_erros('hora_inicio', "O campo 'hora de início' é obrigatório.", errors)
-        elif not hora_fim:
-            OperacoesValidacao.adicionar_mensagens_erros('hora_fim', "O campo 'hora de fim' é obrigatório.", errors)
-        else:
-            if not isinstance(hora_inicio, time):
-                OperacoesValidacao.adicionar_mensagens_erros('hora_inicio', "A hora de início deve ser um horário válido.", errors)
-            if not isinstance(hora_fim, time):
-                OperacoesValidacao.adicionar_mensagens_erros('hora_fim', "A hora de fim deve ser um horário válido.", errors)
-            if hora_inicio >= hora_fim:
-                OperacoesValidacao.adicionar_mensagens_erros('hora_inicio', "A hora de início deve ser menor que a hora de fim.", errors)
-    
-    @staticmethod
-    def validar_servico(servico:Servico, errors:dict) -> None:
-        '''
-        Validações da Chave Estrangeira Serviço
-        1. Serviço é obrigatório
-        2. Serviço deve existir
-        '''
-        OperacoesValidacao.validar_foreign_key("servico", servico, "serviço", Servico, errors)
-
-class ValidacaoImagemServico:
-    @staticmethod
-    def validar_imagem_servico(imagem_servico, errors:dict) -> None:
-        '''
-        Validações de Imagem do Serviço
-        1. Imagem do serviço é obrigatória
-        2. Imagem do serviço deve ser uma imagem válida (jpg, jpeg, png)
-        3. Tamanho máximo da imagem do serviço é 5MB
-        '''
-        if not imagem_servico:
-            OperacoesValidacao.adicionar_mensagens_erros('imagem_servico', "O campo 'imagem do serviço' é obrigatório.", errors)
-        else:
-            if not re.search(r'.*\.(jpg|jpeg|png)$', imagem_servico.name):
-                OperacoesValidacao.adicionar_mensagens_erros('imagem_servico', "A imagem do serviço deve ser uma imagem válida (jpg, jpeg, png).", errors)
-            if imagem_servico.size > 5 * 1024 * 1024:
-                OperacoesValidacao.adicionar_mensagens_erros('imagem_servico', "O tamanho máximo da imagem do serviço é 5MB.", errors)
-    
-    @staticmethod
-    def validar_servico(servico:Servico, errors:dict):
-        '''
-        Validações da Chave Estrangeira Serviço
-        1. Serviço é obrigatório
-        2. Serviço deve existir
-        '''
-        OperacoesValidacao.validar_foreign_key("servico", servico, "serviço", Servico, errors)
-
-class ValidacaoLocalidade:
-    @staticmethod
-    def validar_nome_localidade(nome_localidade:str, errors:dict) -> None:
-        '''
-        Validações de Nome da Localidade
-        1. Nome da localidade é obrigatório
-        2. Nome da localidade deve conter apenas letras e espaços
-        3. Nome da localidade deve ter pelo menos 10 caracteres
-        4. Nome da localidade deve ter no máximo 100 caracteres
-        '''
-        if not nome_localidade:
-            OperacoesValidacao.adicionar_mensagens_erros('nome_localidade', "O campo 'nome' é obrigatório.", errors)
-        else:
-            if not OperacoesValidacao.contem_apenas_letras_e_espacos(nome_localidade):
-                OperacoesValidacao.adicionar_mensagens_erros('nome_localidade', "O campo 'nome' deve conter apenas letras e espaços.", errors)
-            if len(nome_localidade) < 10:
-                OperacoesValidacao.adicionar_mensagens_erros('nome_localidade', "O campo 'nome' deve ter pelo menos 10 caracteres.", errors)
-            if len(nome_localidade) > 100:
-                OperacoesValidacao.adicionar_mensagens_erros('nome_localidade', "O campo 'nome' deve ter no máximo 100 caracteres.", errors)
-    
-    @staticmethod
-    def validar_descricao_localidade(descricao_localidade:str, errors:dict) -> None:
-        '''
-        Validações de Descrição da Localidade
-        1. Descrição da localidade é obrigatória
-        2. Descrição da localidade deve ter pelo menos 20 caracteres
-        3. Descrição da localidade deve ter no máximo 500 caracteres
-        '''
-        if not descricao_localidade:
-            OperacoesValidacao.adicionar_mensagens_erros('descricao_localidade', "O campo 'descrição' é obrigatório.", errors)
-        else:
-            if len(descricao_localidade) < 20:
-                OperacoesValidacao.adicionar_mensagens_erros('descricao_localidade', "A descrição deve ter pelo menos 20 caracteres.", errors)
-            if len(descricao_localidade) > 500:
-                OperacoesValidacao.adicionar_mensagens_erros('descricao_localidade', "A descrição não pode ter mais de 500 caracteres.", errors)
-    
-    @staticmethod
-    def validar_cidade_estado(cidade_estado:Cidade, errors:dict) -> None:
-        '''
-        Validações da Chave Estrangeira Cidade e Estado
-        1. Cidade e Estado é obrigatório
-        2. Cidade e Estado deve existir
-        '''
-        OperacoesValidacao.validar_foreign_key("cidade_estado", cidade_estado, "cidade e Estado", Cidade, errors)
-
-class ValidacaoImagemLocalidade:
-    @staticmethod
-    def validar_imagem_localidade(imagem_localidade, errors:dict) -> None:
-        '''
-        Validações de Imagem da Localidade
-        1. Imagem da localidade é obrigatória
-        2. Imagem da localidade deve ser uma imagem válida (jpg, jpeg, png)
-        3. Tamanho máximo da imagem da localidade é 5MB
-        '''
-        if not imagem_localidade:
-            OperacoesValidacao.adicionar_mensagens_erros('imagem_localidade', "O campo 'imagem da localidade' é obrigatório.", errors)
-        else:
-            if not re.search(r'.*\.(jpg|jpeg|png)$', imagem_localidade.name):
-                OperacoesValidacao.adicionar_mensagens_erros('imagem_localidade', "A imagem da localidade deve ser uma imagem válida (jpg, jpeg, png).", errors)
-            if imagem_localidade.size > 5 * 1024 * 1024:
-                OperacoesValidacao.adicionar_mensagens_erros('imagem_localidade', "O tamanho máximo da imagem da localidade é 5MB.", errors)
-    
-    @staticmethod
-    def validar_localidade(localidade:Localidade, errors:dict) -> None:
-        '''
-        Validações da Chave Estrangeira Localidade
-        1. Localidade é obrigatória
-        2. Localidade deve existir
-        '''
-        OperacoesValidacao.validar_foreign_key("localidade", localidade, "localidade", Localidade, errors)
-
-class ValidacaoRoteiro:
-    @staticmethod
-    def validar_nome_roteiro(nome_roteiro:str, errors:dict) -> None:
-        '''
-        Validações de Nome do Roteiro
-        1. Nome do roteiro é obrigatório
-        2. Nome do roteiro deve conter apenas letras e espaços
-        3. Nome do roteiro deve ter pelo menos 10 caracteres
-        4. Nome do roteiro deve ter no máximo 100 caracteres
-        '''
-        if not nome_roteiro:
-            OperacoesValidacao.adicionar_mensagens_erros('nome_roteiro', "O campo 'nome' é obrigatório.", errors)
-        else:
-            if not OperacoesValidacao.contem_apenas_letras_e_espacos(nome_roteiro):
-                OperacoesValidacao.adicionar_mensagens_erros('nome_roteiro', "O campo 'nome' deve conter apenas letras e espaços.", errors)
-            if len(nome_roteiro) < 10:
-                OperacoesValidacao.adicionar_mensagens_erros('nome_roteiro', "O campo 'nome' deve ter pelo menos 10 caracteres.", errors)
-            if len(nome_roteiro) > 100:
-                OperacoesValidacao.adicionar_mensagens_erros('nome_roteiro', "O campo 'nome' deve ter no máximo 100 caracteres.", errors)
-    
-    @staticmethod
-    def validar_descricao_roteiro(descricao_roteiro:str, errors:dict) -> None:
-        '''
-        Validações de Descrição do Roteiro
-        1. Descrição do roteiro é obrigatória
-        2. Descrição do roteiro deve ter pelo menos 20 caracteres
-        3. Descrição do roteiro deve ter no máximo 500 caracteres
-        '''
-        if not descricao_roteiro:
-            OperacoesValidacao.adicionar_mensagens_erros('descricao_roteiro', "O campo 'descrição' é obrigatório.", errors)
-        else:
-            if len(descricao_roteiro) < 20:
-                OperacoesValidacao.adicionar_mensagens_erros('descricao_roteiro', "A descrição deve ter pelo menos 20 caracteres.", errors)
-            if len(descricao_roteiro) > 500:
-                OperacoesValidacao.adicionar_mensagens_erros('descricao_roteiro', "A descrição não pode ter mais de 500 caracteres.", errors)
-    
-    @staticmethod
-    def validar_orcamento_roteiro(orcamento_roteiro:Decimal, errors:dict) -> None:
-        '''
-        Validações de Orçamento do Roteiro
-        1. Orçamento do roteiro é obrigatório
-        2. Orçamento do roteiro deve ser um número positivo maior que zero
-        '''
-        if orcamento_roteiro is None:
-            OperacoesValidacao.adicionar_mensagens_erros('orcamento', "O campo 'orçamento' é obrigatório.", errors)
-        elif orcamento_roteiro <= 0:
-            OperacoesValidacao.adicionar_mensagens_erros('orcamento', "O orçamento deve ser um valor maior que zero.", errors)
-    
-    def validar_quantidade_pessoas(quantidade_pessoas:int, errors:dict) -> None:
-        '''
-        Validações de Quantidade de Pessoas do Roteiro
-        1. Quantidade de pessoas é obrigatória
-        2. Quantidade de pessoas deve ser um número inteiro positivo
-        '''
-        if quantidade_pessoas is None:
-            OperacoesValidacao.adicionar_mensagens_erros('quantidade_pessoas', "O campo 'quantidade de pessoas' é obrigatório.", errors)
-        elif not isinstance(quantidade_pessoas, int) or quantidade_pessoas <= 0:
-            OperacoesValidacao.adicionar_mensagens_erros('quantidade_pessoas', "A quantidade de pessoas deve ser um número inteiro positivo.", errors)
-    
-    @staticmethod
-    def validar_quantidade_dias(quantidade_dias:int, errors:dict) -> None:
-        '''
-        Validações de Quantidade de Dias do Roteiro
-        1. Quantidade de dias é obrigatória
-        2. Quantidade de dias deve ser um número inteiro positivo
-        '''
-        if quantidade_dias is None:
-            OperacoesValidacao.adicionar_mensagens_erros('quantidade_dias', "O campo 'quantidade de dias' é obrigatório.", errors)
-        elif not isinstance(quantidade_dias, int) or quantidade_dias <= 0:
-            OperacoesValidacao.adicionar_mensagens_erros('quantidade_dias', "A quantidade de dias deve ser um número inteiro positivo.", errors)
-    
-    @staticmethod
-    def validar_rudiero(rudiero:Rudiero, errors:dict) -> None:
-        '''
-        Validações da Chave Estrangeira Rudiero
-        1. Rudiero é obrigatório
-        2. Rudiero deve existir
-        '''
-        OperacoesValidacao.validar_foreign_key("rudiero", rudiero, "rudiero", Rudiero, errors)
-    
-    @staticmethod
-    def validar_localidade(localidade:Localidade, errors:dict) -> None:
-        '''
-        Validações da Chave Estrangeira Localidade
-        1. Localidade é obrigatória
-        2. Localidade deve existir
-        '''
-        OperacoesValidacao.validar_foreign_key("localidade", localidade, "localidade", Localidade, errors)
