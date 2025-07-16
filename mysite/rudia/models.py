@@ -115,7 +115,7 @@ class Estado(models.Model):
     @property
     def estado_formatado(self) -> str:
         return f"{self.nome_estado} - {self.sigla_estado}"
-
+    
     def clean(self):
         errors = {}
 
@@ -123,6 +123,7 @@ class Estado(models.Model):
 
         if errors:
             raise ValidationError(errors)
+    
     
     def save(self, *args, **kwargs):
         self.full_clean()

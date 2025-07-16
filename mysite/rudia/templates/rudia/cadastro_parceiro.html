@@ -22,13 +22,26 @@
             </div>
 
             <div class="formulario-dados-parceiro">
-                <form method="get">
+                <form method="post" action="{% url 'rudia:cadastro_parceiro' %}">
+                    {% csrf_token %}
                     <h3>Dados Pessoais</h3>
 
                     <!-- Nome -->
                     <div class="mb-3">
                         <label for="nome" class="form-label fw-bold">Nome</label>
                         <input type="text" class="form-control input-alto" id="nome" name="nome" placeholder="Digite seu nome completo">
+                    </div>
+
+                    <!-- Username -->
+                    <div class="mb-3">
+                        <label for="username" class="form-label fw-bold">Username</label>
+                        <input type="text" class="form-control input-alto" id="username" name="username" placeholder="Digite seu username">
+                    </div>
+
+                    <!-- Senha -->
+                    <div class="mb-3">
+                        <label for="password" class="form-label fw-bold">Senha</label>
+                        <input type="password" class="form-control input-alto" id="password" name="password" placeholder="Digite sua senha">
                     </div>
 
                     <!-- Email -->
@@ -49,18 +62,18 @@
                             <label for="estado" class="form-label fw-bold">Estado</label>
                             <select class="form-select input-alto" id="estado" name="estado">
                                 <option selected disabled>UF</option>
-                                <option value="RN">RN</option>
-                                <option value="PB">PB</option>
-                                <option value="PE">PE</option>
+                                {% for estado in estados %}
+                                    <option value="{{ estado.id }}">{{ estado.nome_estado }}</option>
+                                {% endfor %}
                             </select>
                         </div>
                         <div class="col-9">
                             <label for="cidade" class="form-label fw-bold">Cidade</label>
                             <select class="form-select input-alto" id="cidade" name="cidade">
-                                <option selected disabled>Selecione</option>
-                                <option value="natal">Natal</option>
-                                <option value="mossoro">Mossoró</option>
-                                <option value="joaopessoa">João Pessoa</option>
+                                <option selected disabled>Cidade</option>
+                                {% for cidade in cidades %}
+                                    <option value="{{ cidade.id }}">{{ cidade.nome_cidade }}</option>
+                                {% endfor %}
                             </select>
                         </div>
                     </div>
