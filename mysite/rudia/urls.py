@@ -1,6 +1,7 @@
 from django.conf.urls.static import static
 from django.conf import settings
 from django.urls import path
+from .views import *
 from . import views
 from django.contrib.auth.views import LogoutView
 
@@ -11,7 +12,7 @@ urlpatterns = [
     path('cadastroEmpresa/', views.cadastroEmpresa, name='cadastro_empresa'),
     path('login/', views.rudi_login_view, name='login'),
     path('logout/', LogoutView.as_view(next_page='index'), name='logout'),
-    path('cadastroRudieiro/', views.cadastroRudieiro, name='cadastroRudieiro'),
+    path('cadastroRudiero/', CadastroRudieroView.as_view(), name="cadastroRudiero"),
 ]
 
 if settings.DEBUG:

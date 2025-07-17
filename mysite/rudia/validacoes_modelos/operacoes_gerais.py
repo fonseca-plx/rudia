@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 from typing import Optional
 from typing import Pattern
@@ -5,19 +6,33 @@ import re
 
 class OperacoesValidacao:
     @staticmethod
-    def adicionar_mensagens_erros(key:str, message:str, errors:dict) -> None:
+    def adicionar_mensagens_erros(key:str, mensagem:str, errors:dict) -> None:
         if key not in errors:
             errors[key] = []
-        errors[key].append(message)
-    
+        errors[key].append(mensagem)
+
+    @staticmethod
+    def adicionar_erros_de_validation_error(validation_error: ValidationError, errors: dict) -> None:
+        for key, mensagens in validation_error.message_dict.items():
+            for mensagem in mensagens:
+                OperacoesValidacao.adicionar_mensagens_erros(key, mensagem, errors)
+
+    ''' Validação para evitar texto que contem apenas Letras, Espaços Únicos e Sem Espaços no Começo e Fim'''
     @staticmethod
     def contem_apenas_letras_e_espacos(texto:str) -> bool:
-        return all(char.isalpha() or char == ' ' for char in texto)
-
-    ''' Contem Apenas Letras, Espaços, Pontos, Hífens e Números '''
+        return bool(re.fullmatch(r"[A-Za-zÀ-ÖØ-öø-ÿ]+(?: [A-Za-zÀ-ÖØ-öø-ÿ]+)*", texto))
+                            
+    ''' Validações para evitar textos com contem apenas Letras, Números e Espaços, Pontos, Hífens Únicos e Sem Espaços no Começo e Fim'''
     @staticmethod
     def contem_apenas_lephn(texto:str) -> bool:
-        return re.fullmatch(r'[A-Za-zÀ-ÖØ-öø-ÿ0-9\s\.-]+', texto)
+        if not re.fullmatch(r'[A-Za-zÀ-ÖØ-öø-ÿ0-9\s\.-]+', texto):
+            return False
+        if re.search(r"[.\-\s]{2,}", texto):
+            return False
+        if texto != texto.strip():
+            return False
+        
+        return True
     
     @staticmethod
     def regex_estado(atributo:str) -> Pattern[str]:
@@ -30,8 +45,8 @@ class OperacoesValidacao:
             return re.compile(
                 r'^(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO)$'
             )
-        else:
-            return None
+        
+        return re.compile(r'^$')
     
     @staticmethod
     def dicionario_par_nome_sigla_estado() -> dict:
@@ -104,9 +119,9 @@ class OperacoesValidacao:
         else:
             if not campo_valor:
                 erro_nao_encontrado = False
-                OperacoesValidacao.adicionar_mensagens_erros(key, f"O campo '{campo_nome}' é obrigatório.", errors)
+                OperacoesValidacao.adicionar_mensagens_erros(key, f"O campo {campo_nome} é obrigatório.", errors)
             elif not hasattr(campo_valor, 'id') or not modelo.objects.filter(pk=campo_valor.id).exists():
                 erro_nao_encontrado = False
-                OperacoesValidacao.adicionar_mensagens_erros(key, f"O {campo_nome} especificado não existe.", errors)
+                OperacoesValidacao.adicionar_mensagens_erros(key, f"O {campo_nome.lower()} especificado não existe.", errors)
         
         return erro_nao_encontrado
