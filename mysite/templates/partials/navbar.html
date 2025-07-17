@@ -1,6 +1,5 @@
 {% load static %}
 
-
 <div class="container-personalizado" style="position: relative;">
   <nav class="navbar-personalizada navbar-absoluta">
     <!-- Logo -->
@@ -34,7 +33,6 @@
 
     <!-- Botão Login/cadastro -->
     <div class="botoes-login-cadastro">
-        <a href="{% url 'rudia:login' %}" class="navbar-botao-login">Entrar</a>
       {% if not request.user.is_authenticated %}
       <button type="button" class="navbar-botao-login" data-bs-toggle="modal"
         data-bs-target="#loginModal">Entrar</button>
@@ -93,6 +91,5 @@
       </form>
       {% endif %}
     </div>
-
   </div>
 </div>

@@ -6,12 +6,36 @@ from django.http import HttpRequest, HttpResponse
 from django.contrib.auth.forms import AuthenticationForm
 from django.urls import reverse_lazy
 from django.http import JsonResponse
-from django.contrib.auth import login, authenticate
+from django.contrib.auth import login
 from django.core.exceptions import ValidationError
 from rudia.services.auto_cadastro_rudiero import AutoCadastroRudiero
 from typing import Tuple
 
+''' View Responsável pelo Cadastro de Rudiero '''
+class CadastroRudieroView(View):
+    def get(self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
+        if request.user.is_authenticated:
+            return redirect("rudia:index")
+        return render(request, "rudia/cadastro_rudiero.html")
 
+    def post(self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
+        rudiero_data = {
+            "username": request.POST.get("username", ""),
+            "nome": request.POST.get("nome", ""),
+            "email": request.POST.get("email", ""),
+            "senha": request.POST.get("senha", ""),
+            "confirma_senha": request.POST.get("confirma_senha", ""),
+        }
+
+        try:
+            AutoCadastroRudiero.validar_dados(rudiero_data)    
+
+            return redirect("rudia:index")
+        except ValidationError as dict_errors:
+            errors = dict_errors.message_dict
+            return render(request, "rudia/cadastro_rudiero.html", {"errors": errors, "data": rudiero_data})
+
+''' View Responsável do Cadastro de Parceiro '''
 class CadastrarParceiroView(View):
     def get(self, request):
         cidades = Cidade.objects.all()
@@ -35,28 +59,7 @@ class CadastrarParceiroView(View):
         else:
             return HttpResponse("Erro ao cadastrar parceiro.", status=400)
 
-class CadastroRudieroView(View):
-    def get(self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
-        if request.user.is_authenticated:
-            return redirect("rudia:index")
-        return render(request, "rudia/cadastro_rudiero.html")
 
-    def post(self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
-        rudiero_data = {
-            "username": request.POST.get("username", ""),
-            "nome": request.POST.get("nome", ""),
-            "email": request.POST.get("email", ""),
-            "senha": request.POST.get("senha", ""),
-            "confirma_senha": request.POST.get("confirma_senha", ""),
-        }
-
-        try:
-            AutoCadastroRudiero.validar_dados(rudiero_data)    
-
-            return redirect("rudia:login")
-        except ValidationError as dict_errors:
-            errors = dict_errors.message_dict
-            return render(request, "rudia/cadastro_rudiero.html", {"errors": errors, "data": rudiero_data})
 
 def index(request):
     return render(request, 'rudia/index.html', {'form': AuthenticationForm()})
@@ -67,6 +70,9 @@ def cadastroRudieiro(request):
 def cadastroEmpresa(request):
     return render(request, 'rudia/cadastro_empresa.html', {'form': AuthenticationForm()})
 
+
+
+''' Abertura de Sessão da Aplicação '''
 def rudi_login_view(request):
     if request.method == 'POST':
         form = AuthenticationForm(request, data=request.POST)

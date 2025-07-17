@@ -1,0 +1,1 @@
+''' Todos os Métodos e Classes utilizadas por toda a aplicação '''
