@@ -75,7 +75,7 @@ def rudi_login_view(request):
             user = form.get_user()
             login(request, user)
             
-            success_url = str(reverse_lazy('index')) 
+            success_url = str(reverse_lazy('rudia:index')) 
             response_data = {'success': True, 'redirect_url': success_url}
 
             if request.headers.get('x-requested-with') == 'XMLHttpRequest':

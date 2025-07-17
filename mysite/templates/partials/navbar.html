@@ -39,7 +39,7 @@
       <button type="button" class="navbar-botao-login" data-bs-toggle="modal"
         data-bs-target="#loginModal">Entrar</button>
       {% else %}
-      <form action="{% url 'logout' %}" method="post" style="display: inline;">
+      <form action="{% url 'rudia:logout' %}" method="post" style="display: inline;">
         {% csrf_token %}
         <button type="submit" class="navbar-botao-login">Sair</button>
       </form>
@@ -87,7 +87,7 @@
       <button type="button" class="navbar-botao-login-mobile" data-bs-toggle="modal"
         data-bs-target="#loginModal">Entrar</button>
       {% else %}
-      <form action="{% url 'logout' %}" method="post" style="display: inline;">
+      <form action="{% url 'rudia:logout' %}" method="post" style="display: inline;">
         {% csrf_token %}
         <button type="submit" class="navbar-botao-login">Sair</button>
       </form>

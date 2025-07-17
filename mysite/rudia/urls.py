@@ -5,14 +5,15 @@ from .views import *
 from . import views
 from django.contrib.auth.views import LogoutView
 
+app_name = "rudia"
 
 urlpatterns = [
     path('', views.index, name="index"),
     path('cadastroParceiro/', views.CadastrarParceiroView.as_view(), name='cadastro_parceiro'),
     path('cadastroEmpresa/', views.cadastroEmpresa, name='cadastro_empresa'),
     path('login/', views.rudi_login_view, name='login'),
-    path('logout/', LogoutView.as_view(next_page='index'), name='logout'),
-    path('cadastroRudiero/', CadastroRudieroView.as_view(), name="cadastroRudiero"),
+    path('logout/', LogoutView.as_view(next_page='rudia:index'), name='logout'),
+    path('cadastroRudiero/', CadastroRudieroView.as_view(), name="cadastro_rudiero"),
 ]
 
 if settings.DEBUG:

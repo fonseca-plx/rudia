@@ -223,7 +223,7 @@ class Rudiero(models.Model):
         ordering = ['usuario__username']
 
 class Parceiro(models.Model):
-    status_parceria = models.CharField(max_length=20, choices=StatusAprovacaoChoices.choices, default='Em_Analise')
+    status_parceria = models.CharField(max_length=20, choices=StatusAprovacaoChoices.choices, default='Em Análise')
     observacao_status_parceria = models.TextField(blank=True, null=True)
     cidade = models.ForeignKey(Cidade, on_delete=models.CASCADE, related_name='parceiros')
     usuario = models.OneToOneField(Usuario, on_delete=models.CASCADE, related_name='parceiro')

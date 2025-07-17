@@ -1,4 +1,4 @@
-<form method="post" action="{% url 'login' %}" class="rudia-login-form" id="login-form-ajax">
+<form method="post" action="{% url 'rudia:login' %}" class="rudia-login-form" id="login-form-ajax">
   {% csrf_token %}
 
   <h2 class="login-title">Login de Rudiero :)</h2>
@@ -31,7 +31,7 @@
 
   <div class="login-footer">
     <p>Ainda não tem conta? <br>
-      <a href="{% url 'cadastroRudieiro' %}">Crie sua conta e seja um Rudiero agora mesmo!</a>
+      <a href="{% url 'rudia:cadastro_rudiero' %}">Crie sua conta e seja um Rudiero agora mesmo!</a>
     </p>
 
     <p class="terms-text">Ao continuar, você concorda com a nossa <a href="#">Política de privacidade</a>

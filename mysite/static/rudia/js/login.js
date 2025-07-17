@@ -17,9 +17,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
             fetch(url, {
                 method: 'POST',
+                
                 body: formData,
                 headers: {
-                    'X-Requested-With': 'XMLHttpRequest' // Indica ao Django que é uma requisição Ajax
+                    'X-Requested-With': 'XMLHttpRequest' ,// Indica ao Django que é uma requisição Ajax
+                    "X-CSRFToken": document.querySelector("[name=csrfmiddlewaretoken]").value
                 }
             })
                 .then(response => response.json()) // Espera uma resposta JSON
