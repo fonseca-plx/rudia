@@ -1,4 +1,3 @@
-// rudia/static/rudia/js/login.js
 
 document.addEventListener('DOMContentLoaded', function () {
     const loginForm = document.getElementById('login-form-ajax');

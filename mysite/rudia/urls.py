@@ -7,7 +7,7 @@ from django.contrib.auth.views import LogoutView
 
 urlpatterns = [
     path('', views.index, name="index"),
-    path('login/', views.RudiLoginView.as_view(), name='login'),
+    path('login/', views.rudi_login_view, name='login'),
     path('logout/', LogoutView.as_view(next_page='index'), name='logout'),
     path('cadastroRudieiro/', views.cadastroRudieiro, name='cadastroRudieiro'),
     path('cadastroParceiro/', views.cadastroParceiro, name='cadastroParceiro'),
