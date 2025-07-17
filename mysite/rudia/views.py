@@ -9,7 +9,7 @@ def index(request):
     return render(request, 'rudia/index.html', {'form': AuthenticationForm()})
 
 def cadastroRudieiro(request):
-    return render(request, 'rudia/cadastroRudieiro.html', {'form': AuthenticationForm()})
+    return render(request, 'rudia/cadastro_rudieiro.html', {'form': AuthenticationForm()})
 
 def cadastroParceiro(request):
     return render(request, 'rudia/cadastro_parceiro.html', {'form': AuthenticationForm()})
