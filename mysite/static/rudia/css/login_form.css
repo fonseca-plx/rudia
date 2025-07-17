@@ -132,3 +132,17 @@
 .terms-text a:hover {
     text-decoration: underline;
 }
+
+/* Mostrar Erros */
+.is-invalid {
+    border-color: #dc3545 !important;
+}
+
+#form-non-field-errors,
+#username-errors,
+#password-errors {
+    display: block;
+    color: #dc3545;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+}
