@@ -3,6 +3,10 @@ from django.views import View
 from .services.cadastrarparceiro import CadastrarParceiroService
 from .models import Cidade, Estado
 from django.http import HttpResponse
+from django.contrib.auth.forms import AuthenticationForm
+from django.urls import reverse_lazy
+from django.http import JsonResponse
+from django.contrib.auth import login, authenticate
 
 class CadastrarParceiroView(View):
     def get(self, request):
@@ -28,10 +32,43 @@ class CadastrarParceiroView(View):
             return HttpResponse("Erro ao cadastrar parceiro.", status=400)
 
 def index(request):
-    return render(request, 'rudia/index.html')
+    return render(request, 'rudia/index.html', {'form': AuthenticationForm()})
 
-def login(request):
-    return render(request, 'rudia/login.html')
+def cadastroRudieiro(request):
+    return render(request, 'rudia/cadastro_rudieiro.html', {'form': AuthenticationForm()})
 
 def cadastroEmpresa(request):
-    return render(request, 'rudia/cadastro_empresa.html')
+    return render(request, 'rudia/cadastro_empresa.html', {'form': AuthenticationForm()})
+
+def rudi_login_view(request):
+    if request.method == 'POST':
+        form = AuthenticationForm(request, data=request.POST)
+        
+        if form.is_valid():
+            user = form.get_user()
+            login(request, user)
+            
+            success_url = str(reverse_lazy('index')) 
+            response_data = {'success': True, 'redirect_url': success_url}
+
+            if request.headers.get('x-requested-with') == 'XMLHttpRequest':
+                return JsonResponse(response_data)
+            else:
+                return redirect(success_url)
+        else:
+            json_errors = {}
+            for field, errors in form.errors.items():
+                if field == '__all__':
+                    json_errors['non_field_errors'] = [str(error) for error in errors]
+                else:
+                    json_errors[field] = [str(error) for error in errors]
+            
+            
+            if request.headers.get('x-requested-with') == 'XMLHttpRequest':
+                return JsonResponse({'success': False, 'errors': json_errors})
+            else:
+                return render(request, 'rudia/registration/login.html', {'form': form})
+    
+    else:
+        form = AuthenticationForm()
+        return render(request, 'rudia/registration/login.html', {'form': form})
