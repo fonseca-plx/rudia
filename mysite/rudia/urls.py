@@ -8,7 +8,7 @@ app_name = "rudia"
 
 urlpatterns = [
     path('', views.index, name="index"),
-    path('cadastroRudiero/', CadastroRudieroView.as_view(), name="cadastro_rudiero"),
+    path('cadastroRudiero/', CadastroRudieroView.as_view(), name="cadastroRudiero"),
     path('login/', views.login, name='login'),
     path('cadastroParceiro/', views.cadastroParceiro, name='cadastroParceiro'),
     path('cadastroEmpresa/', views.cadastroEmpresa, name='cadastroEmpresa'),
