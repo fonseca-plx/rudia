@@ -8,18 +8,18 @@ from django.urls import reverse_lazy
 from django.http import JsonResponse
 from django.contrib.auth import login
 from django.core.exceptions import ValidationError
-from rudia.services.auto_cadastro_rudiero import AutoCadastroRudiero
-from typing import Tuple
+from rudia.services.auto_cadastro_rudiero import AutoCadastroRudieroService
+from typing import Tuple, Self
 
 ''' View Responsável pelo Cadastro de Rudiero '''
 class CadastroRudieroView(View):
-    def get(self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
+    def get(self: Self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
         if request.user.is_authenticated:
             return redirect("rudia:index")
         return render(request, "rudia/cadastro_rudiero.html")
 
-    def post(self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
-        rudiero_data = {
+    def post(self: Self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
+        dados_rudiero = {
             "username": request.POST.get("username", ""),
             "nome": request.POST.get("nome", ""),
             "email": request.POST.get("email", ""),
@@ -28,12 +28,11 @@ class CadastroRudieroView(View):
         }
 
         try:
-            AutoCadastroRudiero.validar_dados(rudiero_data)    
-
+            AutoCadastroRudieroService.validar_dados(dados_rudiero)    
             return redirect("rudia:index")
         except ValidationError as dict_errors:
             errors = dict_errors.message_dict
-            return render(request, "rudia/cadastro_rudiero.html", {"errors": errors, "data": rudiero_data})
+            return render(request, "rudia/cadastro_rudiero.html", {"errors": errors, "dados_cadastro": dados_rudiero})
 
 ''' View Responsável do Cadastro de Parceiro '''
 class CadastrarParceiroView(View):

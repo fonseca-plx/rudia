@@ -3,23 +3,23 @@ from django.core.exceptions import ValidationError
 from rudia.models import Usuario, Rudiero
 from django.db import transaction
 
-class AutoCadastroRudiero:
+class AutoCadastroRudieroService:
     @staticmethod
-    def validar_dados(rudiero_data:dict):
+    def validar_dados(dados_rudiero:dict):
         # Dicionário com os Erros que podem ocorre no Cadastro
         errors = {}
 
         # Valida se senha e confirma senha são iguais
-        if rudiero_data["senha"] != rudiero_data["confirma_senha"]:
+        if dados_rudiero["senha"] != dados_rudiero["confirma_senha"]:
             OperacoesValidacao.adicionar_mensagens_erros('confirma_senha', "As senhas devem ser iguais", errors)
         
         with transaction.atomic():
             # Criando o Usuário com os dados informados no formúlario
             usuario = Usuario(
-                username=rudiero_data["username"], 
-                email=rudiero_data["email"], 
-                nome=rudiero_data["nome"], 
-                password=rudiero_data["senha"]
+                username=dados_rudiero["username"], 
+                email=dados_rudiero["email"], 
+                nome=dados_rudiero["nome"], 
+                password=dados_rudiero["senha"]
             )
 
             # Validações dos atributos do Usuário criado e salva o Usuário no banco de dados
@@ -29,7 +29,7 @@ class AutoCadastroRudiero:
                 OperacoesValidacao.adicionar_erros_de_validation_error(dict_errors, errors)
             
             # Criptografar a Senha
-            usuario.set_password(rudiero_data["senha"])
+            usuario.set_password(dados_rudiero["senha"])
             
             # Criando o Rudiero e vinculando o usuário criado a ele
             rudiero = Rudiero(usuario=usuario)
