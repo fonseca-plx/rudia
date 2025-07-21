@@ -28,8 +28,9 @@ class AutoCadastroRudieroService:
             except ValidationError as dict_errors:
                 OperacoesValidacao.adicionar_erros_de_validation_error(dict_errors, errors)
             
-            # Criptografar a Senha
+            # Criptografar a Senha e Salva
             usuario.set_password(dados_rudiero["senha"])
+            usuario.save()
             
             # Criando o Rudiero e vinculando o usuário criado a ele
             rudiero = Rudiero(usuario=usuario)

@@ -75,9 +75,11 @@ def cadastroEmpresa(request):
 def rudi_login_view(request):
     if request.method == 'POST':
         form = AuthenticationForm(request, data=request.POST)
+        print(form.is_valid())
         
         if form.is_valid():
             user = form.get_user()
+            print(user)
             login(request, user)
             
             success_url = str(reverse_lazy('rudia:index')) 
