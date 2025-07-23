@@ -378,9 +378,12 @@ class Servico(models.Model):
         return f"R$ {self.preco_maximo:.2f}"
 
     @property
+    def preco_medio(self) -> float:
+        return (self.preco_minimo + self.preco_maximo) / 2
+
+    @property
     def preco_medio_formatado(self) -> str:
-        preco_medio = (self.preco_minimo + self.preco_maximo) / 2
-        return f"R$ {preco_medio:.2f}"
+        return f"R$ {self.preco_medio:.2f}"
 
     def clean(self):
         errors = {}
@@ -427,14 +430,14 @@ class Horario(models.Model):
         return f"{self.hora_inicio.strftime('%H:%M')} - {self.hora_fim.strftime('%H:%M')}"
 
     def clean(self):
-        error = {}
+        errors = {}
         
-        ValidacaoHorario.validar_dia_semana(self.dia_semana, error)
-        ValidacaoHorario.validar_hora_inicio_fim(self.hora_inicio, self.hora_fim, error)
-        ValidacaoServico.validar_servico(self.servico, error)
+        ValidacaoHorario.validar_dia_semana(self.dia_semana, errors)
+        ValidacaoHorario.validar_hora_inicio_fim(self.hora_inicio, self.hora_fim, errors)
+        ValidacaoServico.validar_servico(self.servico, errors)
 
-        if error:
-            raise ValidationError(error)
+        if errors:
+            raise ValidationError(errors)
     
     def full_clean(self, exclude=None, validate_unique=True):
         self.clean()
@@ -470,13 +473,13 @@ class ImagemServico(models.Model):
         return None
 
     def clean(self):
-        error = {}
+        errors = {}
         
-        ValidacaoImagemServico.validar_imagem_servico(self.imagem_servico, error)
-        ValidacaoServico.validar_servico(self.servico, error)
+        ValidacaoImagemServico.validar_imagem_servico(self.imagem_servico, errors)
+        ValidacaoServico.validar_servico(self.servico, errors)
 
-        if error:
-            raise ValidationError(error)
+        if errors:
+            raise ValidationError(errors)
     
     def full_clean(self, exclude=None, validate_unique=True):
         self.clean()
@@ -499,14 +502,14 @@ class Localidade(models.Model):
     cidade = models.ForeignKey(Cidade, on_delete=models.CASCADE, related_name='localidades')
 
     def clean(self):
-        error = {}
+        errors = {}
         
-        self.nome_localidade = ValidacaoLocalidade.validar_nome_localidade(self.nome_localidade, error)
-        self.descricao_localidade = ValidacaoLocalidade.validar_descricao_localidade(self.descricao_localidade, error)
-        ValidacaoCidade.validar_cidade(self.cidade, error)
+        self.nome_localidade = ValidacaoLocalidade.validar_nome_localidade(self.nome_localidade, errors)
+        self.descricao_localidade = ValidacaoLocalidade.validar_descricao_localidade(self.descricao_localidade, errors)
+        ValidacaoCidade.validar_cidade(self.cidade, errors)
 
-        if error:
-            raise ValidationError(error)
+        if errors:
+            raise ValidationError(errors)
     
     def full_clean(self, exclude=None, validate_unique=True):
         self.clean()
@@ -542,13 +545,13 @@ class ImagemLocalidade(models.Model):
         return None
 
     def clean(self):
-        error = {}
+        errors = {}
         
-        ValidacaoImagemLocalidade.validar_imagem_localidade(self.imagem_localidade, error)
-        ValidacaoLocalidade.validar_localidade(self.localidade, error)
+        ValidacaoImagemLocalidade.validar_imagem_localidade(self.imagem_localidade, errors)
+        ValidacaoLocalidade.validar_localidade(self.localidade, errors)
 
-        if error:
-            raise ValidationError(error)
+        if errors:
+            raise ValidationError(errors)
     
     def save(self, *args, **kwargs):
         self.full_clean()
@@ -568,6 +571,7 @@ class Roteiro(models.Model):
     orcamento = models.DecimalField(max_digits=10, decimal_places=2)
     quantidade_pessoas = models.PositiveIntegerField(blank=True, null=True)
     quantidade_dias = models.PositiveIntegerField()
+    visibilidade = models.BooleanField(default=True)
     data_criacao = models.DateTimeField(auto_now_add=True)
     rudiero = models.ForeignKey(Rudiero, on_delete=models.CASCADE, related_name='roteiros')
     localidade = models.ForeignKey(Localidade, on_delete=models.CASCADE, related_name='roteiros')
@@ -579,24 +583,29 @@ class Roteiro(models.Model):
         return f"R$ {self.orcamento:.2f}"
     
     @property
+    def visibilidade_roteiro(self) -> str:
+        return "Público" if self.visibilidade else "Privado"
+    
+    @property
     def data_criacao_formatada(self) -> str:
         if self.data_criacao:
             return self.data_criacao.strftime('%d/%m/%Y - %H:%M:%S')
         return None
 
     def clean(self):
-        error = {}
+        errors = {}
         
-        self.nome_roteiro = ValidacaoRoteiro.validar_nome_roteiro(self.nome_roteiro, error)
-        self.descricao_roteiro = ValidacaoRoteiro.validar_descricao_roteiro(self.descricao_roteiro, error)
-        ValidacaoRoteiro.validar_orcamento_roteiro(self.orcamento, error)
-        ValidacaoRoteiro.validar_quantidade_pessoas(self.quantidade_pessoas, error)
-        ValidacaoRoteiro.validar_quantidade_dias(self.quantidade_dias, error)
-        ValidacaoUsuario.validar_rudiero(self.rudiero, error)
-        ValidacaoLocalidade.validar_localidade(self.localidade, error)
+        self.nome_roteiro = ValidacaoRoteiro.validar_nome_roteiro(self.nome_roteiro, errors)
+        self.descricao_roteiro = ValidacaoRoteiro.validar_descricao_roteiro(self.descricao_roteiro, errors)
+        ValidacaoRoteiro.validar_orcamento_roteiro(self.orcamento, errors)
+        ValidacaoRoteiro.validar_quantidade_pessoas(self.quantidade_pessoas, errors)
+        ValidacaoRoteiro.validar_quantidade_dias(self.quantidade_dias, errors)
+        ValidacaoRoteiro.validar_visibilidade(self.visibilidade, errors)
+        ValidacaoUsuario.validar_rudiero(self.rudiero, errors)
+        ValidacaoLocalidade.validar_localidade(self.localidade, errors)
 
-        if error:
-            raise ValidationError(error)
+        if errors:
+            raise ValidationError(errors)
     
     def save(self, *args, **kwargs):
         self.full_clean()

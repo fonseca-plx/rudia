@@ -94,6 +94,21 @@ class ValidacaoRoteiro:
             OperacoesValidacao.adicionar_mensagens_erros('quantidade_dias', "A quantidade de dias deve ser maior que zero.", errors)
     
     @staticmethod
+    def validar_visibilidade(visibilidade: bool, errors: dict) -> None:
+        '''
+        Validações de Visibilidade do Roteiro
+        1. Visibilidade é obrigatória
+        2. Deve ser um valor booleano (True ou False)
+        '''
+        if visibilidade is None:
+            OperacoesValidacao.adicionar_mensagens_erros('visibilidade', "O campo Visibilidade é obrigatório.", errors)
+            return
+        
+        if not isinstance(visibilidade, bool):
+            OperacoesValidacao.adicionar_mensagens_erros('visibilidade', "A visibilidade deve ser um valor booleano (Público ou Privado).", errors)
+
+    
+    @staticmethod
     def validar_roteiro(roteiro: models.Model, errors:dict) -> None:
         ''' Importações Necessárias para Validar Roteiro '''
         from rudia.models import Roteiro

@@ -37,10 +37,10 @@
 ## Fluxo Alternativo II - Personalizar roteiro da comunidade
 | Ações do ator | Ações do sistema |
 | :-----------------: | :-----------------: | 
-| 1.1 - na página de roteiros da comunidade, o Rudiero seleciona um roteiro e clica na opção 'personalizar' | - |  
-| - | 1.2 - o sistema carrega as informações do roteiro escolhido e espera que o Rudiero realize as alterações desejadas |
-| 1.3 - o Rudiero realiza as alterações | - |
-| - | 1.4 - o sistema exibe as informações preenchidas pelo Rudiero e solicita a confirmação (retorna ao passo 7) | 
+| 1.1.1 - na página de roteiros da comunidade, o Rudiero seleciona um roteiro e clica na opção 'personalizar' | - |  
+| - | 1.1.2 - o sistema carrega as informações do roteiro escolhido e espera que o Rudiero realize as alterações desejadas |
+| 1.1.3 - o Rudiero realiza as alterações | - |
+| - | 1.1.4 - o sistema exibe as informações preenchidas pelo Rudiero e solicita a confirmação (retorna ao passo 7) | 
 
 ## Fluxo Alternativo III - Editar respostas
 | Ações do ator | Ações do sistema |

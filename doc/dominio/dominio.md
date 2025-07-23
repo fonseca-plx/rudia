@@ -1,11 +1,10 @@
 # Modelo de Domínio
 
 ![Diagrama de Domínio - Rudiá](diagrama_dominio_rudia_2.5.png)
-### [Documento Astah - Diagrama de Domínio - Rudiá](diagrama_dominio_rudia_2.5.drawio)
+### [Documento Astah do Projeto Rudiá](Documento_Projeto_Rudia.astah)
 
-## Glossário (sugestão)
+## Glossário
 
-|  Termo  |  Explicação  |
-| ------- | ------------ |
-| Termo 1 | Explicação 1... |
-| Termo 2 | Explicação 2... |
+| Termo | Explicação |
+|-------|------------|
+| - | - |
