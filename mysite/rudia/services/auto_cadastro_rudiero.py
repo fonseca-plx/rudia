@@ -5,7 +5,7 @@ from django.db import transaction
 
 class AutoCadastroRudieroService:
     @staticmethod
-    def validar_dados(dados_rudiero:dict):
+    def validar_dados(dados_rudiero:dict) -> None:
         # Dicionário com os Erros que podem ocorre no Cadastro
         errors = {}
 
@@ -22,9 +22,9 @@ class AutoCadastroRudieroService:
                 password=dados_rudiero["senha"]
             )
 
-            # Validações dos atributos do Usuário criado e salva o Usuário no banco de dados
+            # Validações dos atributos do Usuário criado
             try:
-                usuario.save()
+                usuario.full_clean()
             except ValidationError as dict_errors:
                 OperacoesValidacao.adicionar_erros_de_validation_error(dict_errors, errors)
             

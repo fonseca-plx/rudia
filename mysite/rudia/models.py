@@ -1,7 +1,9 @@
 from django.db import models
 from datetime import date
 from django.core.exceptions import ValidationError
-from django.contrib.auth.models import User
+from django.contrib.auth.models import AbstractUser
+from typing import Optional
+from decimal import Decimal
 
 ''' Importações das Classes de Validação de Modelo '''
 from .validacoes_modelos.enumerates_modelos import SexoChoices, StatusAprovacaoChoices, DiaSemanaChoices
@@ -20,7 +22,7 @@ ATENÇÃO!
 Fazendo isso todas as validações feitas pelo django como Unique seram de total responsabilidade das funções do clean()
 '''
 
-class Usuario(User):
+class Usuario(AbstractUser):
     nome = models.CharField(max_length=150)
     telefone = models.CharField(max_length=11, blank=True, null=True, unique=True)
     foto_perfil = models.ImageField(upload_to='fotos_perfil/', blank=True, null=True)
@@ -35,10 +37,8 @@ class Usuario(User):
         return hasattr(self, 'parceiro')
     
     @property
-    def telefone_formatado(self) -> str:
-        if self.telefone:
-            return f"({self.telefone[:2]}) {self.telefone[2:7]}-{self.telefone[7:]}"
-        return None
+    def telefone_formatado(self) -> Optional[str]:
+        return f"({self.telefone[:2]}) {self.telefone[2:7]}-{self.telefone[7:]}" if self.telefone else None
 
     def clean(self):
         errors = {}
@@ -68,7 +68,7 @@ class Usuario(User):
         verbose_name_plural = 'Usuários'
         ordering = ['username']
     
-class Administrador(User):
+class Administrador(AbstractUser):
     nome = models.CharField(max_length=150)
     telefone = models.CharField(max_length=11, blank=True, null=True, unique=True)
     sexo = models.CharField(max_length=10, choices=SexoChoices.choices, blank=True, null=True)
@@ -77,13 +77,11 @@ class Administrador(User):
 
     ''' Algumas Propriedades para Auxiliar no Manuseio do Administrador '''
     @property
-    def telefone_formatado(self) -> str:
-        if self.telefone:
-            return f"({self.telefone[:2]}) {self.telefone[2:7]}-{self.telefone[7:]}"
-        return None
+    def telefone_formatado(self) -> Optional[str]:
+        return f"({self.telefone[:2]}) {self.telefone[2:7]}-{self.telefone[7:]}" if self.telefone else None
 
     @property
-    def idade(self) -> int:
+    def idade(self) -> Optional[int]:
         if self.data_nascimento:
             today = date.today()
             return today.year - self.data_nascimento.year - ((today.month, today.day) < (self.data_nascimento.month, self.data_nascimento.day))
@@ -191,7 +189,7 @@ class Rudiero(models.Model):
 
     ''' Algumas Propriedades para Auxiliar no Manuseio do Rudiero '''
     @property
-    def idade(self) -> int:
+    def idade(self) -> Optional[int]:
         if self.data_nascimento:
             today = date.today()
             return today.year - self.data_nascimento.year - ((today.month, today.day) < (self.data_nascimento.month, self.data_nascimento.day))
@@ -378,8 +376,8 @@ class Servico(models.Model):
         return f"R$ {self.preco_maximo:.2f}"
 
     @property
-    def preco_medio(self) -> float:
-        return (self.preco_minimo + self.preco_maximo) / 2
+    def preco_medio(self) -> Decimal:
+        return (self.preco_minimo + self.preco_maximo) / Decimal(2)
 
     @property
     def preco_medio_formatado(self) -> str:
@@ -461,16 +459,14 @@ class ImagemServico(models.Model):
 
     ''' Algumas Propriedades para Auxiliar no Manuseio da Imagem do Serviço '''
     @property
-    def imagem_servico_url(self) -> str:
+    def imagem_servico_url(self) -> Optional[str]:
         if self.imagem_servico:
             return self.imagem_servico.url
         return None
     
     @property
     def data_upload_formatada(self) -> str:
-        if self.data_upload:
-            return self.data_upload.strftime('%d/%m/%Y - %H:%M:%S')
-        return None
+        return self.data_upload.strftime('%d/%m/%Y - %H:%M:%S')
 
     def clean(self):
         errors = {}
@@ -533,16 +529,14 @@ class ImagemLocalidade(models.Model):
 
     ''' Algumas Propriedades para Auxiliar no Manuseio da Imagem da Localidade '''
     @property
-    def imagem_localidade_url(self) -> str:
+    def imagem_localidade_url(self) -> Optional[str]:
         if self.imagem_localidade:
             return self.imagem_localidade.url
         return None
     
     @property
     def data_upload_formatada(self) -> str:
-        if self.data_upload:
-            return self.data_upload.strftime('%d/%m/%Y - %H:%M:%S')
-        return None
+        return self.data_upload.strftime('%d/%m/%Y - %H:%M:%S')
 
     def clean(self):
         errors = {}
@@ -569,7 +563,7 @@ class Roteiro(models.Model):
     nome_roteiro = models.CharField(max_length=100)
     descricao_roteiro = models.TextField()
     orcamento = models.DecimalField(max_digits=10, decimal_places=2)
-    quantidade_pessoas = models.PositiveIntegerField(blank=True, null=True)
+    quantidade_pessoas = models.PositiveIntegerField()
     quantidade_dias = models.PositiveIntegerField()
     visibilidade = models.BooleanField(default=True)
     data_criacao = models.DateTimeField(auto_now_add=True)
@@ -588,9 +582,7 @@ class Roteiro(models.Model):
     
     @property
     def data_criacao_formatada(self) -> str:
-        if self.data_criacao:
-            return self.data_criacao.strftime('%d/%m/%Y - %H:%M:%S')
-        return None
+        return self.data_criacao.strftime('%d/%m/%Y - %H:%M:%S')
 
     def clean(self):
         errors = {}
@@ -617,4 +609,4 @@ class Roteiro(models.Model):
     class Meta:
         verbose_name = 'Roteiro'
         verbose_name_plural = 'Roteiros'
-        ordering = ['rudiero__usuario__username']
+        ordering = ['nome_roteiro']
