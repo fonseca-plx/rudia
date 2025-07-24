@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from django.views import View
-from .services.cadastrarparceiro import CadastrarParceiroService
+from rudia.services.cadastrarparceiro import CadastrarParceiroService
 from .models import Cidade, Estado
 from django.http import HttpRequest, HttpResponse
 from django.contrib.auth.forms import AuthenticationForm
@@ -9,16 +9,16 @@ from django.http import JsonResponse
 from django.contrib.auth import login
 from django.core.exceptions import ValidationError
 from rudia.services.auto_cadastro_rudiero import AutoCadastroRudieroService
-from typing import Tuple, Self
+from typing import Tuple
 
 ''' View Responsável pelo Cadastro de Rudiero '''
 class CadastroRudieroView(View):
-    def get(self: Self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
+    def get(self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
         if request.user.is_authenticated:
             return redirect("rudia:index")
         return render(request, "rudia/cadastro_rudiero.html")
 
-    def post(self: Self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
+    def post(self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
         dados_rudiero = {
             "username": request.POST.get("username", ""),
             "nome": request.POST.get("nome", ""),
@@ -43,22 +43,23 @@ class CadastrarParceiroView(View):
 
     def post(self, request):
         usuario_data = {
-            'username': request.POST.get('username'),
-            'password': request.POST.get('password'),
-            'nome': request.POST.get('nome'),
-            'email': request.POST.get('email'),
-            'telefone': request.POST.get('telefone'),
+            'username': request.POST.get('username', ''),
+            'password': request.POST.get('password', ''),
+            'confirm_password': request.POST.get('confirm_password', ''),
+            'nome': request.POST.get('nome', ''),
+            'email': request.POST.get('email', ''),
+            'telefone': request.POST.get('telefone', ''),
         }
-        cidade_id = request.POST.get('cidade')
-        
-        parceiro = CadastrarParceiroService.cadastrar_parceiro(usuario_data, cidade_id)
-        
-        if parceiro:
+        cidade_id = request.POST.get('cidade', '')
+
+        try:
+            CadastrarParceiroService.cadastrar_parceiro(usuario_data, cidade_id)
             return redirect('rudia:index')
-        else:
-            return HttpResponse("Erro ao cadastrar parceiro.", status=400)
-
-
+        except ValidationError as dict_errors:
+            errors = dict_errors.message_dict
+            cidades = Cidade.objects.all()
+            estados = Estado.objects.all()
+            return render(request, 'rudia/cadastro_parceiro.html', {'errors': errors, 'cidades': cidades, 'estados': estados, 'usuario_data': usuario_data})
 
 def index(request):
     return render(request, 'rudia/index.html', {'form': AuthenticationForm()})
