@@ -15,14 +15,20 @@ from .services.auto_cadastro_rudiero import AutoCadastroRudieroService
 from .services.cadastrarparceiro import CadastrarParceiroService
 from .services.criar_roteiro_personalizado import CriarRoteiroPersonalizadoService
 
+utilitarios = Utilitarios()
+
 ''' View Responsável pelo Cadastro de Rudiero '''
 class CadastroRudieroView(View):
     def get(self: Self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
-        Utilitarios.autenticacao_nao_logado(request)
+        resp = utilitarios.autenticacao_nao_logado(request)
+        if resp:
+            return resp
         return render(request, "rudia/cadastro_rudiero.html")
 
     def post(self: Self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
-        Utilitarios.autenticacao_nao_logado(request)
+        resp = utilitarios.autenticacao_nao_logado(request)
+        if resp:
+            return resp
 
         dados_rudiero = {
             "username": request.POST.get("username", ""),
@@ -65,7 +71,9 @@ class CadastrarParceiroView(View):
 
 class CriarRoteiroPersonalizadoView(View):
     def get(self: Self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
-        Utilitarios.autenticacao_rudiero(request)
+        resp = utilitarios.autenticacao_rudiero(request)
+        if resp:
+            return resp
 
         localidades = CriarRoteiroPersonalizadoService.obter_localidades()
         servicos = CriarRoteiroPersonalizadoService.obter_servicos()
@@ -78,7 +86,9 @@ class CriarRoteiroPersonalizadoView(View):
         return render(request, "rudia/roteiro_personalizado.html", contexto)
     
     def post(self: Self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
-        Utilitarios.autenticacao_rudiero(request)
+        resp = utilitarios.autenticacao_rudiero(request)
+        if resp:
+            return resp
 
         rudiero = request.user.rudiero
 

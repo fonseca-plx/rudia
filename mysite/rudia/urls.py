@@ -14,6 +14,7 @@ urlpatterns = [
     path('cadastroRudiero/', CadastroRudieroView.as_view(), name="cadastro_rudiero"),
     path('cadastroParceiro/', views.CadastrarParceiroView.as_view(), name='cadastro_parceiro'),
     path('cadastroEmpresa/', views.cadastroEmpresa, name='cadastro_empresa'),
+    path('criarRoteiroPersonalizado/', views.CriarRoteiroPersonalizadoView.as_view(), name="criar_roteiro_personalizado")
 ]
 
 if settings.DEBUG:

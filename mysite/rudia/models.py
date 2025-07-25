@@ -1,7 +1,7 @@
 from django.db import models
 from datetime import date
 from django.core.exceptions import ValidationError
-from django.contrib.auth.models import AbstractUser
+from django.contrib.auth.models import User
 from typing import Optional
 from decimal import Decimal
 
@@ -22,7 +22,7 @@ ATENÇÃO!
 Fazendo isso todas as validações feitas pelo django como Unique seram de total responsabilidade das funções do clean()
 '''
 
-class Usuario(AbstractUser):
+class Usuario(User):
     nome = models.CharField(max_length=150)
     telefone = models.CharField(max_length=11, blank=True, null=True, unique=True)
     foto_perfil = models.ImageField(upload_to='fotos_perfil/', blank=True, null=True)
@@ -68,7 +68,7 @@ class Usuario(AbstractUser):
         verbose_name_plural = 'Usuários'
         ordering = ['username']
     
-class Administrador(AbstractUser):
+class Administrador(User):
     nome = models.CharField(max_length=150)
     telefone = models.CharField(max_length=11, blank=True, null=True, unique=True)
     sexo = models.CharField(max_length=10, choices=SexoChoices.choices, blank=True, null=True)
