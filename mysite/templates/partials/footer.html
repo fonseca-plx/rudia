@@ -2,67 +2,79 @@
 
 <div class="bg-success text-white pt-4">
     <div class="container-personalizado">
-        <div class="row pb-2">
+        <div class="row pt-4 pb-4">
+            <div class="col-4 col-lg-2 col-md-4">
+                <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 20px;">Institucional</h3>
+                <ul class="list-unstyled small">
+                    <li>Nossa história</li>
+                    <li>Valores da empresa</li>
+                    <li>Políticas</li>
+                    <li>Termos de uso</li>
+                </ul>
+            </div>
+
+            <div class="col-4 col-lg-2 col-md-4">
+                <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 20px;">Dúvidas</h3>
+                <ul class="list-unstyled small">
+                    <li><a href="{% url 'rudia:cadastro_parceiro' %}">Torne-se um parceiro</a></li>
+                    <li>Trabalhe conosco</li>
+                    <li>FAQ</li>
+                    <li>Suporte</li>
+                    <li>Denúncias de conteúdo</li>
+                </ul>
+            </div>
+
+            <div class="col-4 col-lg-2 col-md-4">
+                <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 20px;">Privacidade</h3>
+                <ul class="list-unstyled small">
+                    <li>Política de privacidade</li>
+                    <li>Proteção de dados</li>
+                    <li>Cookies</li>
+                </ul>
+            </div>
+
+            <div class="col-4 col-lg-2 col-md-3">
+                <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 20px;">Segurança</h3>
+                <ul class="list-unstyled small">
+                    <li>Localização compartilhada</li>
+                    <li>Verificação de identidade</li>
+                    <li>Proteção contra fraudes</li>
+                    <li>Segurança de pagamentos</li>
+                </ul>
+            </div>
+
+            <!-- Coluna vazia -->
+            <div class="col-2 col-lg-2 col-md-1"></div>
+
+            <div class="col-auto col-lg-2 col-md-4">
+                <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 20px;">Nossas redes</h3>
+                <ul class="list-unstyled d-flex gap-2">
+                    <li>
+                        <a href="#" target="_blank" rel="noopener noreferrer">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" target="_blank" rel="noopener noreferrer">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" target="_blank" rel="noopener noreferrer">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="row pb-2 d-flex flex-wrap">
             <div class="col-12">
                 <a href="{% url 'rudia:index' %}">
                     <img class="footer-logo" src="{% static 'rudia/img/Logo_Rudia.png' %}" alt="Logo do Rudiá">
                 </a>
             </div>
-        </div>
-
-        <div class="row pt-4 pb-4">
-            <div class="col-4 col-lg-2 col-md-4">
-                <h3 style="font-size: 1rem; font-weight: 600;">Seção 1</h3>
-                <ul class="list-unstyled small">
-                    <li>Opção-Exemplo</li>
-                    <li>Opção-Exemplo</li>
-                    <li>Opção-Exemplo</li>
-                    <li>Opção-Exemplo</li>
-                    <li>Opção-Exemplo</li>
-                </ul>
-            </div>
-
-            <div class="col-4 col-lg-2 col-md-4">
-                <h3 style="font-size: 1rem; font-weight: 600;">Seção 1</h3>
-                <ul class="list-unstyled small">
-                    <li>Opção-Exemplo</li>
-                    <li>Opção-Exemplo</li>
-                    <li>Opção-Exemplo</li>
-                    <li>Opção-Exemplo</li>
-                    <li>Opção-Exemplo</li>
-                </ul>
-            </div>
-
-            <div class="col-4 col-lg-2 col-md-4">
-                <h3 style="font-size: 1rem; font-weight: 600;">Seção 1</h3>
-                <ul class="list-unstyled small">
-                    <li>Opção-Exemplo</li>
-                    <li>Opção-Exemplo</li>
-                    <li>Opção-Exemplo</li>
-                    <li>Opção-Exemplo</li>
-                    <li>Opção-Exemplo</li>
-                </ul>
-            </div>
-
-            <div class="col-4 col-lg-2 col-md-3">
-                <h3 style="font-size: 1rem; font-weight: 600;">Seção 1</h3>
-                <ul class="list-unstyled small">
-                    <li>Opção-Exemplo</li>
-                    <li>Opção-Exemplo</li>
-                    <li>Opção-Exemplo</li>
-                    <li>Opção-Exemplo</li>
-                    <li>Opção-Exemplo</li>
-                </ul>
-            </div>
-
-            <!-- Coluna vazia -->
-            <d4v class="col-2 col-lg-2 col-md-1"></d4v>
-
-            <div class="col-auto col-lg-2 col-md-4">
-                <h3 style="font-size: 1rem; font-weight: 600;">Contato</h3>
-                <ul class="list-unstyled">
-                    <li>Opção-Exemplo</li>
-                </ul>
+            <div class="col-12">
+                <p class="text-center small" style="margin-top: 10px;">© 2025 Rudiá. Todos os direitos reservados.</p>
             </div>
         </div>
         
