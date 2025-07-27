@@ -73,7 +73,7 @@ class CadastrarParceiroView(View):
             return render(request, 'rudia/cadastro_parceiro.html', {'errors': errors, 'cidades': cidades, 'estados': estados, 'usuario_data': usuario_data})
 
 class CriarRoteiroPersonalizadoView(View):
-    def get(self: Self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
+    def get(self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
         resp = utilitarios.autenticacao_rudiero(request)
         if resp:
             return resp
@@ -82,7 +82,7 @@ class CriarRoteiroPersonalizadoView(View):
 
         return render(request, "rudia/roteiro_personalizado.html", {"contexto": contexto})
     
-    def post(self: Self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
+    def post(self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
         resp = utilitarios.autenticacao_rudiero(request)
         if resp:
             return resp
