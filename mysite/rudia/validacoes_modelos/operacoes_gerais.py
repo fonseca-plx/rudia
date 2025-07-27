@@ -23,15 +23,21 @@ class OperacoesValidacao:
         return bool(re.fullmatch(r"[A-Za-zÀ-ÖØ-öø-ÿ]+(?: [A-Za-zÀ-ÖØ-öø-ÿ]+)*", texto))
                             
     ''' Validações para evitar textos com contem apenas Letras, Números e Espaços, Pontos, Hífens Únicos e Sem Espaços no Começo e Fim'''
+    '''MELHORAR ESSE REGEX PARA ACEITAR VIRGULA'''
     @staticmethod
     def contem_apenas_lephn(texto:str) -> bool:
-        if not re.fullmatch(r'[A-Za-zÀ-ÖØ-öø-ÿ0-9\s\.-]+', texto):
+        # Verifica caracteres permitidos (letras, números, espaços, ponto, hífen)
+        if not re.fullmatch(r"[A-Za-zÀ-ÖØ-öø-ÿ0-9\s.\-]+", texto):
             return False
-        if re.search(r"[.\-\s]{2,}", texto):
+
+        # Bloqueia repetições indesejadas de hífen ou ponto
+        if re.search(r"\.\.|--", texto):
             return False
+
+        # Bloqueia espaços no início ou fim
         if texto != texto.strip():
             return False
-        
+
         return True
     
     @staticmethod
@@ -122,6 +128,6 @@ class OperacoesValidacao:
                 OperacoesValidacao.adicionar_mensagens_erros(key, f"O campo {campo_nome} é obrigatório.", errors)
             elif not hasattr(campo_valor, 'id') or not modelo.objects.filter(pk=campo_valor.id).exists():
                 erro_nao_encontrado = False
-                OperacoesValidacao.adicionar_mensagens_erros(key, f"O {campo_nome.lower()} especificado não existe.", errors)
+                OperacoesValidacao.adicionar_mensagens_erros(key, f"O(A) {campo_nome.lower()} especificado(a) não existe.", errors)
         
         return erro_nao_encontrado

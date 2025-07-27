@@ -7,6 +7,7 @@ from .views import (
     index,
     rudi_login_view,
     cadastroEmpresa,
+    CriarRoteiroPersonalizadoView
 )
 from django.contrib.auth.views import LogoutView
 
@@ -19,6 +20,7 @@ urlpatterns = [
     path('cadastroRudiero/', CadastroRudieroView.as_view(), name="cadastro_rudiero"),
     path('cadastroParceiro/', CadastrarParceiroView.as_view(), name='cadastro_parceiro'),
     path('cadastroEmpresa/', cadastroEmpresa, name='cadastro_empresa'),
+    path('criarRoteiroPersonalizado/', CriarRoteiroPersonalizadoView.as_view(), name="criar_roteiro_personalizado")
 ]
 
 if settings.DEBUG:

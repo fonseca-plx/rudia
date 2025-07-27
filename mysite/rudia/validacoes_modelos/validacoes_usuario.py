@@ -162,7 +162,7 @@ class ValidacaoUsuario:
             elif not re.fullmatch(r'^\d{11}$', telefone):
                 OperacoesValidacao.adicionar_mensagens_erros('telefone', "O telefone deve conter exatamente 11 dígitos.", errors)
         
-        return telefone.strip() if telefone else ""
+        return telefone.strip() if telefone else None
     
     @staticmethod
     def validar_sexo(sexo:str, errors:dict) -> None:

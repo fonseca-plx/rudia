@@ -1,6 +1,5 @@
 from django.shortcuts import render, redirect
 from django.views import View
-from rudia.services.cadastrarparceiro import CadastrarParceiroService
 from .models import Cidade, Estado
 from django.http import HttpRequest, HttpResponse
 from django.contrib.auth.forms import AuthenticationForm
@@ -8,17 +7,29 @@ from django.urls import reverse_lazy
 from django.http import JsonResponse
 from django.contrib.auth import login
 from django.core.exceptions import ValidationError
-from rudia.services.auto_cadastro_rudiero import AutoCadastroRudieroService
 from typing import Tuple
+
+''' Classes de Serviço '''
+from .services.utilitarios import Utilitarios
+from .services.auto_cadastro_rudiero import AutoCadastroRudieroService
+from .services.cadastrarparceiro import CadastrarParceiroService
+from .services.criar_roteiro_personalizado import CriarRoteiroPersonalizadoService
+
+utilitarios = Utilitarios()
 
 ''' View Responsável pelo Cadastro de Rudiero '''
 class CadastroRudieroView(View):
     def get(self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
-        if request.user.is_authenticated:
-            return redirect("rudia:index")
+        resp = utilitarios.autenticacao_nao_logado(request)
+        if resp:
+            return resp
         return render(request, "rudia/cadastro_rudiero.html")
 
     def post(self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
+        resp = utilitarios.autenticacao_nao_logado(request)
+        if resp:
+            return resp
+
         dados_rudiero = {
             "username": request.POST.get("username", ""),
             "nome": request.POST.get("nome", ""),
@@ -29,7 +40,7 @@ class CadastroRudieroView(View):
 
         try:
             AutoCadastroRudieroService.validar_dados(dados_rudiero)    
-            return redirect("rudia:index")
+            return render("rudia:index")
         except ValidationError as dict_errors:
             errors = dict_errors.message_dict
             return render(request, "rudia/cadastro_rudiero.html", {"errors": errors, "dados_cadastro": dados_rudiero})
@@ -61,6 +72,51 @@ class CadastrarParceiroView(View):
             estados = Estado.objects.all()
             return render(request, 'rudia/cadastro_parceiro.html', {'errors': errors, 'cidades': cidades, 'estados': estados, 'usuario_data': usuario_data})
 
+class CriarRoteiroPersonalizadoView(View):
+    def get(self: Self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
+        resp = utilitarios.autenticacao_rudiero(request)
+        if resp:
+            return resp
+
+        contexto = CriarRoteiroPersonalizadoService.contexto_template()
+
+        return render(request, "rudia/roteiro_personalizado.html", {"contexto": contexto})
+    
+    def post(self: Self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
+        resp = utilitarios.autenticacao_rudiero(request)
+        if resp:
+            return resp
+
+        rudiero = request.user.usuario.rudiero
+
+        dados_roteiro = {
+            "nome_roteiro": request.POST.get("nome_roteiro", ""),
+            "descricao_roteiro": request.POST.get("descricao_roteiro", ""),
+            "quantidade_pessoas": int(request.POST.get("quantidade_pessoas") or 0),
+            "quantidade_dias": int(request.POST.get("quantidade_dias") or 0),
+            "visibilidade": str(request.POST.get("visibilidade", "")).strip().lower() == "true",
+            "rudiero": rudiero,
+            "localidade": int(request.POST.get("localidade") or 0) if request.POST.get("localidade") else None,
+            "servico_hospedagem": int(request.POST.get("servico_hospedagem") or 0) if request.POST.get("servico_hospedagem") else None,
+            "servico_transporte": int(request.POST.get("servico_transporte") or 0) if request.POST.get("servico_transporte") else None,
+            "servicos_alimentacao": [int(x) for x in request.POST.getlist("servico_alimentacao") if x.isdigit()],
+            "servicos_lazer": [int(x) for x in request.POST.getlist("servico_lazer") if x.isdigit()],
+        }
+
+        try:
+            CriarRoteiroPersonalizadoService.validar_dados(dados_roteiro)
+            contexto = {"mensagem_sucesso": True}
+            return render(request, "rudia/roteiro_personalizado.html", contexto)
+            # return redirect("rudia:index") # Para DEBUG
+            # return redirect("rudia:perfil") # Redirect para a página real do fluxo
+        except ValidationError as dict_errors:
+            errors = dict_errors.message_dict
+            print(errors)
+            contexto = CriarRoteiroPersonalizadoService.contexto_template()
+            return render(request, "rudia/roteiro_personalizado.html", {"errors": errors, "contexto": contexto, "dados_roteiro": dados_roteiro})
+
+
+
 def index(request):
     return render(request, 'rudia/index.html', {'form': AuthenticationForm()})
 
@@ -76,9 +132,11 @@ def cadastroEmpresa(request):
 def rudi_login_view(request):
     if request.method == 'POST':
         form = AuthenticationForm(request, data=request.POST)
+        print(form.is_valid())
         
         if form.is_valid():
             user = form.get_user()
+            print(user)
             login(request, user)
             
             success_url = str(reverse_lazy('rudia:index')) 
