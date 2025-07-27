@@ -161,7 +161,7 @@ class Cidade(models.Model):
     def clean(self):
         errors = {}
         
-        self.nome_cidade = ValidacaoCidade.validar_nome_cidade(self.nome_cidade, self.estado, errors, self.id)
+        self.nome_cidade = ValidacaoCidade.validar_nome_cidade(self.nome_cidade, getattr(self, 'estado', None), errors, self.id)
 
         if errors:
             raise ValidationError(errors)
@@ -200,7 +200,7 @@ class Rudiero(models.Model):
         
         ValidacaoUsuario.validar_data_nascimento(self.data_nascimento, errors)
         ValidacaoUsuario.validar_sexo(self.sexo, errors)
-        ValidacaoUsuario.validar_usuario(self.usuario, errors, self)
+        ValidacaoUsuario.validar_usuario(getattr(self, 'usuario', None), errors, self)
         
         if errors:
             raise ValidationError(errors)
@@ -230,8 +230,8 @@ class Parceiro(models.Model):
         errors = {}
 
         self.observacao_status_parceria = ValidacaoUsuario.validar_observacao_status_parceria(self.observacao_status_parceria, self.status_parceria, errors)
-        ValidacaoCidade.validar_cidade(self.cidade, errors)
-        ValidacaoUsuario.validar_usuario(self.usuario, errors, self)
+        ValidacaoCidade.validar_cidade(getattr(self, 'cidade', None), errors)
+        ValidacaoUsuario.validar_usuario(getattr(self, 'usuario', None), errors, self)
 
         if errors:
             raise ValidationError(errors)
@@ -284,7 +284,7 @@ class Tag(models.Model):
     def clean(self):
         errors = {}
         
-        self.nome_tag = ValidacaoTag.validar_nome_tag(self.nome_tag, self.categoria, errors, self.id)
+        self.nome_tag = ValidacaoTag.validar_nome_tag(self.nome_tag, getattr(self, 'categoria', None), errors, self.id)
 
         if errors:
             raise ValidationError(errors)
@@ -383,6 +383,10 @@ class Servico(models.Model):
     def preco_medio_formatado(self) -> str:
         return f"R$ {self.preco_medio:.2f}"
 
+    @property
+    def imagem_capa(self):
+        return self.imagens.first()
+
     def clean(self):
         errors = {}
         
@@ -393,10 +397,10 @@ class Servico(models.Model):
         ValidacaoServico.validar_capacidade_servico(self.capacidade, errors)
         ValidacaoServico.validar_preco_servico(self.preco_minimo, self.preco_maximo, errors)
         self.observacao_status_servico = ValidacaoServico.validar_observacao_status_servico(self.observacao_status_servico, self.status_servico, errors)
-        ValidacaoEndereco.validar_endereco(self.endereco, errors)
-        ValidacaoCidade.validar_cidade(self.cidade, errors)
-        ValidacaoUsuario.validar_parceiro(self.parceiro, errors)
-        ValidacaoCategoria.validar_categoria(self.categoria, self.tags, errors)
+        ValidacaoEndereco.validar_endereco(getattr(self, 'endereco', None), errors)
+        ValidacaoCidade.validar_cidade(getattr(self, 'cidade', None), errors)
+        ValidacaoUsuario.validar_parceiro(getattr(self, 'parceiro', None), errors)
+        ValidacaoCategoria.validar_categoria(getattr(self, 'categoria', None), errors)
 
         if errors:
             raise ValidationError(errors)
@@ -432,7 +436,7 @@ class Horario(models.Model):
         
         ValidacaoHorario.validar_dia_semana(self.dia_semana, errors)
         ValidacaoHorario.validar_hora_inicio_fim(self.hora_inicio, self.hora_fim, errors)
-        ValidacaoServico.validar_servico(self.servico, errors)
+        ValidacaoServico.validar_servico(getattr(self, 'servico', None), errors)
 
         if errors:
             raise ValidationError(errors)
@@ -472,7 +476,7 @@ class ImagemServico(models.Model):
         errors = {}
         
         ValidacaoImagemServico.validar_imagem_servico(self.imagem_servico, errors)
-        ValidacaoServico.validar_servico(self.servico, errors)
+        ValidacaoServico.validar_servico(getattr(self, 'servico', None), errors)
 
         if errors:
             raise ValidationError(errors)
@@ -502,7 +506,7 @@ class Localidade(models.Model):
         
         self.nome_localidade = ValidacaoLocalidade.validar_nome_localidade(self.nome_localidade, errors)
         self.descricao_localidade = ValidacaoLocalidade.validar_descricao_localidade(self.descricao_localidade, errors)
-        ValidacaoCidade.validar_cidade(self.cidade, errors)
+        ValidacaoCidade.validar_cidade(getattr(self, 'cidade', None), errors)
 
         if errors:
             raise ValidationError(errors)
@@ -542,11 +546,14 @@ class ImagemLocalidade(models.Model):
         errors = {}
         
         ValidacaoImagemLocalidade.validar_imagem_localidade(self.imagem_localidade, errors)
-        ValidacaoLocalidade.validar_localidade(self.localidade, errors)
+        ValidacaoLocalidade.validar_localidade(getattr(self, 'localidade', None), errors)
 
         if errors:
             raise ValidationError(errors)
     
+    def full_clean(self, exclude=None, validate_unique=True):
+        self.clean()
+
     def save(self, *args, **kwargs):
         self.full_clean()
         super().save(*args, **kwargs)
@@ -593,11 +600,14 @@ class Roteiro(models.Model):
         ValidacaoRoteiro.validar_quantidade_pessoas(self.quantidade_pessoas, errors)
         ValidacaoRoteiro.validar_quantidade_dias(self.quantidade_dias, errors)
         ValidacaoRoteiro.validar_visibilidade(self.visibilidade, errors)
-        ValidacaoUsuario.validar_rudiero(self.rudiero, errors)
-        ValidacaoLocalidade.validar_localidade(self.localidade, errors)
+        ValidacaoUsuario.validar_rudiero(getattr(self, 'rudiero', None), errors)
+        ValidacaoLocalidade.validar_localidade(getattr(self, 'localidade', None), errors)
 
         if errors:
             raise ValidationError(errors)
+    
+    def full_clean(self, exclude=None, validate_unique=True):
+        self.clean()
     
     def save(self, *args, **kwargs):
         self.full_clean()

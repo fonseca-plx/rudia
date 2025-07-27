@@ -33,7 +33,7 @@ class ValidacaoCategoria:
         return nome_categoria.strip()
     
     @staticmethod
-    def validar_categoria(categoria: models.Model, tags, errors:dict) -> None:
+    def validar_categoria(categoria: models.Model, errors:dict) -> None:
         ''' Importações Necessárias para Validar Categoria '''
         from rudia.models import Categoria
 
@@ -43,14 +43,11 @@ class ValidacaoCategoria:
         2. Categoria deve existir
         '''
 
-        if OperacoesValidacao.validar_foreign_key("categoria", categoria, "Categoria", Categoria, errors):
-            categorias = tags.exclude(categoria=categoria)
-            if categorias.count() > 0:
-                OperacoesValidacao.adicionar_mensagens_erros('tags', "Existem TAGs com categoria incompatível com o serviço", errors)
+        OperacoesValidacao.validar_foreign_key("categoria", categoria, "Categoria", Categoria, errors)
 
 class ValidacaoTag:
     @staticmethod
-    def validar_nome_tag(nome_tag:str, categoria, errors:dict, id_update: Optional[int] = None) -> str:
+    def validar_nome_tag(nome_tag:str, categoria: models.Model, errors:dict, id_update: Optional[int] = None) -> str:
         ''' Importações Necessárias para Validar Nome da TAG '''
         from rudia.models import Tag
 
@@ -63,7 +60,7 @@ class ValidacaoTag:
         5. Nome da TAG deve conter no máximo 20 caracteres
         '''
 
-        ValidacaoTag.validar_categoria_tag(categoria, errors)
+        ValidacaoCategoria.validar_categoria(categoria, errors)
         if not nome_tag:
             OperacoesValidacao.adicionar_mensagens_erros('nome_tag', "O campo Nome é obrigatório.", errors)
             return nome_tag
@@ -79,16 +76,3 @@ class ValidacaoTag:
             OperacoesValidacao.adicionar_mensagens_erros('nome_tag', "O nome da TAG deve conter no máximo 20 caracteres.", errors)
         
         return nome_tag.strip()
-    
-    @staticmethod
-    def validar_categoria_tag(categoria: models.Model, errors:dict) -> None:
-        ''' Importações Necessárias para Validar Categoria da Tag '''
-        from rudia.models import Categoria
-
-        '''
-        Validações da Chave Estrangeira Categoria
-        1. Categoria é obrigatória
-        2. Categoria deve existir
-        '''
-       
-        OperacoesValidacao.validar_foreign_key("categoria", categoria, "Categoria", Categoria, errors)

@@ -16,6 +16,28 @@ class CriarRoteiroPersonalizadoService():
         return Servico.objects.all()
     
     @staticmethod
+    def contexto_template() -> dict:
+        localidades = CriarRoteiroPersonalizadoService.obter_localidades()
+        servicos = CriarRoteiroPersonalizadoService.obter_servicos()
+
+        # Divide os serviços por categoria
+        transportes = [s for s in servicos if s.categoria.nome_categoria == "Transporte" and s.status_servico == "Aprovado"]
+        hospedagens = [s for s in servicos if s.categoria.nome_categoria == "Hospedagem" and s.status_servico == "Aprovado"]
+        lazer = [s for s in servicos if s.categoria.nome_categoria == "Lazer" and s.status_servico == "Aprovado"]
+        alimentacoes = [s for s in servicos if s.categoria.nome_categoria == "Alimentação" and s.status_servico == "Aprovado"]
+
+        contexto = {
+            "localidades": localidades,
+            "transportes": transportes,
+            "hospedagens": hospedagens,
+            "lazer": lazer,
+            "alimentacoes": alimentacoes,
+        }
+
+        return contexto
+        
+    
+    @staticmethod
     def validar_dados(dados_roteiro: dict) -> None:
         errors = {}
 
@@ -137,7 +159,7 @@ class CriarRoteiroPersonalizadoService():
         if quantidade_dias:
             limite = 3 * quantidade_dias
             if servicos_alimentacao.count() > limite:
-                OperacoesValidacao.adicionar_mensagens_erros("servicos_alimentacao", f"Você pode selecionar no máximo {limite} serviços de alimentação para {quantidade_dias} dias", errors)
+                OperacoesValidacao.adicionar_mensagens_erros("servicos_alimentacao", f"Você pode selecionar no máximo {limite} serviços de alimentação para {quantidade_dias} dia(s)", errors)
 
             if servicos_lazer.count() > limite:
                 OperacoesValidacao.adicionar_mensagens_erros("servicos_lazer", f"Você pode selecionar no máximo {limite} serviços de lazer para {quantidade_dias} dias", errors)
