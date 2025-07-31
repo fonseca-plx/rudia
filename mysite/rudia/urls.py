@@ -1,15 +1,17 @@
 from django.conf.urls.static import static
 from django.conf import settings
 from django.urls import path
+from views import *
 from . import views
 
 app_name = "rudia"
 
 urlpatterns = [
-    path('', views.index, name="index"),
-    path('login/', views.login, name='login'),
-    path('cadastroParceiro/', views.cadastroParceiro, name='cadastroParceiro'),
-    path('cadastroEmpresa/', views.cadastroEmpresa, name='cadastroEmpresa'),
+    path('', index, name="index"),
+    path('login/', login, name='login'),
+    path('cadastroParceiro/', cadastroParceiro, name='cadastroParceiro'),
+    path('cadastroEmpresa/', cadastroEmpresa, name='cadastroEmpresa'),
+    path('analisarPropostaParceria/<int=id_usuario>/', AnalisarPropostaParceriaView.as_view(), name='analisarPropostaParceria'),
 ]
 
 if settings.DEBUG:
