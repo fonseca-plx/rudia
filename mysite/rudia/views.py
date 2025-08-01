@@ -78,42 +78,74 @@ class CriarRoteiroPersonalizadoView(View):
         if resp:
             return resp
 
-        contexto = CriarRoteiroPersonalizadoService.contexto_template()
+        localidades = CriarRoteiroPersonalizadoService.obter_localidades()
 
-        return render(request, "rudia/roteiro_personalizado.html", {"contexto": contexto})
+        return render(request, "rudia/roteiro_personalizado.html", {"localidades": localidades})
     
     def post(self, request: HttpRequest, *args: Tuple, **kwargs: dict) -> HttpResponse:
         resp = utilitarios.autenticacao_rudiero(request)
         if resp:
             return resp
-
+        
+        localidades = CriarRoteiroPersonalizadoService.obter_localidades()
         rudiero = request.user.usuario.rudiero
+        quantidade_pessoas = int(request.POST.get("quantidade_pessoas") or 0) if request.POST.get("quantidade_pessoas") else None
+        quantidade_dias = int(request.POST.get("quantidade_dias") or 0) if request.POST.get("quantidade_dias") else None
+        localidade = int(request.POST.get("localidade") or 0) if request.POST.get("localidade") else None
+        form_submit = request.POST.get("submit")
 
-        dados_roteiro = {
-            "nome_roteiro": request.POST.get("nome_roteiro", ""),
-            "descricao_roteiro": request.POST.get("descricao_roteiro", ""),
-            "quantidade_pessoas": int(request.POST.get("quantidade_pessoas") or 0),
-            "quantidade_dias": int(request.POST.get("quantidade_dias") or 0),
-            "visibilidade": str(request.POST.get("visibilidade", "")).strip().lower() == "true",
-            "rudiero": rudiero,
-            "localidade": int(request.POST.get("localidade") or 0) if request.POST.get("localidade") else None,
-            "servico_hospedagem": int(request.POST.get("servico_hospedagem") or 0) if request.POST.get("servico_hospedagem") else None,
-            "servico_transporte": int(request.POST.get("servico_transporte") or 0) if request.POST.get("servico_transporte") else None,
-            "servicos_alimentacao": [int(x) for x in request.POST.getlist("servico_alimentacao") if x.isdigit()],
-            "servicos_lazer": [int(x) for x in request.POST.getlist("servico_lazer") if x.isdigit()],
+        dados_filtro = {
+            "quantidade_pessoas": quantidade_pessoas,
+            "quantidade_dias": quantidade_dias,
+            "localidade": localidade,
         }
+        
+        if form_submit == "criar":
+            dados_roteiro = {
+                "nome_roteiro": request.POST.get("nome_roteiro", ""),
+                "descricao_roteiro": request.POST.get("descricao_roteiro", ""),
+                "quantidade_pessoas": quantidade_pessoas,
+                "quantidade_dias": quantidade_dias,
+                "visibilidade": str(request.POST.get("visibilidade", "")).strip().lower() == "true",
+                "rudiero": rudiero,
+                "localidade": localidade,
+                "servico_hospedagem": int(request.POST.get("servico_hospedagem") or 0) if request.POST.get("servico_hospedagem") else None,
+                "servico_transporte": int(request.POST.get("servico_transporte") or 0) if request.POST.get("servico_transporte") else None,
+                "servicos_alimentacao": [int(x) for x in request.POST.getlist("servico_alimentacao") if x.isdigit()],
+                "servicos_lazer": [int(x) for x in request.POST.getlist("servico_lazer") if x.isdigit()],
+            }
+            try:
+                CriarRoteiroPersonalizadoService.validar_dados(dados_roteiro)
+                contexto = {"mensagem_sucesso": True}
+                return render(request, "rudia/roteiro_personalizado.html", contexto)
+            except ValidationError as dict_errors:
+                errors = dict_errors.message_dict
+                contexto = CriarRoteiroPersonalizadoService.filtrar_servicos(dados_filtro)
+                return render(request, "rudia/roteiro_personalizado.html", {
+                    "errors": errors, 
+                    "dados_roteiro": dados_roteiro, 
+                    "contexto": contexto, 
+                    "etapa_2": True
+                })
+        
+        elif form_submit == "filtrar":
+            if not localidade or not quantidade_dias or not quantidade_pessoas:
+                return render(request, "rudia/roteiro_personalizado.html", {
+                "dados_roteiro": dados_filtro, 
+                "localidades": localidades,
+                "errors": {"localidade": ["Preencha os dados dos campos acima"]} 
+            })
+            
+            contexto = CriarRoteiroPersonalizadoService.filtrar_servicos(dados_filtro)
+            return render(request, "rudia/roteiro_personalizado.html", {
+                "dados_roteiro": dados_filtro, 
+                "contexto": contexto,
+                "localidades": localidades, 
+                "etapa_2": True
+            })
 
-        try:
-            CriarRoteiroPersonalizadoService.validar_dados(dados_roteiro)
-            contexto = {"mensagem_sucesso": True}
-            return render(request, "rudia/roteiro_personalizado.html", contexto)
-            # return redirect("rudia:index") # Para DEBUG
-            # return redirect("rudia:perfil") # Redirect para a página real do fluxo
-        except ValidationError as dict_errors:
-            errors = dict_errors.message_dict
-            print(errors)
-            contexto = CriarRoteiroPersonalizadoService.contexto_template()
-            return render(request, "rudia/roteiro_personalizado.html", {"errors": errors, "contexto": contexto, "dados_roteiro": dados_roteiro})
+        else:
+            return render(request, "rudia/roteiro_personalizado.html", {"localidades": localidades})
 
 
 
