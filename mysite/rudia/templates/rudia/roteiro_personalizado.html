@@ -165,7 +165,7 @@
                     {% if servico.id == dados_roteiro.servico_transporte %}checked{% endif %}
                 >
                 <div class="card h-100">
-                    <div class="card-img-top placeholder-wave service-thumb">
+                    <div class="card-img-top service-thumb">
                         {% if servico.imagem_capa %}
                             <img class="image-service" src="{{ servico.imagem_capa.imagem_servico.url }}" alt="Imagem do serviço {{ servico.nome_servico }}">
                         {% endif %}
@@ -218,7 +218,7 @@
                     {% if servico.id == dados_roteiro.servico_hospedagem %}checked{% endif %}
                 >
                 <div class="card h-100">
-                    <div class="card-img-top placeholder-wave service-thumb">
+                    <div class="card-img-top service-thumb">
                         {% if servico.imagem_capa %}
                             <img class="image-service" src="{{ servico.imagem_capa.imagem_servico.url }}" alt="Imagem do serviço {{ servico.nome_servico }}">
                         {% endif %}
@@ -271,7 +271,7 @@
                     {% if servico.id in dados_roteiro.servicos_lazer %}checked{% endif %}
                 >
                 <div class="card h-100">
-                    <div class="card-img-top placeholder-wave service-thumb">
+                    <div class="card-img-top service-thumb">
                         {% if servico.imagem_capa %}
                             <img class="image-service" src="{{ servico.imagem_capa.imagem_servico.url }}" alt="Imagem do serviço {{ servico.nome_servico }}">
                         {% endif %}
@@ -324,7 +324,7 @@
                     {% if servico.id in dados_roteiro.servicos_alimentacao %}checked{% endif %}
                 >
                 <div class="card h-100">
-                    <div class="card-img-top placeholder-wave service-thumb">
+                    <div class="card-img-top service-thumb">
                         {% if servico.imagem_capa %}
                             <img class="image-service" src="{{ servico.imagem_capa.imagem_servico.url }}" alt="Imagem do serviço {{ servico.nome_servico }}">
                         {% endif %}

@@ -29,11 +29,12 @@ class CadastrarParceiroService:
                 telefone=usuario_data['telefone'],
             )
             try:
-                usuario.save()
+                usuario.full_clean()
             except ValidationError as dict_errors:
                 OperacoesValidacao.adicionar_erros_de_validation_error(dict_errors, errors)
 
             usuario.set_password(usuario_data['password'])
+            usuario.save()
 
             cidade = Cidade.objects.get(id=cidade_id)
 
