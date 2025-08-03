@@ -195,3 +195,10 @@ def rudi_login_view(request):
     else:
         form = AuthenticationForm()
         return render(request, 'rudia/registration/login.html', {'form': form})
+    
+
+
+## temporario
+class DashboardRudieroView(View):
+    def get(selt, request):
+        return render(request, "rudia/dashboard_rudiero.html")

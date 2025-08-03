@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block content %}
+<section class="container-personalizado" style="margin-top: 1rem;">
+    <div class="dasboard-rudiero">
+        <div class="img-banner">
+            <img src="https://i.pinimg.com/1200x/fd/5a/c8/fd5ac82a35b5e721421a1dde16f8ac3d.jpg" alt="Banner do Rudiero">
+        </div>
+        <div class="area-info-dasboard-usuario">
+            <img class="img-usuario-dashboard" src="{% static 'rudia/img/avatar/Shape.svg' %}" alt="Avatar do usuário">
+
+            <div class="info-dashboard">
+                <div>
+                    <h2 style="font-size: 1.3rem;">Joaozinho</h2>
+                    <div class="d-flex gap-3">
+                        <p>5 seguidores</p>
+                        <p>5 seguindo</p>
+                    </div>
+                </div>
+                <div class="redes-sociais-dashboard">
+                    <i class="bi bi-twitter-x"></i>
+                    <i class="bi bi-instagram"></i>
+                    <i class="bi bi-facebook"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock content %}
+
+{% block footer %} {% endblock footer %}
