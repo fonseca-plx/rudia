@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from django.views import View
-from .models import Cidade, Estado
+from .models import Cidade, Estado, Roteiro, Rudiero
 from django.http import HttpRequest, HttpResponse
 from django.contrib.auth.forms import AuthenticationForm
 from django.urls import reverse_lazy
@@ -8,6 +8,7 @@ from django.http import JsonResponse
 from django.contrib.auth import login
 from django.core.exceptions import ValidationError
 from typing import Tuple
+from django.contrib.auth.mixins import LoginRequiredMixin
 
 ''' Classes de Serviço '''
 from .services.utilitarios import Utilitarios
@@ -40,7 +41,7 @@ class CadastroRudieroView(View):
 
         try:
             AutoCadastroRudieroService.validar_dados(dados_rudiero)    
-            return render("rudia:index")
+            return render(request, "rudia:index")
         except ValidationError as dict_errors:
             errors = dict_errors.message_dict
             return render(request, "rudia/cadastro_rudiero.html", {"errors": errors, "dados_cadastro": dados_rudiero})
@@ -199,6 +200,19 @@ def rudi_login_view(request):
 
 
 ## temporario
-class DashboardRudieroView(View):
-    def get(selt, request):
-        return render(request, "rudia/dashboard_rudiero.html")
+class DashboardRudieroView(LoginRequiredMixin, View):
+    login_url = '/'  # Manda para a página home se já estiver logado
+
+    def get(self, request):
+        usuario = request.user.usuario
+        try:
+            rudiero = usuario.rudiero
+            roteiros = Roteiro.objects.filter(rudiero=rudiero, visibilidade=True).select_related('localidade', 'localidade__cidade').prefetch_related('servicos')
+        except Rudiero.DoesNotExist:
+            roteiros = []
+        
+        context = {
+            'usuario': usuario,
+            'roteiros': roteiros
+        }
+        return render(request, "rudia/dashboard_rudiero.html", context)

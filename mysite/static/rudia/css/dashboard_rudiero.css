@@ -2,7 +2,8 @@
 
 
 /* Classes */
-.dasboard-rudiero {
+/* Banner do dashboard */
+.dasboard-usuario {
     width: 100%;
     height: 14rem;
     background-color: #f2f2f2;
@@ -62,4 +63,26 @@
 .redes-sociais-dashboard i {
     font-size: 1.5rem;
     margin-right: 5px;
+}
+
+/* Secoes do dashboard () */
+/* Cadzinhos */
+.mensagem-vazia {
+    grid-column: 1 / span 4;
+    /* Ocupa todas as 4 colunas do grid */
+    background-color: hsl(0, 0%, 93%);
+    /* Mesma cor dos seus grid-items */
+    border-radius: 12px;
+    /* Bordas arredondadas como seus cards */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    text-align: center;
+}
+
+.mensagem-vazia p {
+    margin: 0;
+    font-size: 18px;
+    color: #666;
 }

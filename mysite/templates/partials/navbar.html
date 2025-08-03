@@ -40,15 +40,40 @@
         Entrar
       </button>
       {% else %}
-      <form action="{% url 'rudia:logout' %}" method="post" style="display: inline">
-        {% csrf_token %}
-        <button type="submit" class="navbar-botao-login">Sair</button>
-      </form>
+
+      <!-- Esta logado: -->
+      <div class="dropdown">
+        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" id="dropdownUser"
+          data-bs-toggle="dropdown" aria-expanded="false">
+          {% if request.user.usuario.foto_perfil %}
+          <img src="{{ request.user.usuario.foto_perfil.url }}" alt="Foto de perfil" width="40" height="40"
+            class="rounded-circle me-2">
+          {% else %}
+          <i class="bi bi-person-circle" style="font-size: 2rem; color: darkorange;"></i>
+          {% endif %}
+          <span class="d-none d-sm-inline mx-1">
+            {{ request.user.usuario.nome|default:request.user.username }}
+          </span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownUser">
+          <li><a class="dropdown-item" href="{% url 'rudia:dashboard_rudiero' %}">Perfil</a></li>
+          <li>
+            <hr class="dropdown-divider">
+          </li>
+          <li>
+            <form action="{% url 'rudia:logout' %}" method="post">
+              {% csrf_token %}
+              <button class="dropdown-item" type="submit">Sair</a>
+            </form>
+          </li>
+        </ul>
+      </div>
+
       {% endif %}
     </div>
 
     <!-- Botão Hamburguinho -->
-    <div class="botao-hamburguinho">
+    <div class=" botao-hamburguinho">
       <button onclick="menuShow()" class="icon-hamburguinho">
         <i id="iconMenu" class="bi bi-list"></i>
       </button>
