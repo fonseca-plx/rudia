@@ -37,16 +37,20 @@
 
 <section class="container-personalizado">
     <div class="selecionar-secao-dashboard d-flex gap-2">
-        <button type="button" class="btn btn-outline-success rounded-4"><i class="bi bi-heart-fill"></i>
-            Favoritos</button>
+        <!-- 1º Seção: Mostrar os Roteiros Criados -->
         <button type="button" class="btn btn-outline-success rounded-4"><i class="bi bi-geo-alt-fill"></i> Meus
             Roteiros</button>
+        <!-- 2º Seção: Mostrar os Roteiros Favoritados -->
+        <button type="button" class="btn btn-outline-success rounded-4"><i class="bi bi-heart-fill"></i>
+            Favoritos</button>
+        <!-- 3º Seção: Mostrar as publicações -->
         <button type="button" class="btn btn-outline-success rounded-4"><i class="bi bi-star-fill"></i>
             Publicações</button>
     </div>
 
-    <!-- Seção para mostrar os roteiros -->
+    <!-- 1º Seção: Mostrar os Roteiros Criados -->
     <section class="container-personalizado secao-rudia">
+        <h2 style="font-size: 2rem; font-weight: 500; font-family: 'Noto Sans', sans-serif; padding: 0.5rem 0 1.8rem 0;">Meus Roteiros</h2>
         <div class="grid-container">
             {% for roteiro in roteiros %}
             <div class="card card-secao">
@@ -73,10 +77,10 @@
                         <h4 class="nome-usuario">{{ usuario.nome }}</h4>
                     </div>
                     <div class="detalhes-roteiro mt-2">
-                        <p><small><i class="fas fa-map-marker-alt"></i> {{ roteiro.localidade.nome_localidade }}</small>
+                        <p><small><i class="bi bi-geo-alt"></i> {{ roteiro.localidade.nome_localidade }}</small>
                         </p>
-                        <p><small><i class="fas fa-calendar-alt"></i> {{ roteiro.quantidade_dias }} dias</small></p>
-                        <p><small><i class="fas fa-users"></i> {{ roteiro.quantidade_pessoas }} pessoas</small></p>
+                        <p><small><i class="bi bi-calendar-week"></i> {{ roteiro.quantidade_dias }} dias</small></p>
+                        <p><small><i class="bi bi-people"></i> {{ roteiro.quantidade_pessoas }} pessoas</small></p>
                     </div>
                 </div>
             </div>
@@ -85,6 +89,20 @@
                 <p>Nenhum roteiro disponível no momento.</p>
             </div>
             {% endfor %}
+        </div>
+    </section>
+
+    <!-- 2º Seção: Mostrar os Roteiros Favoritados -->
+    <section class="container-personalizado secao-rudia">
+        <div class="mensagem-vazia">
+            <p>Nenhum roteiro disponível no momento.</p>
+        </div>
+    </section>
+
+    <!-- 3º Seção: Mostrar as publicações -->
+    <section class="container-personalizado secao-rudia">
+        <div class="mensagem-vazia">
+            <p>Nenhum roteiro disponível no momento.</p>
         </div>
     </section>
 </section>

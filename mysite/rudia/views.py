@@ -41,7 +41,7 @@ class CadastroRudieroView(View):
 
         try:
             AutoCadastroRudieroService.validar_dados(dados_rudiero)    
-            return render(request, "rudia:index")
+            return render(request, "rudia/index.html")
         except ValidationError as dict_errors:
             errors = dict_errors.message_dict
             return render(request, "rudia/cadastro_rudiero.html", {"errors": errors, "dados_cadastro": dados_rudiero})
@@ -207,7 +207,7 @@ class DashboardRudieroView(LoginRequiredMixin, View):
         usuario = request.user.usuario
         try:
             rudiero = usuario.rudiero
-            roteiros = Roteiro.objects.filter(rudiero=rudiero, visibilidade=True).select_related('localidade', 'localidade__cidade').prefetch_related('servicos')
+            roteiros = Roteiro.objects.filter(rudiero=rudiero).select_related('localidade', 'localidade__cidade').prefetch_related('servicos')
         except Rudiero.DoesNotExist:
             roteiros = []
         

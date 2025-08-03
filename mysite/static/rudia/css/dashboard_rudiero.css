@@ -69,11 +69,7 @@
 /* Cadzinhos */
 .mensagem-vazia {
     grid-column: 1 / span 4;
-    /* Ocupa todas as 4 colunas do grid */
-    background-color: hsl(0, 0%, 93%);
-    /* Mesma cor dos seus grid-items */
     border-radius: 12px;
-    /* Bordas arredondadas como seus cards */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -85,4 +81,12 @@
     margin: 0;
     font-size: 18px;
     color: #666;
+}
+
+.secao-rudia {
+    transition: opacity 0.3s ease;
+}
+
+.secao-rudia:not([style*="display: block"]) {
+    display: none !important;
 }
