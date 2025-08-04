@@ -162,17 +162,23 @@ def cadastroEmpresa(request):
 
 
 ''' Abertura de Sessão da Aplicação '''
-def rudi_login_view(request):
-    if request.method == 'POST':
+class RudiLoginView(View):
+    template_name = 'rudia/registration/login.html'
+
+    def get(self, request):
+        form = AuthenticationForm()
+        return render(request, self.template_name, {'form': form})
+
+    def post(self, request):
         form = AuthenticationForm(request, data=request.POST)
         print(form.is_valid())
-        
+
         if form.is_valid():
             user = form.get_user()
             print(user)
             login(request, user)
-            
-            success_url = str(reverse_lazy('rudia:index')) 
+
+            success_url = str(reverse_lazy('rudia:index'))
             response_data = {'success': True, 'redirect_url': success_url}
 
             if request.headers.get('x-requested-with') == 'XMLHttpRequest':
@@ -186,20 +192,14 @@ def rudi_login_view(request):
                     json_errors['non_field_errors'] = [str(error) for error in errors]
                 else:
                     json_errors[field] = [str(error) for error in errors]
-            
-            
+
             if request.headers.get('x-requested-with') == 'XMLHttpRequest':
                 return JsonResponse({'success': False, 'errors': json_errors})
             else:
-                return render(request, 'rudia/registration/login.html', {'form': form})
-    
-    else:
-        form = AuthenticationForm()
-        return render(request, 'rudia/registration/login.html', {'form': form})
-    
+                return render(request, self.template_name, {'form': form})
 
 
-## temporario
+''' Dashboard do Rudiero '''
 class DashboardRudieroView(LoginRequiredMixin, View):
     login_url = '/'  # Manda para a página home se já estiver logado
 

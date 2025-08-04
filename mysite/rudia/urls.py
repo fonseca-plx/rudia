@@ -5,10 +5,10 @@ from .views import (
     CadastroRudieroView,
     CadastrarParceiroView,
     index,
-    rudi_login_view,
     cadastroEmpresa,
     CriarRoteiroPersonalizadoView,
-    DashboardRudieroView
+    DashboardRudieroView,
+    RudiLoginView
 )
 from django.contrib.auth.views import LogoutView
 
@@ -16,7 +16,7 @@ app_name = "rudia"
 
 urlpatterns = [
     path('', index, name="index"),
-    path('login/', rudi_login_view, name='login'),
+    path('login/', RudiLoginView.as_view(), name='login'),
     path('logout/', LogoutView.as_view(next_page='rudia:index'), name='logout'),
     path('cadastroRudiero/', CadastroRudieroView.as_view(), name="cadastro_rudiero"),
     path('cadastroParceiro/', CadastrarParceiroView.as_view(), name='cadastro_parceiro'),
