@@ -50,3 +50,13 @@
 |         1.3 - O visitante informa seu e-mail e clica em "Recuperar"         |                                   -                                   |
 |                                      -                                      | 1.4 - O sistema envia um e-mail com um link para redefinição de senha |
 
+
+
+## Diagrama de Interação (Sequência)
+
+![Diagrama de Sequência CDU 008 - Abrir Sessão](CDU008-Diagrama_de_sequencia.png)
+
+
+## Diagrama de Classes de Projeto
+
+![Diagrama de Sequência CDU 008 - Abrir Sessão](CDU008-Classes_de_Projeto.png)
