@@ -82,11 +82,3 @@
     font-size: 18px;
     color: #666;
 }
-
-.secao-rudia {
-    transition: opacity 0.3s ease;
-}
-
-.secao-rudia:not([style*="display: block"]) {
-    display: none !important;
-}
