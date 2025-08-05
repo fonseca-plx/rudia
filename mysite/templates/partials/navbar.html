@@ -4,7 +4,7 @@
 <div class="container-personalizado" style="position: relative;">
   <nav class="navbar-personalizada navbar-absoluta">
     <!-- Logo -->
-    <a href="{% url 'index' %}">
+    <a href="{% url 'rudia:index' %}">
       <img class="navbar-logo" src="{% static 'rudia/img/Logo_Rudia.png' %}" alt="Logo do Rudiá">
     </a>
 
@@ -33,7 +33,7 @@
     
     <!-- Botão Login/cadastro -->
     <div class="botoes-login-cadastro">
-        <a href="{% url 'login' %}" class="navbar-botao-login">Entrar</a>
+        <a href="{% url 'rudia:login' %}" class="navbar-botao-login">Entrar</a>
     </div>
 
     <!-- Botão Hamburguinho -->
@@ -71,7 +71,7 @@
 
     <!-- Botão Login/cadastro -->
     <div class="botoes-login-cadastro-mobile">
-        <a href="{% url 'login' %}" class="navbar-botao-login-mobile">Entrar</a>
+        <a href="{% url 'rudia:login' %}" class="navbar-botao-login-mobile">Entrar</a>
     </div>
   </div>
 </div>
