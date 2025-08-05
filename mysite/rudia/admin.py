@@ -1,18 +1,8 @@
 from django.contrib import admin
+from django.apps import apps
 from .models import *
 
-admin.site.register(Usuario)
-admin.site.register(Administrador)
-admin.site.register(Rudiero)
-admin.site.register(Parceiro)
-admin.site.register(Servico)
-admin.site.register(Endereco)
-admin.site.register(Horario)
-admin.site.register(ImagemServico)
-admin.site.register(Cidade)
-admin.site.register(Estado)
-admin.site.register(Tag)
-admin.site.register(Categoria)
-admin.site.register(Localidade)
-admin.site.register(ImagemLocalidade)    
-admin.site.register(Roteiro)    
+app = apps.get_app_config("rudia")
+
+for modelo in app.get_models():
+    admin.site.register(modelo)

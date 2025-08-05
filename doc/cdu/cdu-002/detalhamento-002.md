@@ -29,7 +29,7 @@
 
 ## Diagrama de Interação (Sequência ou Comunicação)
 
-> Substituir pela imagem correspondente...
+![Diagrama de sequência](CDU002.png)
 
 ## Diagrama de Classes de Projeto
 

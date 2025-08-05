@@ -1,0 +1,40 @@
+<form method="post" action="{% url 'rudia:login' %}" class="rudia-login-form" id="login-form-ajax">
+  {% csrf_token %}
+
+  <h2 class="login-title">Iniciar Sessão</h2>
+
+  {# Bloco para erros gerais do formulário #}
+  <div id="form-non-field-errors">
+    {# Os erros serão inseridos aqui pelo JavaScript #}
+  </div>
+
+  <div class="form-group">
+    <label class="input-label">Username</label>
+    {{ form.username }}
+    {# Bloco para erros do campo username #}
+    <div id="username-errors" class="text-danger">
+      {# Os erros serão inseridos aqui pelo JavaScript #}
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="input-label">Senha</label>
+    {{ form.password }}
+    {# Bloco para erros do campo password #}
+    <div id="password-errors" class="text-danger">
+      {# Os erros serão inseridos aqui pelo JavaScript #}
+    </div>
+    <a href="#" class="forgot-password">Esqueceu a senha?</a>
+  </div>
+
+  <button type="submit" class="login-button">Fazer Login</button>
+
+  <div class="login-footer">
+    <p>Ainda não tem conta? <br>
+      <a href="{% url 'rudia:cadastro_rudiero' %}">Crie sua conta e seja um Rudiero agora mesmo!</a>
+    </p>
+
+    <p class="terms-text">Ao continuar, você concorda com a nossa <a href="#">Política de privacidade</a>
+      e os nossos <a href="#">Termos de uso</a>.</p>
+  </div>
+</form>

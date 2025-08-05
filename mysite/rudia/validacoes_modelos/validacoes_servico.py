@@ -1,13 +1,15 @@
-from rudia.validacoes_modelos.operacoes_gerais import OperacoesValidacao
+from .operacoes_gerais import OperacoesValidacao
+from .enumerates_modelos import StatusAprovacaoChoices, DiaSemanaChoices
 from django.db import models
 from typing import Optional
 from datetime import time
 from decimal import Decimal
 import re
+import os
 
 class ValidacaoServico:
     @staticmethod
-    def validar_cnpj(cnpj:str, errors:dict, id_update: Optional[int] = None) -> None:
+    def validar_cnpj(cnpj:str, errors:dict, id_update: Optional[int] = None) -> str:
         ''' Importações Necessárias para Validar CNPJ '''
         from rudia.models import Servico
 
@@ -17,79 +19,98 @@ class ValidacaoServico:
         2. CNPJ deve ser único
         3. CNPJ deve conter exatamente 14 dígitos
         '''
-        if not cnpj:
-            OperacoesValidacao.adicionar_mensagens_erros('cnpj', "O campo 'CNPJ' é obrigatório.", errors)
-        elif OperacoesValidacao.validar_unicidade({"cnpj": cnpj}, Servico, id_update):
+        if not cnpj or not cnpj.strip():
+            OperacoesValidacao.adicionar_mensagens_erros('cnpj', "O campo CNPJ é obrigatório.", errors)
+            return cnpj
+        if OperacoesValidacao.validar_unicidade({"cnpj": cnpj}, Servico, id_update):
             OperacoesValidacao.adicionar_mensagens_erros('cnpj', "Já existe um serviço com esse CNPJ.", errors)
-        elif not re.match(r'^\d{14}$', cnpj):
+            return cnpj
+        
+        if not re.fullmatch(r'^\d{14}$', cnpj):
             OperacoesValidacao.adicionar_mensagens_erros('cnpj', "O CNPJ deve conter exatamente 14 dígitos.", errors)
+        
+        return cnpj.strip()
+        
     
     @staticmethod
-    def validar_nome_servico(nome_servico:str, errors:dict) -> None:
+    def validar_nome_servico(nome_servico:str, errors:dict) -> str:
         '''
         Validações de Nome do Serviço
         1. Nome do serviço é obrigatório
-        2. Nome do serviço deve conter apenas letras, espaços, pontos, hífens e números
+        2. Nome do serviço deve conter apenas letras e números; espaços, pontos, hífens únicos e sem espaços no inicio e no fim.
         3. Nome do serviço deve conter pelo menos 10 caracteres
         4. Nome do serviço deve conter no máximo 100 caracteres
         '''
-        if not nome_servico:
-            OperacoesValidacao.adicionar_mensagens_erros('nome_servico', "O campo 'nome' é obrigatório.", errors)
-        else:
-            if not OperacoesValidacao.contem_apenas_lephn(nome_servico):
-                OperacoesValidacao.adicionar_mensagens_erros('nome_servico', "O nome do serviço deve conter apenas letras, espaços, pontos, hífens e números.", errors)
-            if len(nome_servico) < 10:
-                OperacoesValidacao.adicionar_mensagens_erros('nome_servico', "O nome do serviço deve conter pelo menos 10 caracteres.", errors)
-            if len(nome_servico) > 100:
-                OperacoesValidacao.adicionar_mensagens_erros('nome_servico', "O nome do serviço deve conter no máximo 100 caracteres.", errors)
+        if not nome_servico or not nome_servico.strip():
+            OperacoesValidacao.adicionar_mensagens_erros('nome_servico', "O campo Nome é obrigatório.", errors)
+            return nome_servico
+        
+        if not OperacoesValidacao.contem_apenas_lephn(nome_servico):
+            OperacoesValidacao.adicionar_mensagens_erros('nome_servico', "O nome do serviço contém caracteres inválidos. Permitidos: letras e números; espaços, pontos, hífens únicos e sem espaços no inicio e no fim.", errors)
+        if len(nome_servico) < 10:
+            OperacoesValidacao.adicionar_mensagens_erros('nome_servico', "O nome do serviço deve conter pelo menos 10 caracteres.", errors)
+        if len(nome_servico) > 100:
+            OperacoesValidacao.adicionar_mensagens_erros('nome_servico', "O nome do serviço deve conter no máximo 100 caracteres.", errors)
+        
+        return nome_servico.strip()
     
     @staticmethod
-    def validar_descricao_servico(descricao_servico:str, errors:dict) -> None:
+    def validar_descricao_servico(descricao_servico:str, errors:dict) -> str:
         '''
         Validações de Descrição do Serviço
         1. Descrição do serviço é obrigatória
-        2. Descrição do serviço deve conter pelo menos 20 caracteres
-        3. Descrição do serviço deve conter no máximo 500 caracteres
+        2. Descrição do serviço deve conter apenas letras e números; espaços, pontos, hífens únicos e sem espaços no inicio e no fim.
+        3. Descrição do serviço deve conter pelo menos 20 caracteres
+        4. Descrição do serviço deve conter no máximo 500 caracteres
         '''
-        if not descricao_servico:
-            OperacoesValidacao.adicionar_mensagens_erros('descricao_servico', "O campo 'descrição' é obrigatório.", errors)
-        else:
-            if len(descricao_servico) < 20:
-                OperacoesValidacao.adicionar_mensagens_erros('descricao_servico', "A descrição do serviço deve conter pelo menos 20 caracteres.", errors)
-            if len(descricao_servico) > 500:
-                OperacoesValidacao.adicionar_mensagens_erros('descricao_servico', "A descrição do serviço deve conter no máximo 500 caracteres.", errors)
-    
+        if not descricao_servico or not descricao_servico.strip():
+            OperacoesValidacao.adicionar_mensagens_erros('descricao_servico', "O campo Descrição é obrigatório.", errors)
+            return descricao_servico
+        
+        if not OperacoesValidacao.contem_apenas_lephn(descricao_servico):
+            OperacoesValidacao.adicionar_mensagens_erros('descricao_servico', "A descrição do serviço contém caracteres inválidos. Permitidos: letras e números; espaços, pontos, hífens únicos e sem espaços no inicio e no fim.", errors)
+        if len(descricao_servico) < 20:
+            OperacoesValidacao.adicionar_mensagens_erros('descricao_servico', "A descrição do serviço deve conter pelo menos 20 caracteres.", errors)
+        if len(descricao_servico) > 500:
+            OperacoesValidacao.adicionar_mensagens_erros('descricao_servico', "A descrição do serviço deve conter no máximo 500 caracteres.", errors)
+        
+        return descricao_servico.strip()
+
     @staticmethod
-    def validar_codigo_servico(codigo_servico:str, errors:dict, id_update: Optional[int] = None) -> None:
-        ''' Importações Necessárias para Validar CNPJ '''
+    def validar_codigo_servico(codigo_servico:str, errors:dict, id_update: Optional[int] = None) -> str:
+        ''' Importações Necessárias para Validar Código de Serviço '''
         from rudia.models import Servico
 
         '''
         Validações de Código do Serviço
         1. Código do serviço é obrigatório
         2. Código do servico é único
-        3. Código do serviço deve conter # (inicio) e apenas letras maiúsculas e números (#A2J4LMN3PF)
-        4. Código do serviço deve conter exatamente 11 caracteres
+        3. Código do serviço deve conter # (inicio) e conter exatamente 10 caracteres sendo apenas números e letras maiúsculas (#A2J4LMN3PF)
         '''
-        if not codigo_servico:
-            OperacoesValidacao.adicionar_mensagens_erros('codigo_servico', "O campo 'código' é obrigatório.", errors)
-        elif OperacoesValidacao.validar_unicidade({"codigo_servico": codigo_servico}, Servico, id_update):
+        if not codigo_servico or not codigo_servico.strip():
+            OperacoesValidacao.adicionar_mensagens_erros('codigo_servico', "O campo Código é obrigatório.", errors)
+            return codigo_servico
+        if OperacoesValidacao.validar_unicidade({"codigo_servico": codigo_servico}, Servico, id_update):
             OperacoesValidacao.adicionar_mensagens_erros('codigo_servico', "Já existe um serviço com esse código.", errors)
-        else:
-            if not re.match(r'^#[A-Z0-9]+$', codigo_servico):
-                OperacoesValidacao.adicionar_mensagens_erros('codigo_servico', "O código do serviço deve conter # (inicio) e apenas letras maiúsculas e números.", errors)
-            if len(codigo_servico) != 11:
-                OperacoesValidacao.adicionar_mensagens_erros('codigo_servico', "O código do serviço deve conter exatamente 11 caracteres.", errors)
+            return codigo_servico
+    
+        if not re.fullmatch(r'^#[A-Z0-9]{10}$', codigo_servico):
+            OperacoesValidacao.adicionar_mensagens_erros('codigo_servico', "O código deve começar com '#' e conter exatamente 10 caracteres sendo apenas números ou letras maiúsculas, como: #A2J4LMN3PF.", errors)
+        
+        return codigo_servico.strip()
 
     @staticmethod
     def validar_capacidade_servico(capacidade_servico:int, errors:dict) -> None:
         '''
         Validações de Capacidade do Serviço
-        1. Capacidade do serviço deve ser um número inteiro positivo
+        1. Capacidade do serviço deve ser um número inteiro
+        2. capacidade do serviço deve ser maior que zero.
         '''
         if capacidade_servico is not None:
-            if not isinstance(capacidade_servico, int) and capacidade_servico <= 0:
-                OperacoesValidacao.adicionar_mensagens_erros('capacidade', "A capacidade do serviço deve ser um número inteiro positivo.", errors)
+            if not isinstance(capacidade_servico, int):
+                OperacoesValidacao.adicionar_mensagens_erros('capacidade', "A capacidade do serviço deve ser um número inteiro.", errors)
+            elif capacidade_servico <= 0:
+                OperacoesValidacao.adicionar_mensagens_erros('capacidade', "A capacidade do serviço deve ser maior que zero.", errors)           
     
     @staticmethod
     def validar_preco_servico(preco_minimo:Decimal, preco_maximo:Decimal, errors:dict) -> None:
@@ -100,10 +121,11 @@ class ValidacaoServico:
         3. Preço mínimo deve ser menor ou igual ao preço máximo
         '''
         if preco_minimo is None:
-            OperacoesValidacao.adicionar_mensagens_erros('preco_minimo', "O campo 'preço mínimo' é obrigatório.", errors)
-        elif preco_maximo is None:
-            OperacoesValidacao.adicionar_mensagens_erros('preco_maximo', "O campo 'preço máximo' é obrigatório.", errors)
-        else:
+            OperacoesValidacao.adicionar_mensagens_erros('preco_minimo', "O campo Preço Mínimo é obrigatório.", errors)
+        if preco_maximo is None:
+            OperacoesValidacao.adicionar_mensagens_erros('preco_maximo', "O campo Preço Máximo é obrigatório.", errors)
+        
+        if preco_minimo is not None and preco_maximo is not None:
             if preco_minimo < 0:
                 OperacoesValidacao.adicionar_mensagens_erros('preco_minimo', "O preço mínimo deve ser um valor maior ou igual a zero.", errors)
             if preco_maximo <= 0:
@@ -112,22 +134,28 @@ class ValidacaoServico:
                 OperacoesValidacao.adicionar_mensagens_erros('preco_minimo', "O preço mínimo deve ser menor que o preço máximo.", errors)
     
     @staticmethod
-    def validar_observacao_status_servico(observacao:str, status_servico:str, errors:dict) -> None:
+    def validar_observacao_status_servico(observacao:str, status_servico:str, errors:dict) -> str:
         '''
         Validações de Observação de Status de Serviço
         1. Observação é obrigatória quando o status do serviço é 'Aprovado' ou 'Reprovado'
-        2. Observação deve conter pelo menos 10 caracteres
-        3. Observação não pode ser muito longa (máximo de 500 caracteres)
+        2. Observação deve conter apenas letras e números; espaços, pontos, hífens únicos e sem espaços no inicio e no fim.
+        3. Observação deve conter pelo menos 10 caracteres
+        4. Observação deve conter no máximo 500 caracteres
         '''
         ValidacaoServico.validar_status_servico(status_servico, errors)
         if status_servico in ['Aprovado', 'Reprovado']:
-            if not observacao:
+            if not observacao or not observacao.strip():
                 OperacoesValidacao.adicionar_mensagens_erros('observacao_status_servico', "A observação é obrigatória quando o status do serviço é 'Aprovado' ou 'Reprovado'.", errors)
-            else:
-                if len(observacao) < 10:
-                    OperacoesValidacao.adicionar_mensagens_erros('observacao_status_servico', "A observação deve conter pelo menos 10 caracteres.", errors)
-                if len(observacao) > 500:
-                    OperacoesValidacao.adicionar_mensagens_erros('observacao_status_servico', "A observação deve conter no máximo 500 caracteres.", errors)
+                return observacao
+
+            if not OperacoesValidacao.contem_apenas_lephn(observacao):
+                OperacoesValidacao.adicionar_mensagens_erros('observacao_status_servico', "A observação contém caracteres inválidos. Permitidos: letras e números; espaços, pontos, hífens únicos e sem espaços no inicio e no fim.", errors)
+            if len(observacao) < 10:
+                OperacoesValidacao.adicionar_mensagens_erros('observacao_status_servico', "A observação deve conter pelo menos 10 caracteres.", errors)
+            if len(observacao) > 500:
+                OperacoesValidacao.adicionar_mensagens_erros('observacao_status_servico', "A observação deve conter no máximo 500 caracteres.", errors)
+            
+        return observacao.strip() if observacao else ""
     
     @staticmethod
     def validar_status_servico(status_servico:str, errors:dict) -> None:
@@ -135,62 +163,8 @@ class ValidacaoServico:
         Validações de Status do Serviço
         1. Status do serviço deve ser 'Em Análise', 'Aprovado' ou 'Reprovado'
         '''
-        if status_servico not in ['Em Análise', 'Aprovado', 'Reprovado']:
+        if status_servico not in [choice[0] for choice in StatusAprovacaoChoices.choices]:
             OperacoesValidacao.adicionar_mensagens_erros('status_servico', "O status do serviço deve ser 'Em Análise', 'Aprovado' ou 'Reprovado'.", errors)
-
-    @staticmethod
-    def validar_endereco(endereco: models.Model, errors:dict) -> None:
-        ''' Importações Necessárias para Validar Endereço '''
-        from rudia.models import Endereco
-    
-        '''
-        Validações da Chave Estrangeira Endereço
-        1. Endereço é obrigatório
-        2. Endereço deve existir
-        '''
-        
-        OperacoesValidacao.validar_foreign_key("endereco", endereco, "endereço", Endereco, errors)
-    
-    @staticmethod
-    def validar_cidade(cidade: models.Model, errors:dict) -> None:
-        ''' Importações Necessárias para Validar Cidade '''
-        from rudia.models import Cidade
-    
-        '''
-        Validações da Chave Estrangeira Cidade
-        1. Cidade é obrigatório
-        2. Cidade deve existir
-        '''
-        OperacoesValidacao.validar_foreign_key("cidade", cidade, "cidade", Cidade, errors)
-
-        
-    @staticmethod
-    def validar_parceiro(parceiro: models.Model, errors:dict) -> None:
-        ''' Importações Necessárias para Validar Parceiro '''
-        from rudia.models import Parceiro
-
-        '''
-        Validações da Chave Estrangeira Parceiro
-        1. Parceiro é obrigatório
-        2. Parceiro deve existir
-        '''
-        OperacoesValidacao.validar_foreign_key("parceiro", parceiro, "parceiro", Parceiro, errors)
-    
-    @staticmethod
-    def validar_categoria(categoria: models.Model, tags, errors:dict) -> None:
-        ''' Importações Necessárias para Validar Categoria '''
-        from rudia.models import Categoria
-
-        '''
-        Validações da Chave Estrangeira Categoria
-        1. Categoria é obrigatória
-        2. Categoria deve existir
-        '''
-
-        if OperacoesValidacao.validar_foreign_key("categoria", categoria, "categoria", Categoria, errors):
-            categorias = tags.exclude(categoria=categoria)
-            if categorias.count() > 0:
-                OperacoesValidacao.adicionar_mensagens_erros('tags', "Existem TAGs com categoria incompatível com o serviço", errors)
     
     @staticmethod
     def validar_servico(servico: models.Model, errors:dict) -> None:
@@ -202,7 +176,7 @@ class ValidacaoServico:
         1. Serviço é obrigatório
         2. Serviço deve existir
         '''
-        OperacoesValidacao.validar_foreign_key("servico", servico, "serviço", Servico, errors)
+        OperacoesValidacao.validar_foreign_key("servico", servico, "Serviço", Servico, errors)
 
 
 
@@ -214,10 +188,9 @@ class ValidacaoHorario:
         1. Dia da semana é obrigatório
         2. Dia da semana deve ser um dos dias válidos
         '''
-        DIAS_VALIDOS = ['Segunda_Feira', 'Terca_Feira', 'Quarta_Feira', 'Quinta_Feira', 'Sexta_Feira', 'Sabado', 'Domingo']
         if not dia_semana:
-            OperacoesValidacao.adicionar_mensagens_erros('dia_semana', "O campo 'dia da semana' é obrigatório.", errors)
-        elif dia_semana not in DIAS_VALIDOS:
+            OperacoesValidacao.adicionar_mensagens_erros('dia_semana', "O campo Dia da Semana é obrigatório.", errors)
+        elif dia_semana not in [choice[0] for choice in DiaSemanaChoices.choices]:
             OperacoesValidacao.adicionar_mensagens_erros('dia_semana', "O dia da semana deve ser Segunda-Feira, Terça-Feira, Quarta-Feira, Quinta-Feira, Sexta-Feira, Sábado ou Domingo.", errors)
 
     @staticmethod
@@ -229,16 +202,19 @@ class ValidacaoHorario:
         3. Hora de início deve ser menor que a hora de fim
         '''
         if not hora_inicio:
-            OperacoesValidacao.adicionar_mensagens_erros('hora_inicio', "O campo 'hora de início' é obrigatório.", errors)
-        elif not hora_fim:
-            OperacoesValidacao.adicionar_mensagens_erros('hora_fim', "O campo 'hora de fim' é obrigatório.", errors)
-        else:
+            OperacoesValidacao.adicionar_mensagens_erros('hora_inicio', "O campo Hora de Início é obrigatório.", errors)
+        if not hora_fim:
+            OperacoesValidacao.adicionar_mensagens_erros('hora_fim', "O campo Hora de Fim é obrigatório.", errors)
+        
+        if hora_inicio and hora_fim:
             if not isinstance(hora_inicio, time):
                 OperacoesValidacao.adicionar_mensagens_erros('hora_inicio', "A hora de início deve ser um horário válido.", errors)
             if not isinstance(hora_fim, time):
                 OperacoesValidacao.adicionar_mensagens_erros('hora_fim', "A hora de fim deve ser um horário válido.", errors)
-            if hora_inicio >= hora_fim:
-                OperacoesValidacao.adicionar_mensagens_erros('hora_inicio', "A hora de início deve ser menor que a hora de fim.", errors)
+            
+            if isinstance(hora_inicio, time) and isinstance(hora_fim, time):
+                if hora_inicio >= hora_fim:
+                    OperacoesValidacao.adicionar_mensagens_erros('hora_inicio', "A hora de início deve ser menor que a hora de fim.", errors)
 
 
 
@@ -252,9 +228,13 @@ class ValidacaoImagemServico:
         3. Tamanho máximo da imagem do serviço é 5MB
         '''
         if not imagem_servico:
-            OperacoesValidacao.adicionar_mensagens_erros('imagem_servico', "O campo 'imagem do serviço' é obrigatório.", errors)
-        else:
-            if not re.search(r'.*\.(jpg|jpeg|png)$', imagem_servico.name):
-                OperacoesValidacao.adicionar_mensagens_erros('imagem_servico', "A imagem do serviço deve ser uma imagem válida (jpg, jpeg, png).", errors)
-            if imagem_servico.size > 5 * 1024 * 1024:
-                OperacoesValidacao.adicionar_mensagens_erros('imagem_servico', "O tamanho máximo da imagem do serviço é 5MB.", errors)
+            OperacoesValidacao.adicionar_mensagens_erros('imagem_servico', "O campo Imagem do Serviço é obrigatório.", errors)
+            return
+        
+        nome, extensao = os.path.splitext(imagem_servico.name.lower())
+        extensoes_permitidas = ['.jpg', '.jpeg', '.png']
+        
+        if extensao not in extensoes_permitidas:
+            OperacoesValidacao.adicionar_mensagens_erros('imagem_servico', "A imagem do serviço deve ser uma imagem válida (jpg, jpeg, png).", errors)
+        if imagem_servico.size > 5 * 1024 * 1024:
+            OperacoesValidacao.adicionar_mensagens_erros('imagem_servico', "O tamanho máximo da imagem do serviço é 5MB.", errors)
