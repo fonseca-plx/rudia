@@ -4,11 +4,7 @@
   <nav class="navbar-personalizada navbar-absoluta">
     <!-- Logo -->
     <a href="{% url 'rudia:index' %}">
-      <img
-        class="navbar-logo"
-        src="{% static 'rudia/img/Logo_Rudia.png' %}"
-        alt="Logo do Rudiá"
-      />
+      <img class="navbar-logo" src="{% static 'rudia/img/Logo_Rudia.png' %}" alt="Logo do Rudiá" />
     </a>
 
     <!-- Campo de busca -->
@@ -16,13 +12,8 @@
       <form action="/buscar/" method="GET">
         <div class="pesquisa-container">
           <!-- Input -->
-          <input
-            class="navbar-campo-pesquisa"
-            type="text"
-            name="busca"
-            id="busca"
-            placeholder="Pesquise em todo o site"
-          />
+          <input class="navbar-campo-pesquisa" type="text" name="busca" id="busca"
+            placeholder="Pesquise em todo o site" />
           <!-- Lupinha de pesquisa -->
           <button class="navbar-icone-buscar" type="submit">
             <i class="bi bi-search"></i>
@@ -35,11 +26,7 @@
     <div class="menu-container">
       <ul class="menu-lista-itens">
         <li>
-          <a
-            class="menu-itens"
-            href="{% url 'rudia:criar_roteiro_personalizado' %}"
-            >Criar Roteiro</a
-          >
+          <a class="menu-itens" href="{% url 'rudia:criar_roteiro_personalizado' %}">Criar Roteiro</a>
         </li>
         <li><a class="menu-itens" href="#">Descobrir</a></li>
         <li><a class="menu-itens" href="#">Comunidade</a></li>
@@ -49,28 +36,44 @@
     <!-- Botão Login/cadastro -->
     <div class="botoes-login-cadastro">
       {% if not request.user.is_authenticated %}
-      <button
-        type="button"
-        class="navbar-botao-login"
-        data-bs-toggle="modal"
-        data-bs-target="#loginModal"
-      >
+      <button type="button" class="navbar-botao-login" data-bs-toggle="modal" data-bs-target="#loginModal">
         Entrar
       </button>
       {% else %}
-      <form
-        action="{% url 'rudia:logout' %}"
-        method="post"
-        style="display: inline"
-      >
-        {% csrf_token %}
-        <button type="submit" class="navbar-botao-login">Sair</button>
-      </form>
+
+      <!-- Esta logado: -->
+      <div class="dropdown">
+        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" id="dropdownUser"
+          data-bs-toggle="dropdown" aria-expanded="false">
+          {% if request.user.usuario.foto_perfil %}
+          <img src="{{ request.user.usuario.foto_perfil.url }}" alt="Foto de perfil" width="40" height="40"
+            class="rounded-circle me-2">
+          {% else %}
+          <i class="bi bi-person-circle" style="font-size: 2rem; color: darkorange;"></i>
+          {% endif %}
+          <span class="d-none d-sm-inline mx-1">
+            {{ request.user.usuario.nome|default:request.user.username }}
+          </span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownUser">
+          <li><a class="dropdown-item" href="{% url 'rudia:dashboard_rudiero' %}">Perfil</a></li>
+          <li>
+            <hr class="dropdown-divider">
+          </li>
+          <li>
+            <form action="{% url 'rudia:logout' %}" method="post">
+              {% csrf_token %}
+              <button class="dropdown-item" type="submit">Sair</a>
+            </form>
+          </li>
+        </ul>
+      </div>
+
       {% endif %}
     </div>
 
     <!-- Botão Hamburguinho -->
-    <div class="botao-hamburguinho">
+    <div class=" botao-hamburguinho">
       <button onclick="menuShow()" class="icon-hamburguinho">
         <i id="iconMenu" class="bi bi-list"></i>
       </button>
@@ -85,13 +88,8 @@
       <form action="/buscar/" method="GET">
         <div class="pesquisa-container-mobile">
           <!-- Input -->
-          <input
-            class="navbar-campo-pesquisa-mobile"
-            type="text"
-            name="busca"
-            id="busca"
-            placeholder="Pesquise em todo o site"
-          />
+          <input class="navbar-campo-pesquisa-mobile" type="text" name="busca" id="busca"
+            placeholder="Pesquise em todo o site" />
 
           <!-- Lupinha de pesquisa -->
           <button class="navbar-icone-buscar-mobile" type="submit">
@@ -114,24 +112,12 @@
     </ul>
 
     <div class="botoes-login-cadastro-mobile">
-      <a href="{% url 'rudia:login' %}" class="navbar-botao-login-mobile"
-        >Entrar</a
-      >
       {% if not request.user.is_authenticated %}
-      <button
-        type="button"
-        class="navbar-botao-login-mobile"
-        data-bs-toggle="modal"
-        data-bs-target="#loginModal"
-      >
+      <button type="button" class="navbar-botao-login-mobile" data-bs-toggle="modal" data-bs-target="#loginModal">
         Entrar
       </button>
       {% else %}
-      <form
-        action="{% url 'rudia:logout' %}"
-        method="post"
-        style="display: inline"
-      >
+      <form action="{% url 'rudia:logout' %}" method="post" style="display: inline">
         {% csrf_token %}
         <button type="submit" class="navbar-botao-login">Sair</button>
       </form>

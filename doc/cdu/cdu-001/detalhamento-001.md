@@ -32,12 +32,14 @@
 | :-----------------: | :-----------------: | 
 | - | 4.2 - o sistema informa que os dados fornecidos são inválidos e solicita a correção (retorna ao passo 3) |
 
-## Diagrama de Interação (Sequência ou Comunicação)
+## Diagrama de Interação (Sequência)
 
 ![Diagrama de Sequência CDU 001 - Auto Cadastro de Rudiero](diagrama_sequencia_cdu_001.png)
 
-### [Documento Astah do Projeto Rudiá](Documento_Projeto_Rudia.astah)
+### [Documento Astah do Projeto Rudiá](../documento_projeto_rudia_astah/Documento_Projeto_Rudia.asta)
 
 ## Diagrama de Classes de Projeto
 
-> Substituir pela imagem contendo as classes (modelo, visão e templates) que implementam o respectivo CDU...
+![Diagrama de Sequência CDU 001 - Auto Cadastro de Rudiero](diagrama_classes_projeto_cdu_001.png)
+
+### [Documento Astah do Projeto Rudiá](../documento_projeto_rudia_astah/Documento_Projeto_Rudia.asta)

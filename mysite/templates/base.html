@@ -23,6 +23,8 @@
     <link rel="stylesheet" href="{% static 'rudia/css/login_form.css' %}">
     <!-- cadastro rudiero -->
     <link rel="stylesheet" href="{% static 'rudia/css/cadastro_rudiero.css' %}">
+    <!-- dasboard -->
+    <link rel="stylesheet" href="{% static 'rudia/css/dashboard_rudiero.css' %}">
     <!-- cadastro de empresa -->
     <link rel="stylesheet" href="{% static 'rudia/css/cadastro_empresa.css' %}">
     <!-- cadastro de parceiro -->
@@ -39,7 +41,7 @@
 <body>
     <header>
         {% block navbar %}
-            {% include 'partials/navbar.html' %}
+        {% include 'partials/navbar.html' %}
         {% endblock navbar %}
     </header>
 
@@ -68,7 +70,7 @@
 
     <footer>
         {% block footer %}
-            {% include "partials/footer.html" %}
+        {% include "partials/footer.html" %}
         {% endblock footer %}
     </footer>
 
@@ -76,7 +78,7 @@
     <script src="{% static 'rudia/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
     <!-- JavaScript Personalizado -->
     <script src="{% static 'rudia/js/global.js' %}"></script>
-
+    <script src="{% static 'rudia/js/dashboard.js' %}"></script>
     <script src="{% static 'rudia/js/wizard_index.js' %}"></script>
     <script src="{% static 'rudia/js/login.js' %}"></script>
 </body>

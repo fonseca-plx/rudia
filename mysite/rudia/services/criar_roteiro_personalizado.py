@@ -1,7 +1,7 @@
 from rudia.validacoes_modelos.operacoes_gerais import OperacoesValidacao
 from django.core.exceptions import ValidationError
 from rudia.models import Localidade, Servico, Roteiro
-from django.db.models import QuerySet
+from django.db.models import QuerySet, Q
 from django.db import transaction
 from typing import Optional, List
 from decimal import Decimal
@@ -10,27 +10,49 @@ class CriarRoteiroPersonalizadoService():
     @staticmethod
     def obter_localidades() -> QuerySet[Localidade]:
         return Localidade.objects.all()
-
-    @staticmethod
-    def obter_servicos() -> QuerySet[Servico]:
-        return Servico.objects.all()
     
     @staticmethod
-    def contexto_template() -> dict:
-        localidades = CriarRoteiroPersonalizadoService.obter_localidades()
-        servicos = CriarRoteiroPersonalizadoService.obter_servicos()
+    def filtrar_servicos(dados_filtro:dict) -> dict:
+        quantidade_pessoas = dados_filtro["quantidade_pessoas"]
+        localidade = Localidade.objects.filter(pk=dados_filtro.get("localidade")).first()
 
-        # Divide os serviços por categoria
-        transportes = [s for s in servicos if s.categoria.nome_categoria == "Transporte" and s.status_servico == "Aprovado"]
-        hospedagens = [s for s in servicos if s.categoria.nome_categoria == "Hospedagem" and s.status_servico == "Aprovado"]
-        lazer = [s for s in servicos if s.categoria.nome_categoria == "Lazer" and s.status_servico == "Aprovado"]
-        alimentacoes = [s for s in servicos if s.categoria.nome_categoria == "Alimentação" and s.status_servico == "Aprovado"]
+        # Divide os serviços por categoria e filtrados
+        transportes = Servico.objects.filter(
+            categoria__nome_categoria = "Transporte",
+            status_servico = "Aprovado",
+            cidade = localidade.cidade
+        ).filter(
+            Q(capacidade__gte=quantidade_pessoas) | Q(capacidade=None)
+        )
+
+        hospedagens = Servico.objects.filter(
+            categoria__nome_categoria = "Hospedagem",
+            status_servico = "Aprovado",
+            cidade = localidade.cidade
+        ).filter(
+            Q(capacidade__gte=quantidade_pessoas) | Q(capacidade=None)
+        )
+
+        lazeres = Servico.objects.filter(
+            categoria__nome_categoria = "Lazer",
+            status_servico = "Aprovado",
+            cidade = localidade.cidade
+        ).filter(
+            Q(capacidade__gte=quantidade_pessoas) | Q(capacidade=None)
+        )
+
+        alimentacoes = Servico.objects.filter(
+            categoria__nome_categoria = "Alimentação",
+            status_servico = "Aprovado",
+            cidade = localidade.cidade
+        ).filter(
+            Q(capacidade__gte=quantidade_pessoas) | Q(capacidade=None)
+        )
 
         contexto = {
-            "localidades": localidades,
             "transportes": transportes,
             "hospedagens": hospedagens,
-            "lazer": lazer,
+            "lazeres": lazeres,
             "alimentacoes": alimentacoes,
         }
 
