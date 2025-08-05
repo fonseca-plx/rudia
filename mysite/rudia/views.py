@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import get_object_or_404, render, redirect
 from django.views import View
 from .models import Cidade, Estado, Roteiro, Rudiero
 from django.http import HttpRequest, HttpResponse
@@ -7,7 +7,7 @@ from django.urls import reverse_lazy
 from django.http import JsonResponse
 from django.contrib.auth import login
 from django.core.exceptions import ValidationError
-from typing import Tuple
+from typing import Optional, Tuple
 from django.contrib.auth.mixins import LoginRequiredMixin
 
 ''' Classes de Serviço '''
@@ -216,3 +216,46 @@ class DashboardRudieroView(LoginRequiredMixin, View):
             'roteiros': roteiros
         }
         return render(request, "rudia/dashboard_rudiero.html", context)
+    
+
+class VisualizarRoteiroView(LoginRequiredMixin, View):
+    def get(self, request, roteiro_id: Optional[int] = None):
+        if roteiro_id:
+            roteiro = get_object_or_404(
+                Roteiro.objects.prefetch_related('servicos__categoria'),
+                id=roteiro_id,
+                rudiero__usuario=request.user
+            )
+        else:
+            roteiro = (
+                Roteiro.objects
+                .filter(rudiero__usuario=request.user)
+                .order_by('-data_criacao')
+                .prefetch_related('servicos__categoria')
+                .first()
+            )
+            if not roteiro:
+                return render(request, 'rudia/roteiro_vazio.html')
+
+        quantidade_dias = roteiro.quantidade_dias
+        categorias = ['Transporte', 'Hospedagem', 'Lazer', 'Alimentação']
+
+        servicos_categoria = {
+            categoria: list(roteiro.servicos.filter(categoria__nome_categoria__iexact=categoria))
+            for categoria in categorias
+        }
+
+        servicos_por_dia = []
+        for dia in range(quantidade_dias):
+            dia_servicos = {}
+            for categoria, servicos in servicos_categoria.items():
+                dia_servicos[categoria] = servicos[dia % len(servicos)] if servicos else None
+            servicos_por_dia.append(dia_servicos)
+
+        context = {
+            'roteiro': roteiro,
+            'servicos_por_dia': servicos_por_dia,
+            'dias': range(1, quantidade_dias + 1),
+        }
+
+        return render(request, 'rudia/visualizar_roteiro.html', context)

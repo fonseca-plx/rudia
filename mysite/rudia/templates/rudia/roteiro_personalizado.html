@@ -477,7 +477,7 @@
     document.getElementById('btnFecharModalSucesso').addEventListener('click', function () {
       // Escuta evento do modal fechado para redirecionar
       sucessoModalEl.addEventListener('hidden.bs.modal', function () {
-        window.location.href = "{% url 'rudia:dashboard_rudiero' %}";
+        window.location.href = "{% url 'rudia:visualizar_roteiro_recente' %}";
       }, { once: true });
     });
   });
