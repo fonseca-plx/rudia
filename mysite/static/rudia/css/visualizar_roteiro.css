@@ -1,109 +1,101 @@
-/* Variáveis de cor */
 :root {
     --cor-primaria: #e56c00;
     --cor-secundaria: #1d632e;
-    --cor-transporte: #d8f3df;
-    --cor-hospedagem: #e8e7ff;
-    --cor-lazer: #fff8e1;
-    --cor-alimentacao: #ffebd6;
-    --cor-texto: #333333;
-    --cor-texto-claro: #666666;
-    --cor-borda: #e0e0e0;
-    --cor-fundo: #f9f9f9;
+    --cor-transporte: #c5e6cb;
+    --cor-hospedagem: #c9c8f8;
+    --cor-lazer: #fff9d8;
+    --cor-alimentacao: #ffe6cc;
+    --cor-texto: #2e2e2e;
+    --cor-texto-claro: #555555;
+    --cor-borda: #ddd;
+    --cor-fundo: #fafafa;
+}
+
+/* Container geral */
+.margin-menorzinha {
+    padding-top: 0px;
 }
 
 
 .roteiro-container {
-    background: white;
-    border-radius: 12px;
+    background: var(--cor-fundo);
+    border-radius: 8px;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
     overflow: hidden;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
 /* Cabeçalho */
 .roteiro-cabecalho {
-    padding: 2.5rem;
-    background: linear-gradient(135deg, var(--cor-secundaria) 0%, var(--cor-primaria) 100%);
+    padding: 1.5rem 2rem;
+    background: var(--cor-secundaria);
     color: white;
-    position: relative;
-    overflow: hidden;
-}
-
-.roteiro-cabecalho::before {
-    content: "";
-    position: absolute;
-    top: -50px;
-    right: -50px;
-    width: 200px;
-    height: 200px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 50%;
 }
 
 .roteiro-titulo-container {
     display: flex;
     justify-content: space-between;
-    align-items: center;
     flex-wrap: wrap;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
 }
 
 .roteiro-titulo {
-    font-size: 2.2rem;
-    font-weight: 700;
+    font-size: 1.8rem;
+    font-weight: 600;
     margin: 0;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    text-shadow: none;
 }
 
 .roteiro-descricao {
-    font-size: 1.1rem;
-    line-height: 1.6;
+    font-size: 1rem;
+    line-height: 1.4;
     opacity: 0.9;
-    max-width: 80%;
+    max-width: 100%;
 }
 
+/* Meta dados do roteiro */
 .roteiro-meta {
     display: flex;
-    gap: 1rem;
-}
-
-.meta-item {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    font-weight: 600;
-    background: rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(5px);
-}
-
-.meta-item i {
-    font-size: 1rem;
-}
-
-/* Navegação entre dias */
-.dias-navegacao {
-    display: flex;
-    padding: 1.5rem 2rem;
-    background: var(--cor-fundo);
-    border-bottom: 1px solid var(--cor-borda);
-    overflow-x: auto;
     gap: 0.8rem;
 }
 
+.meta-item {
+    background: rgba(255, 255, 255, 0.25);
+    padding: 0.3rem 0.8rem;
+    border-radius: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.meta-item i {
+    font-size: 0.9rem;
+}
+
+/* Navegação dos dias */
+.dias-navegacao {
+    display: flex;
+    padding: 1rem 1.5rem;
+    background: white;
+    border-bottom: 1px solid var(--cor-borda);
+    gap: 0.6rem;
+    overflow-x: auto;
+}
+
 .dia-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    border: 1.5px solid var(--cor-borda);
+    background: white;
+    color: var(--cor-texto);
+    font-weight: 600;
+    cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    border: 2px solid var(--cor-borda);
-    background: white;
-    cursor: pointer;
-    transition: all 0.3s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
     flex-shrink: 0;
 }
 
@@ -111,73 +103,68 @@
     background: var(--cor-primaria);
     border-color: var(--cor-primaria);
     color: white;
-    transform: scale(1.05);
 }
 
 .dia-numero {
-    font-size: 1.4rem;
-    font-weight: 700;
+    font-size: 1.2rem;
     line-height: 1;
 }
 
 .dia-texto {
-    font-size: 0.7rem;
+    font-size: 0.65rem;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
 }
 
 /* Conteúdo dos dias */
 .dia-conteudo {
     display: none;
-    padding: 2rem;
+    padding: 1.5rem 2rem;
 }
 
 .dia-conteudo.active {
     display: block;
-    animation: fadeIn 0.5s ease;
+    animation: fadeIn 0.4s ease;
 }
 
+/* Grid dos serviços */
 .servicos-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
 }
 
-/* Cards de serviços */
+/* Cards de serviço */
 .servico-card {
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
     display: flex;
     flex-direction: column;
+    overflow: hidden;
+    background: white;
+    transition: box-shadow 0.2s ease;
 }
 
 .servico-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
 .servico-card-header {
     position: relative;
-    height: 160px;
+    height: 140px;
     overflow: hidden;
-}
-
-.servico-imagem-container {
-    width: 100%;
-    height: 100%;
 }
 
 .servico-imagem-container img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s ease;
+    transition: transform 0.3s ease;
 }
 
 .servico-card:hover .servico-imagem-container img {
-    transform: scale(1.05);
+    transform: scale(1.03);
 }
 
 .servico-categoria {
@@ -185,84 +172,58 @@
     bottom: 0;
     left: 0;
     right: 0;
-    margin: 0;
-    padding: 0.8rem 1rem;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    background: rgba(0, 0, 0, 0.45);
     color: white;
-    background: rgba(0, 0, 0, 0.6);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.5rem 0;
     text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin: 0;
 }
 
 .servico-card-body {
-    padding: 1.5rem;
+    padding: 1rem 1.2rem;
     flex-grow: 1;
 }
 
 .servico-titulo {
     color: var(--cor-texto);
-    font-size: 1.2rem;
-    margin: 0 0 0.8rem 0;
+    font-size: 1.1rem;
     font-weight: 600;
+    margin-bottom: 0.6rem;
 }
 
 .servico-descricao {
     color: var(--cor-texto-claro);
-    font-size: 0.95rem;
-    line-height: 1.5;
+    font-size: 0.9rem;
+    line-height: 1.4;
     margin: 0;
 }
 
-.servico-card-footer {
-    padding: 0 1.5rem 1.5rem;
-}
-
-.servico-detalhes-btn {
-    background: none;
-    border: none;
-    color: var(--cor-primaria);
-    font-weight: 600;
-    cursor: pointer;
-    padding: 0.5rem 0;
-    font-size: 0.9rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.servico-detalhes-btn::after {
-    content: "→";
-    transition: transform 0.3s ease;
-}
-
-.servico-detalhes-btn:hover::after {
-    transform: translateX(3px);
-}
-
-/* Cores específicas por categoria */
+/* Bordas coloridas por categoria */
 .servico-card.transporte {
-    border-top: 4px solid var(--cor-secundaria);
+    border-color: var(--cor-transporte);
 }
 
 .servico-card.hospedagem {
-    border-top: 4px solid #6a5acd;
+    border-color: var(--cor-hospedagem);
 }
 
 .servico-card.lazer {
-    border-top: 4px solid #ffa500;
+    border-color: var(--cor-lazer);
 }
 
 .servico-card.alimentação {
-    border-top: 4px solid var(--cor-primaria);
+    border-color: var(--cor-alimentacao);
 }
 
-/* Animações */
+/* Animação fadeIn */
 @keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(8px);
     }
 
     to {
@@ -276,7 +237,7 @@
     .roteiro-titulo-container {
         flex-direction: column;
         align-items: flex-start;
-        gap: 1rem;
+        gap: 0.6rem;
     }
 
     .roteiro-descricao {
@@ -288,7 +249,7 @@
     }
 
     .dia-btn {
-        width: 50px;
-        height: 50px;
+        width: 42px;
+        height: 42px;
     }
 }
