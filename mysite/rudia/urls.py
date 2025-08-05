@@ -17,6 +17,8 @@ urlpatterns = [
     path('criarRoteiroPersonalizado/', CriarRoteiroPersonalizadoView.as_view(), name="criar_roteiro_personalizado"),
     path('dashboardRudiero/', DashboardRudieroView.as_view(), name="dashboard_rudiero"),
     path('dashboardAdministrador/', DashboardAdministradorView.as_view(), name='dashboard_administrador'),
+    path('roteiro/<int:roteiro_id>/', VisualizarRoteiroView.as_view(), name='visualizar_roteiro'),
+    path('roteiro/', VisualizarRoteiroView.as_view(), name='visualizar_roteiro_recente'),
 ]
 
 if settings.DEBUG:

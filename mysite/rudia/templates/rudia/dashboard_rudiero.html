@@ -50,10 +50,14 @@
 
     <!-- 1º Seção: Mostrar os Roteiros Criados -->
     <section class="container-personalizado secao-rudia">
-        <h2 style="font-size: 2rem; font-weight: 500; font-family: 'Noto Sans', sans-serif; padding: 0.5rem 0 1.8rem 0;">Meus Roteiros</h2>
+        <h2
+            style="font-size: 2rem; font-weight: 500; font-family: 'Noto Sans', sans-serif; padding: 0.5rem 0 1.8rem 0;">
+            Meus Roteiros</h2>
         <div class="grid-container">
             {% for roteiro in roteiros %}
-            <div class="card card-secao">
+            <div class="card card-secao"
+                onclick="window.location.href='{% url 'rudia:visualizar_roteiro' roteiro_id=roteiro.id %}'"
+                style="cursor: pointer;">
                 <div class="card-secao-imagem">
                     {% with roteiro.servicos.first.imagens.first as imagem %}
                     {% if imagem %}
