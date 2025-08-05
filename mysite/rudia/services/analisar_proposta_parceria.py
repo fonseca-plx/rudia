@@ -1,13 +1,11 @@
 from django.core.exceptions import ValidationError
 from django.db.models import QuerySet
 from django.db import transaction
-from django.shortcuts import get_object_or_404
+from django.shortcuts import redirect, get_object_or_404
 from rudia.validacoes_modelos.operacoes_gerais import OperacoesValidacao
-from rudia.models import Parceiro, Servico
+from rudia.models import Parceiro, Servico, Administrador
 
 class AnalisarPropostaParceriaService():
-
-    # TODO: Validação de usuário (apenas administrador pode acessar)
 
     @staticmethod
     def validar_status(status: str, errors: dict) -> None:
@@ -34,6 +32,14 @@ class AnalisarPropostaParceriaService():
            return Servico.objects.get(pk=id_servico)
         except Servico .DoesNotExist:
             return None
+
+    @staticmethod
+    def buscar_administrador_por_id(id_usuario):
+    # Retorna a instância de administrador pelo id
+        try:
+           return Administrador.objects.get(pk=id_usuario)
+        except Administrador .DoesNotExist:
+            return None
         
     @staticmethod
     # Retorna a instância de servico vinculada ao parceiro
@@ -46,7 +52,14 @@ class AnalisarPropostaParceriaService():
         return servico
 
     @staticmethod
-    def processar_analise(
+    def validar_acesso_administrador(id_usuario: int, request) -> None:
+        if not AnalisarPropostaParceriaService.buscar_administrador_por_id(id_usuario):
+            errors = {}
+            OperacoesValidacao.adicionar_mensagens_erros('id_usuario', "Você não tem permissão para acessar esta página.", errors)
+            raise ValidationError(errors)
+
+    @staticmethod
+    def processar_analise(  
         parceiro: Parceiro,
         servico: Servico,
         status: str,
@@ -54,17 +67,12 @@ class AnalisarPropostaParceriaService():
     ) -> None:
         errors = {}
 
-        # 1) Valida submissão de 'status' do formulário
         AnalisarPropostaParceriaService.validar_status(status, errors)
-
-        # 2) Valida submissão de 'observação status' do formulário
         AnalisarPropostaParceriaService.validar_observacao_status(observacao_status, errors)
 
-        # 3) Se tiver erros, interrompe e devolve todos de uma vez
         if errors:
             raise ValidationError(errors)
 
-        # 4) Salva em transação atômica
         with transaction.atomic():
             # Atualiza parceiro
             parceiro.status_parceria = status
@@ -77,26 +85,3 @@ class AnalisarPropostaParceriaService():
             servico.observacao_status_servico = observacao_status
             servico.full_clean()
             servico.save()
-
-    '''
-    -- Removido por redundância --
-
-    @staticmethod
-    def atualizar_status_parceiro(id_usuario, status, observacao_status):
-    # Atualiza status e observação de status do parceiro
-        parceiro = AnalisarPropostaParceriaService.buscar_parceiro_por_id(id_usuario)
-        parceiro.status_parceria = status
-        parceiro.observacao_status_parceria = observacao_status
-        parceiro.save()
-        return parceiro
-    
-    @staticmethod
-    def atualizar_status_servico(id_usuario, status, observacao_status):
-    # Atualiza status e observação de status do serviço
-        parceiro = AnalisarPropostaParceriaService.buscar_parceiro_por_id(id_usuario)
-        servico = parceiro.servicos.first()
-        servico.status_servico = status
-        servico.observacao_status_servico = observacao_status
-        servico.save()
-        return servico
-    '''

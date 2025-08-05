@@ -18,13 +18,15 @@ from .services.criar_roteiro_personalizado import CriarRoteiroPersonalizadoServi
 from .services.analisar_proposta_parceria import AnalisarPropostaParceriaService
 
 class AnalisarPropostaParceriaView(View):
-    """
-    TODO LIST
-    - verificar se o Usuário acessando é Administrador
-    """
-
     def get(self, request, id_usuario):
     # renderiza proposta de parceria e servico vinculado ao parceiro
+        try:
+            AnalisarPropostaParceriaService.validar_acesso_administrador(id_usuario, request)
+            
+        except ValidationError as dict_errors:
+            errors = dict_errors.message_dict
+            return render(request, "rudia/index.html", errors)
+
         parceiro = AnalisarPropostaParceriaService.buscar_parceiro_por_id(id_usuario)
         servico = AnalisarPropostaParceriaService.buscar_servico_por_parceiro(parceiro)
         contexto = {"parceiro": parceiro, "servico": servico}
@@ -54,7 +56,7 @@ class AnalisarPropostaParceriaView(View):
                 'errors': errors
             })
         
-        return redirect("rudia:perfil_administrador") # TODO: resolver o caminho do redirect (perfil do administrador)
+        return redirect("rudia:index")
 
 utilitarios = Utilitarios()
 
@@ -251,4 +253,7 @@ class DashboardRudieroView(LoginRequiredMixin, View):
             'usuario': usuario,
             'roteiros': roteiros
         }
+        print("dasçlfkdaçslfk")
+
+        
         return render(request, "rudia/dashboard_rudiero.html", context)
