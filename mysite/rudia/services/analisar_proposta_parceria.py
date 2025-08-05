@@ -53,13 +53,20 @@ class AnalisarPropostaParceriaService():
 
     @staticmethod
     def validar_acesso_administrador(id_usuario: int, request) -> None:
+    # verifica se o usuário requisitando é um administrador
         if not AnalisarPropostaParceriaService.buscar_administrador_por_id(id_usuario):
             errors = {}
             OperacoesValidacao.adicionar_mensagens_erros('id_usuario', "Você não tem permissão para acessar esta página.", errors)
             raise ValidationError(errors)
+        
+    @staticmethod
+    def listar_novas_parcerias():
+    # lista os parceiros com status 'em análise'
+        return Parceiro.objects.filter(status_parceria='Em Análise').order_by('usuario__username')
 
     @staticmethod
-    def processar_analise(  
+    def processar_analise(
+    # processa as validações de status e observação de status ao enviar a análise de proposta de parceria
         parceiro: Parceiro,
         servico: Servico,
         status: str,

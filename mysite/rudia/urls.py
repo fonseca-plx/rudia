@@ -15,7 +15,8 @@ urlpatterns = [
     path('cadastroParceiro/', CadastrarParceiroView.as_view(), name='cadastro_parceiro'),
     path('cadastroEmpresa/', cadastroEmpresa, name='cadastro_empresa'),
     path('criarRoteiroPersonalizado/', CriarRoteiroPersonalizadoView.as_view(), name="criar_roteiro_personalizado"),
-    path('dashboardRudiero/', DashboardRudieroView.as_view(), name="dashboard_rudiero")
+    path('dashboardRudiero/', DashboardRudieroView.as_view(), name="dashboard_rudiero"),
+    path('dashboardAdministrador/', DashboardAdministradorView.as_view(), name='dashboard_administrador'),
 ]
 
 if settings.DEBUG:

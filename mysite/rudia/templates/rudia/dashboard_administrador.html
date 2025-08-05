@@ -1,0 +1,67 @@
+{# templates/rudia/dashboard_administrador.html #}
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<style>
+  /* Custom cursor for decorative arrows and “Ver mais” */
+  .decorative-arrow, .ver-mais {
+    cursor: pointer;
+  }
+</style>
+
+<div class="container my-5">
+
+  <!-- Banner do Administrador -->
+  <div class="card mb-5 shadow-sm">
+    <div class="card-body d-flex align-items-center">
+      <img src="{% static 'images/avatar-placeholder.png' %}" alt="Avatar" class="rounded-circle me-4" style="width:80px; height:80px;">
+      <div>
+        <h3 class="mb-1">{{ request.user.administrador.nome }}</h3>
+        <p class="text-muted">@{{ request.user.username }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navegação de Chamados -->
+  <div class="d-flex align-items-center mb-4">
+    <span class="decorative-arrow fs-4 me-2">&larr;</span>
+    <button class="btn btn-outline-warning me-2">
+      5 Novas Parcerias
+    </button>
+    <button class="btn btn-outline-secondary me-2">
+      8 Novos Serviços
+    </button>
+    <button class="btn btn-outline-secondary">
+      3 Denúncias
+    </button>
+    <span class="decorative-arrow fs-4 ms-auto">&rarr;</span>
+  </div>
+
+  <!-- Grid de Cards de Novas Parcerias -->
+  <h4 class="mb-3">Novas Parcerias</h4>
+  <div class="row g-4">
+    {% for parceiro in parceiros %}
+      <div class="col-12 col-sm-6 col-md-3">
+        <a href="{% url 'rudia:analisarPropostaParceria' parceiro.id %}" class="text-decoration-none">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+              <div class="placeholder-glow mb-3" style="flex: 1;">
+                <div class="placeholder w-100 h-100 bg-secondary rounded"></div>
+              </div>
+              <h6 class="mt-2 text-dark text-center">{{ parceiro.usuario.get_full_name }}</h6>
+              <p class="text-muted text-center small">@{{ parceiro.usuario.username }}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    {% empty %}
+      <p class="text-muted">Não há novas parcerias no momento.</p>
+    {% endfor %}
+  </div>
+
+  <!-- Ver Mais -->
+  <div class="text-center mt-4">
+    <span class="ver-mais text-primary">Ver mais &darr;</span>
+  </div>
+</div>
+{% endblock %}

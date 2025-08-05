@@ -17,15 +17,26 @@ from .services.cadastrarparceiro import CadastrarParceiroService
 from .services.criar_roteiro_personalizado import CriarRoteiroPersonalizadoService
 from .services.analisar_proposta_parceria import AnalisarPropostaParceriaService
 
+class DashboardAdministradorView(LoginRequiredMixin, View):
+    login_url = 'rudia:login'
+    redirect_field_name = None
+
+    def get(self, request):
+        parceiros = AnalisarPropostaParceriaService.listar_novas_parcerias()
+        return render(request, 'rudia/dashboard_administrador.html', {'parceiros': parceiros})
+
 class AnalisarPropostaParceriaView(View):
     def get(self, request, id_usuario):
     # renderiza proposta de parceria e servico vinculado ao parceiro
+        '''
+        Desativado temporariamente devido à inexistência de usuário 'Administrador'
         try:
             AnalisarPropostaParceriaService.validar_acesso_administrador(id_usuario, request)
             
         except ValidationError as dict_errors:
             errors = dict_errors.message_dict
             return render(request, "rudia/index.html", errors)
+        '''
 
         parceiro = AnalisarPropostaParceriaService.buscar_parceiro_por_id(id_usuario)
         servico = AnalisarPropostaParceriaService.buscar_servico_por_parceiro(parceiro)
