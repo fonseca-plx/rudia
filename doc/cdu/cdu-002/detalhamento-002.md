@@ -29,8 +29,8 @@
 
 ## Diagrama de Interação (Sequência ou Comunicação)
 
-> Substituir pela imagem correspondente...
+![Diagrama de sequência](<CDU002 - Diagrama_de_sequencia.png>)
 
 ## Diagrama de Classes de Projeto
 
-> Substituir pela imagem contendo as classes (modelo, visão e templates) que implementam o respectivo CDU...
+![Diagrama de classes de Projeto](<CDU 002 - Diagrama_classes_projeto.png>)

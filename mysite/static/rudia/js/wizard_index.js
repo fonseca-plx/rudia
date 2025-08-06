@@ -190,7 +190,9 @@ function preencherResumo() {
 }
 
 // Chama essa função quando o usuário chegar na etapa 5, por exemplo, no evento do botão "Próximo" da etapa 4:
+/*
 document.querySelector('.step-4 .next-btn').addEventListener('click', () => {
     preencherResumo();
 });
+*/
 

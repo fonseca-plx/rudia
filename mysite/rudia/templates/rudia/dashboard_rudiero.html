@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block content %}
+<section class="container-personalizado" style="margin-top: 1rem;">
+    <div class="dasboard-usuario">
+        <div class="img-banner">
+            <img src="https://i.pinimg.com/1200x/fd/5a/c8/fd5ac82a35b5e721421a1dde16f8ac3d.jpg" alt="Banner do Rudiero">
+        </div>
+        <div class="area-info-dasboard-usuario">
+            <!-- Foto do usuario ou icone de usuario -->
+            {% if usuario.foto_perfil %}
+            <img class="img-usuario-dashboard" src="{{ usuario.foto_perfil.url }}" alt="Avatar do usuário">
+            {% else %}
+            <img class="img-usuario-dashboard" src="{% static 'rudia/img/avatar/user_default.png' %}"
+                alt="Avatar do usuário">
+            {% endif %}
+
+            <div class="info-dashboard">
+                <div>
+                    <h2 style="font-size: 1.3rem;">{{ usuario.nome }}</h2>
+                    <div class="d-flex gap-3">
+                        <p>0 seguidores</p>
+                        <p>0 seguindo</p>
+                    </div>
+                </div>
+                <div class="redes-sociais-dashboard">
+                    <i class="bi bi-twitter-x"></i>
+                    <i class="bi bi-instagram"></i>
+                    <i class="bi bi-facebook"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container-personalizado">
+    <div class="selecionar-secao-dashboard d-flex gap-2">
+        <!-- 1º Seção: Mostrar os Roteiros Criados -->
+        <button type="button" class="btn btn-outline-success rounded-4"><i class="bi bi-geo-alt-fill"></i> Meus
+            Roteiros</button>
+        <!-- 2º Seção: Mostrar os Roteiros Favoritados -->
+        <button type="button" class="btn btn-outline-success rounded-4"><i class="bi bi-heart-fill"></i>
+            Favoritos</button>
+        <!-- 3º Seção: Mostrar as publicações -->
+        <button type="button" class="btn btn-outline-success rounded-4"><i class="bi bi-star-fill"></i>
+            Publicações</button>
+    </div>
+
+    <!-- 1º Seção: Mostrar os Roteiros Criados -->
+    <section class="container-personalizado secao-rudia">
+        <h2
+            style="font-size: 2rem; font-weight: 500; font-family: 'Noto Sans', sans-serif; padding: 0.5rem 0 1.8rem 0;">
+            Meus Roteiros</h2>
+        <div class="grid-container">
+            {% for roteiro in roteiros %}
+            <div class="card card-secao"
+                onclick="window.location.href='{% url 'rudia:visualizar_roteiro' roteiro_id=roteiro.id %}'"
+                style="cursor: pointer;">
+                <div class="card-secao-imagem">
+                    {% with roteiro.servicos.first.imagens.first as imagem %}
+                    {% if imagem %}
+                    <img src="{{ imagem.imagem_servico.url }}" alt="Imagem do serviço" class="img-fluid w-100 h-100">
+                    {% else %}
+                    <img src="{% static 'rudia/img/avatar/user_default.png' %}" alt="Imagem padrão"
+                        class="img-fluid w-100 h-100">
+                    {% endif %}
+                    {% endwith %}
+                </div>
+                <div class="card-body">
+                    <h5 class="card-tittle">{{ roteiro.nome_roteiro }}</h5>
+                    <div class="cabecalho-usuario d-flex align-items-center">
+                        {% if usuario.foto_perfil %}
+                        <div class="avatar-usuario">
+                            <img src="{{ usuario.foto_perfil.url }}" alt="{{ usuario.nome }}" class="user-image">
+                        </div>
+                        {% else %}
+                        <div class="avatar-usuario user-image"></div>
+                        {% endif %}
+                        <h4 class="nome-usuario">{{ usuario.nome }}</h4>
+                    </div>
+                    <div class="detalhes-roteiro mt-2">
+                        <p><small><i class="bi bi-geo-alt"></i> {{ roteiro.localidade.nome_localidade }}</small>
+                        </p>
+                        <p><small><i class="bi bi-calendar-week"></i> {{ roteiro.quantidade_dias }} dias</small></p>
+                        <p><small><i class="bi bi-people"></i> {{ roteiro.quantidade_pessoas }} pessoas</small></p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="mensagem-vazia">
+                <p>Nenhum roteiro disponível no momento.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- 2º Seção: Mostrar os Roteiros Favoritados -->
+    <section class="container-personalizado secao-rudia">
+        <div class="mensagem-vazia">
+            <p>Nenhum roteiro disponível no momento.</p>
+        </div>
+    </section>
+
+    <!-- 3º Seção: Mostrar as publicações -->
+    <section class="container-personalizado secao-rudia">
+        <div class="mensagem-vazia">
+            <p>Nenhum roteiro disponível no momento.</p>
+        </div>
+    </section>
+</section>
+{% endblock content %}
+
+{% block footer %} {% endblock footer %}

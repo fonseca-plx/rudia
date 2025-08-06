@@ -1,12 +1,11 @@
-
-
 .imagem-fundo {
-    background-image: url("../img/paisagem1-G.jpg");
+    background-image: url("../img/paisagem1.jpg");
     background-size: cover;
     background-position: center;
 }
 
 .titulo-banner {
+    margin-bottom: 16px;
     font-size: 2.5rem;
     font-weight: bold;
     color: white;
@@ -40,7 +39,8 @@
     width: 426px;
     margin-top: 24px;
 }
-.banner-pesquisa-container button{
+
+.banner-pesquisa-container button {
     padding: 8px 40px 10px 40px;
     border: none;
     border-radius: 12px;
@@ -49,6 +49,7 @@
     font-weight: bold;
     font-size: 16px;
 }
+
 /*
 .banner-campo-pesquisa {
     width: 100%;
@@ -76,7 +77,9 @@
 /********* Secoes do Site *********/
 
 .secao-rudia {
-    margin: 6% 0;
+    margin: 4% 0;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
 }
 
 
@@ -85,11 +88,13 @@
     font-size: 1.5rem;
     font-weight: bold;
 }
+
 .ver-mais {
     font-size: 0.875rem;
     font-weight: normal;
     margin: 0;
 }
+
 .link-ver-mais {
     display: inline-flex;
     align-items: center;
@@ -97,8 +102,13 @@
     text-decoration: none;
     color: inherit;
 }
+
 .flechinha-ver-mais {
     font-size: 1.25rem;
+}
+
+.user-image {
+    background-image: url("../img/avatar/Shape-3.svg");
 }
 
 
@@ -106,34 +116,49 @@
 .grid-container {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 40px;
+    gap: 30px;
 }
+
 .grid-item {
     background-color: hsl(0, 0%, 93%);
     display: flex;
 }
+
 .card-horizontal {
     grid-column: span 2;
 }
+
 .card-vertical {
     grid-row: span 2;
 }
 
-
 .card-secao {
-    height: 240px;
+    border-radius: 12px;
 }
+
 .card-secao-imagem {
-    height: 154px;
-    background-color: #d9d9d9;
+    height: 180px;
+    overflow: hidden;
+    border-radius: 10px 10px 0 0;
 }
+
+.card-secao-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
 .card-secao-imagem-vertical {
     height: 436px;
 }
+
 .card-tittle {
+    margin-bottom: 6px;
     font-size: 18px;
-    font-weight: normal;
+    font-weight: bold;
 }
+
 .estrelinhas i {
     color: #e56c00;
 }
@@ -146,10 +171,12 @@
     border-radius: 10px;
 
 }
+
 .imagem-bannerzinho {
     padding-left: 0;
     padding-right: 0;
 }
+
 /* Botão de login */
 .navbar-botao-cadastro-bannerzinho {
     text-decoration: none;
@@ -157,12 +184,13 @@
     border-radius: 10px;
     padding: 8px 19px;
     color: white;
-    display: inline-block;  
-    transition: all 500ms ease;  
-    transform-origin: center; 
-    box-sizing: border-box; 
+    display: inline-block;
+    transition: all 500ms ease;
+    transform-origin: center;
+    box-sizing: border-box;
     background-color: #e56c00;
 }
+
 .navbar-botao-cadastro-bannerzinho:hover {
     background-color: #c25b02;
     transform: scale(1.05);
@@ -176,46 +204,68 @@
     background-color: white;
     height: 100%;
 }
+
 .secao-oque-estao-dizendo .row {
     display: flex;
     flex-wrap: wrap;
     margin-right: -15px;
     margin-left: -15px;
 }
+
 .cabecalho-usuario {
     display: flex;
     gap: 8px;
 }
+
 .avatar-usuario {
     width: 36px;
     height: 36px;
-    background-image: url(https://avatars.githubusercontent.com/u/182047578?v=4);
     background-size: cover;
     background-position: center;
     border-radius: 100%;
 }
-.info-usuario .nome-usuario{
+
+.post-1 {
+    background-image: url("../img/avatar/Shape-1.svg");
+}
+
+.post-2 {
+    background-image: url("../img/avatar/Shape.svg");
+}
+
+.info-usuario .nome-usuario {
     margin-bottom: 0;
     font-size: 1rem;
 }
+
 .info-usuario .data-postagem {
     margin-bottom: 0;
     font-size: 0.8rem;
     color: gray;
 }
+
 .comentario-usuario {
     margin: 1rem 0;
 }
-.imagem-postagem {
+
+.imagem {
     width: 100%;
     height: 250px;
-    background-image: url("../img/paisagem1-G.jpg");
     background-size: cover;
     background-position: center;
     border-radius: 16px;
     margin-bottom: 40px;
 }
-.icone-coracao{
+
+.postagem-1 {
+    background-image: url("../img/pipa-noturno.jpg");
+}
+
+.postagem-2 {
+    background-image: url("../img/MartinsRN.jpg");
+}
+
+.icone-coracao {
     color: rgb(241, 55, 55);
     font-size: 1rem;
     font-style: normal;
@@ -239,6 +289,7 @@
     visibility: hidden;
     transition: all 0.3s ease;
 }
+
 .wizard-overlay.active {
     opacity: 1;
     visibility: visible;
@@ -254,6 +305,7 @@
     overflow: hidden;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
+
 .wizard-content {
     display: flex;
     height: 100%;
@@ -264,6 +316,7 @@
     width: 36%;
     max-width: 370px;
 }
+
 .lado-esquerdo img {
     width: 100%;
     height: 100%;
@@ -283,6 +336,7 @@
     margin-bottom: 32px;
     gap: 16px;
 }
+
 .step-indicator {
     width: 50px;
     height: 50px;
@@ -297,6 +351,7 @@
     color: #555;
     cursor: pointer;
 }
+
 .step-indicator.active {
     border-color: #ff6600;
     background-color: #ffe6cc;
@@ -314,15 +369,18 @@
 #destino {
     padding: 4px 0 4px 16px;
 }
+
 .form-group {
     margin-bottom: 30px;
 }
+
 .form-group label {
     display: block;
     margin-bottom: 6px;
     font-weight: 500;
     color: #444;
 }
+
 .form-control {
     width: 100%;
     padding: 8px 12px;
@@ -331,6 +389,7 @@
     font-size: 14px;
     height: 32px;
 }
+
 .form-control:focus {
     outline: none;
     border-color: #ff6600;
@@ -342,6 +401,7 @@
     gap: 6px;
     flex-wrap: wrap;
 }
+
 .weekday-btn {
     padding: 6px 10px;
     background-color: transparent;
@@ -353,20 +413,24 @@
     color: #555;
     line-height: 1.2;
 }
+
 .weekday-btn:hover {
     background-color: #ff6600;
     color: white;
 }
+
 .weekday-btn.active {
     background-color: #ff6600;
     color: white;
     border-color: #ff6600;
 }
+
 .wizard-actions {
     display: flex;
     justify-content: flex-end;
     margin-top: 10px;
 }
+
 .next-btn,
 #finalizarWizard {
     padding: 6px 12px;
@@ -380,6 +444,7 @@
     height: 32px;
     line-height: 1;
 }
+
 .next-btn:hover,
 #finalizarWizard:hover {
     background-color: #e65c00;
@@ -389,6 +454,7 @@
 .wizard-step {
     display: none;
 }
+
 .wizard-step.active {
     display: block;
 }
@@ -426,43 +492,44 @@
         grid-template-columns: repeat(3, 1fr);
         gap: 40px;
     }
-  .container-a-do-rudia {
-    position: relative;
-    overflow: hidden;
-    height: 300px;
-  }
-  
-  .imagem-bannerzinho {
-    position: absolute;
-    z-index: 0;
-    opacity: 0.5;
-  }
 
-  .imagem-bannerzinho img {
-    width: 180px;
-    object-fit: cover;
-  }
-  
-  .textos-bannerzinho, 
-  .botoes-cadastro-cadastro-bannerzinho {
-    position: relative;
-    z-index: 1;
-  }
+    .container-a-do-rudia {
+        position: relative;
+        overflow: hidden;
+        height: 300px;
+    }
 
-  .textos-bannerzinho p {
-    padding: 1rem 2rem 0 2rem;
-  }
+    .imagem-bannerzinho {
+        position: absolute;
+        z-index: 0;
+        opacity: 0.5;
+    }
+
+    .imagem-bannerzinho img {
+        width: 180px;
+        object-fit: cover;
+    }
+
+    .textos-bannerzinho,
+    .botoes-cadastro-cadastro-bannerzinho {
+        position: relative;
+        z-index: 1;
+    }
+
+    .textos-bannerzinho p {
+        padding: 1rem 2rem 0 2rem;
+    }
 
     .card-horizontal {
-    grid-column: span 1 !important;
-  }
+        grid-column: span 1 !important;
+    }
 
-  .card-vertical {
-    grid-row: auto !important;
-    height: auto;
-  }
+    .card-vertical {
+        grid-row: auto !important;
+        height: auto;
+    }
 
-  .card-secao-imagem-vertical {
-    height: 154px;
-  }
+    .card-secao-imagem-vertical {
+        height: 154px;
+    }
 }

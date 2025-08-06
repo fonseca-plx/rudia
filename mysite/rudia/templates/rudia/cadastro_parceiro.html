@@ -22,25 +22,74 @@
             </div>
 
             <div class="formulario-dados-parceiro">
-                <form method="get">
+                <form method="post" action="{% url 'rudia:cadastro_parceiro' %}">
+                    {% csrf_token %}
                     <h3>Dados Pessoais</h3>
 
                     <!-- Nome -->
                     <div class="mb-3">
                         <label for="nome" class="form-label fw-bold">Nome</label>
                         <input type="text" class="form-control input-alto" id="nome" name="nome" placeholder="Digite seu nome completo">
+                        {% if errors.nome %}
+                            {% for error in errors.nome %}
+                                <p class="text-danger">{{ error }}</p>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+
+                    <!-- Username -->
+                    <div class="mb-3">
+                        <label for="username" class="form-label fw-bold">Username</label>
+                        <input type="text" class="form-control input-alto" id="username" name="username" placeholder="Digite seu username">
+                        {% if errors.username %}
+                            {% for error in errors.username %}
+                                <p class="text-danger">{{ error }}</p>
+                            {% endfor %}
+                        {% endif %}
                     </div>
 
                     <!-- Email -->
                     <div class="mb-3">
                         <label for="email" class="form-label fw-bold">Email</label>
                         <input type="email" class="form-control input-alto" id="email" name="email" placeholder="Digite seu endereço de e-mail">
+                        {% if errors.email %}
+                            {% for error in errors.email %}
+                                <p class="text-danger">{{ error }}</p>
+                            {% endfor %}
+                        {% endif %}
                     </div>
 
                     <!-- Telefone -->
                     <div class="mb-3">
                         <label for="telefone" class="form-label fw-bold">Telefone</label>
                         <input type="tel" class="form-control input-alto" id="telefone" name="telefone" placeholder="Digite seu telefone">
+                        {% if errors.telefone %}
+                            {% for error in errors.telefone %}
+                                <p class="text-danger">{{ error }}</p>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+
+                    <!-- Senha -->
+                    <div class="mb-3">
+                        <label for="password" class="form-label fw-bold">Senha</label>
+                        <input type="password" class="form-control input-alto" id="password" name="password" placeholder="Digite sua senha">
+                        {% if errors.senha %}
+                            {% for error in errors.senha %}
+                                <p class="text-danger">{{ error }}</p>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+
+                    <!-- Confirmação de Senha -->
+                    <div class="mb-3">
+                        <label for="confirm_password" class="form-label fw-bold">Confirmação de Senha</label>
+                        <input type="password" class="form-control input-alto" id="confirm_password" name="confirm_password" placeholder="Confirme sua senha">
+                        {% if errors.confirm_password %}
+                            {% for error in errors.confirm_password %}
+                                <p class="text-danger">{{ error }}</p>
+                            {% endfor %}
+                        {% endif %}
                     </div>
 
                     <!-- Estado e Cidade -->
@@ -49,19 +98,24 @@
                             <label for="estado" class="form-label fw-bold">Estado</label>
                             <select class="form-select input-alto" id="estado" name="estado">
                                 <option selected disabled>UF</option>
-                                <option value="RN">RN</option>
-                                <option value="PB">PB</option>
-                                <option value="PE">PE</option>
+                                {% for estado in estados %}
+                                    <option value="{{ estado.id }}">{{ estado.sigla_estado }}</option>
+                                {% endfor %}
                             </select>
                         </div>
                         <div class="col-9">
                             <label for="cidade" class="form-label fw-bold">Cidade</label>
                             <select class="form-select input-alto" id="cidade" name="cidade">
-                                <option selected disabled>Selecione</option>
-                                <option value="natal">Natal</option>
-                                <option value="mossoro">Mossoró</option>
-                                <option value="joaopessoa">João Pessoa</option>
+                                <option selected disabled>Cidade</option>
+                                {% for cidade in cidades %}
+                                    <option value="{{ cidade.id }}">{{ cidade.nome_cidade }}</option>
+                                {% endfor %}
                             </select>
+                            {% if errors.cidade %}
+                                {% for error in errors.cidade %}
+                                    <p class="text-danger">{{ error }}</p>
+                                {% endfor %}
+                            {% endif %}
                         </div>
                     </div>
 
