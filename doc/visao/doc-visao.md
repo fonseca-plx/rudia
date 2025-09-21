@@ -12,16 +12,16 @@
 
 ## Sumário
 
-### [1. 🎯 Objetivo do Projeto](#1-objetivo-do-projeto)
-### [2. 📝 Descrição do Problema](#2-descrição-do-problema)
-### [3. 👥 Descrição dos Usuários](#3-descrição-dos-usuários)
-### [4. 🏠 Descrição do Ambiente dos Usuários](#4-descrição-do-ambiente-dos-usuários)
-### [5. 🔑 Principais Necessidades dos Usuários](#5-principais-necessidades-dos-usuários)
-### [6. ⚔️ Alternativas Concorrentes](#6-alternativas-concorrentes)
-### [7. 🌐 Visão Geral do Produto](#7-visão-geral-do-produto)
-### [8. ✅ Requisitos Funcionais (RF)](#8-requisitos-funcionais)
-### [9. 📌 Requisitos Não Funcionais (RNF)](#9-requisitos-não-funcionais)
-### [10. 🛠️ Tecnologias do Projeto ](#10-tecnólogias-do-projeto)
+### [1. 🎯 Objetivo do Projeto](#1--objetivo-do-projeto)
+### [2. 📝 Descrição do Problema](#2--descrição-do-problema)
+### [3. 👥 Descrição dos Usuários](#3--descrição-dos-usuários)
+### [4. 🏠 Descrição do Ambiente dos Usuários](#4--descrição-do-ambiente-dos-usuários)
+### [5. 🔑 Principais Necessidades dos Usuários](#5--principais-necessidades-dos-usuários)
+### [6. ⚔️ Alternativas Concorrentes](#6--alternativas-concorrentes)
+### [7. 🌐 Visão Geral do Produto](#7--visão-geral-do-produto)
+### [8. ✅ Requisitos Funcionais (RF)](#8--requisitos-funcionais)
+### [9. 📌 Requisitos Não Funcionais (RNF)](#9--requisitos-não-funcionais)
+### [10. 🛠️ Tecnologias do Projeto ](#10--tecnólogias-do-projeto)
 
 <br>
 
