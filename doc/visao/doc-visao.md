@@ -21,7 +21,7 @@
 ### [7. 🌐 Visão Geral do Produto](#7--visão-geral-do-produto-1)
 ### [8. ✅ Requisitos Funcionais (RF)](#8--requisitos-funcionais)
 ### [9. 📌 Requisitos Não Funcionais (RNF)](#9--requisitos-não-funcionais)
-### [10. 🛠️ Tecnologias do Projeto ](#10--tecnologias-do-projeto)
+### [10. 🛠️ Tecnologias do Projeto ](#10-️-tecnologias-do-projeto-1)
 
 <br>
 
