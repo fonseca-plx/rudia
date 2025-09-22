@@ -4,7 +4,7 @@
 
 | Data                | Versão              | Descrição           | Autores                                  |
 | :-----------------: | :-----------------: | :-----------------: | :--------------------------------------: |
-| 26/04/2025          | 1.0                 | Versão inicial                 |  João Vitor Bezerra e Pedro Lucas Xavier |
+| 26/04/2025          | 1.0                 | Versão inicial      |  João Vitor Bezerra e Pedro Lucas Xavier |
 | 31/05/2025          | 2.0                 | Atualizando RFs e Usuários     |  João Vitor Bezerra |
 | 21/09/2025          | 3.0                 | Revisão do Documento           |  João Vitor Bezerra, Mateus Miranda e Gabriel Henrique |
 
@@ -80,7 +80,7 @@ Os **Parceiros** buscam uma aplicação que possua a funcionalidade de divulgaç
 
 <br>
 
-## 7. 🌐 Visão geral do produto
+## 7. 🌐 Visão geral do produt
 
 A aplicação **Rudiá** possui uma proposta inovadora que busca como principal objetivo a praticidade e a rapidez na elaboração de roteiros de viagem personalizados para cada usuário, sendo a unificação de serviços de todas as etapas de uma viagem realizadas em uma única aplicação. A **Rudiá** também propõem um ambiente interativo entre os usuários (**Rudieros** e **Parceiros**) disponibilizando através de um sistema de mídia social o compartilhamento das aventuras turisticas no Rio Grande do Norte de maneira singular por cada usuário. A **Rudiá** destaca-se por sair dos padrões de aplicativos de turismo que abordam cada etapa da viagem de maneira singular, disponibilizando informações de hospedagem, transporte, lazer, alimentação e turismo em todo o Rio Grande do Norte em uma só aplicação.
 
