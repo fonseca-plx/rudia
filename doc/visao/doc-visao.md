@@ -49,6 +49,7 @@ O Rudiá é um roteirizador de viagens turísticas, o qual abrange toda a área 
 | 🔍 Visitante | Usuário de acesso primário à aplicação | Acesso limitado à aplicação podendo visualizar o feed com as principais postagens da comunidade, o catálogo de descobertas de atrações para viagem e realizar busca das informações sobre os serviços das etapas do roteiro de viagem podendo cria um **Roteiro Rápido** sem a opção de salvamento |
 | 👤 Rudiero | Usuário que possui uma sessão com acesso completo à parte da aplicação para usuários padrão | Acesso completo à parte da aplicação para usuários padrão podendo visualizar o feed com as postagens da comunidade e interagir com outros usuários (**Rudieros** e **Parceiros**) publicando ou comentando nas postagens, também o **Rudiero** pode visualizar o catálogo de descobertas de atrações para as viagens, realizar a busca das informações sobre os serviços das etapas do roteiro de viagem além de conseguir criar **Roteiros Rápidos** e **Roteiros Completos** com a opção de salvamento. Além disso, também podem fazer uma avaliação completa dos serviços e dos roteiros de viagem. E por fim, também têm acesso a personalização do seu perfil com suas preferências na aplicação |
 | 🤝 Parceiro | Usuário que possui uma sessão com acesso completo à parte da aplicação para usuários parceiros | Acesso completo à parte da aplicação para usuários parceiro podendo visualizar e interagir no feed da comunidade com outros usuários (**Parceiros** e **Rudieros**), também podem fazer o cadastro de seus estabelecimentos ou seus serviços para serem visualizados na aplicação pelos **Rudieros**, além do acesso as postagens e avaliações dos **Rudieros** sobre seus estabelecimentos e seus serviços |
+| 🔨 Moderador | Usuário que está responsável por auxiliar o admnistrador na análise das propostas de membros parceiros e de membros parceiros que se candidatam para divulgar seus serviços na plataforma.|
 | 🛠️ Administrador | Usuário que administra as partes da aplicação | Responsável por gerenciar os perfis de usuarios (**Rudieros** e **Parceiros**), os serviços dos **Parceiros**, as publicações do feed da comunidade, as denúncias dos usuários (**Rudieros** e **Parceiros**), as tags de serviços e as categorias que as tags são relacionadas. Além disso, podem também analisar as propostas de parceria e de serviços da aplicação |
 
 <br>
@@ -102,7 +103,7 @@ Além disso, a Rudiá também inclui as parcerias com pequenos, médios e grande
 | RF01 | **Sistema de Auto Cadastro de Rudiero** | Permitir o **Visitante** realizar o auto cadastro fornencendo os dados pessoais e criando um  **Username** e **Senha** para obter acesso ao **perfil de Rudiero** na aplicação | 🟡 | 🟢 | Visitante |
 | RF02 | **Submissão de Proposta de Parceria** | Permitir o **Visitante** realizar a submissão do formulário de proposta de parceria fornencendo os dados do empreendedor ou empresa, criando um  **Username** e **Senha** e submetendo o serviço para divulgação (**RF03**) para serem analisados pelo **Moderador** (**RF20**) e assim obter acesso ao **perfil de Parceiro** na aplicação | 🟡 | 🟡 | Visitante |
 | RF03 | **Submissão de Proposta de Serviço** | Permitir o **Visitante** (**RF02**) ou o **Parceiro** realizar a submissão do formúlario de proposta de serviço fornencendo os dados do serviço e adicionando **Tags**. A proposta passará pela analise do **Moderador** (**RF21**) para ser divulgado na aplicação | 🟡 | 🟡 | Visitante e Parceiro |
-| RF04 | **Sistema de Autenticação** | Permitir os usuários (**Rudieros** e **Parceiros**) abrirem uma sessão fornecendo **Username** e **Senha** para acessarem o seu perfil na aplicação | 🟡 | 🟢 | Rudiero e Parceiro |
+| RF04 | **Sistema de Autenticação e Permissões** | Permitir os usuários (**Rudieros** e **Parceiros**) abrirem uma sessão fornecendo **Username** e **Senha** para acessarem o seu perfil na aplicação com permissões condizentes ao tipo da conta | 🟡 | 🟢 | Rudiero e Parceiro |
 | RF05 | **Personalização de Perfil** | Permitir os usuários (**Rudiero** e **Parceiro**), após abrirem uma sessão, gerenciarem seus dados visiveis ou não para outros usuários. **Rudiero** as preferencias das informações na aplicação e seus roteiros, **Parceiro** gerenciar os dados da empresa ou empreendedor e os serviços. E ambos os usuários as publicações realizadas. | 🟢 | 🔴 | Rudiero e Parceiro  |
 | RF06 | **Criação de Roteiro Rápido** | Permitir o **Visitante** ou **Rudiero** criar roteiros rápidos por meio de perguntas pré-estabelecidas sobre os serviços e informações das etapas da viagem e fornecendo com base nas respostas 3 possibilidades de roteiros prontos para o uso com a possibilidade de salvamento apenas para o **Rudiero** | 🟡 | 🔴 | Visitante e Rudiero |
 | RF07 | **Criação de Roteiro Personalizado** | Permitir o **Rudiero** analisar e escolher com base nas suas preferencias os serviços e informações sobre cada etapa da viagem elaborando de maneira autoral seu próprio roteiro | 🔴 | 🟡 | Rudiero |
@@ -110,7 +111,7 @@ Além disso, a Rudiá também inclui as parcerias com pequenos, médios e grande
 | RF09 | **Sistema de Mídia Social** | Permitir o **Rudiero** compartilhar fotos, serviços e roteiros com a comunidade. Também permitir que o **Parceiro** divulgue seus serviços por meio de postagens e ambos, **Rudiero** e **Parceiro**, possam interagir por meio de comentários nas postagens | 🟢 | 🔴 | Rudiero e Parceiro |
 | RF10 | **Sistema de Denuncia** | Permitir os usuários (**Rudiero** e **Parceiro**) realizarem denuncias sobre perfis, serviços, publicações e comentários que possuem conteúdo nocivo segundo as diretrizes da aplicação | 🟢 | 🟡 | Rudiero e Parceiro |
 | RF11 | **Busca Avançada** | Permitir o **Rudiero** buscar novas localidades e serviços por meio de uma página de busca simplificada contendo fotos com pequenas descrições | 🟢 | 🟢 | Rudiero |
-| RF12 | **Sistema de Avaliação** | Permitir o **Rudiero** avaliar a experiência de seus roteiros de maneira singular (cada serviço) ou completa (roteiro completo) | 🟢 | 🟡 | Rudiero |
+| RF12 | **Sistema de Avaliação** | Permitir o **Rudiero** avaliar a experiência de seus roteiros de maneira singular (cada serviço) ou completa (roteiro completo) | 🟡 | 🟡 | Rudiero |
 | RF13 | **Analisar Denúncias** | Permitir o **Moderador** analisar as denúncias dos usuários (**Rudiero** e **Parceiro**) em relação a perfis, serviços, publicações e comentários | 🟢 | 🟡 | Moderador |
 | RF14 | **Analisar Proposta de Parceria** | Permitir o **Moderador** analisar os dados das propostas enviadas pelos **Visitantes** para permitir a persistência de um perfil de **Parceiro** | 🟡 | 🟢 | Moderador |
 | RF15 | **Analisar Proposta de Serviço** | Permitir o **Moderador** analisar os dados das propostas enviadas pelos **Visitantes** (**RF02**) e/ou **Parceiros** para permitir a persistência do serviço na aplicação | 🟡 | 🟢 | Moderador |  
@@ -139,7 +140,7 @@ Além disso, a Rudiá também inclui as parcerias com pequenos, médios e grande
 
 ### **Frontend**
 
-[![Tecnologias Frontend](https://skillicons.dev/icons?i=html,tailwind,ts,react,next&perline=3)](https://skillicons.dev)
+[![Tecnologias Frontend](https://skillicons.dev/icons?i=tailwind,ts,react,vite&perline=3)](https://skillicons.dev)
 
 ### **Backend**
 
@@ -147,7 +148,7 @@ Além disso, a Rudiá também inclui as parcerias com pequenos, médios e grande
 
 ### **Banco de Dados**
 
-[![Tecnologias Banco de Dados](https://skillicons.dev/icons?i=postgres,docker&perline=3)](https://skillicons.dev)
+[![Tecnologias Banco de Dados](https://skillicons.dev/icons?i=postgres&perline=3)](https://skillicons.dev)
 
 ### **Controle de Versão**
 
