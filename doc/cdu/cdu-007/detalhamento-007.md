@@ -1,37 +1,45 @@
-# CDU007. Analisar Proposta de Serviço
+# CDU007. Realizar Auto Cadastro de Rudiero
 
-- **Ator principal**: Administrador
+- **Ator principal**: Visitante
 - **Atores secundários**: -
-- **Resumo**: Analisar propostas de novos serviços submetidos por usuários parceiros.
-- **Pré-condição**: O usuário parceiro enviar uma proposta de serviço.
-- **Pós-Condição**: A proposta é aceita e o serviço fica disponível para a criação de roteiros.
+- **Resumo**: Visitante realiza o cadastro de acesso de Rudiero no sistema
+- **Pré-condição**:
+1. O Visitante não ter realizado o cadastro no sistema
+2. O Visitante deve acessar a tela de cadastro de Rudiero
+- **Pós-Condição**: 
+1. Criação e persistência da conta de Rudiero no sistema
+2. Redirecionado para a tela de login
 
 ## Fluxo Principal
 | Ações do ator | Ações do sistema |
 | :-----------------: | :-----------------: | 
-| 0 - No perfil, o administrador acessa a aba de serviços em análise | - |  
-| - | 1 - O sistema apresenta as propostas de novos serviços aguardando análise |
-| 2 - O administrador seleciona um serviço | - |
-| - | 3 - O sistema apresenta os dados do serviço que foram fornecidos pelo usuário parceiro |
-| 4 - O administrador analisa a proposta | - |
-| 5 - O administrador aceita a proposta | - |
-| - | 6 - O status do serviço é atualizado para 'aprovado' e um e-mail de confirmação é enviado para o usuário parceiro que cadastrou o serviço |
-| - | 7 - O sistema atualiza a lista de serviços e o disponibiliza para a criação de novos roteiros |  
+| 0 - na tela inicial, o visitante clica no botão 'entrar' | - |  
+| - | 1 - o sistema exibe o modal de login e cadastro |
+| 2 - o visitante clica no botão 'criar conta' | - |
+| - | 3 - na tela de cadastro, o sistema solicita o preenchimento dos campos 'username', 'nome', 'e-mail' e 'senha' |
+| 4 - o visitante preenche os campos com os dados solicitados e clica em 'criar conta' | - |
+| - | 5 - o cadastro é realizado e um e-mail de verificação é enviado ao e-mail informado pelo visitante |
+| 6 - o visitante acessa seu e-mail e acessa o link para verificar sua conta | - |
+| - | 7 - o sistema informa que o cadastro foi realizado, os dados do cliente são persistidos e acontece o redirecionamento para a tela de login |
 
-## Fluxo Alternativo I - Proposta Recusada
+## Fluxo Alternativo I - Dados já persistidos no sistema
 | Ações do ator | Ações do sistema |
 | :-----------------: | :-----------------: | 
-| 5.1 - O administrador recusa a proposta | - |  
-| - | 5.2 - O sistema solicita ao administrador o(s) motivo(s) da reijeição da proposta |
-| 5.3 - O administrador informa o(s) motivo(s) | - |
-| - | 5.4 - O status do serviço é atualizado para 'recusado' e um e-mail é enviado para o parceiro autor da proposta informando o(s) motivo(s) apontado(s) pelo administrador |
+| - | 4.1 - o sistema informa que os dados fornecidos ('username' e/ou 'e-mail') já estão registrados e solicita a correção (retorna ao passo 3) |
 
-> Obs. as seções a seguir apenas serão utilizadas na segunda unidade do PDSWeb (segundo orientações do gerente do projeto).
+## Fluxo Alternativo II - Dados inválidos
+| Ações do ator | Ações do sistema |
+| :-----------------: | :-----------------: | 
+| - | 4.2 - o sistema informa que os dados fornecidos são inválidos e solicita a correção (retorna ao passo 3) |
 
-## Diagrama de Interação (Sequência ou Comunicação)
+## Diagrama de Interação (Sequência)
 
-> Substituir pela imagem correspondente...
+![Diagrama de Sequência CDU 001 - Auto Cadastro de Rudiero](diagrama_sequencia_cdu_007.png)
+
+### [Documento Astah do Projeto Rudiá](../documento_projeto_rudia_astah/Documento_Projeto_Rudia.asta)
 
 ## Diagrama de Classes de Projeto
 
-> Substituir pela imagem contendo as classes (modelo, visão e templates) que implementam o respectivo CDU...
+![Diagrama de Sequência CDU 001 - Auto Cadastro de Rudiero](diagrama_classes_projeto_cdu_007.png)
+
+### [Documento Astah do Projeto Rudiá](../documento_projeto_rudia_astah/Documento_Projeto_Rudia.asta)

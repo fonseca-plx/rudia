@@ -1,45 +1,73 @@
-# CDU001. Realizar Auto Cadastro de Rudiero
+# CDU001. Criar Roteiro Personalizado
 
-- **Ator principal**: Visitante
-- **Atores secundários**: -
-- **Resumo**: Visitante realiza o cadastro de acesso de Rudiero no sistema
-- **Pré-condição**:
-1. O Visitante não ter realizado o cadastro no sistema
-2. O Visitante deve acessar a tela de cadastro de Rudiero
-- **Pós-Condição**: 
-1. Criação e persistência da conta de Rudiero no sistema
-2. Redirecionado para a tela de login
+- **Ator principal**: Rudiero
+- **Atores secundários**: - 
+- **Resumo**: Elaboração de um roteiro de viagem completo por meio da escolha dos serviços disponiveis na aplicação
+- **Pré-condição**: 
+1. O Rudiero deve esta logado em sua conta
+2. O Rudiero deve acessar a página de 'criar roteiro' na barra de navegação da aplicação
+- **Pós-Condição**:
+1. Roteiro é salvo na conta do Rudiero e persistido no sistema
 
 ## Fluxo Principal
 | Ações do ator | Ações do sistema |
 | :-----------------: | :-----------------: | 
-| 0 - na tela inicial, o visitante clica no botão 'entrar' | - |  
-| - | 1 - o sistema exibe o modal de login e cadastro |
-| 2 - o visitante clica no botão 'criar conta' | - |
-| - | 3 - na tela de cadastro, o sistema solicita o preenchimento dos campos 'username', 'nome', 'e-mail' e 'senha' |
-| 4 - o visitante preenche os campos com os dados solicitados e clica em 'criar conta' | - |
-| - | 5 - o cadastro é realizado e um e-mail de verificação é enviado ao e-mail informado pelo visitante |
-| 6 - o visitante acessa seu e-mail e acessa o link para verificar sua conta | - |
-| - | 7 - o sistema informa que o cadastro foi realizado, os dados do cliente são persistidos e acontece o redirecionamento para a tela de login |
+| 0 - na tela inicial, o Rudiero clica no botão da barra de navegação 'criar roteiro' | - |  
+| - | 1 - o sistema exibi a página de criação de roteiro e dá ao Rudeiro a opção de selecionar um roteiro pronto para personalizar ou iniciar do zero |
+| 2 - o Rudiero seleciona a opção 'iniciar um novo roteiro' | - |
+| - | 3 - o sistema exibi um formúlario das informações básicas para a criação do roteiro |
+| 4 - o Rudiero preenche os campos e aperta em 'continuar' | - |
+| - | 5 - o sistema exibi as etapas de escolha de serviços para a criação do roteiro |
+| 6 - o Rudiero escolhe as opções de serviços que deseja para cada etapa de criação do roteiro e aperta em 'criar roteiro' | - |
+| - | 7 - o sistema exibe as informações preenchidas pelo Rudiero e solicita a confirmação |
+| 8 - o Rudiero confirma as informações | - |
+| - | 9 - o novo roteiro é persistido no sistema e salvo na lista de roteiros do Rudiero |
+| - | 10 - o sistema questiona ao Rudiero se este deseja que o novo roteiro fique visível (público) ou não (privado) à comunidade |
+| 11 - o Rudiero opta por manter o roteiro visível | - |
+| - | 12 - a lista de roteiros da comunidade é atualizada incluindo o novo roteiro |
 
-## Fluxo Alternativo I - Dados já persistidos no sistema
+## Fluxo Alternativo I - Personalizar roteiro sugerido
+| Ações do ator | Ações do sistema |
+| :-----------------: |:-----------------: | 
+| 1.1 - durante a criação de roteiros rápidos (CDU 004), o Rudiero opta por personalizar um roteiro sugerido | - |
+| - | 1.2 - o sistema carrega as informações do roteiro escolhido e espera que o Rudiero realize as alterações desejadas |
+| 1.3 - o Rudiero realiza as alterações | - |
+| - | 1.4 - o sistema exibe as informações preenchidas pelo Rudiero e solicita a confirmação (retorna ao passo 7) |
+
+## Fluxo Alternativo II - Personalizar roteiro da comunidade
 | Ações do ator | Ações do sistema |
 | :-----------------: | :-----------------: | 
-| - | 4.1 - o sistema informa que os dados fornecidos ('username' e/ou 'e-mail') já estão registrados e solicita a correção (retorna ao passo 3) |
+| 1.1.1 - na página de roteiros da comunidade, o Rudiero seleciona um roteiro e clica na opção 'personalizar' | - |  
+| - | 1.1.2 - o sistema carrega as informações do roteiro escolhido e espera que o Rudiero realize as alterações desejadas |
+| 1.1.3 - o Rudiero realiza as alterações | - |
+| - | 1.1.4 - o sistema exibe as informações preenchidas pelo Rudiero e solicita a confirmação (retorna ao passo 7) | 
 
-## Fluxo Alternativo II - Dados inválidos
+## Fluxo Alternativo III - Editar respostas
 | Ações do ator | Ações do sistema |
 | :-----------------: | :-----------------: | 
-| - | 4.2 - o sistema informa que os dados fornecidos são inválidos e solicita a correção (retorna ao passo 3) |
+| 6.1 - o Rudiero opta por editar uma informação | - |  
+| - | 6.2 - o sistema permite a edição da informação desejada (retorna ao passo 4) |
+
+## Fluxo Alternativo IV - Manter roteiro privado
+| Ações do ator | Ações do sistema |
+| :-----------------: | :-----------------: | 
+| 11.1 - o Rudiero opta por manter o roteiro privado | - |
+| - | 11.2 - a lista de roteiros da comunidade permanece inalterada | 
+
+> Obs. as seções a seguir apenas serão utilizadas na segunda unidade do PDSWeb (segundo orientações do gerente do projeto).
 
 ## Diagrama de Interação (Sequência)
 
-![Diagrama de Sequência CDU 001 - Auto Cadastro de Rudiero](diagrama_sequencia_cdu_001.png)
+![Diagrama de Sequência CDU 005 - Criar Roteiro Personalizado](diagrama_sequencia_cdu_001_etapa_1.png)
+
+![Diagrama de Sequência CDU 005 - Criar Roteiro Personalizado](diagrama_sequencia_cdu_001_etapa_2.png)
+
+![Diagrama de Sequência CDU 005 - Criar Roteiro Personalizado](diagrama_sequencia_cdu_001_etapa_3.png)
 
 ### [Documento Astah do Projeto Rudiá](../documento_projeto_rudia_astah/Documento_Projeto_Rudia.asta)
 
 ## Diagrama de Classes de Projeto
 
-![Diagrama de Sequência CDU 001 - Auto Cadastro de Rudiero](diagrama_classes_projeto_cdu_001.png)
+![Diagrama de Classes de Projeto CDU 005 - Criar Roteiro Personalizado](diagrama_classes_projeto_cdu_001.png)
 
 ### [Documento Astah do Projeto Rudiá](../documento_projeto_rudia_astah/Documento_Projeto_Rudia.asta)
