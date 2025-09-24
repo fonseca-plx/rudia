@@ -12,6 +12,11 @@ O Rudiá é um roteirizador de viagens turísticas, o qual abrange toda a área 
 
 ## 👥 Equipe de Desenvolvimento
 
+### Gabriel Henrique F. Barbosa
+
+[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/gbrielf)
+[![Gmail](https://img.shields.io/badge/Gmail-333333?style=for-the-badge&logo=gmail&logoColor=red)](mailto:gabriel.furtado@escolar.ifrn.edu.br)
+
 ### Isaac Lira
 
 [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/IsaacLira42)
