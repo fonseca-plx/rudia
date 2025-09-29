@@ -154,6 +154,11 @@ Além disso, a Rudiá também inclui as parcerias com pequenos, médios e grande
 | **Identificador** | **Título** | **Descrição do risco** | **Indicador** | **Gravidade** | **Estratégia de mitigação** | **Plano de contingência** |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | R01 | Atraso no desenvolvimento | Implementação incompleta ou inexistente das funcionalidades principais do projeto | - | Alta | - | -|
+| R02 | Complexidade do domínio subestimada | Encontro de regras não previstas inerentes ao dommínio do projeto | - | Média | - | - |
+| R03 | Desistência de membros | Abandono de um ou mais membros da equipe | - | Alta | - | - |
+| R04 | Listagem incompleta de requisitos | Falha na apuração dos requisitos e restrições | - | Média | - | - |
+| R05 | Escolha de tecnologia inadequada | Caminho tecnológico escolhido não se adequa aos requisitos do projeto | - | Alta | - | - |
+| R06 | Utilização de tecnologia nova | Escolha de uma tecnologia muito nova, com pouco suporte e alta instabilidade | - | Alta | - | - |
 
 <br>
 
