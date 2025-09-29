@@ -21,7 +21,8 @@
 ### [7. 🌐 Visão Geral do Produto](#7--visão-geral-do-produto-1)
 ### [8. ✅ Requisitos Funcionais (RF)](#8--requisitos-funcionais)
 ### [9. 📌 Requisitos Não Funcionais (RNF)](#9--requisitos-não-funcionais)
-### [10. ⚙️ Tecnologias do Projeto ](#10-️-tecnologias-do-projeto-1)
+### [10. ⚠️ Lista de Riscos](#10--lista-de-riscos-1)
+### [11. ⚙️ Tecnologias do Projeto ](#11-️-tecnologias-do-projeto-1)
 
 <br>
 
@@ -148,7 +149,15 @@ Além disso, a Rudiá também inclui as parcerias com pequenos, médios e grande
 
 <br>
 
-## 10. ⚙️ Tecnologias do Projeto
+## 10. ⚠️ Lista de Riscos
+
+| **Identificador** | **Título** | **Descrição do risco** | **Indicador** | **Gravidade** | **Estratégia de mitigação** | **Plano de contingência** |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| R01 | Atraso no desenvolvimento | Implementação incompleta ou inexistente das funcionalidades principais do projeto | - | Alta | - | -|
+
+<br>
+
+## 11. ⚙️ Tecnologias do Projeto
 
 ### **Frontend**
 
