@@ -154,7 +154,8 @@ Além disso, a Rudiá também inclui as parcerias com pequenos, médios e grande
 
 [![Tecnologias Banco de Dados](https://skillicons.dev/icons?i=git,github&perline=3)](https://skillicons.dev)
 
-### **Diagrama de Deployment**
+### **Diagrama de Deployment Versão Distribuído**
 
-<img width="1500" height="656" alt="Deployment Diagram Rudia" src="https://github.com/user-attachments/assets/ef2e3440-8e41-4aaa-b6f5-d85a8cfa90de" />
+<img width="1424" height="1226" alt="Deployment Diagram Rudia Distributed" src="https://github.com/user-attachments/assets/f97d6ef1-c5bb-4f0c-83c8-a47515a76756" />
+
 
