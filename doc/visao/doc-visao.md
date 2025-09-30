@@ -136,7 +136,7 @@ Além disso, a Rudiá também inclui as parcerias com pequenos, médios e grande
 
 <br>
 
-## 10. ⚙️ Tecnologias do Projeto
+## 10. ⚙️ Tecnologias do Projeto e Diagrama de Deployment
 
 ### **Frontend**
 
@@ -153,3 +153,8 @@ Além disso, a Rudiá também inclui as parcerias com pequenos, médios e grande
 ### **Controle de Versão**
 
 [![Tecnologias Banco de Dados](https://skillicons.dev/icons?i=git,github&perline=3)](https://skillicons.dev)
+
+### **Diagrama de Deployment**
+
+<img width="1500" height="656" alt="Deployment Diagram Rudia" src="https://github.com/user-attachments/assets/ef2e3440-8e41-4aaa-b6f5-d85a8cfa90de" />
+
