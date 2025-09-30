@@ -151,14 +151,19 @@ Além disso, a Rudiá também inclui as parcerias com pequenos, médios e grande
 
 ## 10. ⚠️ Lista de Riscos
 
-| **Identificador** | **Título** | **Descrição do risco** | **Indicador** | **Gravidade** | **Estratégia de mitigação** | **Plano de contingência** |
+| **Código** | **Título** | **Descrição do risco** | **Indicador** | **Gravidade** | **Estratégia de mitigação** | **Plano de contingência** |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| R01 | Atraso no desenvolvimento | Implementação incompleta ou inexistente das funcionalidades principais do projeto | - | Alta | - | -|
-| R02 | Complexidade do domínio subestimada | Encontro de regras não previstas inerentes ao dommínio do projeto | - | Média | - | - |
-| R03 | Desistência de membros | Abandono de um ou mais membros da equipe | - | Alta | - | - |
-| R04 | Listagem incompleta de requisitos | Falha na apuração dos requisitos e restrições | - | Média | - | - |
-| R05 | Escolha de tecnologia inadequada | Caminho tecnológico escolhido não se adequa aos requisitos do projeto | - | Alta | - | - |
-| R06 | Utilização de tecnologia nova | Escolha de uma tecnologia muito nova, com pouco suporte e alta instabilidade | - | Alta | - | - |
+| R01 | **Atraso no Desenvolvimento** | Implementação incompleta ou inexistente das funcionalidades principais do projeto | - | Alta | - | -|
+| R02 | **Complexidade do Domínio Subestimada** | Encontro de regras não previstas inerentes ao dommínio do projeto | - | Média | - | - |
+| R03 | **Desistência de Membros** | Abandono de um ou mais membros da equipe | - | Alta | - | - |
+| R04 | **Listagem Incompleta de Requisitos** | Falha na apuração dos requisitos e restrições | - | Média | - | - |
+| R05 | **Escolha de Tecnologia Inadequada** | Caminho tecnológico escolhido não se adequa aos requisitos do projeto | - | Alta | - | - |
+| R06 | **Utilização de tecnologia nova** | Escolha de uma tecnologia muito nova, com pouco suporte e alta instabilidade | - | Alta | - | - |
+| R07 | **Aumento de Tecnologias do Projeto** | Dificuldade no apredizado das novas tecnologias | Falhas de implementação e dificuldade no desenvolvimento de funcionalidades do sistema | Alta | Compartilhamento de conhecimento; Documentação de soluções; Intensificação no aprendizado | Solicitar mentoria externa e Atribuir tarefas baseadas no conhecimento tecnico do membro resposável |
+| R08 | **Mudanças de Requisitos Durante Desenvolvimento** | Avaliação feita conjunta com os stakeholders da necessidade de mudança de requisito(s) do projeto | Solicitação frequente de mudança de requisitos | Média | Realizar reuniões antes da implementação de um requisito com os stakeholders e Adição aos documentos das mudanças solicitadas | Reavaliar os requisitos; Documentar impactos das mudanças e Replanejar as iterações |
+| R09 | **Conflitos na Divisão e Execução de Tarefas** | Problemas ao dividir e executar as tarefas direcionadas ao grupo de desenvolvimento | Tarefas mal executadas e Membros sem conhecimento de suas tarefas | Alta | Reuniões frequentes com o time de desenvolvimento e Criação de Issues descritivas e com definição do(s) membro(s) responsável(is) | Realizar reunião para redefinir as resposabilidades de cada membro |
+| R10 | **Problemas de Compatibilidade de Tecnologias** | Tecnologias com versões incompativeis com o ambiente de desenvolvimento | Conflitos de dependência; Erros constantes de funcionalidades e Erros de build | Alta | Testes das tecnologias em ambiente de desenvolvimento; Pesquisa de compatibilidade entre as tecnologias e Uso de versões LTS | Alterar a versão da(s) tecnologia(s) usadas (Downgrade/Upgrade) |
+| R11 | **Carga de Trabalho Excessiva** | Volumoso número de tarefas desproporcional ao numero de desenvolvedores com disponibilidade | Tarefas não entregues ou mal executadas; Tarefas sem desenvolvedor vinculado e Baixa produtividade | Alta | Definir prioridades de implementação; Definir prazos proporcionais a complexidade das tarefas e Dividir proporcionalmente em nível de complexidade a quantidade de desenvolvedores necessárias para execução das tarefas | Redefinir prioridades de implementação; Reformular prazos de conclusão de tarefas e reorganizar a divisão de tarefas |
 
 <br>
 
@@ -166,16 +171,16 @@ Além disso, a Rudiá também inclui as parcerias com pequenos, médios e grande
 
 ### **Frontend**
 
-[![Tecnologias Frontend](https://skillicons.dev/icons?i=tailwind,ts,react,vite&perline=3)](https://skillicons.dev)
+[![Tecnologias Frontend](https://skillicons.dev/icons?i=next,react,tailwind&perline=3)](https://skillicons.dev)
 
 ### **Backend**
 
-[![Tecnologias Backend](https://skillicons.dev/icons?i=django&perline=3)](https://skillicons.dev)
+[![Tecnologias Backend](https://skillicons.dev/icons?i=django&perline=1)](https://skillicons.dev)
 
 ### **Banco de Dados**
 
-[![Tecnologias Banco de Dados](https://skillicons.dev/icons?i=postgres&perline=3)](https://skillicons.dev)
+[![Tecnologias Banco de Dados](https://skillicons.dev/icons?i=postgres&perline=1)](https://skillicons.dev)
 
 ### **Controle de Versão**
 
-[![Tecnologias Banco de Dados](https://skillicons.dev/icons?i=git,github&perline=3)](https://skillicons.dev)
+[![Tecnologias Banco de Dados](https://skillicons.dev/icons?i=git,github&perline=2)](https://skillicons.dev)
