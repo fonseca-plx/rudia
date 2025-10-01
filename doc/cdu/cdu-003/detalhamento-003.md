@@ -1,30 +1,35 @@
-# CDU003. Analisar Proposta de Parceria
+# CDU003. Submeter Proposta de Serviço
 
-- **Ator principal**: Administrador
-- **Atores secundários**: -
-- **Resumo**: Analisar propostas de novos usuários visitantes para a criação de perfil de parceiro na aplicação.
-- **Pré-condição**: O usuário visitante enviar uma proposta de parceria.
-- **Pós-Condição**: A proposta é aceita e a conta é criada na aplicação.
+- **Ator principal**: Visitante, Parceiro
+- **Atores secundários**: Administrador 
+- **Resumo**: Registro de submissões de propostas de serviços para a criação de roteiros
+- **Pré-condição**: O usuário deve antes submeter a proposta de parceria
+- **Pós-Condição**: A proposta de serviço é submetida e aguarda a análise por parte dos administradores
 
 ## Fluxo Principal
 | Ações do ator | Ações do sistema |
 | :-----------------: | :-----------------: | 
-| 0 - No perfil, o administrador acessa a aba de propostas submetidas | - |  
-| - | 1 - O sistema apresenta as propostas de parceria submetidas |
-| 2 - O administrador seleciona uma proposta | - |
-| - | 3 - O sistema apresenta os dados da proposta fornecida pelo visitante |
-| 4 - O administrador analisa a proposta | - |
-| 5 - O administrador aceita a proposta | - |
-| - | 6 - O status da proposta é atualizado para 'aceita' e um e-mail de confirmação é enviado para o proponente da parceria |
-| - | 7 - O sistema persiste os dados do novo parceiro e cria a conta de usuário parceiro |  
+| 0 - na página de parcerias, após submeter a proposta de parceria, o visitante (possível novo parceiro) seleciona a opção 'submeter serviço' | - |  
+| - | 1 - o sistema exibe a página de cadastro de novos serviços e fornece o formulário de submissão de novos serviços |
+| 2 - o visitante preenche o formulário e submete o novo serviço | - | 
+| - | 3 - a submissão é realizada e um documento contendo um código de validação é enviado via correios para o endereço informado no formulário | 
+| - | 4 - a lista de serviços em análise é atualizada, incluindo o novo serviço e o status da proposta fica como 'aguardando confirmação de endereço' | 
 
-## Fluxo Alternativo I - Proposta Recusada
+## Fluxo Alternativo I - Novos Serviços
+| Ações do ator | Ações do sistema |
+| :-----------------: |:-----------------: | 
+| 0.1 - ao logar-se em sua conta, o usuário parceiro acessa seu perfil de usuário e na seção de serviços do usuário, seleciona a opção 'novo serviço' | - |  
+| - | 0.2 - o sistema exibe a página de cadastro de novos serviços e fornece o formulário de submissão de novos serviços (retorna ao passo 1) |
+
+## Fluxo Alternativo II - Dados Inválidos
 | Ações do ator | Ações do sistema |
 | :-----------------: | :-----------------: | 
-| 5.1 - O administrador recusa a proposta | - |  
-| - | 5.2 - O sistema solicita ao administrador o(s) motivo(s) da reijeição da proposta |
-| 5.3 - O administrador informa o(s) motivo(s) | - |
-| - | 5.4 - O status da proposta é atualizado para 'recusada' e um e-mail é enviado para o autor da proposta informando o(s) motivo(s) apontado(s) pelo administrador |
+| - | 3.1 - o sistema informa que um ou mais dados (e-mail, cpf, cnpj, etc.) é/são inválido(s) e solicita a correção (retorna ao passo 2) | 
+
+## Fluxo Alternativo III - Dados já Persistidos
+| Ações do ator | Ações do sistema |
+| :-----------------: | :-----------------: | 
+| - | 3.2 - o sistema informa que um ou mais dados (e-mail, cpf, cnpj, etc.) já está/estão registrados e solicita a correção (retorna ao passo 2) |  
 
 > Obs. as seções a seguir apenas serão utilizadas na segunda unidade do PDSWeb (segundo orientações do gerente do projeto).
 
