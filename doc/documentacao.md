@@ -8,7 +8,8 @@ Clique em cada um dos links abaixo para acessar o artefato específico.
 4. [Modelo de dados](bd/bd.md)
 5. [Diagrama de Classes de Projeto](projeto/projeto.md)
 6. [Arquivo Astah com os Diagramas de Projeto](documento_projeto_rudia_astah/Documento_Projeto_Rudia.asta)
-7. [Glossário]
+7. [Glossário](glossario/glossario.md)
+8. [Lista de Riscos](doc de riscos/riscos.md)
 
 > [!TIP]
 > As aplicações Django devem ser organizadas em Modelos (_Models_), Visões (_Views_) (com seus Templates) e Serviços (_Services_), conforme orientações detalhadas acessíveis através do seguinte [LINK](./projeto/orientacao.md).
