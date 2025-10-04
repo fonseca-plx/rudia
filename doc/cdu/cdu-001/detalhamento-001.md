@@ -1,32 +1,37 @@
 
 # CDU001. Criar Roteiro Personalizado
 
-- **Ator principal**: rudiero
+- **Ator principal**: Rudiero
 - **Atores secundários**: -
 - **Resumo**: Elaboração de um roteiro de viagem completo (hospedagem, lazer, serviços e transporte) por meio da escolha dos parceiros disponíveis na aplicação.
 - **Pré-condição**:
-1. O rudiero deve estar logado em sua conta.
-2. O rudiero deve acessar a página de 'criar roteiro' na barra de navegação da aplicação.
+1. O Rudiero deve estar logado em sua conta.
+2. O Rudiero deve acessar a página de 'criar roteiro' na barra de navegação da aplicação.
 - **Pós-condição**:
-1. O roteiro é salvo na conta do rudiero e persistido no sistema.
+1. O roteiro é salvo na conta do Rudiero e persistido no sistema.
 
 ## Fluxo Principal
 | Ações do ator | Ações do sistema |
 | :-----------------: | :-----------------: | 
-| 0 - Na tela inicial, o rudiero clica no botão da barra de navegação 'criar roteiro' | - |
-| - | 1 - O sistema exibe a página de criação de roteiro e oferece ao rudiero a opção de selecionar roteiro "pronto para personalizar" ou "iniciar do zero" |
-| 2 - O rudiero seleciona a opção "iniciar do zero" | - |
-| - | 3 - O sistema exibe um formulário com *informações básicas obrigatórias* para a criação do roteiro (cidade, data de início/fim, número de adultos e crianças, faixa de preço, café da manhã incluso) e *informações opcionais* (pet-friendly, climatizado, espaço para fumantes, etc). |
-| 4 - O rudiero preenche os campos e clica em 'continuar' | - |
-| - | 5 - O sistema exibe as opções de hospedagem que se encaixam no padrão escolhido pelo rudiero e mostra uma barra de arrasto perguntando qual seria o seu "raio de exploração" *(informação obrigatória)*, com a seguinte descrição: "Defina até quantos quilômetros ao redor da sua hospedagem você quer receber sugestões de passeios, atrações e experiências." Além disso, mostra uma barra de busca de opções perguntando o que ele procura em lazer ao viajar (culturais, gastronômicos, de vida noturna, turísticos, momentos de relaxamento em spa, passeios aquáticos, mercados e shoppings, voltados à família, parques temáticos, etc). Ele deve escolher 5 opções *(que também são obrigatórias)*. |
-| 6 - O rudiero escolhe sua opção de hospedagem, o raio de exploração e seus interesses, depois submete as informações | - |
-| - | 7 - O sistema apresenta um feedback do custo parcial da viagem até aquele momento e pergunta como ele deseja se locomover durante a viagem: carro próprio, carro alugado, patinete, ônibus de viagem, vans de viagem, transporte público, Uber. |
-| 8 - O rudiero confirma sua escolha de transporte *(caso o rudiero escolha as opções de transporte "Uber, carro alugado, patinete ou transporte pessoal", o sistema avisará que não considerará o transporte no custo do roteiro por se tratar de serviços de terceiros e apenas mostrará a opção escolhida com o tempo de deslocamento médio de um local para o outro, sem apresentar custo)* e submete as informações | - |
-| - | 9 - O sistema atualiza o feedback do custo parcial da viagem e exibe um calendário com os dias de viagem (exceto check-in e check-out, que estarão demarcados com uma cor de destaque). |
-| 10 - O rudiero preenche as atividades escolhidas de lazer e gastronômicas, sendo elas alocadas em ordem nos dias e turnos livres até o penúltimo dia da viagem. Após preencher os horários desejados, o rudiero clica em "finalizar roteiro" | |
-| - | 11 - O sistema apresenta o custo total da viagem e pergunta ao rudiero se ele deseja que o novo roteiro fique visível em seu perfil para outros viajantes (público) ou não (privado) |
-| 12 - O rudiero opta por manter o roteiro visível | - |
-| - | 13 - O sistema salva o roteiro no banco de dados, vinculando-o ao rudiero e apresenta o roteiro em seu perfil |
+| 0 - Na tela inicial, o Rudiero clica no botão da barra de navegação **Criar Roteiro** -> **Criar Roteiro Personalizado** -> **Criar Novo Roteiro** | - |
+| - | 1 - O sistema exibe um formulário com *informações básicas obrigatórias* para a criação do roteiro (cidade destino, data de início/fim, número de viajantes, faixa de preço) |
+| 2 - O Rudiero preenche os campos e clica em **Continuar** | - |
+| - | 3 - O sistema exibe as opções de hospedagem que se encaixam no padrão escolhido pelo Rudiero e mostra uma barra de arrasto perguntando qual seria o seu "raio de exploração" (*informação obrigatória*), com a seguinte descrição: "Defina até quantos quilômetros ao redor da sua hospedagem você quer receber sugestões de passeios, atrações e experiências." |
+| 4 - O Rudiero escolhe sua opção de hospedagem e o raio de exploração, depois clica em **Continuar** | - |
+| - | 5 - O sistema apresenta um feedback do custo parcial da viagem até aquele momento e solicita o meio de transporte desejado para ida e volta: carro próprio, carro alugado, ônibus de viagem, vans de viagem, transporte público, Uber, etc. |
+| 6 - O Rudiero escolhe as opções de transporte *(OBS1.: caso o Rudiero escolha as opções de transporte como Uber ou transporte pessoal, o sistema avisará que não considerará o transporte no custo do roteiro por se tratar de serviços com alta varianção de preço e que a escolha será registrada apenas para exibição no roteiro; OBS2.: para opções de transportes como onibus ou avião, o sistema avisará que o Rudiero deverá escolher novos serviços para deslocamento: até o local de embarque (origem → terminal/aeroporto) e do local de desembarque até a hospedagem.)* e clica em **Continuar** | - |
+| - | 7 - O sistema atualiza o feedback do custo parcial da viagem e solicita que o Rudiero escolha as preferências de lazer durante a viagem (culturais, de vida noturna, turísticos, momentos de relaxamento em spa, passeios aquáticos, mercados e shoppings, voltados à família, parques temáticos, etc). O Rudiero deve escolher, obrigatoriamente, pelo menos 5 opções. |
+| 8 - Após selecionar os filtros de sua preferências, o Rudiero *confirma a escolha* e prossegue para a escolha dos serviços de lazer. | - |
+| - | 9 - O sistema exibi os serviços de lazer compatíveis com as características escolhidas pelo Rudiero. |
+| 10 - O Rudiero escolhe as opções de lazer e clica em **Continuar** | - |
+| - | 11 - O sistema atualiza o feedback do custo parcial da viagem e solicita que o Rudiero escolha as preferências de alimentação durante a viagem (culinária japonesa, churrascarias, fast food, bares e vinícolas, cafeterias, culinária internacional, restaurantes à beira-mar, mercados e feirinhas locais, ambientes familiares, vida noturna gastronômica, entre outros). O Rudiero deve escolher, obrigatoriamente, pelo menos 5 opções. |
+| 12 - Após selecionar os filtros de sua preferências, o Rudiero *confirma a escolha* e prossegue para a escolha dos serviços de alimentação. | - |
+| - | 13 - O sistema exibi os serviços de alimentação compatíveis com as características escolhidas pelo Rudiero. |
+| 14 - O Rudiero escolhe as opções de alimentação e clica em **Continuar** | - | 
+| - | 15 - O sistema solicita ao Rudiero um nome e descrição para o roteiro criado |
+| 16 - O Rudiero informa o nome e descrição para o roteiro e clica em **Finalizar Roteiro** |
+| - | 17 - O sistema persiste o roteiro criado pelo Rudiero, redireciona-o para a tela do roteiro recém-criado e exibe um pop-up com a mensagem de sucesso informando a conclusão do processo de criação do roteiro. |
+
 
 ## Fluxo Alternativo I - Personalizar roteiro sugerido
 | Ações do ator | Ações do sistema |
