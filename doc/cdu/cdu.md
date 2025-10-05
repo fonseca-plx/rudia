@@ -24,3 +24,5 @@
 14. [CDU-014 - Realizar Comentário](cdu-014/detalhamento-014.md)
 15. [CDU-015 - Realizar Denúncia](cdu-015/detalhamento-015.md)
 16. [CDU-016 - Analisar Denúncia](cdu-016/detalhamento-016.md)
+17. [CDU-017 - Editar Meus Roteiros](cdu-017/detalhamento-017.md)
+18. [CDU-018 - Montar Cronograma de Viagem](cdu-018/detalhamento-018.md)
