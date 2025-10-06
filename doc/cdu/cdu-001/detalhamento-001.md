@@ -1,4 +1,3 @@
-
 # CDU001. Criar Roteiro Personalizado
 
 - **Ator principal**: Rudiero
@@ -33,62 +32,12 @@
 | - | 17 - O sistema persiste o roteiro criado pelo Rudiero, redireciona-o para a tela do roteiro recém-criado e exibe um pop-up com a mensagem de sucesso informando a conclusão do processo de criação do roteiro. |
 
 
-## Fluxo Alternativo I - Personalizar roteiro sugerido
-| Ações do ator | Ações do sistema |
-| :-----------------: |:-----------------: | 
-| 1.1 - Durante a criação de roteiros rápidos (CDU 004), o rudiero opta por personalizar um roteiro sugerido | - |
-| - | 1.2 - O sistema carrega as informações do roteiro escolhido e aguarda que o rudiero faça as alterações desejadas |
-| 1.3 - O rudiero faz as alterações | - |
-| - | 1.4 - O sistema exibe as informações preenchidas pelo rudiero e solicita a confirmação (retorna ao passo 7) |
-
-## Fluxo Alternativo II - Personalizar roteiro da comunidade
-| Ações do ator | Ações do sistema |
-| :-----------------: | :-----------------: | 
-| 1.1.1 - Na página de roteiros da comunidade, o rudiero seleciona um roteiro e clica na opção 'personalizar' | - |
-| - | 1.1.2 - O sistema carrega as informações do roteiro escolhido e aguarda que o rudiero faça as alterações desejadas |
-| 1.1.3 - O rudiero faz as alterações | - |
-| - | 1.1.4 - O sistema exibe as informações preenchidas pelo rudiero e solicita a confirmação (retorna ao passo 7) |
-
-## Fluxo Alternativo III - Editar respostas
-| Ações do ator | Ações do sistema |
-| :-----------------: | :-----------------: | 
-| 6.1 - O rudiero opta por editar uma informação | - |
-| - | 6.2 - O sistema permite a edição da informação desejada (retorna ao passo 4) |
-
-## Fluxo Alternativo IV - Manter roteiro privado
-| Ações do ator | Ações do sistema |
-| :-----------------: | :-----------------: | 
-| 11.1 - O rudiero opta por manter o roteiro privado | - |
-| - | 11.2 - A lista de roteiros da comunidade permanece inalterada |
-
-## Fluxo Alternativo V - Não possuem hospedagens no local escolhido
+## Fluxo Alternativo I - 
 | Ações do ator | Ações do sistema |
 | :-----------------: | :-----------------: | 
 | - | - |
-| - | - | 
-
-## Fluxo Alternativo V - Não possuem opções de lazer no raio escolhido
-| Ações do ator | Ações do sistema |
-| :-----------------: | :-----------------: | 
-| - | - |
-| - | - | 
-
-## Fluxo Alternativo V - Não foram escolhidos 5 interesses obrigatórios
-| Ações do ator | Ações do sistema |
-| :-----------------: | :-----------------: | 
-| - | - |
-| - | - | 
-
-## Fluxo Alternativo V - rudiero para de preencher roteiro no meio do processo
-| Ações do ator | Ações do sistema |
-| :-----------------: | :-----------------: | 
-| - | - |
-| - | - | 
-
-> Obs.: as seções a seguir apenas serão utilizadas na segunda unidade do PDSWeb (segundo orientações do gerente do projeto).
 
 ## Diagrama de Interação (Sequência)
-
 
 ![Diagrama de Sequência CDU 005 - Criar Roteiro Personalizado](diagrama_sequencia_cdu_001_etapa_1.png)
 
@@ -97,6 +46,9 @@
 ![Diagrama de Sequência CDU 005 - Criar Roteiro Personalizado](diagrama_sequencia_cdu_001_etapa_3.png)
 
 ### [Documento Astah do Projeto Rudiá](../documento_projeto_rudia_astah/Documento_Projeto_Rudia.asta)
+
+## Diagrama de Atividade
+![Diagrama de Atividade CDU 001 - Montar Cronograma](diagrama_atividade_cdu_001.png)
 
 ## Diagrama de Classes de Projeto
 
