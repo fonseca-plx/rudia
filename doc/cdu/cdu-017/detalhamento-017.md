@@ -1,4 +1,4 @@
-# **CDU008. Editar Meus Roteiros**
+# **CDU008. Gerenciar Meus Roteiros**
 
 * **Ator principal**: Rudiero
 * **Atores secundários**: -
