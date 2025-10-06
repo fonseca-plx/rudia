@@ -26,5 +26,7 @@
 
 ## Diagrama de Interação (Sequência)
 
+## Diagrama de Atividade
+![Diagrama de Atividade CDU 018 - Montar Cronograma](diagrama_atividade_cdu_018.png)
 
 ## Diagrama de Classes de Projeto
