@@ -1,3 +1,6 @@
+from django.contrib.auth.models import User
+from django.db import models
+
 class Usuario(User):
     nome = models.CharField(max_length=150)
     telefone = models.CharField(max_length=11, blank=True, null=True, unique=True)
