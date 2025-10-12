@@ -1,0 +1,19 @@
+from rest_framework import serializers
+from rudia.models import Moderador
+
+class ModeradorSerializer(serializers.ModelSerializer):
+    password = serializers.CharField(write_only=True)
+    telefone_formatado = serializers.ReadOnlyField()
+    foto_perfil = serializers.ImageField(write_only=True)
+    url_foto_perfil = serializers.SerializerMethodField()
+    data_nascimento = serializers.DateField(write_only=True)
+    data_nascimento_formatada = serializers.ReadOnlyField()
+    idade = serializers.ReadOnlyField()
+    genero = serializers.CharField(source='get_genero_display')
+
+    class Meta:
+        model = Moderador
+        fields = ['id', 'username', 'nome', 'email', 'password', 'telefone', 'telefone_formatado', 'foto_perfil', 'url_foto_perfil', 'url_instagram', 'url_facebook', 'url_x', 'url_tiktok', 'data_nascimento', 'data_nascimento_formatada', 'idade', 'genero']
+    
+    def get_url_foto_perfil(self, obj):
+        return obj.foto_perfil.url if obj.foto_perfil else 'Nenhuma Imagem Vinculada'

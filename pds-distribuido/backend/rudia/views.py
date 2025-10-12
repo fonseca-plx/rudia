@@ -1,8 +1,7 @@
-from django.shortcuts import render
 from rest_framework import viewsets
-from .models import Usuario
-from .serializers import UsuarioSerializer
+from .models import *
+from .serializers import *
 
-class UsuarioViewSet(viewsets.ModelViewSet):
-    queryset = Usuario.objects.all()
-    serializer_class = UsuarioSerializer 
+class RudieroViewSet(viewsets.ModelViewSet):
+    queryset = Rudiero.objects.all()
+    serializer_class = RudieroSerializer
