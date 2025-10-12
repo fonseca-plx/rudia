@@ -20,7 +20,7 @@ schema_view = get_schema_view(
 )
 
 router = DefaultRouter()
-router.register(r'usuarios', views.UsuarioViewSet)
+router.register(r'usuarios/rudiero', views.RudieroViewSet)
 
 urlpatterns = [
     path("admin/", admin.site.urls),
