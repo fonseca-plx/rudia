@@ -2,7 +2,7 @@ from rest_framework import serializers
 from .rudiero import RudieroSerializer
 from .cidade import CidadeSerializer
 from .servico import ServicoSerializer
-from rudia.models import Roteiro, Rudiero, Cidade, Servicos
+from rudia.models import Roteiro, Rudiero, Cidade, Servico
 
 class RoteiroSerializer(serializers.ModelSerializer):
     data_partida = serializers.DateField(write_only=True)
@@ -24,7 +24,7 @@ class RoteiroSerializer(serializers.ModelSerializer):
     servicos = ServicoSerializer(many=True, read_only=True)
     servicos_ids = serializers.PrimaryKeyRelatedField(
         many=True,
-        queryset=Servicos.objects.all(),
+        queryset=Servico.objects.all(),
         write_only=True,
         source='servicos'
     )

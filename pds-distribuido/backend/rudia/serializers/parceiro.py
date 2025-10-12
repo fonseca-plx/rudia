@@ -4,8 +4,12 @@ from rudia.models import Parceiro
 class ParceiroSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
     telefone_formatado = serializers.ReadOnlyField()
-    foto_perfil = serializers.ImageField(write_only=True)
+    foto_perfil = serializers.ImageField(write_only=True, required=False, allow_null=True)
     url_foto_perfil = serializers.SerializerMethodField()
+    url_instagram = serializers.URLField(required=False, allow_null=True)
+    url_facebook = serializers.URLField(required=False, allow_null=True)
+    url_x = serializers.URLField(required=False, allow_null=True)
+    url_tiktok = serializers.URLField(required=False, allow_null=True)
     cnpj_formatado = serializers.ReadOnlyField()
     exibir_ativo = serializers.ReadOnlyField()
     data_admissao = serializers.ReadOnlyField(source='data_admissao_formatada')
