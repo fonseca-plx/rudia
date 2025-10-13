@@ -22,9 +22,12 @@ schema_view = get_schema_view(
 
 router = DefaultRouter()
 router.register(r'usuarios/rudiero', views.RudieroViewSet)
-# criei duas rotas urls para o tratamento da viewset de servicos e de roteiros
-router.register(r'servicos/', views.ServicoViewSet)
-router.register(r'roteiros/', views.RoteiroViewSet)
+
+# Ainda não foi criada na views
+# router.register(r'servicos', views.ServicoViewSet)
+
+# Endpoint para Roteiros (CDU-001)
+router.register(r'roteiros', views.RoteiroViewSet, basename='roteiro')
 
 urlpatterns = [
     path("admin/", admin.site.urls),
