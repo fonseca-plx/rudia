@@ -1,7 +1,10 @@
 from rest_framework import viewsets, status
+from rest_framework.decorators import action
 from rest_framework.response import Response
+from django.core.exceptions import ValidationError
 from ..models import Rudiero, Servico, Roteiro
 from ..serializers import RudieroSerializer, ServicoSerializer, RoteiroSerializer
+from ..services.criar_roteiro_personalizado import CriarRoteiroPersonalizadoService
 
 # essa view servira para fazer
 class RudieroViewSet(viewsets.ModelViewSet):
@@ -14,34 +17,72 @@ class ServicoViewSet(viewsets.ModelViewSet):
     serializer_class = ServicoSerializer
 
 
+# O que o CDU-001 requer:
+# Fluxo completo com múltiplas etapas:
+# 1 - Formulário de informações básicas (cidade, datas, pessoas, preço)
+# 2 - Seleção de hospedagem + raio de exploração
+# 3 - Escolha de transporte (com validações específicas)
+# 4 - Preferências de lazer (mínimo 5 opções)
+# 5 - Seleção de serviços de lazer
+# 6 - Preferências de alimentação (mínimo 5 opções)
+# 7 - Seleção de serviços de alimentação
+# 8 - Nome e descrição do roteiro
+# 9 - Persistência e feedback de sucesso
+
+# Regras de negócio complexas (services):
+# Validação de capacidade dos serviços
+# Cálculo de orçamento em tempo real
+# Filtros por localização e preferências
+# Limitações de quantidade de serviços
+# Diferentes tratamentos para tipos de transporte
+
 # essa view servira para fazer um post de um novo roteiro
 class RoteiroViewSet(viewsets.ModelViewSet):
     queryset = Roteiro.objects.all()
     serializer_class = RoteiroSerializer
 
-    def cria_roteiro(self, request):
-        # Lógica para criar um novo roteiro
-        serializer = self.get_serializer(data=request.data)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    # detail = False pq n é para um item específico
+    @action(detail=False, methods=['post'])
+    def informacos_basicas(self, request):
+        # Lógica para lidar com informações básicas do roteiro
+        ...
+
+    @action(detail=False, methods=['get'])
+    def hospedagens_disponiveis(self, request):
+        # Lógica para listar hospedagens disponíveis
+        ...
+
+    @action(detail=False, methods=['get'])
+    def transportes_disponiveis(self, request):
+        # Lógica para listar transportes disponíveis
+        ...
+
+    @action(detail=False, methods=['post'])
+    def calcular_orcamento_parcial(self, request):
+        # Lógica para calcular orçamento parcial
+        ...
+    @action(detail=False, methods=['get'])
+    def servicos_disponiveis(self, request):
+        """Filtrar serviços por categoria e critérios usando o service"""
+        dados_filtro = {
+            "viajantes": request.query_params.get("viajantes", 1),
+            "cidade": request.query_params.get("cidade")
+        }
         
-# exemplo de funcionalidade de api views a baixo
+        try:
+            servicos = CriarRoteiroPersonalizadoService.filtrar_servicos(dados_filtro)
+            return Response(servicos, status=status.HTTP_200_OK)
+        except Exception as e:
+            return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
-# from rest_framework.decorators import api_view
-# from rest_framework.response import Response
-# from ..models import Parceiro
-# from ..serializers import ParceiroSerializer
-
-# @api_view(['GET'])
-# def parceiros_api_list(request):
-#     parceiros = Parceiro.objects.get_published()[:10] # Obtém os 10 primeiros parceiros publicados
-#     serializer = ParceiroSerializer(instance=parceiros, many=True)
-#     return Response({serializer.data})
-
-# @api_view(['POST'])
-# def parceiros_api_detail(request, pk):
-#     parceiros = Parceiro.objects.get_published(pk=pk)[:10] # Obtém os 10 primeiros parceiros publicados
-#     serializer = ParceiroSerializer(instance=parceiros, many=False)
-#     return Response({serializer.data})
+    def create(self, request):
+        """Criar roteiro usando o service com validações completas"""
+        try:
+            roteiro = CriarRoteiroPersonalizadoService.validar_dados(request.data)
+            serializer = self.get_serializer(roteiro)
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        except ValidationError as e:
+            return Response({"errors": e.message_dict}, status=status.HTTP_400_BAD_REQUEST)
+        except Exception as e:
+            return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+        
