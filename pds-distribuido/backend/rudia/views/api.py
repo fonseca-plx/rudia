@@ -15,7 +15,7 @@ class RudieroViewSet(viewsets.ModelViewSet):
 
 
 class ServicoViewSet(viewsets.ModelViewSet):
-    queryset = Servico.objects.get_published()[:10] # Obtém os 10 primeiros serviços publicados
+    queryset = Servico.objects.filter(ativo=True)[:10] # Obtém os 10 primeiros serviços publicados
     serializer_class = ServicoSerializer
 
 

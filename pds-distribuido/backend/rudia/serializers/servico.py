@@ -24,7 +24,7 @@ class ServicoSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Servico
-        fields = ('id', 'nome', 'descricao', 'capacidade_maxima', 'preco_minimo', 'preco_minimo_formatado', 'preco_maximo', 'preco_maximo_formatado', 'preco_medio', 'ativo', 'exibir_ativo', 'foto_capa', 'data_admissao', 'data_admissao_formatada', 'data_atualizacao', 'data_atualizacao_formatada', 'parceiro', 'categoria', 'cidade', 'endereco', 'tags')
+        fields = ('id', 'nome', 'descricao', 'capacidade_maxima', 'preco_minimo', 'preco_minimo_formatado', 'preco_maximo', 'preco_maximo_formatado', 'preco_medio', 'ativo', 'exibir_ativo', 'foto_capa', 'url_foto_capa', 'data_admissao', 'data_admissao_formatada', 'data_atualizacao', 'data_atualizacao_formatada', 'parceiro', 'categoria', 'cidade', 'endereco', 'tag')
     
     def get_url_foto_perfil(self, obj):
         return obj.foto_perfil.url if obj.foto_perfil else 'Nenhuma Imagem Vinculada'
