@@ -2,6 +2,7 @@ from rest_framework import viewsets, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from django.core.exceptions import ValidationError
+from rest_framework.permissions import IsAuthenticated
 from ..models import Rudiero, Servico, Roteiro
 from ..serializers import RudieroSerializer, ServicoSerializer, RoteiroSerializer
 from ..services.criar_roteiro_personalizado import CriarRoteiroPersonalizadoService
@@ -10,6 +11,7 @@ from ..services.criar_roteiro_personalizado import CriarRoteiroPersonalizadoServ
 class RudieroViewSet(viewsets.ModelViewSet):
     queryset = Rudiero.objects.all()
     serializer_class = RudieroSerializer
+    permission_classes = [IsAuthenticated]
 
 
 class ServicoViewSet(viewsets.ModelViewSet):
@@ -38,8 +40,15 @@ class ServicoViewSet(viewsets.ModelViewSet):
 
 # essa view servira para fazer um post de um novo roteiro
 class RoteiroViewSet(viewsets.ModelViewSet):
-    queryset = Roteiro.objects.all()
     serializer_class = RoteiroSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        user = self.request.user
+        if hasattr(user, 'rudiero'):
+            return Roteiro.objects.filter(rudiero=user.rudiero)
+        # Retorna queryset vazio se não for Rudiero
+        return Roteiro.objects.none() 
 
     # detail = False pq n é para um item específico
     @action(detail=False, methods=['post'])
@@ -79,6 +88,9 @@ class RoteiroViewSet(viewsets.ModelViewSet):
         """Criar roteiro usando o service com validações completas"""
         try:
             roteiro = CriarRoteiroPersonalizadoService.validar_dados(request.data)
+            if hasattr(request.user, 'rudiero'):
+                roteiro.rudiero = request.user.rudiero
+            roteiro.save()
             serializer = self.get_serializer(roteiro)
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         except ValidationError as e:
