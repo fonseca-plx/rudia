@@ -1,7 +1,7 @@
-import { BarraPesquisa } from "../BarraPesquisa/BarraPesquisa";
-import { Logo } from "../Logo/Logo";
-import { ActiveLink } from "../ActiveLink/ActiveLink";
-import { ImagemUsuario } from "../ImagemUsuario/ImagemUsuario";
+import { BarraPesquisa } from "../../common/BarraPesquisa/BarraPesquisa";
+import { Logo } from "../../common/Logo/Logo";
+import { ActiveLink } from "../../common/ActiveLink/ActiveLink";
+import { ImagemUsuario } from "../../common/ImagemUsuario/ImagemUsuario";
 
 export default function Header() {
 	return (
