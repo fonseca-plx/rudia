@@ -1,6 +1,7 @@
 "use client";
 
-import { cn } from "@/lib/utils";
+import { clsx } from "clsx";
+import { twMerge } from "tailwind-merge";
 import Link, { LinkProps } from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -14,6 +15,8 @@ export const ActiveLink = ({ children, href, ...rest }: ActiveLinkProps) => {
 		pathname === href ||
 		pathname === rest.as ||
 		pathname?.startsWith(String(rest.as));
+
+	const cn = (...classes: any[]) => twMerge(clsx(classes));
 
 	return (
 		<Link

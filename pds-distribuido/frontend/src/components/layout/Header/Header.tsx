@@ -19,8 +19,8 @@ export default function Header() {
 			{/* Nav */}
 			<nav className="flex-1 flex justify-center gap-4">
 				<ActiveLink href="/roteiro">Criar Roteiro</ActiveLink>
-				<ActiveLink href="/descobrir">Descobrir</ActiveLink>
-				<ActiveLink href="/comunidade">Comunidade</ActiveLink>
+				<ActiveLink href="#">Descobrir</ActiveLink>
+				<ActiveLink href="#">Comunidade</ActiveLink>
 			</nav>
 
 			{/* Usuário */}
