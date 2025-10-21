@@ -23,7 +23,7 @@ export const ActiveLink = ({ children, href, ...rest }: ActiveLinkProps) => {
 			href={href}
 			className={cn(
 				"text-sm font-medium transition-colors hover:text-orange-500",
-				isCurrentPath ? "text-orange-500" : "text-muted-foreground"
+				isCurrentPath ? "text-orange-500 font-bold" : "text-muted-foreground"
 			)}
 		>
 			{children}
