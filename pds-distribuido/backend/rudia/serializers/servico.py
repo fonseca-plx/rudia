@@ -43,7 +43,6 @@ class ServicoSerializer(serializers.ModelSerializer):
     class Meta:
         model = Servico
         fields = ('id', 'nome', 'descricao', 'capacidade_maxima', 'preco_minimo', 'preco_minimo_formatado', 'preco_maximo', 'preco_maximo_formatado', 'preco_medio', 'ativo', 'exibir_ativo', 'url_foto_capa', 'data_admissao', 'data_atualizacao', 'parceiro', 'parceiro_id', 'categoria', 'categoria_id', 'cidade', 'cidade_id', 'endereco', 'endereco_id', 'tags', 'tags_ids')
-
     
     def get_url_foto_capa(self, obj):
         return obj.foto_capa.url if obj.foto_capa else 'Nenhuma Imagem Vinculada'
