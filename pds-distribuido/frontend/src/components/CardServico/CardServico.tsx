@@ -1,0 +1,36 @@
+'use client'
+
+import './CardServico.css'
+
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import Image from "next/image";
+import { Estrelas } from "@/components/utils/utils";
+import { Servico } from "@/components/utils/interfaces";
+import { memo } from 'react';
+
+interface CardProps {
+    servico: Servico;
+    onClick: (servico: Servico) => void;
+}
+
+export const CardServico = memo(function CardServico({ servico, onClick } : CardProps) {
+    return (
+        <Card onClick={() => onClick(servico)} className="card w-[220px] h-[300px] overflow-hidden cursor-pointer">
+            <figure className='relative w-[220px] h-[180px]'>
+                <Image
+                    src={servico.imagem}
+                    alt={`Imagem do Serviço ${servico.nome}`}
+                    fill
+                    className="object-cover"
+                />
+            </figure>
+            <CardHeader>
+                <CardTitle className="text-center text-base mt-5 mb-4 truncate">{servico.nome}</CardTitle>
+            </CardHeader>
+            <CardContent className="flex items-center justify-between text-sm">
+                <div className="flex gap-0.5">{Estrelas(servico.avaliacao)}</div>
+                <p>{servico.preco_medio}</p>
+            </CardContent>
+        </Card>
+    )
+});

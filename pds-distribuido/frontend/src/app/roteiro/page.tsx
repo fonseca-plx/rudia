@@ -1,9 +1,16 @@
-import CardServico from "@/components/Card/Card";
+'use client'
+
+import AreaServicos from "@/components/AreaServicos/AreaServicos";
+import { Servico } from "@/components/utils/interfaces";
+import { servicosMocados } from "@/components/utils/servicos";
+import { useState } from "react";
 
 export default function Roteiro() {
+  const [servicos, setServicos] = useState<Servico[]>(servicosMocados);
+
   return (
-    <main>
-      <CardServico/>
+    <main className="m-16 flex justify-center">
+      <AreaServicos servicos={servicos} setServicos={setServicos}/>
     </main>
   );
 }
