@@ -9,7 +9,7 @@ export default function Roteiro() {
   const [servicos, setServicos] = useState<Servico[]>(servicosMocados);
 
   return (
-    <main className="m-16 flex justify-center">
+    <main className="m-16 flex flex-col items-center">
       <AreaServicos servicos={servicos} setServicos={setServicos}/>
     </main>
   );

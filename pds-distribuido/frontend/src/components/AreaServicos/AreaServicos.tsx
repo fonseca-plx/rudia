@@ -1,9 +1,10 @@
 'use client'
 
+import { useState } from "react"
 import { Servico } from "@/components/utils/interfaces"
 import { CardServico } from "@/components/CardServico/CardServico"
-import ModalCard from "../ModalCard/ModalCard"
-import { useState } from "react"
+import ModalCardServico from "@/components/ModalCardServico/ModalCardServico"
+import BarraProgresso from "@/components/Progresso/Progresso";
 
 interface AreaServicosProps {
     servicos: Servico[]
@@ -21,6 +22,8 @@ export default function AreaServicos({ servicos, setServicos }: AreaServicosProp
 
     return (
         <div className="flex flex-wrap justify-start items-center w-[220px] md:w-[460px] lg:w-[700px] gap-5 ">
+            <BarraProgresso/>
+            
             { servicos.map(servico => {
                 return <CardServico 
                     key={servico.id} 
@@ -31,7 +34,7 @@ export default function AreaServicos({ servicos, setServicos }: AreaServicosProp
             }
 
             { modalAberto && (
-                <ModalCard
+                <ModalCardServico
                     servico={servicoSelecionado}
                     open={modalAberto}
                     onOpenChange={setModalAberto}

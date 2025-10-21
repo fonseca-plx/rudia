@@ -1,7 +1,7 @@
 'use client'
 
-import "./ModalCard.css"
-import { MapPin, Bed, Drama, Coffee, Car } from "lucide-react";
+import "./ModalCardServico.css"
+import { MapPin, Bed, Drama, ForkKnife, BusFront } from "lucide-react";
 import Image from "next/image";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button";
@@ -16,7 +16,7 @@ interface ModalCardProps {
     onOpenChange: (open: boolean) => void;
 }
 
-export default function ModalCard({ servico, open, onOpenChange }: ModalCardProps) {
+export default function ModalCardServico({ servico, open, onOpenChange }: ModalCardProps) {
     if(!servico) return;
 
     const listarTags = (servico: Servico) => {
@@ -36,8 +36,8 @@ export default function ModalCard({ servico, open, onOpenChange }: ModalCardProp
     const iconesServico = {
         "Hospedagem": <Bed size={20} />,
         "Lazer": <Drama size={20} />,
-        "Alimentação": <Coffee size={20} />,
-        "Transporte": <Car size={20} />, 
+        "Alimentação": <ForkKnife size={20} />,
+        "Transporte": <BusFront size={20} />, 
     }
 
     return (
