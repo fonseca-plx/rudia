@@ -1,4 +1,5 @@
 import Header from "@/components/layout/Header/Header";
+import FiltrosDeServico from "@/components/common/FiltrosDeServico/FiltrosDeServico";
 import "./globals.css";
 
 export default function RootLayout({
@@ -11,6 +12,7 @@ export default function RootLayout({
 			<body>
 				<Header />
 				{children}
+				<FiltrosDeServico />
 			</body>
 		</html>
 	);
