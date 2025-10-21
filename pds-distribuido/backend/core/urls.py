@@ -4,7 +4,8 @@ from rest_framework.routers import DefaultRouter
 from rest_framework import permissions
 from drf_yasg.views import get_schema_view
 from drf_yasg import openapi
-from rudia import views
+from rudia.views import api as views
+# rudia = aplication, core = project
 
 schema_view = get_schema_view(
     openapi.Info(
@@ -21,6 +22,12 @@ schema_view = get_schema_view(
 
 router = DefaultRouter()
 router.register(r'usuarios/rudiero', views.RudieroViewSet)
+
+# Ainda não foi criada na views
+router.register(r'servicos', views.ServicoViewSet)
+
+# Endpoint para Roteiros (CDU-001)
+router.register(r'roteiros', views.RoteiroViewSet, basename='roteiro')
 
 urlpatterns = [
     path("admin/", admin.site.urls),
