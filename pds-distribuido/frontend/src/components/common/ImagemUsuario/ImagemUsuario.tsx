@@ -2,7 +2,7 @@ import React from "react";
 
 export const ImagemUsuario = () => {
 	return (
-		<div className="w-12 h-10 rounded-full bg-gray-200 flex items-center justify-center">
+		<div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center cursor-pointer">
 			<svg
 				xmlns="http://www.w3.org/2000/svg"
 				width="24"
