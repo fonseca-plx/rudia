@@ -1,5 +1,5 @@
 import Header from "@/components/layout/Header/Header";
-import FiltrosDeServico from "@/components/common/FiltrosDeServico/FiltrosDeServico";
+import FiltrosDeServico from "@/components/FiltrosDeServico/FiltrosDeServico";
 import "./globals.css";
 import { Inter } from "next/font/google";
 
@@ -18,7 +18,6 @@ export default function RootLayout({
 			<body className={inter.className}>
 				<Header />
 				{children}
-				<FiltrosDeServico />
 			</body>
 		</html>
 	);
