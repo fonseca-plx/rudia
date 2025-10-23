@@ -1,8 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* Não deve ser apagado nada do global, as customizações do Shadcn estão aqui! */
-
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -119,13 +117,4 @@
   body {
     @apply bg-background text-foreground;
   }
-}
-
-/* utility to hide scrollbars but keep scroll functionality */
-.no-scrollbar {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none; /* Chrome, Safari and Opera */
 }

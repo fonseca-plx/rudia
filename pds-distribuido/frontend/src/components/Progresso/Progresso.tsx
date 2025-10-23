@@ -13,27 +13,27 @@ const CATEGORIAS: Categoria[] = [
 
 export default function BarraProgresso() {
   return (
-    <div className="w-full max-w-2/3 mx-auto flex items-center justify-center gap-4 my-3">
-      <div className="bg-gray-300 flex justify-center w-auto py-1 rounded-4xl gap-3">
+    <div className="flex items-center justify-center gap-4 my-8">
+      <div className="bg-gray-300 flex items-center justify-center rounded-4xl gap-4 overflow-hidden h-10">
         {/* Voltar */}
         <Button
             variant="ghost"
             size="sm"
-            className="rounded-md px-4 py-2 text-sm flex items-center gap-2 hover:bg-gray-100 text-gray-600"
+            className="flex items-center h-10 px-4 py-2 text-sm gap-2 hover:bg-gray-100 text-gray-600 rounded-none cursor-pointer"
         >
             <ChevronLeft className="w-4 h-4" />
             <span>Voltar</span>
         </Button>
 
         {/* Passos */}
-        <div className="flex gap-2">
+        <div className="flex">
           {CATEGORIAS.map((categoria) => {
               return (
                   <Button
                       key={categoria.id}
                       variant="ghost"
                       size="sm"
-                      className="rounded-md px-4 py-2 text-sm flex items-center gap-2 hover:bg-gray-100 text-gray-600"
+                      className="flex items-center h-10 px-4 py-2 text-sm gap-2 hover:bg-gray-100 text-gray-600 rounded-none cursor-pointer"
                       >
                       <div className="flex items-center justify-center w-5 h-5">{categoria.icon}</div>
                       <span className="hidden md:inline">{categoria.nome}</span>
@@ -46,7 +46,7 @@ export default function BarraProgresso() {
         <Button
             variant="ghost"
             size="sm"
-            className="rounded-md px-4 py-2 text-sm flex items-center gap-2 hover:bg-gray-100 text-gray-600"
+            className="flex items-center h-10 px-4 py-2 text-sm gap-2 hover:bg-gray-100 text-gray-600 rounded-none cursor-pointer"
             aria-label="Avançar"
         >
             <span>Avançar</span>

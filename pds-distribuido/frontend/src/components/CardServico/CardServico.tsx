@@ -15,7 +15,7 @@ interface CardProps {
 
 export const CardServico = memo(function CardServico({ servico, onClick } : CardProps) {
     return (
-        <Card onClick={() => onClick(servico)} className="card w-[220px] h-[300px] overflow-hidden cursor-pointer">
+        <Card onClick={() => onClick(servico)} className="card w-[220px] h-[300px] p-0 gap-0 overflow-hidden cursor-pointer">
             <figure className='relative w-[220px] h-[180px]'>
                 <Image
                     src={servico.imagem}
