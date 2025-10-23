@@ -1,5 +1,4 @@
 import Header from "@/components/layout/Header/Header";
-import FiltrosDeServico from "@/components/FiltrosDeServico/FiltrosDeServico";
 import "./globals.css";
 import { Inter } from "next/font/google";
 

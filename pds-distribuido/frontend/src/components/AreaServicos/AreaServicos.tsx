@@ -5,7 +5,7 @@ import { Servico } from "@/components/utils/interfaces"
 import { CardServico } from "@/components/CardServico/CardServico"
 import ModalCardServico from "@/components/ModalCardServico/ModalCardServico"
 import BarraPesquisaServicos from "@/components/BarraPesquisaServicos/BarraPesquisaServicos"
-import FiltrosDeServico from "@/components/FiltrosDeServico/FiltrosDeServico"
+import FiltroServico from "@/components/FiltroServico/FiltroServico"
 
 interface AreaServicosProps {
     servicos: Servico[]
@@ -23,9 +23,9 @@ export default function AreaServicos({ servicos, setServicos }: AreaServicosProp
 
     return (
         <div className="flex flex-wrap justify-start items-center w-[220px] md:w-[460px] lg:w-[700px] gap-5">
-            <div className="w-full">
+            <div className="w-full flex">
                 <BarraPesquisaServicos />
-                <FiltrosDeServico />
+                <FiltroServico />
             </div>
             
             { servicos.map(servico => {

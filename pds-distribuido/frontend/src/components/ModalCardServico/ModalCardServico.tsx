@@ -23,7 +23,7 @@ export default function ModalCardServico({ servico, open, onOpenChange }: ModalC
         const tags = servico.tags.map(tag =>{
             return <Tooltip key={tag.id}>
                 <TooltipTrigger asChild>
-                    <li className="bg-zinc-100 p-1.5 text-[10px] rounded-lg cursor-pointer">{tag.nome}</li>
+                    <li className="bg-zinc-100 p-1.5 text-[12px] rounded-lg cursor-pointer">{tag.nome}</li>
                 </TooltipTrigger>
                 <TooltipContent>
                     <p>{tag.descricao}</p>
@@ -74,11 +74,11 @@ export default function ModalCardServico({ servico, open, onOpenChange }: ModalC
 
                         <div className="flex items-center my-3 gap-2">
                             <p className="text-2xl font-bold">{servico.preco_medio}</p>
-                            <p className="text-[10px]">Preço Médio</p>
+                            <p className="text-[12px]">Preço Médio</p>
                         </div>
 
                         <div className="flex items-center gap-2">
-                            <Button variant="outline" type="button" size="sm" className="text-[10px] botao-selecao cursor-pointer">Selecionar</Button>
+                            <Button variant="outline" type="button" size="sm" className="text-[12px] botao-selecao cursor-pointer">Selecionar</Button>
                             <Button variant="outline" size="icon-sm" className="botao-categoria cursor-pointer">
                                 {iconesServico[servico.categoria.nome] || null}
                             </Button>

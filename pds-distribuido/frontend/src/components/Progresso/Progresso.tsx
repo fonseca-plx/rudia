@@ -19,7 +19,7 @@ export default function BarraProgresso() {
         <Button
             variant="ghost"
             size="sm"
-            className="flex items-center h-10 px-4 py-2 text-sm gap-2 hover:bg-gray-100 text-gray-600 rounded-none"
+            className="flex items-center h-10 px-4 py-2 text-sm gap-2 hover:bg-gray-100 text-gray-600 rounded-none cursor-pointer"
         >
             <ChevronLeft className="w-4 h-4" />
             <span>Voltar</span>
@@ -33,7 +33,7 @@ export default function BarraProgresso() {
                       key={categoria.id}
                       variant="ghost"
                       size="sm"
-                      className="flex items-center h-10 px-4 py-2 text-sm gap-2 hover:bg-gray-100 text-gray-600 rounded-none"
+                      className="flex items-center h-10 px-4 py-2 text-sm gap-2 hover:bg-gray-100 text-gray-600 rounded-none cursor-pointer"
                       >
                       <div className="flex items-center justify-center w-5 h-5">{categoria.icon}</div>
                       <span className="hidden md:inline">{categoria.nome}</span>
@@ -46,7 +46,7 @@ export default function BarraProgresso() {
         <Button
             variant="ghost"
             size="sm"
-            className="flex items-center h-10 px-4 py-2 text-sm gap-2 hover:bg-gray-100 text-gray-600 rounded-none"
+            className="flex items-center h-10 px-4 py-2 text-sm gap-2 hover:bg-gray-100 text-gray-600 rounded-none cursor-pointer"
             aria-label="Avançar"
         >
             <span>Avançar</span>
