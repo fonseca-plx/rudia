@@ -51,7 +51,7 @@ const FiltrosDeServico = () => {
 
   return (
     <div className="flex items-center  justify-center p-2 md:p-6">
-      <div className="w-fit max-w-4xl">
+      <div className="w-full max-w-4xl">
         <div
           ref={containerRef}
           className="flex gap-2 items-center font-mono text-xs border-solid border-2 border-gray-400 inset-shadow-sm p-1 rounded-lg shadow-lg overflow-x-auto no-scrollbar select-none cursor-grab"
