@@ -1,18 +1,72 @@
 'use client'
 
-import AreaServicos from "@/components/Roteiro/AreaServicos/AreaServicos";
-import { Servico } from "@/components/utils/interfaces";
+import { Categoria, Servico } from "@/components/utils/interfaces";
 import { servicosMocados } from "@/components/utils/servicos";
 import { useState } from "react";
-import BarraProgresso from "@/components/Roteiro/Progresso/Progresso";
+import BarraProgresso from "@/components/Roteiro/BarraProgresso/BarraProgresso";
+import BarraPesquisaServicos from "@/components/Roteiro/BarraPesquisaServicos/BarraPesquisaServicos"
+import FiltroServico from "@/components/Roteiro/FiltroServico/FiltroServico"
+import { CardServico } from "@/components/Roteiro/CardServico/CardServico"
+import ModalCardServico from "@/components/Roteiro/ModalCardServico/ModalCardServico"
+import { BusFront, Bed, Drama, ForkKnife } from "lucide-react"
+
+const categorias: Categoria[] = [
+  { id: 1, nome: "Hospedagem", icon: <Bed className="w-4 h-4" />, cor: "#D7D5F0"},
+  { id: 2, nome: "Lazer", icon: <Drama className="w-4 h-4" />, cor: "#FFF5CC" },
+  { id: 3, nome: "Alimentação", icon: <ForkKnife className="w-4 h-4" />, cor: "#FBD7B6" },
+  { id: 4, nome: "Transporte", icon: <BusFront className="w-4 h-4" />, cor: "#D8F3DF" },
+];
 
 export default function Roteiro() {
   const [servicos, setServicos] = useState<Servico[]>(servicosMocados);
 
+  const [modalAberto, setModalAberto] = useState<boolean>(false);
+  const [servicoSelecionado, setServicoSelecionado] = useState<Servico | null>(null);
+  
+  const [categoriaSelecionada, setCategoriaSelecionada] = useState<Categoria>(categorias[0]);
+
+  const eventoClick = (servico: Servico) => {
+      setServicoSelecionado(servico);
+      setModalAberto(true);
+  }
+
   return (
-    <main className="flex flex-col items-center justify-center p-6">
-      <BarraProgresso />
-      <AreaServicos servicos={servicos} setServicos={setServicos}/>
+    <main className="flex flex-col items-center justify-center m-6 p-6 space-y-8">
+
+      {/* <FiltroGeral /> */}
+      <BarraProgresso 
+        categorias={categorias} 
+        categoriaSelecionada={categoriaSelecionada} 
+        setCategoriaSelecionada={setCategoriaSelecionada}
+      />
+
+      <div className="max-w-max flex flex-col gap-3 md:gap-1 md:flex-row items-center justify-center">
+        <BarraPesquisaServicos />
+        <FiltroServico 
+          categoriaSelecionada={categoriaSelecionada}
+        />
+      </div>
+
+      <div className="flex items-center justify-center gap-5">            
+            <div className="flex flex-wrap justify-start items-center w-[220px] md:w-[460px] lg:w-[700px] gap-5">
+                { servicos.map(servico => {
+                    return servico.categoria.nome === categoriaSelecionada.nome && <CardServico 
+                      key={servico.id} 
+                      servico={servico}
+                      onClick={eventoClick}
+                    />
+                  })
+                }
+
+                { modalAberto && (
+                    <ModalCardServico
+                        servico={servicoSelecionado}
+                        open={modalAberto}
+                        onOpenChange={setModalAberto}
+                    /> 
+                )}
+            </div>
+        </div>
     </main>
   );
 }
