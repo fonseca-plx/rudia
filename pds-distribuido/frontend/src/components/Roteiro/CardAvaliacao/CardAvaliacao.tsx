@@ -1,7 +1,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avaliacao } from "@/components/utils/interfaces"
-import { Estrelas } from "../utils/utils";
+import { Estrelas } from "../../utils/utils";
 
 interface CardAvaliacaoProps {
     avaliacao: Avaliacao
@@ -9,7 +9,7 @@ interface CardAvaliacaoProps {
 
 export default function CardAvaliacao({ avaliacao }: CardAvaliacaoProps) {
     return (
-        <Card className="card w-[265px] h-[165px] ml-2.5 flex-shrink-0 p-4 cursor-pointer gap-0">
+        <Card className="card w-[265px] h-[165px] ml-2.5 flex-shrink-0 p-4 cursor-pointer gap-0 transition-transform duration-300 ease-in-out hover:-translate-y-1">
             <CardHeader className="flex items-center justify-start p-0 gap-2">
                 <div className="flex items-center justify-center bg-zinc-300 w-6 h-6 rounded-full overflow-hidden">
 

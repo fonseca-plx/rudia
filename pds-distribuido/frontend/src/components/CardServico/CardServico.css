@@ -1,9 +1,0 @@
-@import '../../app/globals.css';
-
-.card {
-  transition: transform 0.3s ease-in-out;
-}
-
-.card:hover {
-    transform: translateY(-4px);
-}
