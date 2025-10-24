@@ -23,7 +23,7 @@ export default function AreaServicos({ servicos, setServicos }: AreaServicosProp
 
     return (
         <div className="flex flex-col items-center justify-center gap-5">
-            <div className="w-full">
+            <div className="w-full flex flex-col md:flex-row items-center">
                 <BarraPesquisaServicos />
                 <FiltroServico />
             </div>

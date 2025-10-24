@@ -12,6 +12,8 @@ const CATEGORIAS: Categoria[] = [
 ];
 
 export default function BarraProgresso() {
+  
+
   return (
     <div className="flex items-center justify-center gap-4 my-8">
       <div className="bg-gray-200 flex items-center justify-center rounded-4xl gap-4 overflow-hidden h-10">
