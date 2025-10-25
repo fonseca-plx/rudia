@@ -1,5 +1,5 @@
 
-import { Servico } from "@/components/utils/interfaces";
+import { Cidade, Servico } from "@/components/utils/interfaces";
 
 export const servicosMocados: Servico[] = [
   {
@@ -107,3 +107,87 @@ Ideal para quem busca liberdade e mobilidade sem complicações.`,
     ],
   },
 ];
+
+
+export const cidadesMocadas: Cidade[] = [
+  { "id": 1, "nome": "Rio Branco", "estado": "AC" },
+  { "id": 2, "nome": "Cruzeiro do Sul", "estado": "AC" },
+  
+  { "id": 3, "nome": "Maceió", "estado": "AL" },
+  { "id": 4, "nome": "Arapiraca", "estado": "AL" },
+  
+  { "id": 5, "nome": "Macapá", "estado": "AP" },
+  { "id": 6, "nome": "Santana", "estado": "AP" },
+  
+  { "id": 7, "nome": "Manaus", "estado": "AM" },
+  { "id": 8, "nome": "Parintins", "estado": "AM" },
+  
+  { "id": 9, "nome": "Salvador", "estado": "BA" },
+  { "id": 10, "nome": "Feira de Santana", "estado": "BA" },
+  
+  { "id": 11, "nome": "Fortaleza", "estado": "CE" },
+  { "id": 12, "nome": "Juazeiro do Norte", "estado": "CE" },
+  
+  { "id": 13, "nome": "Brasília", "estado": "DF" },
+  { "id": 14, "nome": "Ceilândia", "estado": "DF" },
+  
+  { "id": 15, "nome": "Vitória", "estado": "ES" },
+  { "id": 16, "nome": "Vila Velha", "estado": "ES" },
+  
+  { "id": 17, "nome": "Goiânia", "estado": "GO" },
+  { "id": 18, "nome": "Anápolis", "estado": "GO" },
+  
+  { "id": 19, "nome": "São Luís", "estado": "MA" },
+  { "id": 20, "nome": "Imperatriz", "estado": "MA" },
+  
+  { "id": 21, "nome": "Cuiabá", "estado": "MT" },
+  { "id": 22, "nome": "Rondonópolis", "estado": "MT" },
+  
+  { "id": 23, "nome": "Campo Grande", "estado": "MS" },
+  { "id": 24, "nome": "Dourados", "estado": "MS" },
+  
+  { "id": 25, "nome": "Belo Horizonte", "estado": "MG" },
+  { "id": 26, "nome": "Uberlândia", "estado": "MG" },
+  
+  { "id": 27, "nome": "Belém", "estado": "PA" },
+  { "id": 28, "nome": "Santarém", "estado": "PA" },
+  
+  { "id": 29, "nome": "João Pessoa", "estado": "PB" },
+  { "id": 30, "nome": "Campina Grande", "estado": "PB" },
+  
+  { "id": 31, "nome": "Curitiba", "estado": "PR" },
+  { "id": 32, "nome": "Londrina", "estado": "PR" },
+  
+  { "id": 33, "nome": "Recife", "estado": "PE" },
+  { "id": 34, "nome": "Caruaru", "estado": "PE" },
+  
+  { "id": 35, "nome": "Teresina", "estado": "PI" },
+  { "id": 36, "nome": "Parnaíba", "estado": "PI" },
+  
+  { "id": 37, "nome": "Rio de Janeiro", "estado": "RJ" },
+  { "id": 38, "nome": "Niterói", "estado": "RJ" },
+  
+  { "id": 39, "nome": "Natal", "estado": "RN" },
+  { "id": 40, "nome": "Mossoró", "estado": "RN" },
+  
+  { "id": 41, "nome": "Porto Alegre", "estado": "RS" },
+  { "id": 42, "nome": "Caxias do Sul", "estado": "RS" },
+  
+  { "id": 43, "nome": "Porto Velho", "estado": "RO" },
+  { "id": 44, "nome": "Ji-Paraná", "estado": "RO" },
+  
+  { "id": 45, "nome": "Boa Vista", "estado": "RR" },
+  { "id": 46, "nome": "Rorainópolis", "estado": "RR" },
+  
+  { "id": 47, "nome": "Florianópolis", "estado": "SC" },
+  { "id": 48, "nome": "Joinville", "estado": "SC" },
+  
+  { "id": 49, "nome": "São Paulo", "estado": "SP" },
+  { "id": 50, "nome": "Campinas", "estado": "SP" },
+  
+  { "id": 51, "nome": "Aracaju", "estado": "SE" },
+  { "id": 52, "nome": "Nossa Senhora do Socorro", "estado": "SE" },
+  
+  { "id": 53, "nome": "Palmas", "estado": "TO" },
+  { "id": 54, "nome": "Araguaína", "estado": "TO" }
+]

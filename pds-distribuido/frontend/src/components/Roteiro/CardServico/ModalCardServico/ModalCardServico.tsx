@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Estrelas } from "@/components/utils/utils";
 import { Servico } from "@/components/utils/interfaces";
-import CardAvaliacao from "@/components/Roteiro/CardAvaliacao/CardAvaliacao";
+import CardAvaliacao from "./CardAvaliacao";
 
 interface ModalCardProps {
     servico: Servico | null;

@@ -1,7 +1,7 @@
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Avaliacao } from "@/components/utils/interfaces"
-import { Estrelas } from "../../utils/utils";
+import { Estrelas } from "../../../utils/utils";
 
 interface CardAvaliacaoProps {
     avaliacao: Avaliacao

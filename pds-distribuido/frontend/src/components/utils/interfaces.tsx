@@ -28,3 +28,9 @@ export interface Servico {
     tags: Tag[];
     avaliacoes: Avaliacao[];
 }
+
+export interface Cidade {
+    id: number;
+    nome: string;
+    estado: "AC" | "AL" | "AP" | "AM" | "BA" | "CE" | "DF" | "ES" | "GO" | "MA" | "MT" | "MS" | "MG" | "PA" | "PB" | "PR" | "PE" | "PI" | "RJ" | "RN" | "RS" | "RO" | "RR" | "SC" | "SP" | "SE" | "TO";
+}

@@ -1,13 +1,14 @@
 'use client'
 
 import { Categoria, Servico } from "@/components/utils/interfaces";
-import { servicosMocados } from "@/components/utils/servicos";
+import { servicosMocados } from "@/components/utils/dadosMocados";
 import { useState } from "react";
+import FiltroGeral from "@/components/Roteiro/FiltroGeral/FiltroGeral";
 import BarraProgresso from "@/components/Roteiro/BarraProgresso/BarraProgresso";
 import BarraPesquisaServicos from "@/components/Roteiro/BarraPesquisaServicos/BarraPesquisaServicos"
 import FiltroServico from "@/components/Roteiro/FiltroServico/FiltroServico"
 import { CardServico } from "@/components/Roteiro/CardServico/CardServico"
-import ModalCardServico from "@/components/Roteiro/ModalCardServico/ModalCardServico"
+import ModalCardServico from "@/components/Roteiro/CardServico/ModalCardServico/ModalCardServico"
 import { BusFront, Bed, Drama, ForkKnife } from "lucide-react"
 
 export interface Etapa extends Categoria {
@@ -39,7 +40,7 @@ export default function Roteiro() {
   return (
     <main className="flex flex-col items-center justify-center m-6 p-6 space-y-8">
 
-      {/* <FiltroGeral /> */}
+      <FiltroGeral />
       <BarraProgresso 
         etapas={etapas} 
         etapaAtual={etapaAtual} 
