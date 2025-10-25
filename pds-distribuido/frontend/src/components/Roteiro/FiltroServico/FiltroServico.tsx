@@ -5,11 +5,8 @@ import { Star } from 'lucide-react';
 import { Tags } from 'lucide-react';
 import { Categoria } from "@/components/utils/interfaces";
 
-interface FiltroServicoProps {
-  categoriaSelecionada: Categoria;
-}
 
-const FiltroServico = ({ categoriaSelecionada }: FiltroServicoProps) => {
+const FiltroServico = () => {
   const filtros = [
     { id: 1, nome: "Etiquetas", icone: <Tags className="w-4 h-4" /> },
     { id: 2, nome: "Avaliação", icone: <Star className="w-4 h-4" /> },
@@ -23,7 +20,6 @@ const FiltroServico = ({ categoriaSelecionada }: FiltroServicoProps) => {
           return <div 
             key={filtro.id} 
             className="flex items-center justify-center gap-2 bg-none rounded-md p-2 w-28 md:flex-1 transition-all duration-300 cursor-pointer"
-            style={ {backgroundColor: categoriaSelecionada.cor} }
           >
             {filtro.icone}
             <span className="text-xs">{filtro.nome}</span>

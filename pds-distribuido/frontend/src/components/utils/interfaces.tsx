@@ -14,8 +14,6 @@ export interface Avaliacao {
 export interface Categoria {
     id: number;
     nome: "Hospedagem" | "Lazer" | "Alimentação" | "Transporte";
-    icon?: React.ReactNode;
-    cor?: string;
 }
 
 export interface Servico {

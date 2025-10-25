@@ -1,18 +1,26 @@
 
-import { Categoria } from "@/components/utils/interfaces";
+import { Etapa } from "@/app/roteiro/page";
 
-export function useEtapas(categorias: Categoria[], categoriaAtual: Categoria) {
-  const indiceAtual = categorias.findIndex(categoria => categoria.id === categoriaAtual.id);
+interface UseEtapasResult {
+  indiceAtual: number;
+  avancar: () => Etapa | null;
+  voltar: () => Etapa | null;
+}
+
+export function useEtapas(etapas: Etapa[], etapaAtual: Etapa | null): UseEtapasResult {
+  if (!etapaAtual) return { indiceAtual: -1, avancar: () => null, voltar: () => null };
+
+  const indiceAtual = etapas.findIndex(categoria => categoria.id === etapaAtual.id);
 
   const avancar = () =>
-    indiceAtual < categorias.length - 1
-      ? categorias[indiceAtual + 1]
-      : categoriaAtual;
+    indiceAtual < etapas.length - 1
+      ? etapas[indiceAtual + 1]
+      : etapaAtual;
 
   const voltar = () =>
     indiceAtual > 0
-      ? categorias[indiceAtual - 1]
-      : categoriaAtual;
+      ? etapas[indiceAtual - 1]
+      : etapaAtual;
 
   return { indiceAtual, avancar, voltar };
 }

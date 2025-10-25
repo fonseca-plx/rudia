@@ -2,55 +2,49 @@
 
 import React from "react";
 import { Button } from "@/components/ui/button";
+import { EtapaRoteiro } from "./EtapaRoteiro";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Categoria } from "@/components/utils/interfaces";
 import { useEtapas } from "./useEtapas";
-import { Etapa } from "./Etapa";
+import { Etapa } from "@/app/roteiro/page";
 
 interface BarraProgressoProps {
-  categorias: Categoria[];
-  categoriaSelecionada: Categoria;
-  setCategoriaSelecionada: React.Dispatch<React.SetStateAction<Categoria>>;
+  etapas: Etapa[];
+  etapaAtual: Etapa | null;
+  setEtapaAtual: React.Dispatch<React.SetStateAction<Etapa | null>>;
 }
 
-export default function BarraProgresso({
-  categorias,
-  categoriaSelecionada,
-  setCategoriaSelecionada,
-}: BarraProgressoProps) {
-  const { indiceAtual, avancar, voltar } = useEtapas(categorias, categoriaSelecionada);
+export default function BarraProgresso({ etapas, etapaAtual, setEtapaAtual }: BarraProgressoProps) {
+  const { indiceAtual, voltar, avancar } = useEtapas(etapas, etapaAtual);
+  
+  const btnClasse = "flex items-center h-10 px-4 py-2 text-sm gap-2 hover:bg-gray-100 text-gray-600 rounded-none cursor-pointer disabled:opacity-50";
 
   return (
     <div className="flex items-center justify-center gap-4">
       <div className="bg-gray-200 flex items-center justify-center rounded-4xl overflow-hidden h-10 shadow-sm">
-        {/* Voltar */}
         <Button
           variant="ghost"
           size="sm"
-          onClick={() => setCategoriaSelecionada(voltar())}
-          disabled={indiceAtual === 0}
-          className="flex items-center h-10 px-4 py-2 text-sm gap-2 hover:bg-gray-100 text-gray-600 rounded-none cursor-pointer disabled:opacity-50"
+          onClick={() => voltar && setEtapaAtual(voltar())}
+          disabled={indiceAtual <= 0}
+          className={btnClasse}
         >
           <ChevronLeft className="w-4 h-4" />
           <span>Voltar</span>
         </Button>
 
-        {/* Etapas */}
         <div className="flex">
-          {categorias.map((categoria, i) => {
-            let estado: "anterior" | "atual" | "proxima" =
-              i < indiceAtual ? "anterior" : i === indiceAtual ? "atual" : "proxima";
-            return <Etapa key={categoria.id} categoria={categoria} estado={estado} />;
+          {etapas.map((etapaRoteiro, indice) => {
+            const estado = indice < indiceAtual ? "Concluida" : indice === indiceAtual ? "Atual" : "A Concluir";
+            return <EtapaRoteiro key={etapaRoteiro.id} etapa={{ ...etapaRoteiro, estado }} />;
           })}
         </div>
 
-        {/* Avançar */}
         <Button
           variant="ghost"
           size="sm"
-          onClick={() => setCategoriaSelecionada(avancar())}
-          disabled={indiceAtual === categorias.length - 1}
-          className="flex items-center h-10 px-4 py-2 text-sm gap-2 hover:bg-gray-100 text-gray-600 rounded-none cursor-pointer disabled:opacity-50"
+          onClick={() => avancar && setEtapaAtual(avancar())}
+          disabled={indiceAtual < 0 || indiceAtual >= etapas.length - 1}
+          className={btnClasse}
         >
           <span>Avançar</span>
           <ChevronRight className="w-4 h-4" />

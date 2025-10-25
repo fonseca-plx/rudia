@@ -10,11 +10,17 @@ import { CardServico } from "@/components/Roteiro/CardServico/CardServico"
 import ModalCardServico from "@/components/Roteiro/ModalCardServico/ModalCardServico"
 import { BusFront, Bed, Drama, ForkKnife } from "lucide-react"
 
-const categorias: Categoria[] = [
-  { id: 1, nome: "Hospedagem", icon: <Bed className="w-4 h-4" />, cor: "#D7D5F0"},
-  { id: 2, nome: "Lazer", icon: <Drama className="w-4 h-4" />, cor: "#FFF5CC" },
-  { id: 3, nome: "Alimentação", icon: <ForkKnife className="w-4 h-4" />, cor: "#FBD7B6" },
-  { id: 4, nome: "Transporte", icon: <BusFront className="w-4 h-4" />, cor: "#D8F3DF" },
+export interface Etapa extends Categoria {
+  icon?: React.ReactNode;
+  cor?: string;
+  estado?: "Concluida" | "Atual" | "A Concluir";
+}
+
+const etapas: Etapa[] = [
+  { id: 1, nome: "Hospedagem", icon: <Bed className="w-4 h-4" />, cor: "#D7D5F0", estado: "A Concluir"},
+  { id: 2, nome: "Lazer", icon: <Drama className="w-4 h-4" />, cor: "#FFF5CC", estado: "A Concluir" },
+  { id: 3, nome: "Alimentação", icon: <ForkKnife className="w-4 h-4" />, cor: "#FBD7B6", estado:"A Concluir" },
+  { id: 4, nome: "Transporte", icon: <BusFront className="w-4 h-4" />, cor: "#D8F3DF", estado: "A Concluir" },
 ];
 
 export default function Roteiro() {
@@ -23,7 +29,7 @@ export default function Roteiro() {
   const [modalAberto, setModalAberto] = useState<boolean>(false);
   const [servicoSelecionado, setServicoSelecionado] = useState<Servico | null>(null);
   
-  const [categoriaSelecionada, setCategoriaSelecionada] = useState<Categoria>(categorias[0]);
+  const [etapaAtual, setEtapaAtual] = useState<Etapa | null>(etapas[0]);
 
   const eventoClick = (servico: Servico) => {
       setServicoSelecionado(servico);
@@ -35,38 +41,36 @@ export default function Roteiro() {
 
       {/* <FiltroGeral /> */}
       <BarraProgresso 
-        categorias={categorias} 
-        categoriaSelecionada={categoriaSelecionada} 
-        setCategoriaSelecionada={setCategoriaSelecionada}
+        etapas={etapas} 
+        etapaAtual={etapaAtual} 
+        setEtapaAtual={setEtapaAtual}
       />
 
       <div className="max-w-max flex flex-col gap-3 md:gap-1 md:flex-row items-center justify-center">
         <BarraPesquisaServicos />
-        <FiltroServico 
-          categoriaSelecionada={categoriaSelecionada}
-        />
+        <FiltroServico />
       </div>
 
       <div className="flex items-center justify-center gap-5">            
             <div className="flex flex-wrap justify-start items-center w-[220px] md:w-[460px] lg:w-[700px] gap-5">
                 { servicos.map(servico => {
-                    return servico.categoria.nome === categoriaSelecionada.nome && <CardServico 
+                    return (etapaAtual && servico.categoria.nome === etapaAtual.nome) && <CardServico 
                       key={servico.id} 
                       servico={servico}
                       onClick={eventoClick}
                     />
                   })
                 }
-
-                { modalAberto && (
-                    <ModalCardServico
-                        servico={servicoSelecionado}
-                        open={modalAberto}
-                        onOpenChange={setModalAberto}
-                    /> 
-                )}
             </div>
         </div>
+
+        { modalAberto && (
+            <ModalCardServico
+                servico={servicoSelecionado}
+                open={modalAberto}
+                onOpenChange={setModalAberto}
+            /> 
+        )}
     </main>
   );
 }
