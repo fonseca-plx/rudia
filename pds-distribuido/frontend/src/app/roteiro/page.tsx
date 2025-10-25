@@ -30,17 +30,21 @@ export default function Roteiro() {
   const [modalAberto, setModalAberto] = useState<boolean>(false);
   const [servicoSelecionado, setServicoSelecionado] = useState<Servico | null>(null);
   
-  const [etapaAtual, setEtapaAtual] = useState<Etapa | null>(etapas[0]);
+  const [etapaAtual, setEtapaAtual] = useState<Etapa | null>(null);
 
   const eventoClick = (servico: Servico) => {
-      setServicoSelecionado(servico);
-      setModalAberto(true);
+    setServicoSelecionado(servico);
+    setModalAberto(true);
+  }
+
+  const proximaEtapa = () => {
+    setEtapaAtual(etapas[0]);
   }
 
   return (
     <main className="flex flex-col items-center justify-center m-6 p-6 space-y-8">
 
-      <FiltroGeral />
+      <FiltroGeral proximaEtapa={proximaEtapa} />
       <BarraProgresso 
         etapas={etapas} 
         etapaAtual={etapaAtual} 

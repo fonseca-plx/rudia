@@ -15,7 +15,7 @@ const FiltroServico = () => {
 
   return (
     <div className="flex items-center justify-center p-1 md:p-4">
-      <div className="flex flex-wrap md:flex-nowrap items-center justify-center font-mono text-xs p-1 size-fit max-w-4xl gap-2 rounded-1xl shadow-sm border border-[#120F3D]">
+      <div className="flex flex-wrap md:flex-nowrap items-center justify-center font-mono text-xs p-1 size-fit max-w-4xl gap-2">
         { filtros.map(filtro => {
           return <div 
             key={filtro.id} 
