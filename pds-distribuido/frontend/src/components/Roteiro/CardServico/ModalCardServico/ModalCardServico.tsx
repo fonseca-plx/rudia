@@ -6,8 +6,8 @@ import Image from "next/image";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { Estrelas } from "@/components/utils/utils";
-import { Servico } from "@/components/utils/interfaces";
+import { Servico } from "@/lib/utils/Interfaces";
+import { Estrelas } from "@/lib/utils/EstrelasAvaliacao";
 import CardAvaliacao from "./CardAvaliacao";
 
 interface ModalCardProps {

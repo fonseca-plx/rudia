@@ -1,5 +1,5 @@
 
-import { Cidade, Servico } from "@/components/utils/interfaces";
+import { Cidade, Servico } from "@/lib/utils/Interfaces";
 
 export const servicosMocados: Servico[] = [
   {

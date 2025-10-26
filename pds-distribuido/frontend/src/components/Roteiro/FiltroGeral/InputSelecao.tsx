@@ -2,7 +2,7 @@
 
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
 import { MapPin } from "lucide-react";
-import { cidadesMocadas } from "@/components/utils/dadosMocados";
+import { cidadesMocadas } from "@/lib/utils/dadosMocados";
 
 interface InputSelecaoProps {
     cidade: string | undefined;

@@ -2,8 +2,8 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Image from "next/image";
-import { Estrelas } from "@/components/utils/utils";
-import { Servico } from "@/components/utils/interfaces";
+import { Estrelas } from "@/lib/utils/EstrelasAvaliacao";
+import { Servico } from "@/lib/utils/Interfaces";
 import { memo } from 'react';
 
 interface CardProps {

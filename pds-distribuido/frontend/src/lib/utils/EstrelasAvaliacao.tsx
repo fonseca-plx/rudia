@@ -16,9 +16,3 @@ export const Estrelas = (nota: number) => {
 
     return estrelas;
 }
-
-export const NumeroViajantes = (viajantes: string) => {
-    const numeros = Number(viajantes.replace(/\D/g, ""));
-
-    return numeros === 0 ? numeros : undefined;
-}

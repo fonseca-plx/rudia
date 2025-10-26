@@ -3,7 +3,7 @@ import React from "react";
 import { CircleDollarSign } from 'lucide-react';
 import { Star } from 'lucide-react';
 import { Tags } from 'lucide-react';
-import { Categoria } from "@/components/utils/interfaces";
+import { Categoria } from "@/lib/utils/Interfaces";
 
 
 const FiltroServico = () => {
