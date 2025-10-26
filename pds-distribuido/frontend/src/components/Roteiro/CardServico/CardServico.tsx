@@ -3,7 +3,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Image from "next/image";
 import { Estrelas } from "@/lib/utils/EstrelasAvaliacao";
-import { Servico } from "@/lib/utils/Interfaces";
+import { Servico } from "@/lib/utils/InterfacesRequisicao";
 import { memo } from 'react';
 
 interface CardProps {

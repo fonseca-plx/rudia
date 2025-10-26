@@ -6,7 +6,7 @@ import Image from "next/image";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { Servico } from "@/lib/utils/Interfaces";
+import { Servico } from "@/lib/utils/InterfacesRequisicao";
 import { Estrelas } from "@/lib/utils/EstrelasAvaliacao";
 import CardAvaliacao from "./CardAvaliacao";
 
@@ -94,7 +94,7 @@ export default function ModalCardServico({ servico, open, onOpenChange }: ModalC
 
                     <section className="w-screen space-y-2.5">
                         <h2 className="text-lg font-bold">Avaliações ({servico.avaliacoes.length})</h2>
-                        <div className="flex animate-scroll-x hover:[animation-play-state:paused]">
+                        <div className="flex animate-scroll-x hover:paused">
                             {[...servico.avaliacoes, ...servico.avaliacoes].map((avalicao, index) => {
                                 return <CardAvaliacao key={index} avaliacao={avalicao}/>
                             })}

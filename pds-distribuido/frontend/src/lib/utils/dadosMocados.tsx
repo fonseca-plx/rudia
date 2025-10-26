@@ -1,7 +1,5 @@
 
-import { Cidade, Servico } from "@/lib/utils/Interfaces";
-
-export const servicosMocados: Servico[] = [
+export const servicosMocados = [
   {
     id: 1,
     nome: "Hotel Pousada Sol",
@@ -109,7 +107,7 @@ Ideal para quem busca liberdade e mobilidade sem complicações.`,
 ];
 
 
-export const cidadesMocadas: Cidade[] = [
+export const cidadesMocadas = [
   { "id": 1, "nome": "Rio Branco", "estado": "AC" },
   { "id": 2, "nome": "Cruzeiro do Sul", "estado": "AC" },
   

@@ -1,6 +1,6 @@
 'use client'
 
-import { Categoria, Servico } from "@/lib/utils/Interfaces";
+import { Categoria, Servico } from "@/lib/utils/InterfacesRequisicao";
 import { servicosMocados } from "@/lib/utils/dadosMocados";
 import { useState } from "react";
 import FiltroGeral from "@/components/Roteiro/FiltroGeral/FiltroGeral";
