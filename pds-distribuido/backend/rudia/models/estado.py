@@ -4,13 +4,8 @@ class Estado(models.Model):
     nome = models.CharField(max_length=50, unique=True)
     sigla = models.CharField(max_length=2, unique=True)
 
-    '''Propriedades adicionais do Modelo Estado'''
-    @property
-    def estado_formatado(self) -> str:
-        return f'{self.nome} ({self.sigla})'
-
     def __str__(self) -> str:
-        return self.estado_formatado
+        return f"{self.nome} ({self.sigla})"
     
     class Meta:
         db_table = 'estado'
