@@ -14,6 +14,13 @@ from .estado import EstadoSerializer
 from .imagem_cidade import ImagemCidadeSerializer
 from .analise_proposta_servico import AnalisePropostaServicoSerializer
 from .roteiro import RoteiroSerializer
+from .cidade_simples import CidadeSimplesSerializer
+from .avaliacao_simples import AvaliacaoSimplesSerializer
+from .avaliacao_completa import AvaliacaoCompletaSerializer
+from .servico_lista import ServicoListaSerializer
+from .servico_detalhe import ServicoDetalheSerializer
+from .servico_roteiro import ServicoRoteiroSerializer
+from .roteiro_completo import RoteiroCompletoSerializer
 
 __all__ = [
     'RudieroSerializer',
@@ -32,4 +39,11 @@ __all__ = [
     'ImagemCidadeSerializer',
     'AnalisePropostaServicoSerializer',
     'RoteiroSerializer',
+    'CidadeSimplesSerializer',
+    'AvaliacaoSimplesSerializer',
+    'AvaliacaoCompletaSerializer',
+    'ServicoListaSerializer',
+    'ServicoDetalheSerializer',
+    'ServicoRoteiroSerializer',
+    'RoteiroCompletoSerializer',
 ]

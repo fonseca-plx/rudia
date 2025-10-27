@@ -2,43 +2,80 @@ from rest_framework import viewsets, status, generics
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from django.core.exceptions import ValidationError
-from rest_framework.permissions import IsAuthenticated
-from ..models import Rudiero, Servico, Roteiro
-from ..serializers import RudieroSerializer, ServicoSerializer, RoteiroSerializer
+from rest_framework.permissions import IsAuthenticated, AllowAny
+from django.db.models import Q
+from datetime import datetime
+from ..models import Rudiero, Servico, Roteiro, Cidade
+from ..serializers import (
+    RudieroSerializer, 
+    CidadeSimplesSerializer,
+    ServicoListaSerializer,
+    ServicoDetalheSerializer,
+    RoteiroCompletoSerializer
+)
 from ..services.criar_roteiro_personalizado import CriarRoteiroPersonalizadoService
 
-# essa view servira para fazer
 class RudieroViewSet(viewsets.ModelViewSet):
+    """ViewSet para gerenciar Rudieros (viajantes)"""
     queryset = Rudiero.objects.all()
     serializer_class = RudieroSerializer
     permission_classes = [IsAuthenticated]
 
-# class ServicoViewSet(viewsets.ModelViewSet):
-#     queryset = Servico.objects.filter(ativo=True)[:10] # Obtém os 10 primeiros serviços publicados
-#     serializer_class = ServicoSerializer
 
-class ServicoViewSet(generics.ListAPIView):
-    queryset = Servico.objects.filter(ativo=True)[:10]
-    serializer_class = ServicoSerializer
+class CidadeViewSet(viewsets.ReadOnlyModelViewSet):
+    """ViewSet para listagem de cidades - GET /cidade"""
+    queryset = Cidade.objects.all()
+    serializer_class = CidadeSimplesSerializer
+    permission_classes = [AllowAny]
 
-    # def get_queryset(self):
-    #     """Permitir filtros por categoria, cidade e faixa de preço"""
-    #     queryset = super().get_queryset()
-    #     categoria_id = self.request.query_params.get('categoria_id')
-    #     cidade_id = self.request.query_params.get('cidade_id')
-    #     preco_minimo = self.request.query_params.get('preco_minimo')
-    #     preco_maximo = self.request.query_params.get('preco_maximo')
-
-    #     if categoria_id:
-    #         queryset = queryset.filter(categoria__id=categoria_id)
-    #     if cidade_id:
-    #         queryset = queryset.filter(cidade__id=cidade_id)
-    #     if preco_minimo:
-    #         queryset = queryset.filter(preco_minimo__gte=preco_minimo)
-    #     if preco_maximo:
-    #         queryset = queryset.filter(preco_maximo__lte=preco_maximo)
-
-    #     return queryset
+class ServicoViewSet(viewsets.ReadOnlyModelViewSet):
+    """
+    ViewSet para serviços:
+    - GET /servico - Lista serviços ativos
+    - GET /servico/{id} - Detalhes de um serviço
+    - GET /servico/{categoria} - Filtra por categoria com query params
+    """
+    permission_classes = [AllowAny]
+    
+    def get_queryset(self):
+        queryset = Servico.objects.filter(ativo=True)
+        
+        # Filtros para endpoint /servico/{categoria}
+        destino = self.request.query_params.get('destino')
+        data_partida = self.request.query_params.get('data_partida')
+        data_retorno = self.request.query_params.get('data_retorno')
+        viajantes = self.request.query_params.get('viajantes')
+        
+        if destino:
+            queryset = queryset.filter(cidade_id=destino)
+        
+        if viajantes:
+            try:
+                num_viajantes = int(viajantes)
+                queryset = queryset.filter(
+                    Q(capacidade_maxima__gte=num_viajantes) | Q(capacidade_maxima__isnull=True)
+                )
+            except ValueError:
+                pass
+        
+        return queryset
+    
+    def get_serializer_class(self):
+        if self.action == 'retrieve':
+            return ServicoDetalheSerializer
+        return ServicoListaSerializer
+    
+    @action(detail=False, methods=['get'], url_path=r'categoria/(?P<categoria_nome>[^/.]+)')
+    def por_categoria(self, request, categoria_nome=None):
+        """Endpoint /servico/categoria/{nome}?destino=id&data_partida=string&data_retorno=string&viajantes=number"""
+        queryset = self.get_queryset()
+        
+        # Filtrar por categoria
+        if categoria_nome:
+            queryset = queryset.filter(categoria__nome__iexact=categoria_nome)
+        
+        serializer = ServicoListaSerializer(queryset, many=True, context={'request': request})
+        return Response(serializer.data)
 
 # O que o CDU-001 requer:
 # Fluxo completo com múltiplas etapas:
@@ -59,17 +96,28 @@ class ServicoViewSet(generics.ListAPIView):
 # Limitações de quantidade de serviços
 # Diferentes tratamentos para tipos de transporte
 
-# essa view servira para fazer um post de um novo roteiro
 class RoteiroViewSet(viewsets.ModelViewSet):
-    serializer_class = RoteiroSerializer
+    """
+    ViewSet para roteiros:
+    - POST /roteiro - Cria um novo roteiro
+    - GET /roteiro - Lista roteiros do usuário autenticado
+    - GET /roteiro/{id} - Detalhes de um roteiro
+    """
+    serializer_class = RoteiroCompletoSerializer
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
         user = self.request.user
         if hasattr(user, 'rudiero'):
             return Roteiro.objects.filter(rudiero=user.rudiero)
-        # Retorna queryset vazio se não for Rudiero
-        return Roteiro.objects.none() 
+        return Roteiro.objects.none()
+    
+    def perform_create(self, serializer):
+        """Associa automaticamente o rudiero autenticado ao roteiro"""
+        if hasattr(self.request.user, 'rudiero'):
+            serializer.save(rudiero=self.request.user.rudiero)
+        else:
+            serializer.save() 
 
     # detail = False pq n é para um item específico
     @action(detail=False, methods=['post'])
