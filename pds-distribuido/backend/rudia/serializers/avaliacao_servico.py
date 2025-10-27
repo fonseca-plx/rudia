@@ -1,6 +1,5 @@
 from rest_framework import serializers
 from rudia.models import AvalicaoServico, Servico
-from .servico import ServicoSerializer
 
 class AvaliacaoServicoSerializer(serializers.ModelSerializer):
     servico_id = serializers.PrimaryKeyRelatedField(

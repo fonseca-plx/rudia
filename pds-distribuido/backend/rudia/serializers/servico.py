@@ -43,12 +43,13 @@ class ServicoSerializer(serializers.ModelSerializer):
         source='tags'
     )
 
+    from django.db.models import Avg
+
     def get_avaliacao_media(self, obj):
-        avaliacoes = obj.avaliacoes.all()
-        if not avaliacoes.exists():
-            return None
-        total = sum(avaliacao.nota for avaliacao in avaliacoes)
-        return round(total / avaliacoes.count(), 1)
+        media = obj.avaliacoes.aggregate(Avg('nota'))['nota__avg']
+        if media is None:
+            return 0.0
+        return round(media, 1)
 
     class Meta:
         model = Servico
