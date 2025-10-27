@@ -24,7 +24,7 @@ router = DefaultRouter()
 router.register(r'usuarios/rudiero', views.RudieroViewSet)
 
 # Ainda não foi criada na views
-router.register(r'servicos', views.ServicoViewSet)
+# router.register(r'servicos', views.ServicoViewSet)
 
 # Endpoint para Roteiros (CDU-001)
 router.register(r'roteiros', views.RoteiroViewSet, basename='roteiro')
@@ -32,6 +32,7 @@ router.register(r'roteiros', views.RoteiroViewSet, basename='roteiro')
 urlpatterns = [
     path("admin/", admin.site.urls),
     path('api/', include(router.urls)),
+    path('api/servicos/', views.ServicoViewSet.as_view(), name='servico-list'),
     path('swagger/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
     path('redoc/', schema_view.with_ui('redoc', cache_timeout=0), name='schema-redoc'),
 ]

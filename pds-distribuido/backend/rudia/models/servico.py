@@ -16,7 +16,6 @@ class Servico(models.Model):
     preco_maximo = models.DecimalField(max_digits=10, decimal_places=2)
     ativo = models.BooleanField(default=False)
     foto_capa = models.ImageField(upload_to='fotos_servico/')
-    avaliacao_geral = models.DecimalField(max_digits=2, decimal_places=1, default=0.0)
     data_admissao = models.DateTimeField(blank=True, null=True)
     data_atualizacao = models.DateTimeField(auto_now=True)
     parceiro = models.ForeignKey(Parceiro, on_delete=models.CASCADE, related_name='servicos')

@@ -8,7 +8,7 @@ class Cidade(models.Model):
     estado = models.ForeignKey(Estado, on_delete=models.CASCADE, related_name='cidades')
 
     def __str__(self) -> str:
-        return self.cidade_formatada
+        return f'{self.nome} - {self.estado.sigla}'
     
     class Meta:
         db_table = 'cidade'

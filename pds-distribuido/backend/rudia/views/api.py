@@ -1,4 +1,4 @@
-from rest_framework import viewsets, status
+from rest_framework import viewsets, status, generics
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from django.core.exceptions import ValidationError
@@ -13,11 +13,32 @@ class RudieroViewSet(viewsets.ModelViewSet):
     serializer_class = RudieroSerializer
     permission_classes = [IsAuthenticated]
 
+# class ServicoViewSet(viewsets.ModelViewSet):
+#     queryset = Servico.objects.filter(ativo=True)[:10] # Obtém os 10 primeiros serviços publicados
+#     serializer_class = ServicoSerializer
 
-class ServicoViewSet(viewsets.ModelViewSet):
-    queryset = Servico.objects.filter(ativo=True)[:10] # Obtém os 10 primeiros serviços publicados
+class ServicoViewSet(generics.ListAPIView):
+    queryset = Servico.objects.filter(ativo=True)[:10]
     serializer_class = ServicoSerializer
 
+    # def get_queryset(self):
+    #     """Permitir filtros por categoria, cidade e faixa de preço"""
+    #     queryset = super().get_queryset()
+    #     categoria_id = self.request.query_params.get('categoria_id')
+    #     cidade_id = self.request.query_params.get('cidade_id')
+    #     preco_minimo = self.request.query_params.get('preco_minimo')
+    #     preco_maximo = self.request.query_params.get('preco_maximo')
+
+    #     if categoria_id:
+    #         queryset = queryset.filter(categoria__id=categoria_id)
+    #     if cidade_id:
+    #         queryset = queryset.filter(cidade__id=cidade_id)
+    #     if preco_minimo:
+    #         queryset = queryset.filter(preco_minimo__gte=preco_minimo)
+    #     if preco_maximo:
+    #         queryset = queryset.filter(preco_maximo__lte=preco_maximo)
+
+    #     return queryset
 
 # O que o CDU-001 requer:
 # Fluxo completo com múltiplas etapas:
