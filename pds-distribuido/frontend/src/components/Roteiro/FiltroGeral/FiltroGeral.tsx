@@ -20,7 +20,7 @@ export default function FiltroGeral({ proximaEtapa } : FiltroGeralProps) {
     const [viajantes, setViajantes] = useState<string>("");
 
     const ativo = destino && dataPartida && dataRetorno && viajantes;
-
+    
     return (
         <div className="flex items-center p-1.5 gap-1.5 border-2 border-amber-500 rounded-md text-sm">
             <InputSelecao cidade={destino} setCidade={setDestino} />

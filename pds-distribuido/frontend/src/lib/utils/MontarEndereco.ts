@@ -1,0 +1,11 @@
+
+import { Servico } from "./InterfacesRequisicao";
+
+export const formatarCEP = (cep: string) => {
+    const numeros = cep.replace(/\D/g, "");
+    return `${numeros.slice(0, 5)}-${numeros.slice(5, 8)}`;
+}
+
+export const montarEndereco = ({ endereco, cidade }: Servico) => {
+    return `${endereco.logradouro}, ${endereco.numero}, ${cidade.nome} - ${cidade.estado.sigla}, ${formatarCEP(endereco.cep)}`;
+}

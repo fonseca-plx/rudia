@@ -1,14 +1,18 @@
 'use client'
 
 import "./ModalCardServico.css"
-import { MapPin, Bed, Drama, ForkKnife, BusFront } from "lucide-react";
+
 import Image from "next/image";
+import { MapPin, Bed, Drama, ForkKnife, BusFront } from "lucide-react";
+import { JSX } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { Servico } from "@/lib/utils/InterfacesRequisicao";
-import { Estrelas } from "@/lib/utils/EstrelasAvaliacao";
 import CardAvaliacao from "./CardAvaliacao";
+import { Avaliacao, CategoriaNome, Servico, Tag } from "@/lib/utils/InterfacesRequisicao";
+import { Estrelas } from "@/lib/utils/EstrelasAvaliacao";
+import { montarEndereco } from "@/lib/utils/MontarEndereco";
+import { formatarPreco } from "@/lib/utils/FormatarPreco";
 
 interface ModalCardProps {
     servico: Servico | null;
@@ -19,25 +23,28 @@ interface ModalCardProps {
 export default function ModalCardServico({ servico, open, onOpenChange }: ModalCardProps) {
     if(!servico) return;
 
-    const listarTags = (servico: Servico) => {
-        const tags = servico.tags.map(tag =>{
-            return <Tooltip key={tag.id}>
-                <TooltipTrigger asChild>
-                    <li className="bg-zinc-100 p-1.5 text-[12px] rounded-lg cursor-pointer">{tag.nome}</li>
-                </TooltipTrigger>
-                <TooltipContent>
-                    <p>{tag.descricao}</p>
-                </TooltipContent>
+    const listarTags = (tags: Tag[]) =>
+        tags.map(tag => (
+            <Tooltip key={tag.id}>
+            <TooltipTrigger asChild>
+                <li className="bg-zinc-100 p-1.5 text-[12px] rounded-lg cursor-pointer">{tag.nome}</li>
+            </TooltipTrigger>
+            <TooltipContent>
+                <p>{tag.descricao}</p>
+            </TooltipContent>
             </Tooltip>
-        });
-        return tags;
-    }
+        ));
 
-    const iconesServico = {
-        "Hospedagem": <Bed size={20} />,
-        "Lazer": <Drama size={20} />,
-        "Alimentação": <ForkKnife size={20} />,
-        "Transporte": <BusFront size={20} />, 
+        const iconesServico: Record<CategoriaNome, JSX.Element> = {
+            "Hospedagem": <Bed size={20} />,
+            "Lazer": <Drama size={20} />,
+            "Alimentação": <ForkKnife size={20} />,
+            "Transporte": <BusFront size={20} />, 
+        }
+
+    const duplicarAvaliacoesParaAnimacao = (avaliacoes: Avaliacao[] | undefined) => {
+        if (!avaliacoes) return [];
+        return avaliacoes.length > 2 ? [...avaliacoes, ...avaliacoes] : [...avaliacoes];
     }
 
     return (
@@ -46,7 +53,7 @@ export default function ModalCardServico({ servico, open, onOpenChange }: ModalC
                 <DialogHeader className="flex flex-row gap-4">
                     <figure className="relative w-[200px]">
                         <Image
-                            src={servico.imagem}
+                            src={servico.imagem_capa}
                             alt={`Imagem do Serviço ${servico.nome}`}
                             fill
                             className="object-cover rounded-2xl"
@@ -61,19 +68,19 @@ export default function ModalCardServico({ servico, open, onOpenChange }: ModalC
 
                         <p className="flex gap-1 text-sm">
                             <MapPin size={20}/>
-                            {servico.endereco}
+                            { montarEndereco(servico) }
                         </p>
 
                         <p className="flex my-3 gap-0.5">
-                            {Estrelas(servico.avaliacao)}
+                            {Estrelas(servico.avaliacao_geral)}
                         </p>
 
                         <ul className="flex items-center gap-2">
-                            {listarTags(servico)}
+                            {listarTags(servico.tags)}
                         </ul>
 
                         <div className="flex items-center my-3 gap-2">
-                            <p className="text-2xl font-bold">{servico.preco_medio}</p>
+                            <p className="text-2xl font-bold">{formatarPreco(servico.preco_medio)}</p>
                             <p className="text-[12px]">Preço Médio</p>
                         </div>
 
@@ -93,12 +100,14 @@ export default function ModalCardServico({ servico, open, onOpenChange }: ModalC
                     </section>
 
                     <section className="w-screen space-y-2.5">
-                        <h2 className="text-lg font-bold">Avaliações ({servico.avaliacoes.length})</h2>
-                        <div className="flex animate-scroll-x hover:paused">
-                            {[...servico.avaliacoes, ...servico.avaliacoes].map((avalicao, index) => {
-                                return <CardAvaliacao key={index} avaliacao={avalicao}/>
-                            })}
-                        </div>
+                        <h2 className="text-lg font-bold">Avaliações ({servico.avaliacoes ? servico.avaliacoes.length : 0})</h2>
+                        { servico.avaliacoes &&
+                            <div className={`flex ${servico.avaliacoes.length > 2 && "animate-scroll-x hover:paused"}`}>
+                                {duplicarAvaliacoesParaAnimacao(servico.avaliacoes).map((avalicao, index) => {
+                                    return <CardAvaliacao key={index} avaliacao={avalicao}/>
+                                })}
+                            </div>
+                        }
                     </section>
                 </div>
             </DialogContent>

@@ -14,10 +14,10 @@ export default function CardAvaliacao({ avaliacao }: CardAvaliacaoProps) {
                 <div className="flex items-center justify-center bg-zinc-300 w-6 h-6 rounded-full overflow-hidden">
 
                 </div>
-                <h2 className="text-sm">{avaliacao.usuario}</h2>
+                <h2 className="text-sm">{avaliacao.rudiero.username}</h2>
             </CardHeader>
             <CardContent className="p-0 space-y-1 mt-3">
-                <p className="text-[12px] h-18 overflow-hidden">"{avaliacao.descricao}"</p>
+                <p className="text-[12px] h-18 overflow-hidden">"{avaliacao.comentario}"</p>
                 <div className="flex justify-end gap-0.5">{Estrelas(avaliacao.nota)}</div>
             </CardContent>
         </Card>
