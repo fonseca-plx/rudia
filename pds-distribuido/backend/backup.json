@@ -1,0 +1,213 @@
+[
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$b3dSVv70RdRGgsp818LSEx$7UEKony5wQVfktqQiJxY4yTEqU9UFSqE3nphDRXvlFM=",
+    "last_login": "2025-10-28T03:05:59.550Z",
+    "is_superuser": true,
+    "username": "adm",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2025-10-27T14:04:42.206Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "rudia.usuario",
+  "fields": {
+    "password": "123456",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "teste",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-10-27T14:09:28Z",
+    "nome": "User Test",
+    "telefone": null,
+    "foto_perfil": "",
+    "url_instagram": null,
+    "url_facebook": null,
+    "url_x": null,
+    "url_tiktok": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "rudia.usuario",
+  "fields": {
+    "password": "123456",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "ruditeste",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-10-28T03:06:37Z",
+    "nome": "Avaliador",
+    "telefone": null,
+    "foto_perfil": "",
+    "url_instagram": null,
+    "url_facebook": null,
+    "url_x": null,
+    "url_tiktok": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "rudia.rudiero",
+  "fields": {
+    "usuario_ptr": [
+      "ruditeste"
+    ],
+    "data_nascimento": "2004-09-03",
+    "genero": "M"
+  }
+},
+{
+  "model": "rudia.parceiro",
+  "fields": {
+    "usuario_ptr": [
+      "teste"
+    ],
+    "cnpj": "123456789",
+    "ativo": true,
+    "data_admissao": "2025-10-27T14:10:40Z"
+  }
+},
+{
+  "model": "rudia.categoria",
+  "pk": 1,
+  "fields": {
+    "nome": "Hospedagem"
+  }
+},
+{
+  "model": "rudia.tag",
+  "pk": 1,
+  "fields": {
+    "nome": "Conforto",
+    "descricao": "Conforto",
+    "categoria": 1
+  }
+},
+{
+  "model": "rudia.tag",
+  "pk": 2,
+  "fields": {
+    "nome": "Café da manhã",
+    "descricao": "Café da manhã incluso",
+    "categoria": 1
+  }
+},
+{
+  "model": "rudia.estado",
+  "pk": 1,
+  "fields": {
+    "nome": "Rio Grande do Norte",
+    "sigla": "RN"
+  }
+},
+{
+  "model": "rudia.cidade",
+  "pk": 2,
+  "fields": {
+    "nome": "Natal",
+    "estado": 1
+  }
+},
+{
+  "model": "rudia.endereco",
+  "pk": 1,
+  "fields": {
+    "cep": "59067-30",
+    "logradouro": "Rua dos Pintassilgos",
+    "numero": "70",
+    "complemento": null
+  }
+},
+{
+  "model": "rudia.servico",
+  "pk": 1,
+  "fields": {
+    "nome": "Hotel Satélite",
+    "descricao": "Hotel muito top.",
+    "capacidade_maxima": 200,
+    "preco_minimo": "650.00",
+    "preco_maximo": "1300.00",
+    "ativo": true,
+    "foto_capa": "fotos_servico/Captura_de_tela_de_2025-08-15_12-46-43.png",
+    "data_admissao": null,
+    "data_atualizacao": "2025-10-27T14:17:12.915Z",
+    "parceiro": [
+      "teste"
+    ],
+    "categoria": 1,
+    "cidade": 2,
+    "endereco": 1,
+    "tags": [
+      2,
+      1
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 1,
+  "fields": {
+    "nota": "4.5",
+    "comentario": "Muito bom, mas da pra melhorar.",
+    "data_avaliacao": "2025-10-28T03:09:18.343Z",
+    "servico": 1,
+    "rudiero": [
+      "ruditeste"
+    ]
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 1,
+  "fields": {
+    "action_time": "2025-10-28T03:08:29.483Z",
+    "user": [
+      "adm"
+    ],
+    "content_type": [
+      "rudia",
+      "rudiero"
+    ],
+    "object_id": "2",
+    "object_repr": "Rudiero: @ruditeste",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 2,
+  "fields": {
+    "action_time": "2025-10-28T03:09:18.347Z",
+    "user": [
+      "adm"
+    ],
+    "content_type": [
+      "rudia",
+      "avalicaoservico"
+    ],
+    "object_id": "1",
+    "object_repr": "Avaliação do Serviço Hotel Satélite: 4.5",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+}
+]

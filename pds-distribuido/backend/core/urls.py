@@ -25,6 +25,7 @@ router.register(r'usuarios/rudiero', views.RudieroViewSet)
 router.register(r'cidade', views.CidadeViewSet, basename='cidade')
 router.register(r'servico', views.ServicoViewSet, basename='servico')
 router.register(r'roteiro', views.RoteiroViewSet, basename='roteiro')
+router.register(r'avaliacao', views.AvaliacaoViewSet, basename='avaliacao')
 
 urlpatterns = [
     path("admin/", admin.site.urls),

@@ -5,13 +5,14 @@ from django.core.exceptions import ValidationError
 from rest_framework.permissions import IsAuthenticated, AllowAny
 from django.db.models import Q
 from datetime import datetime
-from ..models import Rudiero, Servico, Roteiro, Cidade
+from ..models import Rudiero, Servico, Roteiro, Cidade, AvalicaoServico
 from ..serializers import (
     RudieroSerializer, 
     CidadeSimplesSerializer,
     ServicoListaSerializer,
     ServicoDetalheSerializer,
-    RoteiroCompletoSerializer
+    RoteiroCompletoSerializer,
+    AvaliacaoCompletaSerializer
 )
 from ..services.criar_roteiro_personalizado import CriarRoteiroPersonalizadoService
 
@@ -21,12 +22,17 @@ class RudieroViewSet(viewsets.ModelViewSet):
     serializer_class = RudieroSerializer
     permission_classes = [IsAuthenticated]
 
-
 class CidadeViewSet(viewsets.ReadOnlyModelViewSet):
     """ViewSet para listagem de cidades - GET /cidade"""
     queryset = Cidade.objects.all()
     serializer_class = CidadeSimplesSerializer
     permission_classes = [AllowAny]
+
+class AvaliacaoViewSet(viewsets.ModelViewSet):
+    """ViewSet para avaliações"""
+    queryset = AvalicaoServico.objects.all()
+    serializer_class = AvaliacaoCompletaSerializer
+    permission_classes = [AllowAny] # Alterar conforme necessidade
 
 class ServicoViewSet(viewsets.ReadOnlyModelViewSet):
     """

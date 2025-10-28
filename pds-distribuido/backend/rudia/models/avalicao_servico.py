@@ -1,6 +1,4 @@
 from django.db import models
-
-# Importando modelos relacionados
 from .servico import Servico
 from .rudiero import Rudiero
 

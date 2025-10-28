@@ -1,6 +1,5 @@
 from rest_framework import serializers
 from rudia.models import Servico
-from .avaliacao_simples import AvaliacaoSimplesSerializer
 from django.db.models import Avg
 
 class ServicoListaSerializer(serializers.ModelSerializer):

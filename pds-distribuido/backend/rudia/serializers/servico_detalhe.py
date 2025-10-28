@@ -9,10 +9,7 @@ from django.db.models import Avg
 
 class ServicoDetalheSerializer(serializers.ModelSerializer):
     """Serializer para detalhes de um serviço - GET /servico/{id}"""
-    preco_minimo_formatado = serializers.ReadOnlyField()
-    preco_maximo_formatado = serializers.ReadOnlyField()
     preco_medio = serializers.ReadOnlyField(source='preco_medio_formatado')
-    exibir_ativo = serializers.ReadOnlyField()
     url_foto_capa = serializers.SerializerMethodField()
     categoria = CategoriaSerializer(read_only=True)
     cidade = CidadeSimplesSerializer(read_only=True)
@@ -25,8 +22,8 @@ class ServicoDetalheSerializer(serializers.ModelSerializer):
         model = Servico
         fields = (
             'id', 'nome', 'descricao', 'capacidade_maxima', 
-            'preco_minimo_formatado', 'preco_maximo_formatado', 'preco_medio',
-            'ativo', 'exibir_ativo', 'url_foto_capa', 'parceiro_id',
+            'preco_medio',
+            'ativo', 'url_foto_capa', 'parceiro_id',
             'categoria', 'cidade', 'endereco', 'tags', 'avaliacao', 'total_avaliacoes'
         )
     
