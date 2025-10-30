@@ -5,8 +5,9 @@ import InputCalendario from "./InputCalendario";
 import InputViajantes from "./InputViajantes";
 import { Button } from "@/components/ui/button";
 
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { Check } from "lucide-react";
+import { useRoteiro } from "@/app/roteiro/context/RoteiroContext";
 
 interface FiltroGeralProps {
     proximaEtapa: () => void;
@@ -14,20 +15,29 @@ interface FiltroGeralProps {
 
 export default function FiltroGeral({ proximaEtapa } : FiltroGeralProps) {
     // Filtros 
-    const [destino, setDestino] = useState<string | undefined>(undefined);
-    const [dataPartida, setDataPartida] = useState<Date | undefined>(undefined);
-    const [dataRetorno, setDataRetorno] = useState<Date | undefined>(undefined);
-    const [viajantes, setViajantes] = useState<string>("");
+    const { roteiro, atualizarAtributo } = useRoteiro();
 
     const ativo = destino && dataPartida && dataRetorno && viajantes;
     
     return (
         <div className="flex items-center p-1.5 gap-1.5 border-2 border-amber-500 rounded-md text-sm">
-            <InputSelecao cidade={destino} setCidade={setDestino} />
+            <InputSelecao cidade={roteiro.etapa1.cidade_destino} setCidade={atualizarAtributo} />
 
-            <InputCalendario data={dataPartida} setData={setDataPartida} label="Ida" minData={undefined} maxData={dataRetorno} />
+            <InputCalendario 
+                data={roteiro.etapa1.data_partida} 
+                setData={atualizarAtributo} 
+                label="Ida" 
+                minData={null} 
+                maxData={roteiro.etapa1.data_retorno}
+            />
 
-            <InputCalendario data={dataRetorno} setData={setDataRetorno} label="Volta" minData={dataPartida} />
+            <InputCalendario 
+                data={roteiro.etapa1.data_retorno} 
+                setData={atualizarAtributo} 
+                label="Volta" 
+                minData={roteiro.etapa1.data_partida}
+                maxData={null}
+            />
 
             <InputViajantes viajantes={viajantes} setViajantes={setViajantes}/>
 

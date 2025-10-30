@@ -119,7 +119,7 @@ export enum Visibilidade {
     PRIVADO = "PRIVADO",
 } 
 
-interface Roteiro {
+interface RoteiroGET {
     id: number;
     nome: string;
     descricao: string;
@@ -127,18 +127,33 @@ interface Roteiro {
     data_retorno: string;
     orcamento_total: number;
     viajantes: number;
-    visibilidade: Visibilidade; 
-}
-
-export interface RoteiroGET extends Roteiro {
+    visibilidade: Visibilidade;
     data_criacao: Date;
     rudiero: Rudiero;
     cidade_destino: Cidade;
     servicos: Servico[];
 }
 
-export interface RoteiroPOST extends Roteiro {
-    id_rudiero: number;
-    id_cidade_destino: number;
-    ids_servicos: string; // id-id-id-id-id
+// Etapas da Criação do Roteiro
+interface Etapa1 {
+    cidade_destino: number | null;
+    data_partida: Date | null;
+    data_retorno: Date | null;
+    viajantes: number;
+}
+
+interface Etapa2 {
+    servicos: number[];
+}
+
+interface Etapa3 {
+    nome: string;
+    descricao: string;
+    visibilidade: Visibilidade;
+}
+
+export interface RoteiroPOST {
+    etapa1: Etapa1;
+    etapa2: Etapa2;
+    etapa3: Etapa3;
 }

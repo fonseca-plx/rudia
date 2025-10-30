@@ -1,86 +1,92 @@
 'use client'
 
-import { Visibilidade } from "@/lib/utils/InterfacesRequisicao";
-import { createContext, useContext, useEffect, useState } from "react";
+import { RoteiroPOST, Visibilidade  } from "@/lib/utils/InterfacesRequisicao";
+import { createContext, useContext, useEffect, useReducer, useState } from "react";
 
-interface Etapa1 {
-    cidade_destino: number | null;
-    data_partida: Date | null;
-    data_retorno: Date | null;
-    viajantes: number;
+const estadoInicial: RoteiroPOST = {
+    etapa1: { cidade_destino: null, data_partida: null, data_retorno: null, viajantes: 1 },
+    etapa2: { servicos: [] },
+    etapa3: { nome: "", descricao: "", visibilidade: Visibilidade.PRIVADO}
 }
 
-interface Etapa2 {
-    servicos: number[];
-}
+type Action = 
+    | { type: "SET_ATRIBUTO", etapa: keyof RoteiroPOST, campo: string, valor: any}
+    | { type: "SET_ROTEIRO", payload: RoteiroPOST }
+    | { type: "RESET_ROTEIRO" }
 
-interface Etapa3 {
-    nome: string;
-    descricao: string;
-    visibilidade: Visibilidade;
-}
+const reducer = (state: RoteiroPOST, action: Action) => {
+    switch (action.type) {
+        case "SET_ATRIBUTO":
+            const etapa = action.etapa;
+            const campo = action.campo as keyof typeof state[typeof etapa];
 
-interface Roteiro {
-    etapa1: Etapa1;
-    etapa2: Etapa2;
-    etapa3: Etapa3;
+            return {
+                ...state,
+                [etapa]: {
+                    ...state[etapa],
+                    [campo]: action.valor
+                }
+            }
+        case "SET_ROTEIRO":
+            return action.payload;
+        case "RESET_ROTEIRO":
+            return estadoInicial;
+    }
 }
 
 interface RoteiroContextType {
-    roteiro: Roteiro;
-    atualizarRoteiro: <
-        E extends keyof Roteiro,
-        C extends keyof Roteiro[E]
-    >(etapa: E, campo: C, valor: Roteiro[E][C]) => void; 
+    roteiro: RoteiroPOST;
+    atualizarAtributo: <
+        E extends keyof RoteiroPOST,
+        C extends keyof RoteiroPOST[E]
+    >(etapa: E, campo: C, valor: RoteiroPOST[E][C]) => void; 
+    atualizarRoteiro: (payload: RoteiroPOST) => void;
     resetarRoteiro: () => void;
 }
 
 const ContextoRoteiro = createContext<RoteiroContextType | undefined>(undefined);
 
 export function RoteiroProvider({ children }: { children: React.ReactNode}) {
-    const [roteiro, setRoteiro] = useState<Roteiro>({
-        etapa1: { cidade_destino: null, data_partida: null, data_retorno: null, viajantes: 1 },
-        etapa2: { servicos: [] },
-        etapa3: { nome: "", descricao: "", visibilidade: Visibilidade.PRIVADO },
-    });
+    const [roteiro, dispatch] = useReducer(reducer, estadoInicial);
 
-    const atualizarRoteiro = <E extends keyof Roteiro, C extends keyof Roteiro[E]> (etapa: E, campo: C, valor: Roteiro[E][C]) => {
-        setRoteiro(anterior => ({
-            ...anterior,
-            [etapa]: {
-                ...anterior[etapa],
-                [campo]: valor
-            }
-        }));
-    }
-
-    const resetarRoteiro = () => {
-        setRoteiro({
-            etapa1: { cidade_destino: null, data_partida: null, data_retorno: null, viajantes: 1 },
-            etapa2: { servicos: [] },
-            etapa3: { nome: "", descricao: "", visibilidade: Visibilidade.PRIVADO },
-        });
-        localStorage.removeItem("roteiro_rudia");
-    }
-
+    // Carregar dados em cache do roteiro, se existi, quando entrar na página de roteiro
     useEffect(() => {
-        const dadosRoteiro = localStorage.getItem("roteiro_rudia");
-        if (dadosRoteiro) {
+        if (typeof window === "undefined") return;
+        const cache = localStorage.getItem("roteiro_rudia");
+        if(cache) {
             try {
-                setRoteiro(JSON.parse(dadosRoteiro));
-            } catch (erro) {
-                console.error(`Erro ao ler dados em cache: ${erro}`);
+                dispatch({ type:"SET_ROTEIRO", payload:JSON.parse(cache) });
+            } catch {
+                console.warn("Erro ao recarregar dados do roteiro em cache");
             }
         }
-    }, []);
+    }, [])
+
+    // Salvar os dados em cache toda vez que o estado do roteiro atualizar
+    useEffect(() => {
+        if (typeof window === "undefined") return;
+        localStorage.setItem("roteiro_rudia", JSON.stringify(roteiro));
+    }, [roteiro]);
+
+    const atualizarAtributo =  <
+        E extends keyof RoteiroPOST, 
+        C extends keyof RoteiroPOST[E]
+    >(etapa: E, campo: C, valor: RoteiroPOST[E][C]) => {
+        dispatch({ type: "SET_ATRIBUTO", etapa, campo: campo as string, valor });
+    }
+
+    const atualizarRoteiro = (payload: RoteiroPOST) => dispatch({ type:"SET_ROTEIRO", payload });
+
+    const resetarRoteiro = () => dispatch({ type:"RESET_ROTEIRO" });
 
     return (
-        <ContextoRoteiro.Provider value={{ roteiro, atualizarRoteiro, resetarRoteiro }}>
+        <ContextoRoteiro.Provider value={{ roteiro, atualizarAtributo, atualizarRoteiro, resetarRoteiro }}>
             {children}
         </ContextoRoteiro.Provider>
     )
 }
 
+// Hook
 export function useRoteiro() {
     const contexto = useContext(ContextoRoteiro);
     if (!contexto) throw new Error("useRoteiro deve ser usado dentro de RoteiroProvider");

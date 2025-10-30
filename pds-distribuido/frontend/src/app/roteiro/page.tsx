@@ -42,8 +42,7 @@ export default function Roteiro() {
   }
 
   return (
-    <main className="flex flex-col items-center justify-center m-6 p-6 space-y-8">
-
+    <>
       <FiltroGeral proximaEtapa={proximaEtapa} />
       <BarraProgresso 
         etapas={etapas} 
@@ -76,6 +75,6 @@ export default function Roteiro() {
                 onOpenChange={setModalAberto}
             /> 
         )}
-    </main>
+    </>
   );
 }
