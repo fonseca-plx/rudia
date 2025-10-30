@@ -114,7 +114,10 @@ export interface Parceiro extends Usuario {
 
 // Roteiro
 
-export type Visibilidade = "Público" | "Privado";
+export enum Visibilidade {
+    PUBLICO = "PUBLICO",
+    PRIVADO = "PRIVADO",
+} 
 
 interface Roteiro {
     id: number;
