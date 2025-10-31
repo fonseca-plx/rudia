@@ -16,7 +16,7 @@ const Etapa3 = () => {
 
   return (
   <div className='flex flex-col items-center justify-center border border-solid border-[#120F3D] p-4 flex flex-col gap-6 p-6 w-full max-w-2xl border rounded-xl shadow'>
-      <h2>Salve o seu roteiro!</h2>
+      <h2 className='text-2xl font-bold'>Salve o seu roteiro!</h2>
       <div className='flex flex-row gap-4'>
         <div className='flex flex-col rounded-lg bg-sky-300'>
             <img src="" alt="imagem do Forte dos Reis Magos" />
