@@ -2,17 +2,16 @@
 
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar"
+
 import { Calendar as ICalendar } from "lucide-react"
-import { isBefore, isAfter } from "date-fns"
-import { RoteiroPOST } from "@/lib/utils/InterfacesRequisicao";
+
+import { isBefore, isAfter, startOfDay } from "date-fns"
+
+import { RoteiroPOST, SetAtributo } from "@/lib/utils/InterfacesRequisicao";
 
 interface InputCalendarioProps {
     data: Date | null;
-    setData: <
-        E extends keyof RoteiroPOST, 
-        C extends keyof RoteiroPOST[E]
-    >(etapa: E, campo: C, valor: RoteiroPOST[E][C]) => void;
-
+    setData: SetAtributo;
     label: string;
     minData: Date | null;
     maxData: Date | null;
@@ -23,17 +22,19 @@ export default function InputCalendario({ data, setData, label, minData, maxData
         "Ida": "data_partida",
         "Volta": "data_retorno"
     }
-
+ 
     const campo = campoPorLabel[label];
+
+    const hoje = startOfDay(new Date());
 
     return (
         <Popover>
             <PopoverTrigger className="bg-gray-100 border-none focus-visible:ring-0 focus:outline-none cursor-pointer" asChild>
                 <div
-                    className={`flex items-center justify-center gap-2 h-9 px-4 py-2 has-[>svg]:px-3 ${data && "text-amber-500"} "text-gray-500" font-normal rounded-md`}
+                    className={`flex items-center justify-center gap-2 h-9 px-4 py-2 has-[>svg]:px-3 "text-gray-100" ${data ? "text-amber-500" : "text-gray-500"} font-normal rounded-md`}
                 >
                     <ICalendar className="w-4 h-4" />
-                    {data ? data.toLocaleDateString() : label}
+                    {data && Date.now() ? data.toLocaleDateString() : label}
                 </div>
             </PopoverTrigger>
             <PopoverContent className="w-auto overflow-hidden p-0">
@@ -42,7 +43,10 @@ export default function InputCalendario({ data, setData, label, minData, maxData
                     selected={data || undefined}
                     captionLayout="dropdown"
                     onSelect={(dataSelecionada: Date | undefined) => setData("etapa1", campo, dataSelecionada ?? null)}
-                    disabled={(data: Date) => !!(minData && isBefore(data, minData)) || !!(maxData && isAfter(data, maxData))}
+                    disabled={(data: Date) => {
+                        const dia = startOfDay(data);
+                        return !!(isBefore(dia, hoje)) || !!(minData && isBefore(data, minData)) || !!(maxData && isAfter(data, maxData))
+                    }}
                 />
             </PopoverContent>
         </Popover>

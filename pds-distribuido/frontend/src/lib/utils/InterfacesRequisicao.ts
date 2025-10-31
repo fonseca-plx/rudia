@@ -113,7 +113,6 @@ export interface Parceiro extends Usuario {
 }
 
 // Roteiro
-
 export enum Visibilidade {
     PUBLICO = "PUBLICO",
     PRIVADO = "PRIVADO",
@@ -135,18 +134,19 @@ interface RoteiroGET {
 }
 
 // Etapas da Criação do Roteiro
-interface Etapa1 {
+
+export interface Etapa1 {
     cidade_destino: number | null;
     data_partida: Date | null;
     data_retorno: Date | null;
-    viajantes: number;
+    viajantes: number | null;
 }
 
-interface Etapa2 {
+export interface Etapa2 {
     servicos: number[];
 }
 
-interface Etapa3 {
+export interface Etapa3 {
     nome: string;
     descricao: string;
     visibilidade: Visibilidade;

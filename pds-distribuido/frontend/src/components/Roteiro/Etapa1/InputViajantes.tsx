@@ -1,26 +1,22 @@
 'use client'
 
-import { User } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
+import { User } from "lucide-react";
+
+import { SetAtributo } from "@/lib/utils/InterfacesRequisicao";
+
 interface InputViajantesProps {
-    viajantes: string;
-    setViajantes: React.Dispatch<React.SetStateAction<string>>; 
+    viajantes: number | null;
+    setViajantes: SetAtributo; 
 }
 
 export default function InputViajantes({ viajantes, setViajantes }: InputViajantesProps) {
-    const numeroViajantes = parseInt(viajantes) || 0;
-    const viajantesDefinido = numeroViajantes > 0;
+    const viajantesDefinido = viajantes && viajantes > 0;
 
     const controleInput = (evento: React.ChangeEvent<HTMLInputElement>) => {
-        const raw = evento.target.value.replace(/\D/g, "");
-        if (!raw) return setViajantes("");
-
-        const n = Number(raw);
-        if (n < 1) return setViajantes("");
-        if (n > 99) return setViajantes("99");
-
-        setViajantes(String(n));
+        const n = Number(evento.target.value.replace(/\D/g, "")) || null;
+        setViajantes("etapa1", "viajantes", n && Math.min(Math.max(n, 1), 99));
     }
 
     return (
@@ -32,14 +28,14 @@ export default function InputViajantes({ viajantes, setViajantes }: InputViajant
                 inputMode="numeric"
                 pattern="[0-9]*"
                 placeholder="Viajantes"
-                value={viajantes}
-                onChange={(evento) => controleInput(evento)}
+                value={viajantes === null ? "" : viajantes}
+                onChange={controleInput}
                 className={`bg-transparent cursor-text ${viajantesDefinido ? "w-6 text-amber-500 text-center" : "w-16 text-gray-500"} p-0 shadow-none text-sm border-none focus-visible:ring-0 focus:outline-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-moz-appearance:textfield]`}
             />
 
             {viajantesDefinido && (
                 <span className="ml-1 whitespace-nowrap">
-                {numeroViajantes === 1 ? "Viajante" : "Viajantes"}
+                {viajantes === 1 ? "Viajante" : "Viajantes"}
                 </span>
             )}
         </div>

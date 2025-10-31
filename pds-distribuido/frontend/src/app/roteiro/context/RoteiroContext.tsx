@@ -1,53 +1,14 @@
 'use client'
 
-import { RoteiroPOST, Visibilidade  } from "@/lib/utils/InterfacesRequisicao";
-import { createContext, useContext, useEffect, useReducer, useState } from "react";
-
-const estadoInicial: RoteiroPOST = {
-    etapa1: { cidade_destino: null, data_partida: null, data_retorno: null, viajantes: 1 },
-    etapa2: { servicos: [] },
-    etapa3: { nome: "", descricao: "", visibilidade: Visibilidade.PRIVADO}
-}
-
-type Action = 
-    | { type: "SET_ATRIBUTO", etapa: keyof RoteiroPOST, campo: string, valor: any}
-    | { type: "SET_ROTEIRO", payload: RoteiroPOST }
-    | { type: "RESET_ROTEIRO" }
-
-const reducer = (state: RoteiroPOST, action: Action) => {
-    switch (action.type) {
-        case "SET_ATRIBUTO":
-            const etapa = action.etapa;
-            const campo = action.campo as keyof typeof state[typeof etapa];
-
-            return {
-                ...state,
-                [etapa]: {
-                    ...state[etapa],
-                    [campo]: action.valor
-                }
-            }
-        case "SET_ROTEIRO":
-            return action.payload;
-        case "RESET_ROTEIRO":
-            return estadoInicial;
-    }
-}
-
-interface RoteiroContextType {
-    roteiro: RoteiroPOST;
-    atualizarAtributo: <
-        E extends keyof RoteiroPOST,
-        C extends keyof RoteiroPOST[E]
-    >(etapa: E, campo: C, valor: RoteiroPOST[E][C]) => void; 
-    atualizarRoteiro: (payload: RoteiroPOST) => void;
-    resetarRoteiro: () => void;
-}
+import { CategoriaNome, RoteiroPOST } from "@/lib/utils/InterfacesRequisicao";
+import { createContext, useContext, useEffect, useReducer } from "react";
+import { ProgressoRoteiro, RoteiroContextType } from "./types";
+import { estadoInicial, reducer } from "./reducer";
 
 const ContextoRoteiro = createContext<RoteiroContextType | undefined>(undefined);
 
 export function RoteiroProvider({ children }: { children: React.ReactNode}) {
-    const [roteiro, dispatch] = useReducer(reducer, estadoInicial);
+    const [state, dispatch] = useReducer(reducer, estadoInicial);
 
     // Carregar dados em cache do roteiro, se existi, quando entrar na página de roteiro
     useEffect(() => {
@@ -55,9 +16,12 @@ export function RoteiroProvider({ children }: { children: React.ReactNode}) {
         const cache = localStorage.getItem("roteiro_rudia");
         if(cache) {
             try {
-                dispatch({ type:"SET_ROTEIRO", payload:JSON.parse(cache) });
+                const dados: ProgressoRoteiro = JSON.parse(cache);
+                if (dados.roteiro && dados.progresso){
+                    dispatch({ type: "LOAD_CACHE", payload: dados })
+                }
             } catch {
-                console.warn("Erro ao recarregar dados do roteiro em cache");
+                console.warn("Erro ao recarregar dados do roteiro em cache!");
             }
         }
     }, [])
@@ -65,22 +29,26 @@ export function RoteiroProvider({ children }: { children: React.ReactNode}) {
     // Salvar os dados em cache toda vez que o estado do roteiro atualizar
     useEffect(() => {
         if (typeof window === "undefined") return;
-        localStorage.setItem("roteiro_rudia", JSON.stringify(roteiro));
-    }, [roteiro]);
+        localStorage.setItem("roteiro_rudia", JSON.stringify(state));
+    }, [state]);
 
-    const atualizarAtributo =  <
+    const setAtributo =  <
         E extends keyof RoteiroPOST, 
         C extends keyof RoteiroPOST[E]
     >(etapa: E, campo: C, valor: RoteiroPOST[E][C]) => {
         dispatch({ type: "SET_ATRIBUTO", etapa, campo: campo as string, valor });
     }
 
-    const atualizarRoteiro = (payload: RoteiroPOST) => dispatch({ type:"SET_ROTEIRO", payload });
+    const setRoteiro = (payload: RoteiroPOST) => dispatch({ type:"SET_ROTEIRO", payload });
 
-    const resetarRoteiro = () => dispatch({ type:"RESET_ROTEIRO" });
+    const setEtapaAtual = (etapa: 1 | 2 | 3) => dispatch({ type:"SET_ETAPA", etapa });
+
+    const setSubEtapaAtual = (subEtapa: CategoriaNome | null) => dispatch({ type:"SET_SUB_ETAPA", subEtapa });
+
+    const resetProgressoRoteiro = () => dispatch({ type:"RESET_PROGRESSO" });
 
     return (
-        <ContextoRoteiro.Provider value={{ roteiro, atualizarAtributo, atualizarRoteiro, resetarRoteiro }}>
+        <ContextoRoteiro.Provider value={{ state, setAtributo, setRoteiro, setEtapaAtual, setSubEtapaAtual, resetProgressoRoteiro }}>
             {children}
         </ContextoRoteiro.Provider>
     )
