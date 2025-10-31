@@ -1,5 +1,5 @@
 
-import { Servico } from "./InterfacesRequisicao";
+import { Servico } from "./interfacesRequisicao";
 
 export const formatarCEP = (cep: string) => {
     const numeros = cep.replace(/\D/g, "");

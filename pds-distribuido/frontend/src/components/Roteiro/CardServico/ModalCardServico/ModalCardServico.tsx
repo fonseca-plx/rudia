@@ -5,22 +5,29 @@ import "./ModalCardServico.css"
 import Image from "next/image";
 import { MapPin, Bed, Drama, ForkKnife, BusFront } from "lucide-react";
 import { JSX } from "react";
+
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import CardAvaliacao from "./CardAvaliacao";
-import { Avaliacao, CategoriaNome, Servico, Tag } from "@/lib/utils/InterfacesRequisicao";
-import { Estrelas } from "@/lib/utils/EstrelasAvaliacao";
-import { montarEndereco } from "@/lib/utils/MontarEndereco";
-import { formatarPreco } from "@/lib/utils/FormatarPreco";
+
+import { Avaliacao, CategoriaNome, Etapa2, Servico, Tag } from "@/lib/utils/interfacesRequisicao";
+import { Estrelas } from "@/lib/utils/estrelasAvaliacao";
+import { montarEndereco } from "@/lib/utils/montarEndereco";
+import { formatarPreco } from "@/lib/utils/formatarPreco";
+import { servicoEstaSelecionado } from "@/lib/utils/servicoUtils";
+
+import { SetAtributo } from "@/app/roteiro/context/types";
 
 interface ModalCardProps {
+    etapa2: Etapa2;
+    setAtributo: SetAtributo;
     servico: Servico | null;
     open: boolean;
     onOpenChange: (open: boolean) => void;
 }
 
-export default function ModalCardServico({ servico, open, onOpenChange }: ModalCardProps) {
+export default function ModalCardServico({ etapa2, setAtributo, servico, open, onOpenChange }: ModalCardProps) {
     if(!servico) return;
 
     const listarTags = (tags: Tag[]) =>
@@ -35,17 +42,65 @@ export default function ModalCardServico({ servico, open, onOpenChange }: ModalC
             </Tooltip>
         ));
 
-        const iconesServico: Record<CategoriaNome, JSX.Element> = {
-            "Hospedagem": <Bed size={20} />,
-            "Lazer": <Drama size={20} />,
-            "Alimentação": <ForkKnife size={20} />,
-            "Transporte": <BusFront size={20} />, 
-        }
+    const iconesServico: Record<CategoriaNome, JSX.Element> = {
+        "Hospedagem": <Bed size={20} />,
+        "Lazer": <Drama size={20} />,
+        "Alimentação": <ForkKnife size={20} />,
+        "Transporte": <BusFront size={20} />, 
+    }
 
     const duplicarAvaliacoesParaAnimacao = (avaliacoes: Avaliacao[] | undefined) => {
         if (!avaliacoes) return [];
         return avaliacoes.length > 2 ? [...avaliacoes, ...avaliacoes] : [...avaliacoes];
     }
+
+    const toggleServicos = (id: number) => {
+        if (!servico) return;
+
+        const categoria = servico.categoria.nome;
+
+        const novaEtapa2 = { ...etapa2 };
+
+        switch (categoria) {
+            case "Hospedagem":
+                setAtributo("etapa2", "hospedagem", 
+                    novaEtapa2.hospedagem = 
+                        etapa2.hospedagem === id ? null : id
+                );
+
+                break;
+
+            case "Transporte":
+                setAtributo("etapa2", "transporte", 
+                    novaEtapa2.transporte = 
+                        etapa2.transporte === id ? null : id
+                );
+
+                break;
+
+            case "Lazer":
+                setAtributo("etapa2", "lazer", 
+                    novaEtapa2.lazer = etapa2.lazer.includes(id)
+                        ? etapa2.lazer.filter(s => s !== id)
+                        : [...etapa2.lazer, id]
+                );
+
+                break;
+
+            case "Alimentação":
+                setAtributo("etapa2", "alimentacao", 
+                    novaEtapa2.alimentacao = etapa2.alimentacao.includes(id)
+                        ? etapa2.alimentacao.filter(s => s !== id)
+                        : [...etapa2.alimentacao, id]
+                );
+
+                break;
+
+            default:
+                console.warn("Categoria não reconhecida: ", categoria);
+                return;
+        }
+    };
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
@@ -56,7 +111,9 @@ export default function ModalCardServico({ servico, open, onOpenChange }: ModalC
                             src={servico.imagem_capa}
                             alt={`Imagem do Serviço ${servico.nome}`}
                             fill
+                            unoptimized
                             className="object-cover rounded-2xl"
+                            sizes="220px"
                         />
                     </figure>
 
@@ -85,7 +142,28 @@ export default function ModalCardServico({ servico, open, onOpenChange }: ModalC
                         </div>
 
                         <div className="flex items-center gap-2">
-                            <Button variant="outline" type="button" size="sm" className="text-[12px] botao-selecao cursor-pointer">Selecionar</Button>
+                            <Button 
+                                onClick={() => toggleServicos(servico.id)} 
+                                variant="outline" 
+                                type="button" 
+                                size="sm" 
+                                className="text-[12px] cursor-pointer"
+                                style={{ 
+                                    color: !servicoEstaSelecionado(servico, etapa2) ? "#E56C00" : "#1D632E",
+                                    border: `1px solid ${!servicoEstaSelecionado(servico, etapa2) ? "#E56C00" : "#1D632E"}`
+                                }}
+                            >
+                                { !servicoEstaSelecionado(servico, etapa2) ? (
+                                        <>
+                                            Selecionar
+                                        </>
+                                    ) : (
+                                        <>
+                                            Selecionado
+                                        </>
+                                    )
+                                }
+                            </Button>
                             <Button variant="outline" size="icon-sm" className="botao-categoria cursor-pointer">
                                 {iconesServico[servico.categoria.nome] || null}
                             </Button>

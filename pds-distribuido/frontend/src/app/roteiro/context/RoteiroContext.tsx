@@ -1,6 +1,6 @@
 'use client'
 
-import { CategoriaNome, RoteiroPOST } from "@/lib/utils/InterfacesRequisicao";
+import { CategoriaNome, RoteiroPOST } from "@/lib/utils/interfacesRequisicao";
 import { createContext, useContext, useEffect, useReducer } from "react";
 import { ProgressoRoteiro, RoteiroContextType } from "./types";
 import { estadoInicial, reducer } from "./reducer";

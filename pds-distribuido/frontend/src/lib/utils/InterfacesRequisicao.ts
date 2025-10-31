@@ -143,7 +143,10 @@ export interface Etapa1 {
 }
 
 export interface Etapa2 {
-    servicos: number[];
+    hospedagem: number | null;
+    transporte: number | null;
+    lazer: number[];
+    alimentacao: number[];
 }
 
 export interface Etapa3 {

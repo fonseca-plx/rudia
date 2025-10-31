@@ -5,7 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/u
 import { MapPin } from "lucide-react";
 
 import { cidadesMocadas } from "@/lib/utils/dadosMocados";
-import { SetAtributo } from "@/lib/utils/InterfacesRequisicao";
+import { SetAtributo } from "@/lib/utils/interfacesRequisicao";
 
 interface InputSelecaoProps {
     cidadeDestino: number | null;

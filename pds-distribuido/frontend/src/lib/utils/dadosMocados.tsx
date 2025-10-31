@@ -1,4 +1,4 @@
-import { Servico } from "./InterfacesRequisicao";
+import { Servico } from "./interfacesRequisicao";
 
 export const servicosMocados: Servico[] = [
   {

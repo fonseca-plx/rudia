@@ -1,4 +1,4 @@
-import { CategoriaNome, RoteiroPOST } from "@/lib/utils/InterfacesRequisicao";
+import { CategoriaNome, RoteiroPOST } from "@/lib/utils/interfacesRequisicao";
 import { ReactNode } from "react";
 
 // Interfaces - Contexto de Roteiro
@@ -26,6 +26,7 @@ export type SubEtapaType = {
   nome: CategoriaNome;
   icone: ReactNode;
   cor: string;
+  corCheck: string;
 }
 
 export type SetAtributo = <

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 
 import { Check } from "lucide-react";
 
-import { Etapa1 } from "@/lib/utils/InterfacesRequisicao";
+import { Etapa1 } from "@/lib/utils/interfacesRequisicao";
 import { SetAtributo, SetEtapaAtual } from "@/app/roteiro/context/types";
 
 interface RoteiroEtapa1Props {

@@ -2,62 +2,72 @@
 
 import { Button } from "@/components/ui/button";
 import { SubEtapaRoteiro } from "./SubEtapaRoteiro";
-
 import React, { useEffect, useState } from "react";
 import { CheckCircle, ChevronLeft, ChevronRight } from "lucide-react";
-
 import { useRoteiro } from "@/app/roteiro/context/RoteiroContext";
-import { ProgressoRoteiro, SubEtapaType } from "@/app/roteiro/context/types";
+import { ProgressoRoteiro, SetEtapaAtual, SubEtapaType } from "@/app/roteiro/context/types";
 
 interface BarraProgressoProps {
   state: ProgressoRoteiro;
+  proximaEtapa: SetEtapaAtual;
   subEtapas: SubEtapaType[];
 }
 
-export default function BarraProgresso({ state, subEtapas }: BarraProgressoProps) {
-  const { setSubEtapaAtual, setEtapaAtual } = useRoteiro();
+export default function BarraProgresso({ state, proximaEtapa, subEtapas }: BarraProgressoProps) {
+  const { setSubEtapaAtual } = useRoteiro();
   const { etapaAtual } = state.progresso;
 
-  const [indiceAtual, setIndiceAtual] = useState<number>(0);
+  const [indiceAtual, setIndiceAtual] = useState<number | null>(null);
 
   const bloqueado = etapaAtual !== 2;
+  const ultimaSubEtapa = indiceAtual !== null && indiceAtual === subEtapas.length - 1;
 
-  const subEtapaAtual = subEtapas[indiceAtual];
-  const ultimaSubEtapa = indiceAtual === subEtapas.length - 1;
+  useEffect(() => {
+    if (!bloqueado && indiceAtual === null) {
+      setIndiceAtual(0);
+    }
+  }, [bloqueado]);
   
   useEffect(() => {
-    if (!bloqueado) setSubEtapaAtual(subEtapaAtual.nome);
+    if (!bloqueado && indiceAtual !== null) {
+      setSubEtapaAtual(subEtapas[indiceAtual].nome);
+    } else {
+      setSubEtapaAtual(null);
+    }
   }, [indiceAtual, bloqueado]);
 
   const avancar = () => {
     if (bloqueado) return;
 
     if (ultimaSubEtapa) {
-      // setEtapaAtual(3);
-      // setSubEtapaAtual(null);
-      console.log("ETAPA 3");
+      proximaEtapa(3);
+      setSubEtapaAtual(null);
       return;
     }
-    setIndiceAtual((next) => Math.min(next + 1, subEtapas.length - 1));
+
+    setIndiceAtual((next) => (next !== null ? Math.min(next + 1, subEtapas.length - 1) : 0));
   };
 
   const voltar = () => {
-    if (bloqueado) return;
-    setIndiceAtual((prev) => Math.max(prev - 1, 0));
-  }
+    if (bloqueado || indiceAtual === null) return;
+    setIndiceAtual((prev) => (prev !== null ? Math.max(prev - 1, 0) : 0));
+  };
 
-  const btnClasse = "flex items-center h-10 px-4 py-2 text-sm gap-2 hover:bg-gray-100 text-gray-600 rounded-none cursor-pointer disabled:opacity-50";
+  const btnClasse =
+    "flex items-center h-10 px-4 py-2 text-sm gap-2 hover:bg-gray-100 text-gray-600 rounded-none cursor-pointer disabled:opacity-50";
 
   return (
-    <div className={`flex items-center justify-center gap-4 transition-opacity 
-      ${ bloqueado ? "opacity-50 pointer-events-none" : "opacity-100"}`}
+    <div
+      className={`flex items-center justify-center gap-4 transition-opacity ${
+        bloqueado ? "opacity-50 pointer-events-none" : "opacity-100"
+      }`}
     >
       <div className="bg-gray-200 flex items-center justify-center rounded-4xl overflow-hidden h-10 shadow-sm">
         <Button
           variant="ghost"
           size="sm"
           onClick={voltar}
-          disabled={bloqueado || indiceAtual <= 0}
+          disabled={bloqueado || indiceAtual === null || indiceAtual <= 0}
           className={btnClasse}
         >
           <ChevronLeft className="w-4 h-4" />
@@ -66,8 +76,16 @@ export default function BarraProgresso({ state, subEtapas }: BarraProgressoProps
 
         <div className="flex">
           {subEtapas.map((subEtapa, indice) => {
-            const estado = indice < indiceAtual ? "Concluida" : indice === indiceAtual ? "Atual" : "A Concluir";
-            return <SubEtapaRoteiro key={indice} subEtapa={subEtapa} estado={estado} />;
+            let estado: "Concluida" | "Atual" | "A Concluir" = "A Concluir";
+
+            if (indiceAtual !== null) {
+              if (indice < indiceAtual) estado = "Concluida";
+              else if (indice === indiceAtual) estado = "Atual";
+            }
+
+            return (
+              <SubEtapaRoteiro key={indice} subEtapa={subEtapa} estado={estado} />
+            );
           })}
         </div>
 
@@ -78,16 +96,15 @@ export default function BarraProgresso({ state, subEtapas }: BarraProgressoProps
           disabled={bloqueado}
           className={btnClasse}
         >
-          { ultimaSubEtapa ? (
-              <>
-                Finalizar <CheckCircle className="w-4 h-4 text-green-600" />
-              </>
-            ) : (
-              <>
-                Avançar <ChevronRight className="w-4 h-4" />
-              </>
-            )
-          }
+          {ultimaSubEtapa ? (
+            <>
+              Finalizar <CheckCircle className="w-4 h-4 text-green-600" />
+            </>
+          ) : (
+            <>
+              Avançar <ChevronRight className="w-4 h-4" />
+            </>
+          )}
         </Button>
       </div>
     </div>

@@ -1,12 +1,12 @@
 // Função para o Hook useReducer()
 
-import { Visibilidade } from "@/lib/utils/InterfacesRequisicao";
+import { Visibilidade } from "@/lib/utils/interfacesRequisicao";
 import { Action, ProgressoRoteiro } from "./types";
 
 export const estadoInicial: ProgressoRoteiro = {
     roteiro: {
         etapa1: { cidade_destino: null, data_partida: null, data_retorno: null, viajantes: null },
-        etapa2: { servicos: [] },
+        etapa2: { hospedagem: null, transporte: null, lazer: [], alimentacao: [] },
         etapa3: { nome: "", descricao: "", visibilidade: Visibilidade.PRIVADO}
     },
     progresso: {

@@ -7,7 +7,9 @@ import { Calendar as ICalendar } from "lucide-react"
 
 import { isBefore, isAfter, startOfDay } from "date-fns"
 
-import { RoteiroPOST, SetAtributo } from "@/lib/utils/InterfacesRequisicao";
+import { RoteiroPOST } from "@/lib/utils/interfacesRequisicao";
+
+import { SetAtributo } from "@/app/roteiro/context/types";
 
 interface InputCalendarioProps {
     data: Date | null;
@@ -34,7 +36,7 @@ export default function InputCalendario({ data, setData, label, minData, maxData
                     className={`flex items-center justify-center gap-2 h-9 px-4 py-2 has-[>svg]:px-3 "text-gray-100" ${data ? "text-amber-500" : "text-gray-500"} font-normal rounded-md`}
                 >
                     <ICalendar className="w-4 h-4" />
-                    {data && Date.now() ? data.toLocaleDateString() : label}
+                    { data ? new Date(data).toLocaleDateString() : label }
                 </div>
             </PopoverTrigger>
             <PopoverContent className="w-auto overflow-hidden p-0">
