@@ -11,7 +11,7 @@ import { useRoteiro } from "./context/RoteiroContext";
 import { SubEtapaType } from "./context/types";
 
 import { useEffect, useState } from "react";
-import { BusFront, Bed, Drama, ForkKnife } from "lucide-react"
+import { BusFront, Bed, Drama, ForkKnife } from "lucide-react";
 
 import { servicosMocados } from "@/lib/utils/dadosMocados";
 import { Servico } from "@/lib/utils/interfacesRequisicao";
@@ -26,6 +26,7 @@ export const subEtapas: SubEtapaType[] = [
 export default function PaginaRoteiroPersonalizado() {
     const { state, setAtributo, setEtapaAtual } = useRoteiro();
     const [ servicoSelecionado, setServicoSelecionado ] = useState<Servico | null>(null);
+    const [ servicos, setServicos ] = useState<Servico[] | null>(null);
 
     return (
       <>

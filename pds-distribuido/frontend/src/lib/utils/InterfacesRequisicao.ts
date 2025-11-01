@@ -4,22 +4,23 @@ export interface Servico {
     nome: string;
     descricao: string;
     capacidade_maxima?: number;
-    preco_minimo: string;
-    preco_maximo: string;
+    preco_minimo?: string;
+    preco_maximo?: string;
     preco_medio: string;
-    ativo: boolean;
+    ativo?: boolean;
     avaliacao_geral: number;
-    imagem_capa: string;
+    imagem_capa?: string;
     data_admissao?: Date;
     data_atualizacao?: Date;
-    parceiro: Parceiro;
-    categoria: Categoria;
-    cidade: Cidade;
-    endereco: Endereco;
-    tags: Tag[];
+    parceiro?: Parceiro;
+    categoria?: Categoria;
+    cidade?: Cidade;
+    endereco?: Endereco;
+    tags?: Tag[];
     avaliacoes?: Avaliacao[];
-    imagens: Imagem[];
-    horarios_funcionamento: HorarioFuncionamento[];
+    imagens?: Imagem[];
+    horarios_funcionamento?: HorarioFuncionamento[];
+    total_avaliacoes?: number;
 }
 
 // Categoria/TAG (SERVIÇOS)

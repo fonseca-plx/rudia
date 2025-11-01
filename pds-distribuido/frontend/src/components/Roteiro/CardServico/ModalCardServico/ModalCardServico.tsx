@@ -101,7 +101,7 @@ export default function ModalCardServico({ etapa2, setAtributo, servico, open, o
                 return;
         }
     };
-
+    
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="modal">

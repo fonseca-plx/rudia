@@ -4,7 +4,8 @@ import { Input } from "@/components/ui/input";
 
 import { User } from "lucide-react";
 
-import { SetAtributo } from "@/lib/utils/interfacesRequisicao";
+import { SetAtributo } from "@/app/roteiro/context/types";
+
 
 interface InputViajantesProps {
     viajantes: number | null;
