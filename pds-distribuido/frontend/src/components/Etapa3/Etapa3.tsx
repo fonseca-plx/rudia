@@ -33,7 +33,7 @@ const Etapa3 = ({ onClose }: Etapa3Props) => {
       
 
       <div className="flex gap-4 w-full">
-        <div className="shrink-0 drop-shadow-md flex flex-col rounded-lg bg-white w-64 h-80">
+        <div className="shrink-0 drop-shadow-md flex flex-col rounded-lg bg-white w-60 h-80">
           <img className="rounded-t-lg h-48 w-full object-cover" src="/imagens/hospedagem.png" alt="imagem do Forte dos Reis Magos" />
           <div className="flex flex-col p-5 gap-1 text-start">
             <h3 className="font-medium text-2xl">{titulo || 'Título do roteiro'}</h3>
