@@ -6,7 +6,7 @@ class ServicoListaSerializer(serializers.ModelSerializer):
     """Serializer para listagem de serviços - GET /servico"""
     url_foto_capa = serializers.SerializerMethodField()
     avaliacao = serializers.SerializerMethodField()
-    preco_medio = serializers.ReadOnlyField(source='preco_medio_formatado')
+    preco_medio = serializers.ReadOnlyField()
     
     class Meta:
         model = Servico

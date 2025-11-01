@@ -109,14 +109,15 @@ class RoteiroViewSet(viewsets.ModelViewSet):
     - GET /roteiro - Lista roteiros do usuário autenticado
     - GET /roteiro/{id} - Detalhes de um roteiro
     """
+    queryset = Roteiro.objects.all()
     serializer_class = RoteiroCompletoSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [AllowAny]
 
-    def get_queryset(self):
-        user = self.request.user
-        if hasattr(user, 'rudiero'):
-            return Roteiro.objects.filter(rudiero=user.rudiero)
-        return Roteiro.objects.none()
+    # def get_queryset(self):
+    #     user = self.request.user
+    #     if hasattr(user, 'rudiero'):
+    #         return Roteiro.objects.filter(rudiero=user.rudiero)
+    #     return Roteiro.objects.none()
     
     def perform_create(self, serializer):
         """Associa automaticamente o rudiero autenticado ao roteiro"""
@@ -162,6 +163,7 @@ class RoteiroViewSet(viewsets.ModelViewSet):
     def create(self, request):
         """Criar roteiro usando o service com validações completas"""
         try:
+            print(request.body)
             roteiro = CriarRoteiroPersonalizadoService.validar_dados(request.data)
             if hasattr(request.user, 'rudiero'):
                 roteiro.rudiero = request.user.rudiero
