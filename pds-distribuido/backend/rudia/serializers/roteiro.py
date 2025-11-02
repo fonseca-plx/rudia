@@ -6,9 +6,9 @@ from .servico_roteiro import ServicoRoteiroSerializer
 
 class RoteiroCompletoSerializer(serializers.ModelSerializer):
     """Serializer completo para criação e visualização de roteiros"""
-    data_partida = serializers.DateField(write_only=True)
-    data_retorno = serializers.DateField(write_only=True)
-    orcamento_total = serializers.DecimalField(write_only=True, max_digits=10, decimal_places=2)
+    data_partida = serializers.DateField(format='%Y-%m-%d', input_formats=['%Y-%m-%d'])
+    data_retorno = serializers.DateField(format='%Y-%m-%d', input_formats=['%Y-%m-%d'])
+    orcamento_total = serializers.DecimalField(max_digits=10, decimal_places=2)
     visibilidade = serializers.CharField(source='get_visibilidade_display', read_only=True)
     data_criacao = serializers.ReadOnlyField(source='data_criacao_formatada')
     rudiero = RudieroSerializer(read_only=True)

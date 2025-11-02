@@ -163,11 +163,13 @@ class RoteiroViewSet(viewsets.ModelViewSet):
     def create(self, request):
         """Criar roteiro usando o service com validações completas"""
         try:
-            print(request.body)
-            roteiro = CriarRoteiroPersonalizadoService.validar_dados(request.data)
-            if hasattr(request.user, 'rudiero'):
-                roteiro.rudiero = request.user.rudiero
-            roteiro.save()
+            # Verifica se rudiero foi passado no body da req, caso contrário atribui a partir do user autenticado
+            dados_roteiro = request.data.copy()
+            if 'rudiero' not in dados_roteiro and hasattr(request.user, 'rudiero'):
+                dados_roteiro['rudiero'] = request.user.rudiero.id
+
+            roteiro = CriarRoteiroPersonalizadoService.validar_dados(dados_roteiro)
+
             serializer = self.get_serializer(roteiro)
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         except ValidationError as e:

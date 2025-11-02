@@ -17,7 +17,7 @@ class Roteiro(models.Model):
     visibilidade = models.CharField(max_length=10, choices=Visibilidade.choices, default=Visibilidade.PRIVADO)
     data_criacao = models.DateTimeField(auto_now_add=True)
     rudiero = models.ForeignKey(Rudiero, on_delete=models.CASCADE, related_name='roteiros')
-    cidade_destino = models.OneToOneField(Cidade, on_delete=models.CASCADE, related_name='roteiro_destino')
+    cidade_destino = models.ForeignKey(Cidade, on_delete=models.CASCADE, related_name='roteiros_destino')
     servicos = models.ManyToManyField(Servico, related_name='roteiros')
     
     def __str__(self):
