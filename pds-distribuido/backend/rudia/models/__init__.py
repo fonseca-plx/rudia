@@ -14,6 +14,7 @@ from .cidade import Cidade
 from .estado import Estado
 from .imagem_cidade import ImagemCidade
 from .analise_proposta_servico import AnalisePropostaServico
+from .avalicao_servico import AvalicaoServico
 from .roteiro import Roteiro
 
 __all__ = [
@@ -33,5 +34,6 @@ __all__ = [
     'Estado',
     'ImagemCidade',
     'AnalisePropostaServico',
+    'AvalicaoServico',
     'Roteiro',
 ]

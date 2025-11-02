@@ -7,8 +7,7 @@ class CidadeSerializer(serializers.ModelSerializer):
     estado_id = serializers.PrimaryKeyRelatedField(
         queryset=Estado.objects.all(), write_only=True
     )
-    cidade_formatada = serializers.ReadOnlyField()
 
     class Meta:
         model = Cidade
-        fields = ('id', 'nome', 'estado', 'estado_id', 'cidade_formatada')
+        fields = ('id', 'nome', 'estado', 'estado_id')
