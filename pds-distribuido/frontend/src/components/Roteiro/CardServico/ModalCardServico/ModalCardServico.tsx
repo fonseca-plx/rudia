@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import CardAvaliacao from "./CardAvaliacao";
 
-import { Avaliacao, CategoriaNome, Etapa2, Servico, Tag } from "@/lib/utils/interfacesRequisicao";
+import { Avaliacao, CategoriaNome, Etapa2, ServicoModal, Tag } from "@/lib/utils/interfacesRequisicao";
 import { Estrelas } from "@/lib/utils/estrelasAvaliacao";
 import { montarEndereco } from "@/lib/utils/montarEndereco";
 import { formatarPreco } from "@/lib/utils/formatarPreco";
@@ -22,7 +22,7 @@ import { SetAtributo } from "@/app/roteiro/context/types";
 interface ModalCardProps {
     etapa2: Etapa2;
     setAtributo: SetAtributo;
-    servico: Servico | null;
+    servico: ServicoModal | null;
     open: boolean;
     onOpenChange: (open: boolean) => void;
 }
@@ -178,7 +178,7 @@ export default function ModalCardServico({ etapa2, setAtributo, servico, open, o
                     </section>
 
                     <section className="w-screen space-y-2.5">
-                        <h2 className="text-lg font-bold">Avaliações ({servico.avaliacoes ? servico.avaliacoes.length : 0})</h2>
+                        <h2 className="text-lg font-bold">Avaliações ({servico.total_avaliacoes})</h2>
                         { servico.avaliacoes &&
                             <div className={`flex ${servico.avaliacoes.length > 2 && "animate-scroll-x hover:paused"}`}>
                                 {duplicarAvaliacoesParaAnimacao(servico.avaliacoes).map((avalicao, index) => {

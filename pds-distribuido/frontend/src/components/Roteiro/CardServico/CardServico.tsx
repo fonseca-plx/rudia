@@ -6,7 +6,7 @@ import { memo, useCallback } from 'react';
 import Image from "next/image";
 
 import { Estrelas } from "@/lib/utils/estrelasAvaliacao";
-import { Etapa2, Servico } from "@/lib/utils/interfacesRequisicao";
+import { CategoriaNome, Etapa2, ServicoCard } from "@/lib/utils/interfacesRequisicao";
 import { formatarPreco } from "@/lib/utils/formatarPreco";
 import { servicoEstaSelecionado } from "@/lib/utils/servicoUtils";
 
@@ -14,13 +14,14 @@ import { SubEtapaType } from "@/app/roteiro/context/types";
 
 interface CardProps {
     etapa2: Etapa2;
+    subEtapaAtual: CategoriaNome | null;
     subEtapas: SubEtapaType[];
-    servico: Servico;
-    onClick: (servico: Servico) => void;
+    servico: ServicoCard;
+    onClick: (servico: ServicoCard) => void;
 }
 
-export const CardServico = memo(function CardServico({ etapa2, subEtapas, servico, onClick } : CardProps) {
-    const cor = subEtapas.find(subEtapa => subEtapa.nome === servico.categoria.nome)?.corCheck || "transparent";
+export const CardServico = memo(function CardServico({ etapa2, subEtapaAtual, subEtapas, servico, onClick } : CardProps) {
+    const cor = subEtapas.find(subEtapa => subEtapa.nome === subEtapaAtual)?.corCheck || "transparent";
 
     const onClickFunction = useCallback(() => {
         onClick(servico);

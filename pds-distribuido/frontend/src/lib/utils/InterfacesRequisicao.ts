@@ -1,26 +1,32 @@
 // Serviço
-export interface Servico {
+export interface ServicoCard {
     id: number;
     nome: string;
     descricao: string;
-    capacidade_maxima?: number;
-    preco_minimo?: string;
-    preco_maximo?: string;
-    preco_medio: string;
-    ativo?: boolean;
     avaliacao_geral: number;
-    imagem_capa?: string;
-    data_admissao?: Date;
-    data_atualizacao?: Date;
-    parceiro?: Parceiro;
-    categoria?: Categoria;
-    cidade?: Cidade;
-    endereco?: Endereco;
-    tags?: Tag[];
-    avaliacoes?: Avaliacao[];
-    imagens?: Imagem[];
-    horarios_funcionamento?: HorarioFuncionamento[];
-    total_avaliacoes?: number;
+    preco_medio: number;
+    imagem_capa: string;
+}
+
+export interface ServicoModal extends ServicoCard {
+    categoria: Categoria;
+    cidade: Cidade;
+    endereco: Endereco;
+    tags: Tag[];
+    avaliacoes: Avaliacao[];
+    total_avaliacoes: number;
+}
+
+export interface ServicoCompleto extends ServicoModal {
+    capacidade_maxima: number;
+    preco_minimo: number;
+    preco_maximo: number;
+    ativo: boolean;
+    data_admissao: Date;
+    data_atualizacao: Date;
+    parceiro: Parceiro;
+    imagens: Imagem[];
+    horarios_funcionamento: HorarioFuncionamento[];
 }
 
 // Categoria/TAG (SERVIÇOS)
@@ -131,10 +137,15 @@ interface RoteiroGET {
     data_criacao: Date;
     rudiero: Rudiero;
     cidade_destino: Cidade;
-    servicos: Servico[];
+    servicos: ServicoCard[];
 }
 
 // Etapas da Criação do Roteiro
+export interface RoteiroPOST {
+    etapa1: Etapa1;
+    etapa2: Etapa2;
+    etapa3: Etapa3;
+}
 
 export interface Etapa1 {
     cidade_destino: number | null;
@@ -154,10 +165,4 @@ export interface Etapa3 {
     nome: string;
     descricao: string;
     visibilidade: Visibilidade;
-}
-
-export interface RoteiroPOST {
-    etapa1: Etapa1;
-    etapa2: Etapa2;
-    etapa3: Etapa3;
 }
