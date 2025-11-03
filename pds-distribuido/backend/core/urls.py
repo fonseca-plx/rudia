@@ -5,6 +5,8 @@ from rest_framework import permissions
 from drf_yasg.views import get_schema_view
 from drf_yasg import openapi
 from rudia.views import api as views
+from django.conf import settings
+from django.conf.urls.static import static
 # rudia = aplication, core = project
 
 schema_view = get_schema_view(
@@ -22,12 +24,10 @@ schema_view = get_schema_view(
 
 router = DefaultRouter()
 router.register(r'usuarios/rudiero', views.RudieroViewSet)
-
-# Ainda não foi criada na views
-router.register(r'servicos', views.ServicoViewSet)
-
-# Endpoint para Roteiros (CDU-001)
-router.register(r'roteiros', views.RoteiroViewSet, basename='roteiro')
+router.register(r'cidade', views.CidadeViewSet, basename='cidade')
+router.register(r'servico', views.ServicoViewSet, basename='servico')
+router.register(r'roteiro', views.RoteiroViewSet, basename='roteiro')
+router.register(r'avaliacao', views.AvaliacaoViewSet, basename='avaliacao')
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -35,3 +35,6 @@ urlpatterns = [
     path('swagger/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
     path('redoc/', schema_view.with_ui('redoc', cache_timeout=0), name='schema-redoc'),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

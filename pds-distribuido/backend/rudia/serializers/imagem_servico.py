@@ -1,12 +1,12 @@
 from rest_framework import serializers
-from .servico import ServicoSerializer
+from .servico_detalhe import ServicoDetalheSerializer
 from rudia.models import ImagemServico, Servico
 
 class ImagemServicoSerializer(serializers.ModelSerializer):
     caminho_imagem = serializers.ImageField(write_only=True)
     url_imagem = serializers.SerializerMethodField()
     data_inclusao = serializers.ReadOnlyField(source='data_inclusao_formatada')
-    servico = ServicoSerializer(read_only=True)
+    servico = ServicoDetalheSerializer(read_only=True)
     servico_id = serializers.PrimaryKeyRelatedField(
         queryset=Servico.objects.all(), write_only=True
     )

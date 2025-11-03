@@ -1,8 +1,0 @@
-.barra-pesquisa-servicos {
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.barra-pesquisa-servicos:hover {
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-  transform: translateY(-1px);
-}

@@ -1,5 +1,4 @@
 from django.db import models
-from rudia.utilitarios import Utilitarios
 
 # Importando modelos relacionados
 from .categoria import Categoria

@@ -1,9 +1,9 @@
 from rest_framework import serializers
-from .servico import ServicoSerializer
+from .servico_detalhe import ServicoDetalheSerializer
 from rudia.models import AnalisePropostaServico, Servico
 
 class AnalisePropostaServicoSerializer(serializers.ModelSerializer):
-    servico = ServicoSerializer(read_only=True)
+    servico = ServicoDetalheSerializer(read_only=True)
     servico_id = serializers.PrimaryKeyRelatedField(
         queryset=Servico.objects.all(), write_only=True
     )

@@ -3,6 +3,7 @@ from django.db.models import QuerySet, Q
 from django.db import transaction
 from typing import Optional, List
 from decimal import Decimal
+from datetime import date
 
 # Importar modelos do projeto distribuído
 from ..models import Cidade, Servico, Roteiro, Rudiero
@@ -75,7 +76,7 @@ class CriarRoteiroPersonalizadoService:
             # Custo limitado para alimentação e lazer
             else:
                 total += preco_medio * min(quantidade_dias, 3)
-        
+
         return total
 
     @staticmethod
@@ -84,22 +85,52 @@ class CriarRoteiroPersonalizadoService:
         errors = {}
 
         with transaction.atomic():
-            # Validar serviços
-            servico_hospedagem = Servico.objects.filter(pk=dados_roteiro.get("servico_hospedagem")).first()
-            servico_transporte = Servico.objects.filter(pk=dados_roteiro.get("servico_transporte")).first()
-            servicos_alimentacao = Servico.objects.filter(pk__in=dados_roteiro.get("servicos_alimentacao", []))
-            servicos_lazer = Servico.objects.filter(pk__in=dados_roteiro.get("servicos_lazer", []))
+            # 1. Validar e obter Rudiero
+            rudiero_id = dados_roteiro.get("rudiero")
+            if not rudiero_id:
+                errors.setdefault("rudiero", []).append("Rudiero é obrigatório")
+            else:
+                rudiero = Rudiero.objects.filter(pk=rudiero_id).first()
+                if not rudiero:
+                    errors.setdefault("rudiero", []).append(f"Rudiero com id {rudiero_id} não encontrado")
+
+            # 2. Validar cidade
+            cidade_id = dados_roteiro.get("cidade")
+            if not cidade_id:
+                errors.setdefault("cidade", []).append("Cidade é obrigatória")
+            else:
+                cidade = Cidade.objects.filter(pk=cidade_id).first()
+                if not cidade:
+                    errors.setdefault("cidade", []).append(f"Cidade com id {cidade_id} não encontrada")
+            
+            # Se já houver erros críticos, retornar antes de continuar
+            if errors:
+                raise ValidationError(errors)
+
+            # 3. Validar serviços
+            servico_hospedagem = Servico.objects.filter(pk=dados_roteiro.get("hospedagem")).first()
+            servico_transporte = Servico.objects.filter(pk=dados_roteiro.get("transporte")).first()
+            servicos_alimentacao = Servico.objects.filter(pk__in=dados_roteiro.get("alimentacao", []))
+            servicos_lazer = Servico.objects.filter(pk__in=dados_roteiro.get("lazer", []))
 
             todos_servicos = [s for s in (servico_hospedagem, servico_transporte) if s] + list(servicos_alimentacao) + list(servicos_lazer)
-
-            cidade = Cidade.objects.filter(pk=dados_roteiro.get("cidade")).first()
             
-            # Calcular diferença de dias
+            # 4. Calcular diferença de dias
             data_partida = dados_roteiro.get("data_partida")
             data_retorno = dados_roteiro.get("data_retorno")
+
+            # Converter strings para date se necessário
+            if isinstance(data_partida, str):
+                data_partida = date.fromisoformat(data_partida)
+            if isinstance(data_retorno, str):
+                data_retorno = date.fromisoformat(data_retorno)
+
             quantidade_dias = (data_retorno - data_partida).days if data_partida and data_retorno else 1
 
-            # Validações de regras de negócio
+            if quantidade_dias <= 0:
+                errors.setdefault("data_retorno", []).append("Data de retorno deve ser posterior à data de partida")
+
+            # 5. Validações de regras de negócio
             CriarRoteiroPersonalizadoService.validar_servicos_roteiro(
                 errors,
                 servico_hospedagem,
@@ -112,13 +143,14 @@ class CriarRoteiroPersonalizadoService:
                 dados_roteiro.get("viajantes")
             )
 
-            # Calcular orçamento
+            # 6. Calcular orçamento
             orcamento = CriarRoteiroPersonalizadoService.calcular_orcamento(todos_servicos, quantidade_dias)
 
+            print(errors)
             if errors:
                 raise ValidationError(errors)
 
-            # Criar roteiro
+            # 8. Criar roteiro
             roteiro = Roteiro.objects.create(
                 nome=dados_roteiro["nome"],
                 descricao=dados_roteiro["descricao"],
@@ -127,11 +159,11 @@ class CriarRoteiroPersonalizadoService:
                 orcamento_total=orcamento,
                 viajantes=dados_roteiro["viajantes"],
                 visibilidade=dados_roteiro.get("visibilidade", Roteiro.Visibilidade.PRIVADO),
-                rudiero=dados_roteiro["rudiero"],
+                rudiero=rudiero,
                 cidade_destino=cidade,
             )
 
-            # Associar serviços
+            # 9. Associar serviços
             roteiro.servicos.set(todos_servicos)
             
             return roteiro

@@ -1,5 +1,5 @@
-from django.contrib.auth.models import AbstractUser
 from django.db import models
+from django.contrib.auth.models import AbstractUser
 
 class Usuario(AbstractUser):
     nome = models.CharField(max_length=255)
@@ -26,40 +26,8 @@ class Usuario(AbstractUser):
         related_query_name='usuario'
     )
 
-    '''Propriedades adicionais do Modelo Usuario'''
-    @property
-    def eh_rudiero(self) -> bool:
-        return hasattr(self, 'rudiero')
-    
-    @property
-    def eh_parceiro(self) -> bool:
-        return hasattr(self, 'parceiro')
-    
-    @property
-    def eh_moderador(self) -> bool:
-        return hasattr(self, 'moderador')
-    
-    @property
-    def eh_administrador(self) -> bool:
-        return hasattr(self, 'administrador')
-
-    @property
-    def telefone_formatado(self) -> str:
-        telefone = self.telefone
-
-        if telefone:
-            codigo_pais = f"+{telefone[:2]}"
-            telefone = telefone[2:]
-
-            if len(telefone) == 10:     # Telefone Fixo
-                return f"{codigo_pais} ({telefone[:2]}) {telefone[2:6]}-{telefone[6:]}"
-            elif len(telefone) == 11:   # Telefone Celular
-                return f"{codigo_pais} ({telefone[:2]}) {telefone[2:7]}-{telefone[7:]}"
-        
-        return "Sem telefone vinculado"
-
     def __str__(self) -> str:
-        return '@{self.username}'
+        return f'@{self.username}'
     
     class Meta:
         db_table = 'usuario'

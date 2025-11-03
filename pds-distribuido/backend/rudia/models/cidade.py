@@ -1,19 +1,12 @@
 from django.db import models
-
-# Importando modelos relacionados
 from .estado import Estado
 
 class Cidade(models.Model):
     nome = models.CharField(max_length=100)
     estado = models.ForeignKey(Estado, on_delete=models.CASCADE, related_name='cidades')
 
-    '''Propriedades adicionais do Modelo Cidade'''
-    @property
-    def cidade_formatada(self) -> str:
-        return f'{self.nome} - {self.estado.sigla}'
-
     def __str__(self) -> str:
-        return self.cidade_formatada
+        return f'{self.nome} - {self.estado.sigla}'
     
     class Meta:
         db_table = 'cidade'

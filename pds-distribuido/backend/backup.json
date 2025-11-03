@@ -1,0 +1,1785 @@
+[
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$b3dSVv70RdRGgsp818LSEx$7UEKony5wQVfktqQiJxY4yTEqU9UFSqE3nphDRXvlFM=",
+    "last_login": "2025-10-28T03:05:59.550Z",
+    "is_superuser": true,
+    "username": "adm",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2025-10-27T14:04:42.206Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "rudia.usuario",
+  "fields": {
+    "password": "123456",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "teste",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-10-27T14:09:28Z",
+    "nome": "User Test",
+    "telefone": null,
+    "foto_perfil": "",
+    "url_instagram": null,
+    "url_facebook": null,
+    "url_x": null,
+    "url_tiktok": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "rudia.usuario",
+  "fields": {
+    "password": "123456",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "ruditeste",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-10-28T03:06:37Z",
+    "nome": "Avaliador",
+    "telefone": null,
+    "foto_perfil": "",
+    "url_instagram": null,
+    "url_facebook": null,
+    "url_x": null,
+    "url_tiktok": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "rudia.usuario",
+  "fields": {
+    "password": "123456",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "praiahotel",
+    "first_name": "",
+    "last_name": "",
+    "email": "contato@praiahotel.com.br",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-10-28T10:00:00Z",
+    "nome": "Praia Hotel Natal",
+    "telefone": "(84) 3201-4500",
+    "foto_perfil": "",
+    "url_instagram": "https://instagram.com/praiahotel",
+    "url_facebook": "https://facebook.com/praiahotel",
+    "url_x": null,
+    "url_tiktok": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "rudia.usuario",
+  "fields": {
+    "password": "123456",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "camaroes_rest",
+    "first_name": "",
+    "last_name": "",
+    "email": "contato@camaroes.com.br",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-10-28T10:15:00Z",
+    "nome": "Camarões Restaurante",
+    "telefone": "(84) 3219-2424",
+    "foto_perfil": "",
+    "url_instagram": "https://instagram.com/camaroesrestaurante",
+    "url_facebook": null,
+    "url_x": null,
+    "url_tiktok": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "rudia.usuario",
+  "fields": {
+    "password": "123456",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "buggytour",
+    "first_name": "",
+    "last_name": "",
+    "email": "contato@buggytour.com.br",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-10-28T10:30:00Z",
+    "nome": "Buggy Tour RN",
+    "telefone": "(84) 99123-4567",
+    "foto_perfil": "",
+    "url_instagram": "https://instagram.com/buggytour",
+    "url_facebook": null,
+    "url_x": null,
+    "url_tiktok": "https://tiktok.com/@buggytour",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "rudia.usuario",
+  "fields": {
+    "password": "123456",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "maria_silva",
+    "first_name": "",
+    "last_name": "",
+    "email": "maria.silva@email.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-10-28T11:00:00Z",
+    "nome": "Maria Silva",
+    "telefone": "(84) 98765-4321",
+    "foto_perfil": "",
+    "url_instagram": "https://instagram.com/mariasilva",
+    "url_facebook": null,
+    "url_x": null,
+    "url_tiktok": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "rudia.usuario",
+  "fields": {
+    "password": "123456",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "joao_santos",
+    "first_name": "",
+    "last_name": "",
+    "email": "joao.santos@email.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-10-28T11:15:00Z",
+    "nome": "João Santos",
+    "telefone": "(84) 98888-7777",
+    "foto_perfil": "",
+    "url_instagram": null,
+    "url_facebook": null,
+    "url_x": "https://x.com/joaosantos",
+    "url_tiktok": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "rudia.usuario",
+  "fields": {
+    "password": "123456",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "ana_costa",
+    "first_name": "",
+    "last_name": "",
+    "email": "ana.costa@email.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-10-28T11:30:00Z",
+    "nome": "Ana Costa",
+    "telefone": "(84) 97777-6666",
+    "foto_perfil": "",
+    "url_instagram": "https://instagram.com/anacosta",
+    "url_facebook": "https://facebook.com/anacosta",
+    "url_x": null,
+    "url_tiktok": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "rudia.rudiero",
+  "fields": {
+    "usuario_ptr": [
+      "ruditeste"
+    ],
+    "data_nascimento": "2004-09-03",
+    "genero": "M"
+  }
+},
+{
+  "model": "rudia.rudiero",
+  "fields": {
+    "usuario_ptr": [
+      "maria_silva"
+    ],
+    "data_nascimento": "1995-03-15",
+    "genero": "F"
+  }
+},
+{
+  "model": "rudia.rudiero",
+  "fields": {
+    "usuario_ptr": [
+      "joao_santos"
+    ],
+    "data_nascimento": "1988-07-22",
+    "genero": "M"
+  }
+},
+{
+  "model": "rudia.rudiero",
+  "fields": {
+    "usuario_ptr": [
+      "ana_costa"
+    ],
+    "data_nascimento": "2000-11-10",
+    "genero": "F"
+  }
+},
+{
+  "model": "rudia.parceiro",
+  "fields": {
+    "usuario_ptr": [
+      "teste"
+    ],
+    "cnpj": "123456789",
+    "ativo": true,
+    "data_admissao": "2025-10-27T14:10:40Z"
+  }
+},
+{
+  "model": "rudia.parceiro",
+  "fields": {
+    "usuario_ptr": [
+      "praiahotel"
+    ],
+    "cnpj": "12345678000190",
+    "ativo": true,
+    "data_admissao": "2025-10-28T10:00:00Z"
+  }
+},
+{
+  "model": "rudia.parceiro",
+  "fields": {
+    "usuario_ptr": [
+      "camaroes_rest"
+    ],
+    "cnpj": "23456789000101",
+    "ativo": true,
+    "data_admissao": "2025-10-28T10:15:00Z"
+  }
+},
+{
+  "model": "rudia.parceiro",
+  "fields": {
+    "usuario_ptr": [
+      "buggytour"
+    ],
+    "cnpj": "34567890000112",
+    "ativo": true,
+    "data_admissao": "2025-10-28T10:30:00Z"
+  }
+},
+{
+  "model": "rudia.categoria",
+  "pk": 1,
+  "fields": {
+    "nome": "Hospedagem"
+  }
+},
+{
+  "model": "rudia.categoria",
+  "pk": 2,
+  "fields": {
+    "nome": "Lazer"
+  }
+},
+{
+  "model": "rudia.categoria",
+  "pk": 3,
+  "fields": {
+    "nome": "Alimentação"
+  }
+},
+{
+  "model": "rudia.categoria",
+  "pk": 4,
+  "fields": {
+    "nome": "Transporte"
+  }
+},
+{
+  "model": "rudia.tag",
+  "pk": 1,
+  "fields": {
+    "nome": "Conforto",
+    "descricao": "Conforto",
+    "categoria": 1
+  }
+},
+{
+  "model": "rudia.tag",
+  "pk": 2,
+  "fields": {
+    "nome": "Café da manhã",
+    "descricao": "Café da manhã incluso",
+    "categoria": 1
+  }
+},
+{
+  "model": "rudia.tag",
+  "pk": 3,
+  "fields": {
+    "nome": "Piscina",
+    "descricao": "Piscina disponível",
+    "categoria": 1
+  }
+},
+{
+  "model": "rudia.tag",
+  "pk": 4,
+  "fields": {
+    "nome": "Wi-Fi",
+    "descricao": "Internet sem fio gratuita",
+    "categoria": 1
+  }
+},
+{
+  "model": "rudia.tag",
+  "pk": 5,
+  "fields": {
+    "nome": "Estacionamento",
+    "descricao": "Estacionamento gratuito",
+    "categoria": 1
+  }
+},
+{
+  "model": "rudia.tag",
+  "pk": 6,
+  "fields": {
+    "nome": "Praia",
+    "descricao": "Atividades de praia",
+    "categoria": 2
+  }
+},
+{
+  "model": "rudia.tag",
+  "pk": 7,
+  "fields": {
+    "nome": "Aventura",
+    "descricao": "Atividades de aventura",
+    "categoria": 2
+  }
+},
+{
+  "model": "rudia.tag",
+  "pk": 8,
+  "fields": {
+    "nome": "Família",
+    "descricao": "Adequado para famílias",
+    "categoria": 2
+  }
+},
+{
+  "model": "rudia.tag",
+  "pk": 9,
+  "fields": {
+    "nome": "Ecoturismo",
+    "descricao": "Turismo ecológico",
+    "categoria": 2
+  }
+},
+{
+  "model": "rudia.tag",
+  "pk": 10,
+  "fields": {
+    "nome": "Noturno",
+    "descricao": "Atividades noturnas",
+    "categoria": 2
+  }
+},
+{
+  "model": "rudia.tag",
+  "pk": 11,
+  "fields": {
+    "nome": "Frutos do mar",
+    "descricao": "Especializado em frutos do mar",
+    "categoria": 3
+  }
+},
+{
+  "model": "rudia.tag",
+  "pk": 12,
+  "fields": {
+    "nome": "Vegano",
+    "descricao": "Opções veganas disponíveis",
+    "categoria": 3
+  }
+},
+{
+  "model": "rudia.tag",
+  "pk": 13,
+  "fields": {
+    "nome": "Buffet",
+    "descricao": "Sistema de buffet",
+    "categoria": 3
+  }
+},
+{
+  "model": "rudia.tag",
+  "pk": 14,
+  "fields": {
+    "nome": "À la carte",
+    "descricao": "Serviço à la carte",
+    "categoria": 3
+  }
+},
+{
+  "model": "rudia.tag",
+  "pk": 15,
+  "fields": {
+    "nome": "Vista panorâmica",
+    "descricao": "Vista privilegiada",
+    "categoria": 3
+  }
+},
+{
+  "model": "rudia.tag",
+  "pk": 16,
+  "fields": {
+    "nome": "Transfer",
+    "descricao": "Serviço de transfer",
+    "categoria": 4
+  }
+},
+{
+  "model": "rudia.tag",
+  "pk": 17,
+  "fields": {
+    "nome": "Ar condicionado",
+    "descricao": "Veículo com ar condicionado",
+    "categoria": 4
+  }
+},
+{
+  "model": "rudia.tag",
+  "pk": 18,
+  "fields": {
+    "nome": "Guia",
+    "descricao": "Guia turístico incluso",
+    "categoria": 4
+  }
+},
+{
+  "model": "rudia.tag",
+  "pk": 19,
+  "fields": {
+    "nome": "Flexível",
+    "descricao": "Horários flexíveis",
+    "categoria": 4
+  }
+},
+{
+  "model": "rudia.tag",
+  "pk": 20,
+  "fields": {
+    "nome": "Grupo",
+    "descricao": "Atende grupos",
+    "categoria": 4
+  }
+},
+{
+  "model": "rudia.estado",
+  "pk": 1,
+  "fields": {
+    "nome": "Rio Grande do Norte",
+    "sigla": "RN"
+  }
+},
+{
+  "model": "rudia.estado",
+  "pk": 2,
+  "fields": {
+    "nome": "Paraíba",
+    "sigla": "PB"
+  }
+},
+{
+  "model": "rudia.cidade",
+  "pk": 1,
+  "fields": {
+    "nome": "Parnamirim",
+    "estado": 1
+  }
+},
+{
+  "model": "rudia.cidade",
+  "pk": 2,
+  "fields": {
+    "nome": "Natal",
+    "estado": 1
+  }
+},
+{
+  "model": "rudia.cidade",
+  "pk": 3,
+  "fields": {
+    "nome": "Pipa",
+    "estado": 1
+  }
+},
+{
+  "model": "rudia.cidade",
+  "pk": 4,
+  "fields": {
+    "nome": "São Miguel do Gostoso",
+    "estado": 1
+  }
+},
+{
+  "model": "rudia.cidade",
+  "pk": 5,
+  "fields": {
+    "nome": "João Pessoa",
+    "estado": 2
+  }
+},
+{
+  "model": "rudia.endereco",
+  "pk": 1,
+  "fields": {
+    "cep": "59067300",
+    "logradouro": "Rua dos Pintassilgos",
+    "numero": "70",
+    "complemento": null
+  }
+},
+{
+  "model": "rudia.endereco",
+  "pk": 2,
+  "fields": {
+    "cep": "59090100",
+    "logradouro": "Avenida Praia de Ponta Negra",
+    "numero": "8888",
+    "complemento": "Em frente à praia"
+  }
+},
+{
+  "model": "rudia.endereco",
+  "pk": 3,
+  "fields": {
+    "cep": "59092100",
+    "logradouro": "Avenida Engenheiro Roberto Freire",
+    "numero": "3500",
+    "complemento": null
+  }
+},
+{
+  "model": "rudia.endereco",
+  "pk": 4,
+  "fields": {
+    "cep": "59014100",
+    "logradouro": "Avenida Senador Salgado Filho",
+    "numero": "1906",
+    "complemento": "Lagoa Nova"
+  }
+},
+{
+  "model": "rudia.endereco",
+  "pk": 5,
+  "fields": {
+    "cep": "59082100",
+    "logradouro": "Avenida Hermes da Fonseca",
+    "numero": "739",
+    "complemento": "Tirol"
+  }
+},
+{
+  "model": "rudia.endereco",
+  "pk": 6,
+  "fields": {
+    "cep": "59090200",
+    "logradouro": "Rua Doutor José Peroba",
+    "numero": "77",
+    "complemento": "Ponta Negra"
+  }
+},
+{
+  "model": "rudia.endereco",
+  "pk": 7,
+  "fields": {
+    "cep": "59090000",
+    "logradouro": "Avenida Erivan França",
+    "numero": "240",
+    "complemento": null
+  }
+},
+{
+  "model": "rudia.endereco",
+  "pk": 8,
+  "fields": {
+    "cep": "59163000",
+    "logradouro": "Avenida Baia dos Golfinhos",
+    "numero": "123",
+    "complemento": "Praia da Pipa"
+  }
+},
+{
+  "model": "rudia.endereco",
+  "pk": 9,
+  "fields": {
+    "cep": "59163000",
+    "logradouro": "Rua da Praia",
+    "numero": "456",
+    "complemento": "Centro"
+  }
+},
+{
+  "model": "rudia.endereco",
+  "pk": 10,
+  "fields": {
+    "cep": "59585000",
+    "logradouro": "Avenida dos Corais",
+    "numero": "789",
+    "complemento": null
+  }
+},
+{
+  "model": "rudia.endereco",
+  "pk": 11,
+  "fields": {
+    "cep": "59090300",
+    "logradouro": "Via Costeira",
+    "numero": "4233",
+    "complemento": null
+  }
+},
+{
+  "model": "rudia.endereco",
+  "pk": 12,
+  "fields": {
+    "cep": "59014200",
+    "logradouro": "Avenida Prudente de Morais",
+    "numero": "5121",
+    "complemento": null
+  }
+},
+{
+  "model": "rudia.endereco",
+  "pk": 13,
+  "fields": {
+    "cep": "59090150",
+    "logradouro": "Rua Praia de Genipabu",
+    "numero": "2355",
+    "complemento": "Candelária"
+  }
+},
+{
+  "model": "rudia.endereco",
+  "pk": 14,
+  "fields": {
+    "cep": "59163100",
+    "logradouro": "Rua Principal",
+    "numero": "1000",
+    "complemento": "Praia do Centro"
+  }
+},
+{
+  "model": "rudia.endereco",
+  "pk": 15,
+  "fields": {
+    "cep": "59014300",
+    "logradouro": "Avenida Campos Sales",
+    "numero": "880",
+    "complemento": "Tirol"
+  }
+},
+{
+  "model": "rudia.endereco",
+  "pk": 16,
+  "fields": {
+    "cep": "59014400",
+    "logradouro": "Avenida X",
+    "numero": "880",
+    "complemento": "Tirol"
+  }
+},
+{
+  "model": "rudia.endereco",
+  "pk": 17,
+  "fields": {
+    "cep": "59014500",
+    "logradouro": "Avenida Y",
+    "numero": "880",
+    "complemento": "Tirol"
+  }
+},
+{
+  "model": "rudia.endereco",
+  "pk": 18,
+  "fields": {
+    "cep": "59014100",
+    "logradouro": "Avenida J",
+    "numero": "880",
+    "complemento": "Tirol"
+  }
+},
+{
+  "model": "rudia.endereco",
+  "pk": 19,
+  "fields": {
+    "cep": "59034100",
+    "logradouro": "Avenida V",
+    "numero": "880",
+    "complemento": "Tirol"
+  }
+},
+{
+  "model": "rudia.endereco",
+  "pk": 20,
+  "fields": {
+    "cep": "59037100",
+    "logradouro": "Avenida K",
+    "numero": "880",
+    "complemento": "Tirol"
+  }
+},
+{
+  "model": "rudia.servico",
+  "pk": 1,
+  "fields": {
+    "nome": "Hotel Satélite",
+    "descricao": "Hotel muito top.",
+    "capacidade_maxima": 200,
+    "preco_minimo": "650.00",
+    "preco_maximo": "1300.00",
+    "ativo": true,
+    "foto_capa": "fotos_servico/hotel_satelite.png",
+    "data_admissao": null,
+    "data_atualizacao": "2025-10-27T14:17:12.915Z",
+    "parceiro": [
+      "teste"
+    ],
+    "categoria": 1,
+    "cidade": 2,
+    "endereco": 1,
+    "tags": [
+      2,
+      1
+    ]
+  }
+},
+{
+  "model": "rudia.servico",
+  "pk": 2,
+  "fields": {
+    "nome": "Praia Hotel Natal",
+    "descricao": "Hotel à beira-mar em Ponta Negra com vista privilegiada, piscina infinity e serviço all-inclusive.",
+    "capacidade_maxima": 300,
+    "preco_minimo": "800.00",
+    "preco_maximo": "2000.00",
+    "ativo": true,
+    "foto_capa": "fotos_servico/hotel_praia.png",
+    "data_admissao": "2025-10-28T10:00:00Z",
+    "data_atualizacao": "2025-10-28T10:00:00Z",
+    "parceiro": [
+      "praiahotel"
+    ],
+    "categoria": 1,
+    "cidade": 2,
+    "endereco": 2,
+    "tags": [
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+},
+{
+  "model": "rudia.servico",
+  "pk": 3,
+  "fields": {
+    "nome": "Pousada Recanto do Sol",
+    "descricao": "Pousada aconchegante em Pipa com ambientes charmosos e contato com a natureza.",
+    "capacidade_maxima": 50,
+    "preco_minimo": "350.00",
+    "preco_maximo": "700.00",
+    "ativo": true,
+    "foto_capa": "fotos_servico/pousada_recanto_sol.png",
+    "data_admissao": "2025-10-28T10:05:00Z",
+    "data_atualizacao": "2025-10-28T10:05:00Z",
+    "parceiro": [
+      "praiahotel"
+    ],
+    "categoria": 1,
+    "cidade": 3,
+    "endereco": 3,
+    "tags": [
+      2,
+      4,
+      5
+    ]
+  }
+},
+{
+  "model": "rudia.servico",
+  "pk": 4,
+  "fields": {
+    "nome": "Resort Via Costeira",
+    "descricao": "Resort 5 estrelas na Via Costeira com spa completo, restaurantes gourmet e acesso direto à praia.",
+    "capacidade_maxima": 500,
+    "preco_minimo": "1200.00",
+    "preco_maximo": "3500.00",
+    "ativo": true,
+    "foto_capa": "fotos_servico/resort_via_costeira.png",
+    "data_admissao": "2025-10-28T10:10:00Z",
+    "data_atualizacao": "2025-10-28T10:10:00Z",
+    "parceiro": [
+      "teste"
+    ],
+    "categoria": 1,
+    "cidade": 2,
+    "endereco": 4,
+    "tags": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  }
+},
+{
+  "model": "rudia.servico",
+  "pk": 5,
+  "fields": {
+    "nome": "Hotel Executivo Lagoa Nova",
+    "descricao": "Hotel executivo com excelente localização, ideal para viajantes a negócios e turismo.",
+    "capacidade_maxima": 150,
+    "preco_minimo": "450.00",
+    "preco_maximo": "900.00",
+    "ativo": true,
+    "foto_capa": "fotos_servico/hotel_executivo.png",
+    "data_admissao": "2025-10-28T10:12:00Z",
+    "data_atualizacao": "2025-10-28T10:12:00Z",
+    "parceiro": [
+      "teste"
+    ],
+    "categoria": 1,
+    "cidade": 2,
+    "endereco": 5,
+    "tags": [
+      2,
+      4,
+      5
+    ]
+  }
+},
+{
+  "model": "rudia.servico",
+  "pk": 6,
+  "fields": {
+    "nome": "Passeio de Buggy Dunas de Genipabu",
+    "descricao": "Emocionante passeio de buggy pelas dunas de Genipabu com opção com ou sem emoção.",
+    "capacidade_maxima": 4,
+    "preco_minimo": "200.00",
+    "preco_maximo": "400.00",
+    "ativo": true,
+    "foto_capa": "fotos_servico/passeio_buggy_genipabu.png",
+    "data_admissao": "2025-10-28T10:30:00Z",
+    "data_atualizacao": "2025-10-28T10:30:00Z",
+    "parceiro": [
+      "buggytour"
+    ],
+    "categoria": 2,
+    "cidade": 2,
+    "endereco": 6,
+    "tags": [
+      6,
+      7,
+      8
+    ]
+  }
+},
+{
+  "model": "rudia.servico",
+  "pk": 7,
+  "fields": {
+    "nome": "Mergulho em Maracajaú",
+    "descricao": "Mergulho com snorkel nos parrachos de Maracajaú, o Caribe brasileiro.",
+    "capacidade_maxima": 20,
+    "preco_minimo": "150.00",
+    "preco_maximo": "300.00",
+    "ativo": true,
+    "foto_capa": "fotos_servico/mergulho_maracajau.png",
+    "data_admissao": "2025-10-28T10:35:00Z",
+    "data_atualizacao": "2025-10-28T10:35:00Z",
+    "parceiro": [
+      "buggytour"
+    ],
+    "categoria": 2,
+    "cidade": 2,
+    "endereco": 7,
+    "tags": [
+      6,
+      7,
+      9
+    ]
+  }
+},
+{
+  "model": "rudia.servico",
+  "pk": 8,
+  "fields": {
+    "nome": "Passeio de Barco Lagoa de Pitangui",
+    "descricao": "Relaxante passeio de barco pela Lagoa de Pitangui com parada para banho e aerobunda.",
+    "capacidade_maxima": 30,
+    "preco_minimo": "80.00",
+    "preco_maximo": "150.00",
+    "ativo": true,
+    "foto_capa": "fotos_servico/passeio_barco_pitangui.png",
+    "data_admissao": "2025-10-28T10:40:00Z",
+    "data_atualizacao": "2025-10-28T10:40:00Z",
+    "parceiro": [
+      "buggytour"
+    ],
+    "categoria": 2,
+    "cidade": 1,
+    "endereco": 8,
+    "tags": [
+      6,
+      8,
+      9
+    ]
+  }
+},
+{
+  "model": "rudia.servico",
+  "pk": 9,
+  "fields": {
+    "nome": "City Tour Natal Histórico",
+    "descricao": "Tour pelos principais pontos históricos de Natal: Forte dos Reis Magos, Centro Histórico e mais.",
+    "capacidade_maxima": 40,
+    "preco_minimo": "100.00",
+    "preco_maximo": "200.00",
+    "ativo": true,
+    "foto_capa": "fotos_servico/tour_natal.png",
+    "data_admissao": "2025-10-28T10:45:00Z",
+    "data_atualizacao": "2025-10-28T10:45:00Z",
+    "parceiro": [
+      "buggytour"
+    ],
+    "categoria": 2,
+    "cidade": 2,
+    "endereco": 9,
+    "tags": [
+      8,
+      18
+    ]
+  }
+},
+{
+  "model": "rudia.servico",
+  "pk": 10,
+  "fields": {
+    "nome": "Esquibunda nas Dunas",
+    "descricao": "Descida de esquibunda nas dunas de Genipabu, diversão garantida para toda família.",
+    "capacidade_maxima": 50,
+    "preco_minimo": "50.00",
+    "preco_maximo": "100.00",
+    "ativo": true,
+    "foto_capa": "fotos_servico/esquibunda_dunas.png",
+    "data_admissao": "2025-10-28T10:50:00Z",
+    "data_atualizacao": "2025-10-28T10:50:00Z",
+    "parceiro": [
+      "buggytour"
+    ],
+    "categoria": 2,
+    "cidade": 2,
+    "endereco": 10,
+    "tags": [
+      6,
+      7,
+      8
+    ]
+  }
+},
+{
+  "model": "rudia.servico",
+  "pk": 11,
+  "fields": {
+    "nome": "Camarões Restaurante Potiguar",
+    "descricao": "Restaurante especializado em frutos do mar com vista para o mar em Ponta Negra.",
+    "capacidade_maxima": 150,
+    "preco_minimo": "80.00",
+    "preco_maximo": "200.00",
+    "ativo": true,
+    "foto_capa": "fotos_servico/camaroes_potiguar.png",
+    "data_admissao": "2025-10-28T10:15:00Z",
+    "data_atualizacao": "2025-10-28T10:15:00Z",
+    "parceiro": [
+      "camaroes_rest"
+    ],
+    "categoria": 3,
+    "cidade": 2,
+    "endereco": 11,
+    "tags": [
+      11,
+      14,
+      15
+    ]
+  }
+},
+{
+  "model": "rudia.servico",
+  "pk": 12,
+  "fields": {
+    "nome": "Tábua de Carne",
+    "descricao": "Churrascaria de carnes nobres com buffet completo no Tirol.",
+    "capacidade_maxima": 200,
+    "preco_minimo": "90.00",
+    "preco_maximo": "150.00",
+    "ativo": true,
+    "foto_capa": "fotos_servico/tabua_carne_restaurante.png",
+    "data_admissao": "2025-10-28T10:20:00Z",
+    "data_atualizacao": "2025-10-28T10:20:00Z",
+    "parceiro": [
+      "camaroes_rest"
+    ],
+    "categoria": 3,
+    "cidade": 2,
+    "endereco": 12,
+    "tags": [
+      13,
+      14
+    ]
+  }
+},
+{
+  "model": "rudia.servico",
+  "pk": 13,
+  "fields": {
+    "nome": "Mangai",
+    "descricao": "Restaurante regional com comida típica nordestina em buffet completo.",
+    "capacidade_maxima": 300,
+    "preco_minimo": "60.00",
+    "preco_maximo": "90.00",
+    "ativo": true,
+    "foto_capa": "fotos_servico/mangai.png",
+    "data_admissao": "2025-10-28T10:22:00Z",
+    "data_atualizacao": "2025-10-28T10:22:00Z",
+    "parceiro": [
+      "camaroes_rest"
+    ],
+    "categoria": 3,
+    "cidade": 2,
+    "endereco": 13,
+    "tags": [
+      13
+    ]
+  }
+},
+{
+  "model": "rudia.servico",
+  "pk": 14,
+  "fields": {
+    "nome": "Farofa D'água",
+    "descricao": "Restaurante de praia com petiscos, drinks e música ao vivo em Ponta Negra.",
+    "capacidade_maxima": 100,
+    "preco_minimo": "50.00",
+    "preco_maximo": "120.00",
+    "ativo": true,
+    "foto_capa": "fotos_servico/farofa_d_agua.png",
+    "data_admissao": "2025-10-28T10:24:00Z",
+    "data_atualizacao": "2025-10-28T10:24:00Z",
+    "parceiro": [
+      "camaroes_rest"
+    ],
+    "categoria": 3,
+    "cidade": 2,
+    "endereco": 14,
+    "tags": [
+      14,
+      15,
+      10
+    ]
+  }
+},
+{
+  "model": "rudia.servico",
+  "pk": 15,
+  "fields": {
+    "nome": "Camarões Pipa",
+    "descricao": "Filial do famoso Camarões em Pipa, especializado em frutos do mar frescos.",
+    "capacidade_maxima": 120,
+    "preco_minimo": "85.00",
+    "preco_maximo": "220.00",
+    "ativo": true,
+    "foto_capa": "fotos_servico/camaroes_pipa.png",
+    "data_admissao": "2025-10-28T10:26:00Z",
+    "data_atualizacao": "2025-10-28T10:26:00Z",
+    "parceiro": [
+      "camaroes_rest"
+    ],
+    "categoria": 3,
+    "cidade": 3,
+    "endereco": 15,
+    "tags": [
+      11,
+      14,
+      15
+    ]
+  }
+},
+{
+  "model": "rudia.servico",
+  "pk": 16,
+  "fields": {
+    "nome": "Transfer Aeroporto - Hotel",
+    "descricao": "Serviço de transfer executivo do Aeroporto de Natal para hotéis da região.",
+    "capacidade_maxima": 4,
+    "preco_minimo": "80.00",
+    "preco_maximo": "150.00",
+    "ativo": true,
+    "foto_capa": "fotos_servico/transfer_aeroporto.png",
+    "data_admissao": "2025-10-28T11:00:00Z",
+    "data_atualizacao": "2025-10-28T11:00:00Z",
+    "parceiro": [
+      "buggytour"
+    ],
+    "categoria": 4,
+    "cidade": 2,
+    "endereco": 16,
+    "tags": [
+      16,
+      17,
+      19
+    ]
+  }
+},
+{
+  "model": "rudia.servico",
+  "pk": 17,
+  "fields": {
+    "nome": "Van Executiva para Passeios",
+    "descricao": "Aluguel de van com motorista para passeios personalizados pela região.",
+    "capacidade_maxima": 15,
+    "preco_minimo": "400.00",
+    "preco_maximo": "800.00",
+    "ativo": true,
+    "foto_capa": "fotos_servico/van_executiva_passeio.png",
+    "data_admissao": "2025-10-28T11:05:00Z",
+    "data_atualizacao": "2025-10-28T11:05:00Z",
+    "parceiro": [
+      "buggytour"
+    ],
+    "categoria": 4,
+    "cidade": 2,
+    "endereco": 17,
+    "tags": [
+      17,
+      18,
+      19,
+      20
+    ]
+  }
+},
+{
+  "model": "rudia.servico",
+  "pk": 18,
+  "fields": {
+    "nome": "Aluguel de Carro com Motorista",
+    "descricao": "Carro executivo com motorista particular para city tours e deslocamentos.",
+    "capacidade_maxima": 4,
+    "preco_minimo": "300.00",
+    "preco_maximo": "600.00",
+    "ativo": true,
+    "foto_capa": "fotos_servico/aluguel_carros.png",
+    "data_admissao": "2025-10-28T11:10:00Z",
+    "data_atualizacao": "2025-10-28T11:10:00Z",
+    "parceiro": [
+      "buggytour"
+    ],
+    "categoria": 4,
+    "cidade": 2,
+    "endereco": 18,
+    "tags": [
+      16,
+      17,
+      19
+    ]
+  }
+},
+{
+  "model": "rudia.servico",
+  "pk": 19,
+  "fields": {
+    "nome": "Transfer para Pipa",
+    "descricao": "Transfer confortável de Natal para Pipa com horários flexíveis.",
+    "capacidade_maxima": 6,
+    "preco_minimo": "150.00",
+    "preco_maximo": "280.00",
+    "ativo": true,
+    "foto_capa": "fotos_servico/transfer_pipa.png",
+    "data_admissao": "2025-10-28T11:15:00Z",
+    "data_atualizacao": "2025-10-28T11:15:00Z",
+    "parceiro": [
+      "buggytour"
+    ],
+    "categoria": 4,
+    "cidade": 2,
+    "endereco": 19,
+    "tags": [
+      16,
+      17,
+      19
+    ]
+  }
+},
+{
+  "model": "rudia.servico",
+  "pk": 20,
+  "fields": {
+    "nome": "Ônibus Turístico Panorâmico",
+    "descricao": "Tour em ônibus de dois andares pelos principais pontos turísticos de Natal.",
+    "capacidade_maxima": 50,
+    "preco_minimo": "60.00",
+    "preco_maximo": "120.00",
+    "ativo": true,
+    "foto_capa": "fotos_servico/onibus_panoramico.png",
+    "data_admissao": "2025-10-28T11:20:00Z",
+    "data_atualizacao": "2025-10-28T11:20:00Z",
+    "parceiro": [
+      "buggytour"
+    ],
+    "categoria": 4,
+    "cidade": 2,
+    "endereco": 20,
+    "tags": [
+      17,
+      18,
+      20
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 1,
+  "fields": {
+    "nota": "4.5",
+    "comentario": "Muito bom, mas da pra melhorar.",
+    "data_avaliacao": "2025-10-28T03:09:18.343Z",
+    "servico": 1,
+    "rudiero": [
+      "ruditeste"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 2,
+  "fields": {
+    "nota": "5.0",
+    "comentario": "Hotel maravilhoso! Vista incrível e atendimento impecável.",
+    "data_avaliacao": "2025-10-28T12:00:00Z",
+    "servico": 2,
+    "rudiero": [
+      "maria_silva"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 3,
+  "fields": {
+    "nota": "4.8",
+    "comentario": "Excelente localização e café da manhã muito bom!",
+    "data_avaliacao": "2025-10-28T13:00:00Z",
+    "servico": 2,
+    "rudiero": [
+      "joao_santos"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 4,
+  "fields": {
+    "nota": "4.7",
+    "comentario": "Lugar charmoso e aconchegante. Perfeito para relaxar.",
+    "data_avaliacao": "2025-10-28T14:00:00Z",
+    "servico": 3,
+    "rudiero": [
+      "ana_costa"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 5,
+  "fields": {
+    "nota": "4.5",
+    "comentario": "Boa pousada, mas o wi-fi poderia ser melhor.",
+    "data_avaliacao": "2025-10-28T15:00:00Z",
+    "servico": 3,
+    "rudiero": [
+      "ruditeste"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 6,
+  "fields": {
+    "nota": "5.0",
+    "comentario": "Resort sensacional! Vale cada centavo.",
+    "data_avaliacao": "2025-10-28T16:00:00Z",
+    "servico": 4,
+    "rudiero": [
+      "maria_silva"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 7,
+  "fields": {
+    "nota": "4.9",
+    "comentario": "Melhor resort que já me hospedei. Spa incrível!",
+    "data_avaliacao": "2025-10-28T17:00:00Z",
+    "servico": 4,
+    "rudiero": [
+      "joao_santos"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 8,
+  "fields": {
+    "nota": "4.3",
+    "comentario": "Bom custo-benefício para viagem a trabalho.",
+    "data_avaliacao": "2025-10-28T18:00:00Z",
+    "servico": 5,
+    "rudiero": [
+      "ana_costa"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 9,
+  "fields": {
+    "nota": "4.2",
+    "comentario": "Hotel limpo e bem localizado.",
+    "data_avaliacao": "2025-10-28T19:00:00Z",
+    "servico": 5,
+    "rudiero": [
+      "ruditeste"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 10,
+  "fields": {
+    "nota": "5.0",
+    "comentario": "Passeio emocionante! O bugueiro foi sensacional!",
+    "data_avaliacao": "2025-10-29T10:00:00Z",
+    "servico": 6,
+    "rudiero": [
+      "maria_silva"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 11,
+  "fields": {
+    "nota": "4.8",
+    "comentario": "Adrenalina pura! Recomendo muito.",
+    "data_avaliacao": "2025-10-29T11:00:00Z",
+    "servico": 6,
+    "rudiero": [
+      "joao_santos"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 12,
+  "fields": {
+    "nota": "4.9",
+    "comentario": "Mergulho incrível! Parecia realmente o Caribe.",
+    "data_avaliacao": "2025-10-29T12:00:00Z",
+    "servico": 7,
+    "rudiero": [
+      "ana_costa"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 13,
+  "fields": {
+    "nota": "5.0",
+    "comentario": "Experiência única! Peixes coloridos por toda parte.",
+    "data_avaliacao": "2025-10-29T13:00:00Z",
+    "servico": 7,
+    "rudiero": [
+      "ruditeste"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 14,
+  "fields": {
+    "nota": "4.6",
+    "comentario": "Passeio relaxante, ideal para família.",
+    "data_avaliacao": "2025-10-29T14:00:00Z",
+    "servico": 8,
+    "rudiero": [
+      "maria_silva"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 15,
+  "fields": {
+    "nota": "4.5",
+    "comentario": "Muito bom! As crianças adoraram a aerobunda.",
+    "data_avaliacao": "2025-10-29T15:00:00Z",
+    "servico": 8,
+    "rudiero": [
+      "joao_santos"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 16,
+  "fields": {
+    "nota": "4.4",
+    "comentario": "Tour interessante, conheci muito da história da cidade.",
+    "data_avaliacao": "2025-10-29T16:00:00Z",
+    "servico": 9,
+    "rudiero": [
+      "ana_costa"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 17,
+  "fields": {
+    "nota": "4.3",
+    "comentario": "Guia bem informado. Vale a pena!",
+    "data_avaliacao": "2025-10-29T17:00:00Z",
+    "servico": 9,
+    "rudiero": [
+      "ruditeste"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 18,
+  "fields": {
+    "nota": "5.0",
+    "comentario": "Diversão garantida! Experiência imperdível.",
+    "data_avaliacao": "2025-10-29T18:00:00Z",
+    "servico": 10,
+    "rudiero": [
+      "maria_silva"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 19,
+  "fields": {
+    "nota": "4.9",
+    "comentario": "As crianças se divertiram muito!",
+    "data_avaliacao": "2025-10-29T19:00:00Z",
+    "servico": 10,
+    "rudiero": [
+      "joao_santos"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 20,
+  "fields": {
+    "nota": "4.8",
+    "comentario": "Comida deliciosa e vista maravilhosa!",
+    "data_avaliacao": "2025-10-30T10:00:00Z",
+    "servico": 11,
+    "rudiero": [
+      "ana_costa"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 21,
+  "fields": {
+    "nota": "4.7",
+    "comentario": "Melhor camarão que já comi!",
+    "data_avaliacao": "2025-10-30T11:00:00Z",
+    "servico": 11,
+    "rudiero": [
+      "ruditeste"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 22,
+  "fields": {
+    "nota": "4.6",
+    "comentario": "Churrasco excelente! Variedade de carnes.",
+    "data_avaliacao": "2025-10-30T12:00:00Z",
+    "servico": 12,
+    "rudiero": [
+      "maria_silva"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 23,
+  "fields": {
+    "nota": "4.5",
+    "comentario": "Buffet completo e carnes de qualidade.",
+    "data_avaliacao": "2025-10-30T13:00:00Z",
+    "servico": 12,
+    "rudiero": [
+      "joao_santos"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 24,
+  "fields": {
+    "nota": "5.0",
+    "comentario": "Comida regional maravilhosa! Lugar aconchegante.",
+    "data_avaliacao": "2025-10-30T14:00:00Z",
+    "servico": 13,
+    "rudiero": [
+      "ana_costa"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 25,
+  "fields": {
+    "nota": "4.9",
+    "comentario": "Melhor buffet regional que já fui!",
+    "data_avaliacao": "2025-10-30T15:00:00Z",
+    "servico": 13,
+    "rudiero": [
+      "ruditeste"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 26,
+  "fields": {
+    "nota": "4.7",
+    "comentario": "Ambiente descontraído e ótimos drinks!",
+    "data_avaliacao": "2025-10-30T16:00:00Z",
+    "servico": 14,
+    "rudiero": [
+      "maria_silva"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 27,
+  "fields": {
+    "nota": "4.6",
+    "comentario": "Música ao vivo excelente! Comida boa.",
+    "data_avaliacao": "2025-10-30T17:00:00Z",
+    "servico": 14,
+    "rudiero": [
+      "joao_santos"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 28,
+  "fields": {
+    "nota": "4.8",
+    "comentario": "Frutos do mar fresquíssimos em Pipa!",
+    "data_avaliacao": "2025-10-30T18:00:00Z",
+    "servico": 15,
+    "rudiero": [
+      "ana_costa"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 29,
+  "fields": {
+    "nota": "4.9",
+    "comentario": "Atendimento excepcional e comida divina!",
+    "data_avaliacao": "2025-10-30T19:00:00Z",
+    "servico": 15,
+    "rudiero": [
+      "ruditeste"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 30,
+  "fields": {
+    "nota": "5.0",
+    "comentario": "Transfer pontual e motorista super educado!",
+    "data_avaliacao": "2025-10-31T10:00:00Z",
+    "servico": 16,
+    "rudiero": [
+      "maria_silva"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 31,
+  "fields": {
+    "nota": "4.8",
+    "comentario": "Carro confortável e limpo.",
+    "data_avaliacao": "2025-10-31T11:00:00Z",
+    "servico": 16,
+    "rudiero": [
+      "joao_santos"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 32,
+  "fields": {
+    "nota": "4.7",
+    "comentario": "Van espaçosa, ideal para grupos!",
+    "data_avaliacao": "2025-10-31T12:00:00Z",
+    "servico": 17,
+    "rudiero": [
+      "ana_costa"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 33,
+  "fields": {
+    "nota": "4.6",
+    "comentario": "Motorista conhecia bem a região.",
+    "data_avaliacao": "2025-10-31T13:00:00Z",
+    "servico": 17,
+    "rudiero": [
+      "ruditeste"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 34,
+  "fields": {
+    "nota": "4.9",
+    "comentario": "Serviço executivo de primeira!",
+    "data_avaliacao": "2025-10-31T14:00:00Z",
+    "servico": 18,
+    "rudiero": [
+      "maria_silva"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 35,
+  "fields": {
+    "nota": "4.8",
+    "comentario": "Carro novo e muito confortável.",
+    "data_avaliacao": "2025-10-31T15:00:00Z",
+    "servico": 18,
+    "rudiero": [
+      "joao_santos"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 36,
+  "fields": {
+    "nota": "4.7",
+    "comentario": "Transfer pontual e seguro para Pipa.",
+    "data_avaliacao": "2025-10-31T16:00:00Z",
+    "servico": 19,
+    "rudiero": [
+      "ana_costa"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 37,
+  "fields": {
+    "nota": "4.6",
+    "comentario": "Viagem tranquila e confortável.",
+    "data_avaliacao": "2025-10-31T17:00:00Z",
+    "servico": 19,
+    "rudiero": [
+      "ruditeste"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 38,
+  "fields": {
+    "nota": "4.5",
+    "comentario": "Tour panorâmico muito bom! Conheci a cidade toda.",
+    "data_avaliacao": "2025-10-31T18:00:00Z",
+    "servico": 20,
+    "rudiero": [
+      "maria_silva"
+    ]
+  }
+},
+{
+  "model": "rudia.avalicaoservico",
+  "pk": 39,
+  "fields": {
+    "nota": "4.4",
+    "comentario": "Ônibus confortável e guia atencioso.",
+    "data_avaliacao": "2025-10-31T19:00:00Z",
+    "servico": 20,
+    "rudiero": [
+      "joao_santos"
+    ]
+  }
+}
+]
