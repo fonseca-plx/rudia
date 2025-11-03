@@ -21,9 +21,9 @@ export const servicosCardGet = async (state: ProgressoRoteiro): Promise<ServicoC
         viajantes: viajantes.toString(),
     });
 
-    return fetchApi<ServicoCard[]>(`/servicos/${subEtapaAtual}?${params}`);
+    return fetchApi<ServicoCard[]>(`/servico/categoria/${subEtapaAtual}?${params}`);
 };
 
 export const servicoModalGet = (servicoId: number): Promise<ServicoModal> => {
-    return fetchApi<ServicoModal>(`/servicos/${servicoId}`);
+    return fetchApi<ServicoModal>(`/servico/${servicoId}`);
 };

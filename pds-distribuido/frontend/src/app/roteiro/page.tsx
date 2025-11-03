@@ -12,18 +12,20 @@ import { useServicosCard } from "@/hooks/useServicosCard";
 import { useServicoModal } from "@/hooks/useServicoModal";
 import { subEtapas } from "./context/subEtapas";
 
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 import { Spinner } from "@/components/ui/spinner";
 import ModalEtapa3 from "@/components/Roteiro/Etapa3/Etapa3";
-import { useEtapa3Modal } from "@/hooks/useEtapa3";
-import { salvarRoteiro } from "@/api/requisicaoRoteiro";
 
 export default function PaginaRoteiroPersonalizado() {
   const { state, setAtributo, setEtapaAtual } = useRoteiro();
   const { servicos, loading: loadingServicos } = useServicosCard(state);
   const [servicoSelecionado, setServicoSelecionado] = useState<number | null>(null);
-  const { servico: servicoModal, loading: loadingModal } = useServicoModal(servicoSelecionado);
-  const { open: modalEtapa3Open, close: handleFecharEtapa3 } = useEtapa3Modal();
+  const { servico: servicoModal, loading: loadingModal, error } = useServicoModal(servicoSelecionado);
+  const [openModalEtapa3, onOpenChange] = useState<boolean>(false);
+
+  useEffect(() => {
+    onOpenChange(state.progresso.etapaAtual === 3);
+  }, [state.progresso.etapaAtual]);
 
   return (
     <>
@@ -49,7 +51,7 @@ export default function PaginaRoteiroPersonalizado() {
       <div className="flex items-center justify-center gap-5">
         <div className="flex flex-wrap justify-start items-center w-[220px] md:w-[460px] lg:w-[700px] gap-5">
           {loadingServicos ? (
-            <Spinner className="w-8 h-8 text-primary" />
+            <Spinner className="w-10 h-10 text-amber-500" />
           ) : (
             servicos.map((s) => (
               <CardServico
@@ -65,19 +67,16 @@ export default function PaginaRoteiroPersonalizado() {
         </div>
 
         {servicoSelecionado && (
-          loadingModal ? (
-            <div className="flex justify-center items-center w-[695px] h-[400px]">
-              <Spinner className="w-8 h-8 text-primary" />
-            </div>
-          ) : (
-            <ModalCardServico
-              etapa2={state.roteiro.etapa2}
-              setAtributo={setAtributo}
-              servico={servicoModal}
-              open={!!servicoSelecionado}
-              onOpenChange={() => setServicoSelecionado(null)}
-            />
-          )
+          <ModalCardServico
+            etapa2={state.roteiro.etapa2}
+            setAtributo={setAtributo}
+            subEtapaAtual={state.progresso.subEtapaAtual}
+            servico={servicoModal}
+            loading={loadingModal}
+            error={error} // Adicione esta prop ao ModalCardServico
+            open={!!servicoSelecionado}
+            onOpenChange={() => setServicoSelecionado(null)}
+          />
         )}
       </div>
 
@@ -86,11 +85,8 @@ export default function PaginaRoteiroPersonalizado() {
         roteiro={state.roteiro}
         etapa3={state.roteiro.etapa3}
         setAtributo={setAtributo}
-        open={modalEtapa3Open}
-        onOpenChange={(val) => {
-          if (!val) handleFecharEtapa3();
-        }}
-        onClose={handleFecharEtapa3}
+        open={openModalEtapa3}
+        openChange={onOpenChange}
       />
     </>
   );

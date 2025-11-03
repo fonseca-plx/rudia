@@ -8,7 +8,7 @@ export const fetchCidades = async (): Promise<Cidade[]> => {
   if (cacheCidades.length > 0) return cacheCidades;
 
   try {
-    const dados = await fetchApi<Cidade[]>("/cidades");
+    const dados = await fetchApi<Cidade[]>("/cidade/");
     cacheCidades = dados;
     return dados;
   } catch (erro) {

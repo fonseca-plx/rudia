@@ -76,7 +76,7 @@ class CriarRoteiroPersonalizadoService:
             # Custo limitado para alimentação e lazer
             else:
                 total += preco_medio * min(quantidade_dias, 3)
-        
+
         return total
 
     @staticmethod
@@ -146,6 +146,7 @@ class CriarRoteiroPersonalizadoService:
             # 6. Calcular orçamento
             orcamento = CriarRoteiroPersonalizadoService.calcular_orcamento(todos_servicos, quantidade_dias)
 
+            print(errors)
             if errors:
                 raise ValidationError(errors)
 

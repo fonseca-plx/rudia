@@ -19,22 +19,39 @@ export default function BarraProgresso({ state, proximaEtapa, subEtapas }: Barra
 
   const [indiceAtual, setIndiceAtual] = useState<number | null>(null);
 
+  // A barra só desbloqueia quando estamos na etapa 2
   const bloqueado = etapaAtual !== 2;
   const ultimaSubEtapa = indiceAtual !== null && indiceAtual === subEtapas.length - 1;
 
   useEffect(() => {
-    if (!bloqueado && indiceAtual === null) {
-      setIndiceAtual(0);
+    if (etapaAtual !== 2) {
+      setIndiceAtual(null);
+      setSubEtapaAtual(null);
+      return;
     }
-  }, [bloqueado]);
-  
+
+    if (state.progresso.subEtapaAtual) {
+      const indiceCache = subEtapas.findIndex(
+        s => s.nome === state.progresso.subEtapaAtual
+      );
+      if (indiceCache !== -1) {
+        setIndiceAtual(indiceCache);
+        return;
+      }
+    }
+
+    setIndiceAtual(0);
+    setSubEtapaAtual(subEtapas[0].nome);
+  }, [etapaAtual, state.progresso.subEtapaAtual]);
+
   useEffect(() => {
     if (!bloqueado && indiceAtual !== null) {
-      setSubEtapaAtual(subEtapas[indiceAtual].nome);
-    } else {
-      setSubEtapaAtual(null);
+      const novaSubEtapa = subEtapas[indiceAtual].nome;
+      if (state.progresso.subEtapaAtual !== novaSubEtapa) {
+        setSubEtapaAtual(novaSubEtapa);
+      }
     }
-  }, [indiceAtual, bloqueado]);
+  }, [bloqueado, indiceAtual]);
 
   const avancar = () => {
     if (bloqueado) return;

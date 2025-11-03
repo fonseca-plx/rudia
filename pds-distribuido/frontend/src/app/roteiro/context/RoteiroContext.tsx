@@ -45,7 +45,15 @@ export function RoteiroProvider({ children }: { children: React.ReactNode}) {
 
     const setSubEtapaAtual = (subEtapa: CategoriaNome | null) => dispatch({ type:"SET_SUB_ETAPA", subEtapa });
 
-    const resetProgressoRoteiro = () => dispatch({ type:"RESET_PROGRESSO" });
+    const resetProgressoRoteiro = () => {
+        // Primeiro, remove o cache
+        if (typeof window !== "undefined") {
+            localStorage.removeItem("roteiro_rudia");
+        }
+        
+        // Reseta para o estado inicial
+        dispatch({ type: "RESET_PROGRESSO" });
+    };
 
     return (
         <ContextoRoteiro.Provider value={{ state, setAtributo, setRoteiro, setEtapaAtual, setSubEtapaAtual, resetProgressoRoteiro }}>

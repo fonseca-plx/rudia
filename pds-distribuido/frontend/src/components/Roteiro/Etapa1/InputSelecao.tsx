@@ -24,7 +24,7 @@ export default function InputSelecao({ cidadeDestino, setCidadeDestino } : Input
         <Select
             value={cidadeDestino?.toString() ?? undefined}
             onValueChange={novoValor => setCidadeDestino("etapa1", "cidade_destino", converterParaNumber(novoValor))}
-            disabled={loading} // desabilita enquanto carrega
+            disabled={loading}
         >
             <SelectTrigger className="bg-gray-100 border-none focus-visible:ring-0 focus:outline-none cursor-pointer">
                 <MapPin className={`w-4 h-4 ${cidadeDestino ? "text-amber-500" : ""}`} />
@@ -34,9 +34,7 @@ export default function InputSelecao({ cidadeDestino, setCidadeDestino } : Input
             </SelectTrigger>
 
             <SelectContent className="w-full">
-                {loading ? (
-                    <SelectItem value="">Carregando...</SelectItem>
-                ) : (
+                {!loading && (
                     cidades.map((cidade: Cidade) => (
                         <SelectItem key={cidade.id} value={`${cidade.id}`}>
                             {cidade.nome}

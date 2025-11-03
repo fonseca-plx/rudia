@@ -48,7 +48,7 @@ export default function RoteiroEtapa1({ etapa1, setAtributo, proximaEtapa } : Ro
                 size="icon" 
                 variant="ghost" 
                 className={`${ativo ? "bg-amber-500 text-white hover:bg-amber-500 hover:text-green-800" : "bg-gray-100 text-gray-500"} cursor-pointer`}
-                disabled={ativo === undefined}
+                disabled={ativo === null}
                 onClick={() => proximaEtapa(2)}
             >
                 <Check className="w-4 h-4 font-bold"/>

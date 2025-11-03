@@ -47,7 +47,7 @@ class ServicoViewSet(viewsets.ReadOnlyModelViewSet):
         queryset = Servico.objects.filter(ativo=True)
         
         # Filtros para endpoint /servico/{categoria}
-        destino = self.request.query_params.get('destino')
+        destino = self.request.query_params.get('cidade_destino')
         data_partida = self.request.query_params.get('data_partida')
         data_retorno = self.request.query_params.get('data_retorno')
         viajantes = self.request.query_params.get('viajantes')

@@ -4,15 +4,15 @@ from django.db.models import Avg
 
 class ServicoListaSerializer(serializers.ModelSerializer):
     """Serializer para listagem de serviços - GET /servico"""
-    url_foto_capa = serializers.SerializerMethodField()
-    avaliacao = serializers.SerializerMethodField()
+    imagem_capa = serializers.SerializerMethodField()
+    avaliacao_geral = serializers.SerializerMethodField()
     preco_medio = serializers.ReadOnlyField()
     
     class Meta:
         model = Servico
-        fields = ('id', 'nome', 'url_foto_capa', 'avaliacao', 'preco_medio')
+        fields = ('id', 'nome', 'imagem_capa', 'avaliacao_geral', 'preco_medio')
     
-    def get_url_foto_capa(self, obj):
+    def get_imagem_capa(self, obj):
         if obj.foto_capa:
             request = self.context.get('request')
             if request:
@@ -20,14 +20,9 @@ class ServicoListaSerializer(serializers.ModelSerializer):
             return obj.foto_capa.url
         return None
     
-    def get_avaliacao(self, obj):
-        """Retorna a média das avaliações"""
+    def get_avaliacao_geral(self, obj):
+        """Retorna apenas id e nota média"""
         media = obj.avaliacoes.aggregate(Avg('nota'))['nota__avg']
         if media is None:
-            return {'id': None, 'nota': 0.0}
-        # Pega a primeira avaliação apenas para ter um ID de referência
-        primeira_avaliacao = obj.avaliacoes.first()
-        return {
-            'id': primeira_avaliacao.id if primeira_avaliacao else None,
-            'nota': round(media, 1)
-        }
+            return 0.0
+        return round(media, 1)

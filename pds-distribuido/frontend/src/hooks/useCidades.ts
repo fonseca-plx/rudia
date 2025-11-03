@@ -24,7 +24,7 @@ export function useCidades() {
     return () => {
       cancelado = true;
     };
-  }, [cidades]);
-
+  }, []);
+  
   return { cidades, loading };
 }

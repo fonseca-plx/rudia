@@ -18,16 +18,30 @@ import { formatarPreco } from "@/lib/utils/formatarPreco";
 import { servicoEstaSelecionado } from "@/lib/utils/servicoUtils";
 
 import { SetAtributo } from "@/app/roteiro/context/types";
+import { Spinner } from "@/components/ui/spinner";
+import { DialogClose } from "@radix-ui/react-dialog";
 
 interface ModalCardProps {
-    etapa2: Etapa2;
-    setAtributo: SetAtributo;
-    servico: ServicoModal | null;
-    open: boolean;
-    onOpenChange: (open: boolean) => void;
+  etapa2: Etapa2;
+  setAtributo: SetAtributo;
+  subEtapaAtual: CategoriaNome | null;
+  servico: ServicoModal | null;
+  loading: boolean;
+  error: string | null;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
 }
 
-export default function ModalCardServico({ etapa2, setAtributo, servico, open, onOpenChange }: ModalCardProps) {
+export default function ModalCardServico({ 
+  etapa2, 
+  setAtributo, 
+  subEtapaAtual, 
+  servico, 
+  loading,
+  error,
+  open, 
+  onOpenChange 
+}: ModalCardProps) {
     if(!servico) return;
 
     const listarTags = (tags: Tag[]) =>
@@ -105,89 +119,105 @@ export default function ModalCardServico({ etapa2, setAtributo, servico, open, o
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="modal">
-                <DialogHeader className="flex flex-row gap-4">
-                    <figure className="relative w-[200px]">
-                        <Image
-                            src={servico.imagem_capa}
-                            alt={`Imagem do Serviço ${servico.nome}`}
-                            fill
-                            unoptimized
-                            className="object-cover rounded-2xl"
-                            sizes="220px"
-                        />
-                    </figure>
-
-                    <div className="space-y-2">
-                        <DialogTitle className="flex items-center gap-3">
-                            <p className="text-2xl">{servico.nome}</p>
-                            <p className="text-sm font-normal">{servico.categoria.nome}</p>
-                        </DialogTitle>
-
-                        <p className="flex gap-1 text-sm">
-                            <MapPin size={20}/>
-                            { montarEndereco(servico) }
-                        </p>
-
-                        <p className="flex my-3 gap-0.5">
-                            {Estrelas(servico.avaliacao_geral)}
-                        </p>
-
-                        <ul className="flex items-center gap-2">
-                            {listarTags(servico.tags)}
-                        </ul>
-
-                        <div className="flex items-center my-3 gap-2">
-                            <p className="text-2xl font-bold">{formatarPreco(servico.preco_medio)}</p>
-                            <p className="text-[12px]">Preço Médio</p>
-                        </div>
-
-                        <div className="flex items-center gap-2">
-                            <Button 
-                                onClick={() => toggleServicos(servico.id)} 
-                                variant="outline" 
-                                type="button" 
-                                size="sm" 
-                                className="text-[12px] cursor-pointer"
-                                style={{ 
-                                    color: !servicoEstaSelecionado(servico, etapa2) ? "#E56C00" : "#1D632E",
-                                    border: `1px solid ${!servicoEstaSelecionado(servico, etapa2) ? "#E56C00" : "#1D632E"}`
-                                }}
-                            >
-                                { !servicoEstaSelecionado(servico, etapa2) ? (
-                                        <>
-                                            Selecionar
-                                        </>
-                                    ) : (
-                                        <>
-                                            Selecionado
-                                        </>
-                                    )
-                                }
-                            </Button>
-                            <Button variant="outline" size="icon-sm" className="botao-categoria cursor-pointer">
-                                {iconesServico[servico.categoria.nome] || null}
-                            </Button>
-                        </div>
+                {loading ? (
+                    <div className="flex items-center justify-center p-8">
+                        <Spinner className="w-8 h-8 text-amber-500" />
                     </div>
-                </DialogHeader>
+                    ) : error ? (
+                    <div className="p-4 text-center">
+                        <p className="text-red-500">{error}</p>
+                    </div>
+                    ) : !servico ? (
+                    <div className="p-4 text-center">
+                        <p className="text-gray-500">Nenhuma informação disponível</p>
+                    </div>
+                    ) : (
+                    <>
+                        <DialogHeader className="flex flex-row gap-4">
+                            <figure className="relative w-[200px]">
+                                <Image
+                                    src={servico.imagem_capa}
+                                    alt={`Imagem do Serviço ${servico.nome}`}
+                                    fill
+                                    unoptimized
+                                    className="object-cover rounded-2xl"
+                                    sizes="220px"
+                                />
+                            </figure>
 
-                <div className="space-y-4 w-[695px] h-[400px] overflow-x-hidden">
-                    <section className="space-y-1.5">
-                        <h2 className="text-lg font-bold">Descrição</h2>
-                        <p className="text-sm">{servico.descricao}</p>
-                    </section>
+                            <div className="space-y-2">
+                                <DialogTitle className="flex items-center gap-3">
+                                    <p className="text-2xl">{servico.nome}</p>
+                                    <p className="text-sm font-normal">{servico.categoria.nome}</p>
+                                </DialogTitle>
 
-                    <section className="w-screen space-y-2.5">
-                        <h2 className="text-lg font-bold">Avaliações ({servico.total_avaliacoes})</h2>
-                        { servico.avaliacoes &&
-                            <div className={`flex ${servico.avaliacoes.length > 2 && "animate-scroll-x hover:paused"}`}>
-                                {duplicarAvaliacoesParaAnimacao(servico.avaliacoes).map((avalicao, index) => {
-                                    return <CardAvaliacao key={index} avaliacao={avalicao}/>
-                                })}
+                                <p className="flex gap-1 text-sm">
+                                    <MapPin size={20}/>
+                                    { montarEndereco(servico) }
+                                </p>
+
+                                <p className="flex my-3 gap-0.5">
+                                    {Estrelas(servico.avaliacao_geral)}
+                                </p>
+
+                                <ul className="flex items-center gap-2">
+                                    {listarTags(servico.tags)}
+                                </ul>
+
+                                <div className="flex items-center my-3 gap-2">
+                                    <p className="text-2xl font-bold">{formatarPreco(servico.preco_medio)}</p>
+                                    <p className="text-[12px]">Preço Médio</p>
+                                </div>
+
+                                <div className="flex items-center gap-2">
+                                    <Button 
+                                        onClick={() => toggleServicos(servico.id)} 
+                                        variant="outline" 
+                                        type="button" 
+                                        size="sm" 
+                                        className="text-[12px] cursor-pointer"
+                                        style={{ 
+                                            color: !servicoEstaSelecionado(etapa2, subEtapaAtual, servico) ? "#E56C00" : "#1D632E",
+                                            border: `1px solid ${!servicoEstaSelecionado(etapa2, subEtapaAtual, servico) ? "#E56C00" : "#1D632E"}`
+                                        }}
+                                    >
+                                        { !servicoEstaSelecionado(etapa2, subEtapaAtual, servico) ? (
+                                                <>
+                                                    Selecionar
+                                                </>
+                                            ) : (
+                                                <>
+                                                    Selecionado
+                                                </>
+                                            )
+                                        }
+                                    </Button>
+                                    <Button variant="outline" size="icon-sm" className="botao-categoria cursor-pointer">
+                                        {iconesServico[servico.categoria.nome] || null}
+                                    </Button>
+                                </div>
                             </div>
-                        }
-                    </section>
-                </div>
+                        </DialogHeader>
+
+                        <div className="space-y-4 w-[695px] h-[400px] overflow-x-hidden">
+                            <section className="space-y-1.5">
+                                <h2 className="text-lg font-bold">Descrição</h2>
+                                <p className="text-sm">{servico.descricao}</p>
+                            </section>
+
+                            <section className="w-screen space-y-2.5">
+                                <h2 className="text-lg font-bold">Avaliações ({servico.total_avaliacoes})</h2>
+                                { servico.avaliacoes &&
+                                    <div className={`flex ${servico.avaliacoes.length > 2 && "animate-scroll-x hover:paused"}`}>
+                                        {duplicarAvaliacoesParaAnimacao(servico.avaliacoes).map((avalicao, index) => {
+                                            return <CardAvaliacao key={index} avaliacao={avalicao}/>
+                                        })}
+                                    </div>
+                                }
+                            </section>
+                        </div>
+                    </>
+                )}
             </DialogContent>
         </Dialog>
     )

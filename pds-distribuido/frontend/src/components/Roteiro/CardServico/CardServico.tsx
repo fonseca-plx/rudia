@@ -40,7 +40,7 @@ export const CardServico = memo(function CardServico({ etapa2, subEtapaAtual, su
                 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary
             "
             style={{
-                border: `${servicoEstaSelecionado(servico, etapa2) ? `3.5px solid ${cor}` : "none" }`
+                border: `${servicoEstaSelecionado(etapa2, subEtapaAtual, servico) ? `3.5px solid ${cor}` : "none" }`
             }}
         >
             <figure className='relative w-[220px] h-[180px]'>
@@ -49,6 +49,7 @@ export const CardServico = memo(function CardServico({ etapa2, subEtapaAtual, su
                     alt={`Imagem do Serviço ${servico.nome}`}
                     fill
                     unoptimized
+                    priority
                     className="object-cover"
                     sizes="220px"
                 />

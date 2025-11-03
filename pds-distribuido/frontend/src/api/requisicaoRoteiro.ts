@@ -1,11 +1,13 @@
 import { Etapa1, Etapa2, Etapa3, RoteiroPOST } from "@/lib/utils/interfacesRequisicao";
 import { fetchApi } from "./fetchApi";
+import { formatarDataISO } from "@/lib/utils/formatarData";
 
 export const salvarRoteiro = async (etapa1: Etapa1, etapa2: Etapa2, etapa3: Etapa3) => {
   const body = {
-    cidade_destino: etapa1.cidade_destino,
-    data_partida: etapa1.data_partida,
-    data_retorno: etapa1.data_retorno,
+    rudiero: 2,
+    cidade: etapa1.cidade_destino,
+    data_partida: formatarDataISO(etapa1.data_partida),
+    data_retorno: formatarDataISO(etapa1.data_retorno),
     viajantes: etapa1.viajantes,
     hospedagem: etapa2.hospedagem,
     transporte: etapa2.transporte,
@@ -16,8 +18,10 @@ export const salvarRoteiro = async (etapa1: Etapa1, etapa2: Etapa2, etapa3: Etap
     visibilidade: etapa3.visibilidade,
   };
 
+  console.log(JSON.stringify(body));
+
   try {
-    await fetchApi("/roteiro", {
+    await fetchApi("/roteiro/", {
       method: "POST",
       body: JSON.stringify(body),
     });
