@@ -12,343 +12,282 @@
 
 ### [Documento Drawio - Diagrama Relacional - Rudiá](diagrama_relacional_rudia_2.5.drawio)
 
-## Dicionário de Dados
+## 📋 Dicionário de Dados
 
-**Tabela** : Usuario
+### **Tabela** : Usuario
 
-**Descrição** : Informações gerais de usuário
+### **Descrição** : Tabela contendo os dados comuns aos usuários do sistema
 
-**Observações** : Atributos que pertencem a Parceiros e Rudieros
-
-| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Check | 
+| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints | 
 | ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
-| id | identificador | integer | - | &#9744;  | &#9745; | &#9744; | &#9744; | &#9744; | - | - | 
-| username | nome do usuário para o sistema | varchar | - | &#9744;  | &#9744; | &#9744; | &#9745; | &#9744; | - | - | 
-| nome | nome público do usuário | varchar | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - | 
-| email | endereço eletrônico do usuário | varchar | - | &#9744;  | &#9744; | &#9744; | &#9745; | &#9744; | - | - | 
-| senha | senha de acesso à conta do usuário | varchar | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - | 
-| telefone | número de contato do usuário | varchar | - | &#9744;  | &#9744; | &#9744; | &#9745; | &#9744; | - | - | 
+| id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - | 
+| username | Nome do usuário no sistema | VARCHAR | 150 | ❌ | ❌ | ❌ | ✅ | ❌ | - | - |
+| nome | Nome completo do usuário | VARCHAR | 255 | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
+| email | Endereço de e-mail do usuário | VARCHAR | 254 | ❌ | ❌ | ❌ | ✅ | ❌ | - | - |
+| senha | Senha criptografada do usuário | VARCHAR | 128 | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
+| telefone | Número de telefone do usuário | CHAR | 15 | ✅ | ❌ | ❌ | ✅ | ❌ | - | - |
+| foto_perfil | Caminho (PATH) da foto de perfil do usuário | VARCHAR | 255 | ✅ | ❌ | ❌ | ❌ | ❌ | - | - |
+| url_instagram | URL do perfil do Instagram do usuário | VARCHAR | 255 | ✅ | ❌ | ❌ | ✅ | ❌ | - | - |
+| url_facebook | URL do perfil do Facebook do usuário | VARCHAR | 255 | ✅ | ❌ | ❌ | ✅ | ❌ | - | - |
+| url_X | URL do perfil do X (Twitter) do usuário | VARCHAR | 255 | ✅ | ❌ | ❌ | ✅ | ❌ | - | - |
+| url_tiktok | URL do perfil do TikTok do usuário | VARCHAR | 255 | ✅ | ❌ | ❌ | ✅ | ❌ | - | - |
 
---- 
-**Tabela** : Rudiero
+<br>
 
-**Descrição** : ...
+### **Tabela** : Rudiero
 
-**Observações** : ...
+### **Descrição** : Tabela contendo os dados específicos dos usuários do tipo **Rudiero**
 
-| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Check | 
+| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
 | ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
-| id_usuario | id do usuário | integer | - | &#9744; | &#9745; | &#9745; | &#9744; | &#9744; | - | - |
-| sexo | sexo do usuário | varchar | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
+| id_usuario | Identificador | INTEGER | - | ❌ | ✅ | ✅ | ✅ | ❌ | - | - |
+| ativo | Indica se a conta do rudiero está ativo no sistema | BOOLEAN | - | ❌ | ❌ | ❌ | ❌ | ❌ | FALSE | - |
+| data_nascimento | Data de nascimento do Rudiero | DATE | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(data_nascimento <= CURRENT_DATE - INTERVAL '18 years') |
+| genero | Gênero do Rudiero | CHAR | 1 | ✅ | ❌ | ❌ | ❌ | ❌ | N | - |
 
---- 
-**Tabela** : Parceiro
+<br>
 
-**Descrição** : ...
+### **Tabela** : Parceiro
 
-**Observações** : ...
+### **Descrição** : Tabela contendo os dados específicos dos usuários do tipo **Parceiro**
 
-| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Check | 
+| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
 | ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
-| id_usuario | id do usuário | integer | - | &#9744; | &#9745; | &#9745; | &#9744; | &#9744; | - | - |
-| id_cidade_estado | identificador de localização | integer | - | &#9744;  | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
+| id_usuario | Identificador | INTEGER | - | ❌ | ✅ | ✅ | ✅ | ❌ | - | - |
+| cnpj | CNPJ do parceiro que oferece os serviços | CHAR | 14 | ❌ | ❌ | ❌ | ✅ | ❌ | - | - |
+| ativo | Indica se a conta do parceiro está ativo no sistema | BOOLEAN | - | ❌ | ❌ | ❌ | ❌ | ❌ | FALSE | - |
+| data_admissao | Data e hora da admissão do parceiro | TIMESTAMP | - | ✅ | ❌ | ❌ | ❌ | ❌ | NULL | - |
 
---- 
-**Tabela** : Serviço
+<br>
 
-**Descrição** : ...
+### **Tabela** : AnalisePropostaParceria
 
-**Observações** : ...
+### **Descrição** : Tabela contendo as análises das propostas de parceria dos usuários do tipo **Parceiro**
 
-| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Check | 
+| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
 | ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
-| id | identificador | integer | - | &#9744;  | &#9745; | &#9744; | &#9744; | &#9744; | - | - |
-| CNPJ | numero do CNPJ | varchar | 14 | &#9744;  | &#9744; | &#9744; | &#9745; | &#9744; | - | - |
-| nome | nome público do serviço | varchar | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| descricao | descrição do serviço | varchar | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| endereco | logradouro do serviço | varchar | - | &#9744;  | &#9744; | &#9744; | &#9745; | &#9744; | - | - |
-| CEP | número do CEP do serviço | integer | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| numero_pessoas | quantidade de pessoas suportadas | integer | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| codigo | código de busca do serviço | integer | - | &#9744;  | &#9744; | &#9744; | &#9745; | &#9744; | - | - |
-| preco_minimo | preco minimo do orcamento | integer | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| preco_maximo | preco maximo do orcamento | integer | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| id_parceiro | identificador do parceiro | integer | - | &#9744;  | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
+| id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
+| observacao_analise | Observação feita pelo Moderador na análise da proposta de parceria | TEXT | - | ✅ | ❌ | ❌ | ❌ | ❌ | - | - |
+| status_proposta | Status da proposta de parceria analisada | CHAR | 2 | ❌ | ❌ | ❌ | ❌ | ❌ | EA | CHECK(status_proposta IN ('EA', 'AP', 'RP')) |
+| data_analise | Data e hora da análise da proposta de parceria | TIMESTAMP | - | ❌ | ❌ | ❌ | ❌ | ❌ | CURRENT_TIMESTAMP | - |
+| id_parceiro | Identificador do parceiro que fez a proposta de parceria | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
 
---- 
-**Tabela** : Categoria
+<br>
 
-**Descrição** : ...
+### **Tabela** : Moderador
 
-**Observações** : ...
+### **Descrição** : Tabela contendo os dados específicos dos usuários do tipo **Moderador**
 
-| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Check | 
+| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
 | ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
-| id | identificador | integer | - | &#9744;  | &#9745; | &#9744; | &#9744; | &#9744; | - | - |
-| nome | nome da categoria do serviço | varchar | - | &#9744;  | &#9744; | &#9744; | &#9745; | &#9744; | - | - |
-| descricao | descrição da categoria do serviço | texto | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
+| id_usuario | Identificador | INTEGER | - | ❌ | ✅ | ✅ | ✅ | ❌ | - | - |
+| data_nascimento | Data de nascimento do Moderador | DATE | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(data_nascimento <= CURRENT_DATE - INTERVAL '18 years') |
+| genero | Gênero do Moderador | CHAR | 1 | ✅ | ❌ | ❌ | ❌ | ❌ | N | CHECK (genero IN ('M','F','O','N')) |
 
---- 
-**Tabela** : Tag
+<br>
 
-**Descrição** : ...
+### **Tabela** : Administrador
 
-**Observações** : ...
+### **Descrição** : Tabela contendo os dados do gerente do sistema
 
-| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Check | 
+| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
 | ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
-| id | identificador | integer | - | &#9744;  | &#9745; | &#9744; | &#9744; | &#9744; | - | - |
-| nome | nome da tag | varchar | - | &#9744;  | &#9744; | &#9744; | &#9745; | &#9744; | - | - |
-| descricao | descrição da tag | varchar | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| id_categoria | id da categoria pertencente | integer | - | &#9744; | &#9745; | &#9745; | &#9744; | &#9744; | - | - |
+| id_usuario | Identificador | INTEGER | - | ❌ | ✅ | ✅ | ✅ | ❌ | - | - |
 
---- 
-**Tabela** : Horário
+<br>
 
-**Descrição** : ...
+### **Tabela** : Servico
 
-**Observações** : ...
+### **Descrição** : Tabela contendo os dados dos serviços oferecidos pelos **Parceiros**
 
-| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Check | 
+| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
 | ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
-| id | identificador | integer | - | &#9744;  | &#9745; | &#9744; | &#9744; | &#9744; | - | - |
-| hora_inicio | hora do inicio de atividade no dia | integer | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| hora_fim | hora do fim de atividade no dia | integer | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| dia_semana | dia de atividade do serviço | varchar | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| id_servico | id do serviço denunciado | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
+| id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
+| nome | Nome do serviço | VARCHAR | 255 | ❌ | ❌ | ❌ | ❌ | ❌ | - | UNIQUE(nome, id_parceiro) |
+| descricao | Descrição detalhada do serviço | TEXT | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
+| capacidade_maxima | Capacidade máxima de pessoas para o serviço | INTEGER | - | ✅ | ❌ | ❌ | ❌ | ❌ | - | CHECK(capacidade_maxima > 0) |
+| preco_minimo | Preço mínimo do serviço | DECIMAL | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(preco_minimo >= 0) |
+| preco_maximo | Preço máximo do serviço | DECIMAL | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(preco_maximo >= preco_minimo) |
+| ativo | Indica se o serviço está ativo no sistema | BOOLEAN | - | ❌ | ❌ | ❌ | ❌ | ❌ | FALSE | - |
+| imagem_capa | Caminho (PATH) da foto de capa do serviço | VARCHAR | 255 | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
+| data_admissao | Data e hora da admissão do serviço | TIMESTAMP | - | ✅ | ❌ | ❌ | ❌ | ❌ | NULL | - |
+| data_atualizacao | Data e hora da última atualização do serviço | TIMESTAMP | - | ❌ | ❌ | ❌ | ❌ | ❌ | CURRENT_TIMESTAMP | - |
+| id_parceiro | Identificador do parceiro que oferece o serviço | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
+| id_categoria | Identificador da categoria do serviço | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
+| id_cidade | Identificador da cidade onde o serviço é oferecido | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
+| id_endereco | Identificador do endereço do serviço | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
 
---- 
-**Tabela** : Roteiro
+<br>
 
-**Descrição** : ...
+### **Tabela** : HorarioFuncionamento
 
-**Observações** : ...
+### **Descrição** : Tabela contendo os horários de funcionamento dos serviços oferecidos pelos **Parceiros**
 
-| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Check | 
+| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
 | ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
-| id | identificador | integer | - | &#9744; | &#9745; | &#9744; | &#9744; | &#9744; | - | - |
-| nome | título do roteiro | varchar | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| descricao | descrição do roteiro | varchar | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| orcamento | margem de orcamento previsto do roteiro | integer | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| numero_pessoas | quantidade de pessoas que antende | integer | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| data_criacao | data de criação do roteiro | timestamp | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| id_rudiero | id do rudiero criador | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
-| id_localidade | id do local do Roteiro | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
+| id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
+| hora_abertura | Horário de abertura do serviço | TIME | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
+| hora_fechamento | Horário de fechamento do serviço | TIME | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(hora_fechamento > hora_abertura) |
+| dia_semana | Dia da semana com horário de funcionamento | CHAR | 3 | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(dia_semana IN ('DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB')) |
+| id_servico | Identificador do serviço | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
 
---- 
-**Tabela** : Cidade_estado
+<br>
 
-**Descrição** : ...
+### **Tabela** : ImagemServico
 
-**Observações** : ...
+### **Descrição** : Tabela contendo as imagens adicionais dos serviços oferecidos pelos **Parceiros**
 
-| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Check | 
+| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
 | ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
-| id | identificador | integer | - | &#9744; | &#9745; | &#9744; | &#9745; | &#9744; | - | - |
-| cidade | nome da cidade | varchar | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| estado | nome do estado | varchar | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
+| id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
+| caminho_imagem | Caminho (PATH) da imagem do serviço | VARCHAR | 255 | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
+| data_inclusao | Data e hora da inclusão da imagem | TIMESTAMP | - | ❌ | ❌ | ❌ | ❌ | ❌ | CURRENT_TIMESTAMP | - |
+| id_servico | Identificador do serviço | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
 
----
-**Tabela** : Tag_servico
+<br>
 
-**Descrição** : ...
+### **Tabela** : Endereco
 
-**Observações** : ...
+### **Descrição** : Tabela contendo o endereço dos serviços oferecidos pelos **Parceiros**
 
-| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Check | 
+| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
 | ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
-| id_servico | id do serviço | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
-| id_tag | id da tag | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
-| id_nome_categoria | id do nome da categoria | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
+| id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
+| cep | Código postal (CEP) do endereço | CHAR | 8 | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
+| logradouro | Logradouro do endereço | VARCHAR | 255 | ❌ | ❌ | ❌ | ❌ | ❌ | - | UNIQUE(logradouro, numero) |
+| numero | Número do endereço | VARCHAR | 10 | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
+| complemento | Complemento do endereço | VARCHAR | 255 | ✅ | ❌ | ❌ | ❌ | ❌ | - | - |
 
----
-**Tabela** : Servico_roteiro
+<br>
 
-**Descrição** : ...
+### **Tabela** : Categoria
 
-**Observações** : ...
+### **Descrição** : Tabela contendo as categorias dos serviços oferecidos pelos **Parceiros**
 
-| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Check | 
+| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
 | ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
-| id_servico | id do serviço | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
-| id_roteiro | id do roteiro | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
+| id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
+| nome | Nome da categoria | VARCHAR | 100 | ❌ | ❌ | ❌ | ✅ | ❌ | - | - |
 
----
-**Tabela** : Localidade
+<br>
 
-**Descrição** : ...
+### **Tabela** : Tag
 
-**Observações** : ...
+### **Descrição** : Tabela contendo as tags das categorias dos serviços oferecidos pelos **Parceiros**
 
-| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Check | 
+| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
 | ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
-| id | identificador | integer | - | &#9744; | &#9745; | &#9744; | &#9744; | &#9744; | - | - |
-| nome | nome da localidade | varchar | - | &#9744;  | &#9744; | &#9744; | &#9745; | &#9744; | - | - |
-| descricao | descricão da localidade | varchar | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| id_cidade_estado | id de cidade_estado | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
+| id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
+| nome | Nome da tag | VARCHAR | 50 | ❌ | ❌ | ❌ | ❌ | ❌ | - | UNIQUE(nome, id_categoria) |
+| descricao | Descrição da tag | VARCHAR | 255 | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
+| id_categoria | Identificador da categoria associada à tag | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
 
----
-**Tabela** : Denuncia_publicacao
+<br>
 
-**Descrição** : ...
+### **Tabela** : TagServico
 
-**Observações** : ...
+### **Descrição** : Tabela associativa entre tags e serviços
 
-| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Check | 
+| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
 | ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
-| status | estado atual do processo | varchar | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| descricao | descricao da denúncia | varchar | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| data_criacao | data da denúncia | timestamp | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| id_denunciante | id do usuário denunciante | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
-| id_publicacao | id da publicação denunciada | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
+| id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
+| id_tag | Identificador da tag | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
+| id_servico | Identificador do serviço | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
 
----
-**Tabela** : Denuncia_servico
+<br>
 
-**Descrição** : ...
+### **Tabela** : Cidade
 
-**Observações** : ...
+### **Descrição** : Tabela contendo as cidades onde os serviços são oferecidos e onde os roteiros são destinados
 
-| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Check | 
+| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
 | ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
-| status | estado atual do processo | varchar | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| descricao | descricao da denúncia | varchar | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| data_criacao | data da denúncia | timestamp | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| id_denunciante | id do usuário denunciante | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
-| id_servico | id do serviço denunciado | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
+| id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
+| nome | Nome da cidade | VARCHAR | 100 | ❌ | ❌ | ❌ | ❌ | ❌ | - | UNIQUE(nome, id_estado) |
+| id_estado | Identificador do estado onde a cidade está localizada | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
 
----
-**Tabela** : Denuncia_comentario
+<br>
 
-**Descrição** : ...
+### **Tabela** : Estado
 
-**Observações** : ...
+### **Descrição** : Tabela contendo os estados onde as cidades estão localizadas
 
-| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Check | 
+| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
 | ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
-| status | estado atual do processo | varchar | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| descricao | descricao da denúncia | varchar | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| data_criacao | data da denúncia | timestamp | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| id_denunciante | id do usuário denunciante | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
-| id_comentario | id do comentário denunciado | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
+| id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
+| nome | Nome do estado | VARCHAR | 50 | ❌ | ❌ | ❌ | ✅ | ❌ | - | - |
+| sigla | Sigla do estado | CHAR | 2 | ❌ | ❌ | ❌ | ✅ | ❌ | - | - |
 
----
-**Tabela** : Denuncia_usuario
+<br>
 
-**Descrição** : ...
+### **Tabela** : ImagemCidade
 
-**Observações** : ...
+### **Descrição** : Tabela contendo imagens adicionais das cidades
 
-| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Check | 
+| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
 | ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
-| status | estado atual do processo | varchar | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| descricao | descricao da denúncia | varchar | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| data_criacao | data da denúncia | timestamp | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| id_denunciante | id do usuário denunciante | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
-| id_denunciado | id do usuário denunciado | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
+| id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
+| caminho_imagem | Caminho (PATH) da imagem da cidade | VARCHAR | 255 | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
+| data_inclusao | Data e hora da inclusão da imagem | TIMESTAMP | - | ❌ | ❌ | ❌ | ❌ | ❌ | CURRENT_TIMESTAMP | - |
+| id_cidade | Identificador da cidade | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
 
----
-**Tabela** : Comentario
+<br>
 
-**Descrição** : ...
+### **Tabela** : AnalisePropostaServico
 
-**Observações** : ...
+### **Descrição** : Tabela contendo as análises das propostas de serviços dos usuários do tipo **Parceiro**
 
-| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Check | 
+| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
 | ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
-| id | id do comentário | integer | - | &#9744; | &#9745; | &#9744; | &#9744; | &#9744; | - | - |
-| conteudo | texto do comentário | varchar | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| numero_curtidas | quantidade de curtidas | integer | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | 0 | - |
-| numero_descurtidas | quantidade de descurtidas | integer | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | 0 | - |
-| data_criacao | data da denúncia | timestamp | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| id_publicacao | id da publicação denunciada | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
+| id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
+| observacao_analise | Observação feita pelo Moderador na análise da proposta de serviço | TEXT | - | ✅ | ❌ | ❌ | ❌ | ❌ | - | - |
+| status_proposta | Status da proposta de serviço analisada | CHAR | 2 | ❌ | ❌ | ❌ | ❌ | ❌ | EA | CHECK(status_proposta IN ('EA', 'AP', 'RP')) |
+| data_analise | Data e hora da análise da proposta de serviço | TIMESTAMP | - | ❌ | ❌ | ❌ | ❌ | ❌ | CURRENT_TIMESTAMP | - |
+| id_servico | Identificador do serviço que foi proposto | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
 
----
-**Tabela** : Publicacao
+<br>
 
-**Descrição** : ...
+### **Tabela** : AvaliacaoServico
 
-**Observações** : ...
+### **Descrição** : Tabela Intermediaria que guarda as informaçoes das avalicações dos serviços feitas pelos **Rudieros**
 
-| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Check | 
+| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
 | ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
-| id | id do comentário | integer | - | &#9744; | &#9745; | &#9744; | &#9744; | &#9744; | - | - |
-| titulo | titulo da publicação | varchar | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| conteudo | texto do comentário | varchar | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| numero_curtidas | quantidade de curtidas | integer | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | 0 | - |
-| numero_descurtidas | quantidade de descurtidas | integer | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | 0 | - |
-| numero_comentarios | quantidade de comentários | integer | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | 0 | - |
-| data_criacao | data da denúncia | timestamp | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
+| id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
+| nota | Identificador | DECIMAL | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(nota > 0) |
+| comentario | Comentário da avaliação feita pelo Rudiero sobre o serviço | TEXT | - | ✅ | ❌ | ❌ | ❌ | ❌ | - | - |
+| data_avaliacao | Data e hora da avalicao do serviço | TIMESTAMP | - | ❌ | ❌ | ❌ | ❌ | ❌ | CURRENT_TIMESTAMP | - |
+| id_rudiero | Identificador do Rudiero que avaliou | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
+| id_servico | Identificador do serviço avaliado | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
 
----
-**Tabela** : Avaliacao_roteiro
+<br>
 
-**Descrição** : ...
+### **Tabela** : Roteiro
 
-**Observações** : ...
+### **Descrição** : Tabela contendo os roteiros de viagem criados pelos usuários do tipo **Rudiero**
 
-| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Check | 
+| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
 | ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
-| nota | quantidade de estrelas avaliadas | integer | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| descricao | descricao da avaliação | varchar | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| data_criacao | data da denúncia | timestamp | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| id_rudiero | id do rudiero | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
-| id_roteiro | id do roteiro avaliado | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
+| id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
+| nome | Nome do roteiro | VARCHAR | 150 | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
+| descricao | Descrição detalhada do roteiro | TEXT | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
+| data_partida | Data de partida do roteiro | DATE | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(data_partida >= CURRENT_DATE) |
+| data_retorno | Data de retorno do roteiro | DATE | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(data_retorno > data_partida) |
+| orcamento_total | Orçamento total estimado para o roteiro | DECIMAL | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(orçamento_total >= 0) |
+| viajantes | Número de viajantes no roteiro | INTEGER | - | ❌ | ❌ | ❌ | ❌ | ❌ | 1 | CHECK(viajantes > 0) |
+| visibilidade | Define se o roteiro é visivel para outros usuários | VARCHAR | 10 | ❌ | ❌ | ❌ | ❌ | ❌ | PRIVADO | CHECK(visibilidade IN ('PUBLICO', 'PRIVADO')) |
+| data_criacao | Data e hora da criação do roteiro | TIMESTAMP | - | ❌ | ❌ | ❌ | ❌ | ❌ | CURRENT_TIMESTAMP | - |
+| id_rudiero | Identificador do Rudiero que criou o roteiro | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
+| id_cidade_destino | Identificador da cidade destino do roteiro | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
 
----
-**Tabela** : Avaliacao_servico
+<br>
 
-**Descrição** : ...
+### **Tabela** : ServicoRoteiro
 
-**Observações** : ...
+### **Descrição** : Tabela associativa entre serviços e roteiros
 
-| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Check | 
+| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
 | ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
-| nota | quantidade de estrelas avaliadas | integer | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| descricao | descricao da avaliação | varchar | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| data_criacao | data da denúncia | timestamp | - | &#9744; | &#9744; | &#9744; | &#9744; | &#9744; | - | - |
-| id_rudiero | id do rudiero | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
-| id_servico | id do serviço avaliado | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
-
----
-**Tabela** : Publicacao_servico
-
-**Descrição** : ...
-
-**Observações** : ...
-
-| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Check | 
-| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
-| id_publicacao | id da publicação | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
-| id_servico | id do serviço | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
-
----
-**Tabela** : Publicacao_roteiro
-
-**Descrição** : ...
-
-**Observações** : ...
-
-| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Check | 
-| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
-| id_publicacao | id da publicação | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
-| id_roteiro | id do roteiro | integer | - | &#9744; | &#9744; | &#9745; | &#9745; | &#9744; | - | - |
-
----
-
-**Tabela** : Administrador
-
-**Descrição** : Informações gerais de usuário
-
-**Observações** : Atributos que pertencem a Parceiros e Rudieros
-
-| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Check | 
-| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
-| id | identificador | integer | - | &#9744;  | &#9745; | &#9744; | &#9744; | &#9744; | - | - | 
-| username | nome do administrador para o sistema | varchar | - | &#9744;  | &#9744; | &#9744; | &#9745; | &#9744; | - | - | 
-| nome | nome do administrador | varchar | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - | 
-| email | endereço eletrônico do administrador | varchar | - | &#9744;  | &#9744; | &#9744; | &#9745; | &#9744; | - | - | 
-| senha | senha de acesso à conta do administrador | varchar | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - | 
-| telefone | número de contato do administrador | varchar | - | &#9744;  | &#9744; | &#9744; | &#9745; | &#9744; | - | - | 
-| sexo | sexo do administrador | varchar | - | &#9744;  | &#9744; | &#9744; | &#9744; | &#9744; | - | - | 
-
---- 
+| id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
+| id_servico | Identificador do serviço | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
+| id_roteiro | Identificador do roteiro | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
