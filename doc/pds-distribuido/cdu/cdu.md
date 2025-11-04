@@ -2,7 +2,7 @@
 
 ## 1. Diagrama de Casos de Uso
 
-![Diagrama CDU - Rudiá](diagrama_cdu_rudia_3.0.png)
+![Diagrama CDU - Rudiá](diagrama_cdu_4.0.png)
 
 ### [Documento Astah do Projeto Rudiá](../documento_projeto_rudia_astah/Documento_Projeto_Rudia.asta)
 
