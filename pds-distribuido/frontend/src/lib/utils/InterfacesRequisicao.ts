@@ -86,11 +86,14 @@ export interface Imagem {
 }
 
 // Horário de Funcionamento (SERVIÇOS)
+export type DiaSemana =
+    "DOM" | "SEG" | "TER" | "QUA" | "QUI" | "SEX" | "SAB"
+
 export interface HorarioFuncionamento {
     id: number;
     hora_abertura: string;
     hora_fechamento: string;
-    dia_semana: string;
+    dia_semana: DiaSemana;
 }
 
 // Usuários (TODOS)

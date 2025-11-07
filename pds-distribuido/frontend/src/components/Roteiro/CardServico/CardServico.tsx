@@ -1,26 +1,22 @@
 'use client'
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-
 import { memo, useCallback } from 'react';
 import Image from "next/image";
-
 import { Estrelas } from "@/lib/utils/estrelasAvaliacao";
 import { CategoriaNome, Etapa2, ServicoCard } from "@/lib/utils/interfacesRequisicao";
-import { formatarPreco } from "@/lib/utils/formatarPreco";
 import { servicoEstaSelecionado } from "@/lib/utils/servicoUtils";
-
-import { SubEtapaType } from "@/app/roteiro/context/types";
+import { subEtapas } from "@/app/roteiro/context/subEtapas";
+import { formatarPreco } from "@/lib/utils/formatacao";
 
 interface CardProps {
     etapa2: Etapa2;
     subEtapaAtual: CategoriaNome | null;
-    subEtapas: SubEtapaType[];
     servico: ServicoCard;
     onClick: (servico: ServicoCard) => void;
 }
 
-export const CardServico = memo(function CardServico({ etapa2, subEtapaAtual, subEtapas, servico, onClick } : CardProps) {
+export const CardServico = memo(function CardServico({ etapa2, subEtapaAtual, servico, onClick } : CardProps) {
     const cor = subEtapas.find(subEtapa => subEtapa.nome === subEtapaAtual)?.corCheck || "transparent";
 
     const onClickFunction = useCallback(() => {
@@ -40,7 +36,7 @@ export const CardServico = memo(function CardServico({ etapa2, subEtapaAtual, su
                 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary
             "
             style={{
-                border: `${servicoEstaSelecionado(etapa2, subEtapaAtual, servico) ? `3.5px solid ${cor}` : "none" }`
+                border: `${servicoEstaSelecionado(etapa2, subEtapaAtual, servico) ? `3px solid ${cor}` : "none" }`
             }}
         >
             <figure className='relative w-[220px] h-[180px]'>

@@ -4,22 +4,16 @@ import { Button } from "@/components/ui/button";
 import { SubEtapaRoteiro } from "./SubEtapaRoteiro";
 import React, { useEffect, useState } from "react";
 import { CheckCircle, ChevronLeft, ChevronRight } from "lucide-react";
-import { useRoteiro } from "@/app/roteiro/context/RoteiroContext";
-import { ProgressoRoteiro, SetEtapaAtual, SubEtapaType } from "@/app/roteiro/context/types";
+import { useRoteiroContext } from "@/app/roteiro/context/RoteiroContext";
+import { subEtapas } from "@/app/roteiro/context/subEtapas";
 
-interface BarraProgressoProps {
-  state: ProgressoRoteiro;
-  proximaEtapa: SetEtapaAtual;
-  subEtapas: SubEtapaType[];
-}
+export default function BarraProgresso() {
+  const { state, setEtapaAtual: proximaEtapa, setSubEtapaAtual } = useRoteiroContext();
 
-export default function BarraProgresso({ state, proximaEtapa, subEtapas }: BarraProgressoProps) {
-  const { setSubEtapaAtual } = useRoteiro();
   const { etapaAtual } = state.progresso;
 
   const [indiceAtual, setIndiceAtual] = useState<number | null>(null);
 
-  // A barra só desbloqueia quando estamos na etapa 2
   const bloqueado = etapaAtual !== 2;
   const ultimaSubEtapa = indiceAtual !== null && indiceAtual === subEtapas.length - 1;
 
@@ -76,7 +70,7 @@ export default function BarraProgresso({ state, proximaEtapa, subEtapas }: Barra
   return (
     <div
       className={`flex items-center justify-center gap-4 transition-opacity ${
-        bloqueado ? "opacity-50 pointer-events-none" : "opacity-100"
+        bloqueado ? "opacity-50 cursor-not-allowed" : "opacity-100"
       }`}
     >
       <div className="bg-gray-200 flex items-center justify-center rounded-4xl overflow-hidden h-10 shadow-sm">
@@ -115,7 +109,7 @@ export default function BarraProgresso({ state, proximaEtapa, subEtapas }: Barra
         >
           {ultimaSubEtapa ? (
             <>
-              Finalizar <CheckCircle className="w-4 h-4 text-green-600" />
+              Finalizar <CheckCircle className="w-4 h-4 text-green-500" />
             </>
           ) : (
             <>

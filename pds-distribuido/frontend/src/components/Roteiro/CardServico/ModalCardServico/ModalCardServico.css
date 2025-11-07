@@ -1,18 +1,5 @@
 @import '../../../../app/globals.css';
 
-.botao-categoria {
-    color: #120F3D;
-    border: 1px solid #120F3D;
-}
-
-/* Modal */
-.modal {
-    width: 80vw !important;
-    max-width: 745px !important;
-    max-height: 100vh !important;
-    color: #120F3D;
-}
-
 @layer utilities {
   @keyframes scroll-x {
     0% {

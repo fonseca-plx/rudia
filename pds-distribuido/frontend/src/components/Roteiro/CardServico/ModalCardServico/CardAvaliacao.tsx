@@ -12,7 +12,7 @@ export default function CardAvaliacao({ avaliacao }: CardAvaliacaoProps) {
         <Card className="card w-[265px] h-[165px] ml-2.5 shrink-0 p-4 cursor-pointer gap-0 transition-transform duration-300 ease-in-out hover:-translate-y-1">
             <CardHeader className="flex items-center justify-start p-0 gap-2">
                 <div className="flex items-center justify-center bg-zinc-300 w-6 h-6 rounded-full overflow-hidden">
-
+                    
                 </div>
                 <h2 className="text-sm">{avaliacao.rudiero.username}</h2>
             </CardHeader>
