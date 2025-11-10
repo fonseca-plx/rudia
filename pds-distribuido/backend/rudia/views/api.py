@@ -83,25 +83,6 @@ class ServicoViewSet(viewsets.ReadOnlyModelViewSet):
         serializer = ServicoListaSerializer(queryset, many=True, context={'request': request})
         return Response(serializer.data)
 
-# O que o CDU-001 requer:
-# Fluxo completo com múltiplas etapas:
-# 1 - Formulário de informações básicas (cidade, datas, pessoas, preço)
-# 2 - Seleção de hospedagem + raio de exploração
-# 3 - Escolha de transporte (com validações específicas)
-# 4 - Preferências de lazer (mínimo 5 opções)
-# 5 - Seleção de serviços de lazer
-# 6 - Preferências de alimentação (mínimo 5 opções)
-# 7 - Seleção de serviços de alimentação
-# 8 - Nome e descrição do roteiro
-# 9 - Persistência e feedback de sucesso
-
-# Regras de negócio complexas (services):
-# Validação de capacidade dos serviços
-# Cálculo de orçamento em tempo real
-# Filtros por localização e preferências
-# Limitações de quantidade de serviços
-# Diferentes tratamentos para tipos de transporte
-
 class RoteiroViewSet(viewsets.ModelViewSet):
     """
     ViewSet para roteiros:
@@ -125,40 +106,6 @@ class RoteiroViewSet(viewsets.ModelViewSet):
             serializer.save(rudiero=self.request.user.rudiero)
         else:
             serializer.save() 
-
-    # detail = False pq n é para um item específico
-    @action(detail=False, methods=['post'])
-    def informacos_basicas(self, request):
-        # Lógica para lidar com informações básicas do roteiro
-        ...
-
-    @action(detail=False, methods=['get'])
-    def hospedagens_disponiveis(self, request):
-        # Lógica para listar hospedagens disponíveis
-        ...
-
-    @action(detail=False, methods=['get'])
-    def transportes_disponiveis(self, request):
-        # Lógica para listar transportes disponíveis
-        ...
-
-    @action(detail=False, methods=['post'])
-    def calcular_orcamento_parcial(self, request):
-        # Lógica para calcular orçamento parcial
-        ...
-    @action(detail=False, methods=['get'])
-    def servicos_disponiveis(self, request):
-        """Filtrar serviços por categoria e critérios usando o service"""
-        dados_filtro = {
-            "viajantes": request.query_params.get("viajantes", 1),
-            "cidade": request.query_params.get("cidade")
-        }
-        
-        try:
-            servicos = CriarRoteiroPersonalizadoService.filtrar_servicos(dados_filtro)
-            return Response(servicos, status=status.HTTP_200_OK)
-        except Exception as e:
-            return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
     def create(self, request):
         """Criar roteiro usando o service com validações completas"""
