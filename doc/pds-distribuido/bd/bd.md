@@ -1,16 +1,12 @@
 # Modelo de Dados
 
-## Diagrama ER
-
-![Diagrama ER - Rudiá](diagrama_er_rudia_2.5.png)
-
-### [Documento Drawio - Diagrama ER - Rudiá](diagrama_er_rudia_2.5.drawio)
-
 ## Modelo Relacional
 
-![Diagrama Relacional - Rudiá](diagrama_relacional_rudia_2.5.png)
+![Diagrama Relacional - Rudiá](diagrama_relacional_rudia_3.0.png)
 
-### [Documento Drawio - Diagrama Relacional - Rudiá](diagrama_relacional_rudia_2.5.drawio)
+### [Documento DrawDB - Diagrama Relacional - Rudiá](diagrama_relacional_rudia_3.0.drawio)
+
+<br>
 
 ## 📋 Dicionário de Dados
 
@@ -19,7 +15,7 @@
 ### **Descrição** : Tabela contendo os dados comuns aos usuários do sistema
 
 | Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints | 
-| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
+| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
 | id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - | 
 | username | Nome do usuário no sistema | VARCHAR | 150 | ❌ | ❌ | ❌ | ✅ | ❌ | - | - |
 | nome | Nome completo do usuário | VARCHAR | 255 | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
@@ -39,10 +35,10 @@
 ### **Descrição** : Tabela contendo os dados específicos dos usuários do tipo **Rudiero**
 
 | Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
-| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
+| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
 | id_usuario | Identificador | INTEGER | - | ❌ | ✅ | ✅ | ✅ | ❌ | - | - |
-| ativo | Indica se a conta do rudiero está ativo no sistema | BOOLEAN | - | ❌ | ❌ | ❌ | ❌ | ❌ | FALSE | - |
 | data_nascimento | Data de nascimento do Rudiero | DATE | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(data_nascimento <= CURRENT_DATE - INTERVAL '18 years') |
+| ativo | Indica se a conta do rudiero está ativo no sistema | BOOLEAN | - | ❌ | ❌ | ❌ | ❌ | ❌ | FALSE | - |
 | genero | Gênero do Rudiero | CHAR | 1 | ✅ | ❌ | ❌ | ❌ | ❌ | N | - |
 
 <br>
@@ -52,7 +48,7 @@
 ### **Descrição** : Tabela contendo os dados específicos dos usuários do tipo **Parceiro**
 
 | Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
-| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
+| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
 | id_usuario | Identificador | INTEGER | - | ❌ | ✅ | ✅ | ✅ | ❌ | - | - |
 | cnpj | CNPJ do parceiro que oferece os serviços | CHAR | 14 | ❌ | ❌ | ❌ | ✅ | ❌ | - | - |
 | ativo | Indica se a conta do parceiro está ativo no sistema | BOOLEAN | - | ❌ | ❌ | ❌ | ❌ | ❌ | FALSE | - |
@@ -60,17 +56,18 @@
 
 <br>
 
-### **Tabela** : AnalisePropostaParceria
+### **Tabela** : Proposta
 
-### **Descrição** : Tabela contendo as análises das propostas de parceria dos usuários do tipo **Parceiro**
+### **Descrição** : Tabela contendo as análises das propostas de parceria e serviço dos usuários do tipo **Parceiro**
 
 | Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
-| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
+| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
 | id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
-| observacao_analise | Observação feita pelo Moderador na análise da proposta de parceria | TEXT | - | ✅ | ❌ | ❌ | ❌ | ❌ | - | - |
-| status_proposta | Status da proposta de parceria analisada | CHAR | 2 | ❌ | ❌ | ❌ | ❌ | ❌ | EA | CHECK(status_proposta IN ('EA', 'AP', 'RP')) |
-| data_analise | Data e hora da análise da proposta de parceria | TIMESTAMP | - | ❌ | ❌ | ❌ | ❌ | ❌ | CURRENT_TIMESTAMP | - |
-| id_parceiro | Identificador do parceiro que fez a proposta de parceria | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
+| comentario_moderador | Comentário feito pelo Moderador na análise da proposta | TEXT | - | ✅ | ❌ | ❌ | ❌ | ❌ | - | - |
+| status_proposta | Status da proposta analisada | CHAR | 2 | ❌ | ❌ | ❌ | ❌ | ❌ | EA | CHECK(status_proposta IN ('EA', 'AP', 'RP')) |
+| data_analise | Data e hora da análise da proposta | TIMESTAMP | - | ❌ | ❌ | ❌ | ❌ | ❌ | CURRENT_TIMESTAMP | - |
+| id_parceiro | Identificador do parceiro que fez a proposta | INTEGER | - | ✅ | ❌ | ✅ | ❌ | ❌ | - | - |
+| id_servico | Identificador do serviço que foi proposto | INTEGER | - | ✅ | ❌ | ✅ | ❌ | ❌ | - | - |
 
 <br>
 
@@ -79,7 +76,7 @@
 ### **Descrição** : Tabela contendo os dados específicos dos usuários do tipo **Moderador**
 
 | Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
-| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
+| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
 | id_usuario | Identificador | INTEGER | - | ❌ | ✅ | ✅ | ✅ | ❌ | - | - |
 | data_nascimento | Data de nascimento do Moderador | DATE | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(data_nascimento <= CURRENT_DATE - INTERVAL '18 years') |
 | genero | Gênero do Moderador | CHAR | 1 | ✅ | ❌ | ❌ | ❌ | ❌ | N | CHECK (genero IN ('M','F','O','N')) |
@@ -91,7 +88,7 @@
 ### **Descrição** : Tabela contendo os dados do gerente do sistema
 
 | Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
-| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
+| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
 | id_usuario | Identificador | INTEGER | - | ❌ | ✅ | ✅ | ✅ | ❌ | - | - |
 
 <br>
@@ -101,7 +98,7 @@
 ### **Descrição** : Tabela contendo os dados dos serviços oferecidos pelos **Parceiros**
 
 | Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
-| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
+| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
 | id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
 | nome | Nome do serviço | VARCHAR | 255 | ❌ | ❌ | ❌ | ❌ | ❌ | - | UNIQUE(nome, id_parceiro) |
 | descricao | Descrição detalhada do serviço | TEXT | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
@@ -124,7 +121,7 @@
 ### **Descrição** : Tabela contendo os horários de funcionamento dos serviços oferecidos pelos **Parceiros**
 
 | Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
-| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
+| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
 | id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
 | hora_abertura | Horário de abertura do serviço | TIME | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
 | hora_fechamento | Horário de fechamento do serviço | TIME | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(hora_fechamento > hora_abertura) |
@@ -138,7 +135,7 @@
 ### **Descrição** : Tabela contendo as imagens adicionais dos serviços oferecidos pelos **Parceiros**
 
 | Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
-| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
+| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
 | id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
 | caminho_imagem | Caminho (PATH) da imagem do serviço | VARCHAR | 255 | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
 | data_inclusao | Data e hora da inclusão da imagem | TIMESTAMP | - | ❌ | ❌ | ❌ | ❌ | ❌ | CURRENT_TIMESTAMP | - |
@@ -151,7 +148,7 @@
 ### **Descrição** : Tabela contendo o endereço dos serviços oferecidos pelos **Parceiros**
 
 | Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
-| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
+| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
 | id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
 | cep | Código postal (CEP) do endereço | CHAR | 8 | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
 | logradouro | Logradouro do endereço | VARCHAR | 255 | ❌ | ❌ | ❌ | ❌ | ❌ | - | UNIQUE(logradouro, numero) |
@@ -165,7 +162,7 @@
 ### **Descrição** : Tabela contendo as categorias dos serviços oferecidos pelos **Parceiros**
 
 | Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
-| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
+| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
 | id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
 | nome | Nome da categoria | VARCHAR | 100 | ❌ | ❌ | ❌ | ✅ | ❌ | - | - |
 
@@ -176,7 +173,7 @@
 ### **Descrição** : Tabela contendo as tags das categorias dos serviços oferecidos pelos **Parceiros**
 
 | Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
-| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
+| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
 | id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
 | nome | Nome da tag | VARCHAR | 50 | ❌ | ❌ | ❌ | ❌ | ❌ | - | UNIQUE(nome, id_categoria) |
 | descricao | Descrição da tag | VARCHAR | 255 | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
@@ -189,7 +186,7 @@
 ### **Descrição** : Tabela associativa entre tags e serviços
 
 | Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
-| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
+| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
 | id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
 | id_tag | Identificador da tag | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
 | id_servico | Identificador do serviço | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
@@ -201,7 +198,7 @@
 ### **Descrição** : Tabela contendo as cidades onde os serviços são oferecidos e onde os roteiros são destinados
 
 | Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
-| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
+| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
 | id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
 | nome | Nome da cidade | VARCHAR | 100 | ❌ | ❌ | ❌ | ❌ | ❌ | - | UNIQUE(nome, id_estado) |
 | id_estado | Identificador do estado onde a cidade está localizada | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
@@ -213,7 +210,7 @@
 ### **Descrição** : Tabela contendo os estados onde as cidades estão localizadas
 
 | Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
-| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
+| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
 | id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
 | nome | Nome do estado | VARCHAR | 50 | ❌ | ❌ | ❌ | ✅ | ❌ | - | - |
 | sigla | Sigla do estado | CHAR | 2 | ❌ | ❌ | ❌ | ✅ | ❌ | - | - |
@@ -225,7 +222,7 @@
 ### **Descrição** : Tabela contendo imagens adicionais das cidades
 
 | Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
-| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
+| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
 | id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
 | caminho_imagem | Caminho (PATH) da imagem da cidade | VARCHAR | 255 | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
 | data_inclusao | Data e hora da inclusão da imagem | TIMESTAMP | - | ❌ | ❌ | ❌ | ❌ | ❌ | CURRENT_TIMESTAMP | - |
@@ -233,28 +230,14 @@
 
 <br>
 
-### **Tabela** : AnalisePropostaServico
-
-### **Descrição** : Tabela contendo as análises das propostas de serviços dos usuários do tipo **Parceiro**
-
-| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
-| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
-| id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
-| observacao_analise | Observação feita pelo Moderador na análise da proposta de serviço | TEXT | - | ✅ | ❌ | ❌ | ❌ | ❌ | - | - |
-| status_proposta | Status da proposta de serviço analisada | CHAR | 2 | ❌ | ❌ | ❌ | ❌ | ❌ | EA | CHECK(status_proposta IN ('EA', 'AP', 'RP')) |
-| data_analise | Data e hora da análise da proposta de serviço | TIMESTAMP | - | ❌ | ❌ | ❌ | ❌ | ❌ | CURRENT_TIMESTAMP | - |
-| id_servico | Identificador do serviço que foi proposto | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
-
-<br>
-
 ### **Tabela** : AvaliacaoServico
 
-### **Descrição** : Tabela Intermediaria que guarda as informaçoes das avalicações dos serviços feitas pelos **Rudieros**
+### **Descrição** : Tabela Intermediaria que guarda as informaçoes das avaliações dos serviços feitas pelos **Rudieros**
 
 | Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
-| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
+| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
 | id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
-| nota | Identificador | DECIMAL | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(nota > 0) |
+| nota | Identificador | DECIMAL | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(nota >= 0) |
 | comentario | Comentário da avaliação feita pelo Rudiero sobre o serviço | TEXT | - | ✅ | ❌ | ❌ | ❌ | ❌ | - | - |
 | data_avaliacao | Data e hora da avalicao do serviço | TIMESTAMP | - | ❌ | ❌ | ❌ | ❌ | ❌ | CURRENT_TIMESTAMP | - |
 | id_rudiero | Identificador do Rudiero que avaliou | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
@@ -262,32 +245,85 @@
 
 <br>
 
-### **Tabela** : Roteiro
+### **Tabela** : Viagem
 
-### **Descrição** : Tabela contendo os roteiros de viagem criados pelos usuários do tipo **Rudiero**
+### **Descrição** : Tabela contendo as viagens criadas pelos usuários do tipo **Rudiero**
 
 | Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
-| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
+| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
 | id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
-| nome | Nome do roteiro | VARCHAR | 150 | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
-| descricao | Descrição detalhada do roteiro | TEXT | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
-| data_partida | Data de partida do roteiro | DATE | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(data_partida >= CURRENT_DATE) |
-| data_retorno | Data de retorno do roteiro | DATE | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(data_retorno > data_partida) |
-| orcamento_total | Orçamento total estimado para o roteiro | DECIMAL | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(orçamento_total >= 0) |
-| viajantes | Número de viajantes no roteiro | INTEGER | - | ❌ | ❌ | ❌ | ❌ | ❌ | 1 | CHECK(viajantes > 0) |
-| visibilidade | Define se o roteiro é visivel para outros usuários | VARCHAR | 10 | ❌ | ❌ | ❌ | ❌ | ❌ | PRIVADO | CHECK(visibilidade IN ('PUBLICO', 'PRIVADO')) |
-| data_criacao | Data e hora da criação do roteiro | TIMESTAMP | - | ❌ | ❌ | ❌ | ❌ | ❌ | CURRENT_TIMESTAMP | - |
-| id_rudiero | Identificador do Rudiero que criou o roteiro | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
-| id_cidade_destino | Identificador da cidade destino do roteiro | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
+| nome | Nome da viagem | VARCHAR | 150 | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
+| descricao | Descrição detalhada da viagem | TEXT | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
+| dias | Quantidade de dias da viagem | INTEGER | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(dias > 0) |
+| orcamento_total | Orçamento total estimado para a viagem | DECIMAL | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(orçamento_total >= 0) |
+| viajantes_adultos | Número de viajantes adultos na viagem | INTEGER | - | ❌ | ❌ | ❌ | ❌ | ❌ | 1 | - |
+| viajantes_criancas | Número de viajantes crianças na viagem | INTEGER | - | ✅ | ❌ | ❌ | ❌ | ❌ | - | - |
+| visibilidade | Define se a viagem é visivel para outros usuários | VARCHAR | 10 | ❌ | ❌ | ❌ | ❌ | ❌ | PRIVADO | CHECK(visibilidade IN ('PUBLICO', 'PRIVADO')) |
+| data_criacao | Data e hora da criação da viagem | TIMESTAMP | - | ❌ | ❌ | ❌ | ❌ | ❌ | CURRENT_TIMESTAMP | - |
+| id_rudiero | Identificador do Rudiero que criou a viagem | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
+| id_cidade_destino | Identificador da cidade destino da viagem | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
 
 <br>
 
-### **Tabela** : ServicoRoteiro
+### **Tabela** : ServicoViagem
 
-### **Descrição** : Tabela associativa entre serviços e roteiros
+### **Descrição** : Tabela associativa entre serviços e viagens
 
 | Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
-| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----- |
+| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
 | id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
 | id_servico | Identificador do serviço | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
+| id_viagem | Identificador da viagem | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
+
+<br>
+
+## **Tabela** : Roteiro
+
+### **Descrição** : Tabela contendo os roteiros das viagens criadas pelos usuários do tipo **Rudiero**
+
+| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
+| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
+| id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
+| data_partida | Data de inicio do roteiro planejado | DATE | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
+| visibilidade | Define se o roteiro é visivel para outros usuários | VARCHAR | 10 | ❌ | ❌ | ❌ | ❌ | ❌ | PRIVADO | CHECK(visibilidade IN ('PUBLICO', 'PRIVADO')) |
+| data_criacao | Data e hora da criação do roteiro | TIMESTAMP | - | ❌ | ❌ | ❌ | ❌ | ❌ | CURRENT_TIMESTAMP | - |
+| id_viagem | Identificador da viagem | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
+
+<br>
+
+## **Tabela** : DiaRoteiro
+
+### **Descrição** : Tabela relacionado as dias que compoem o roteiro planejado pelos usuários do tipo **Rudiero**
+
+| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
+| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
+| id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
+| dia | Número do dia correspondente a quantidade de dias do roteiro | INTERGER | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(dia > 0 AND dia <= viagem.dias) |
 | id_roteiro | Identificador do roteiro | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
+
+<br>
+
+### **Tabela** : ServicoDiaRoteiro
+
+### **Descrição** : Tabela associativa entre serviços e dia do roteiro
+
+| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
+| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
+| id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
+| id_servico | Identificador do serviço | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
+| id_dia_roteiro | Identificador do dia do roteiro | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
+
+<br>
+
+## **Tabela** : AvaliacaoRoteiro
+
+### **Descrição** : Tabela Intermediaria que guarda as informaçoes das avaliações dos roteiro feitos pelos **Rudieros**
+
+| Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
+| ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
+| id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
+| nota | Identificador | DECIMAL | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(nota >= 0) |
+| comentario | Comentário da avaliação feita pelo Rudiero sobre o roteiro | TEXT | - | ✅ | ❌ | ❌ | ❌ | ❌ | - | - |
+| data_avaliacao | Data e hora da avalicao do roteiro | TIMESTAMP | - | ❌ | ❌ | ❌ | ❌ | ❌ | CURRENT_TIMESTAMP | - |
+| id_rudiero | Identificador do Rudiero que avaliou | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
+| id_roteiro | Identificador do roteiro avaliado | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |

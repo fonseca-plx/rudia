@@ -2,7 +2,6 @@
 
 ## Definições:
 
-
 1. **Administrador:** Nível de acesso máximo da plataforma, responsável por gerenciar rudieiros, parceiros, comentários, roteiros, postagens, denúncias, etc.
 
 2. **Categoria:** Tipo de nicho do parceiro ou serviço para facilitar o agrupamento com outros parceiros e ou serviços semelhantes.
