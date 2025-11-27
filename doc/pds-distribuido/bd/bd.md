@@ -30,20 +30,20 @@
 
 <br>
 
-### **Tabela** : PerfilRudiero
+### **Tabela** : Rudiero
 
 ### **Descrição** : Tabela contendo os dados específicos dos usuários do tipo **Rudiero**
 
 | Colunas | Descrição | Tipo de Dado | Tamanho | Null | PK | FK | Unique | Identity | Default | Constraints |
 | ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
 | id_usuario | Identificador | INTEGER | - | ❌ | ✅ | ✅ | ✅ | ❌ | - | - |
-| ativo | Indica se a conta do rudiero está ativo no sistema | BOOLEAN | - | ❌ | ❌ | ❌ | ❌ | ❌ | FALSE | - |
 | data_nascimento | Data de nascimento do Rudiero | DATE | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(data_nascimento <= CURRENT_DATE - INTERVAL '18 years') |
+| ativo | Indica se a conta do rudiero está ativo no sistema | BOOLEAN | - | ❌ | ❌ | ❌ | ❌ | ❌ | FALSE | - |
 | genero | Gênero do Rudiero | CHAR | 1 | ✅ | ❌ | ❌ | ❌ | ❌ | N | - |
 
 <br>
 
-### **Tabela** : PerfilParceiro
+### **Tabela** : Parceiro
 
 ### **Descrição** : Tabela contendo os dados específicos dos usuários do tipo **Parceiro**
 
@@ -71,7 +71,7 @@
 
 <br>
 
-### **Tabela** : PerfilModerador
+### **Tabela** : Moderador
 
 ### **Descrição** : Tabela contendo os dados específicos dos usuários do tipo **Moderador**
 
@@ -83,7 +83,7 @@
 
 <br>
 
-### **Tabela** : PerfilAdministrador
+### **Tabela** : Administrador
 
 ### **Descrição** : Tabela contendo os dados do gerente do sistema
 
@@ -256,8 +256,8 @@
 | descricao | Descrição detalhada da viagem | TEXT | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
 | dias | Quantidade de dias da viagem | INTEGER | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(dias > 0) |
 | orcamento_total | Orçamento total estimado para a viagem | DECIMAL | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | CHECK(orçamento_total >= 0) |
-| viajantes_adultos | Número de viajantes adultos na viagem | INTEGER | - | ❌ | ❌ | ❌ | ❌ | ❌ | 1 | CHECK(viajantes_adultos + viajantes_criancas > 0) |
-| viajantes_criancas | Número de viajantes crianças na viagem | INTEGER | - | ❌ | ❌ | ❌ | ❌ | ❌ | 1 | CHECK(viajantes_adultos + viajantes_criancas > 0) |
+| viajantes_adultos | Número de viajantes adultos na viagem | INTEGER | - | ❌ | ❌ | ❌ | ❌ | ❌ | 1 | - |
+| viajantes_criancas | Número de viajantes crianças na viagem | INTEGER | - | ✅ | ❌ | ❌ | ❌ | ❌ | - | - |
 | visibilidade | Define se a viagem é visivel para outros usuários | VARCHAR | 10 | ❌ | ❌ | ❌ | ❌ | ❌ | PRIVADO | CHECK(visibilidade IN ('PUBLICO', 'PRIVADO')) |
 | data_criacao | Data e hora da criação da viagem | TIMESTAMP | - | ❌ | ❌ | ❌ | ❌ | ❌ | CURRENT_TIMESTAMP | - |
 | id_rudiero | Identificador do Rudiero que criou a viagem | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
@@ -285,6 +285,7 @@
 | ------- | --------- | ------------ | ------- | ---- | -- | -- | ------ | -------- | ------- | ----------- |
 | id | Identificador | INTEGER | - | ❌ | ✅ | ❌ | ✅ | ✅ | - | - |
 | data_partida | Data de inicio do roteiro planejado | DATE | - | ❌ | ❌ | ❌ | ❌ | ❌ | - | - |
+| visibilidade | Define se o roteiro é visivel para outros usuários | VARCHAR | 10 | ❌ | ❌ | ❌ | ❌ | ❌ | PRIVADO | CHECK(visibilidade IN ('PUBLICO', 'PRIVADO')) |
 | data_criacao | Data e hora da criação do roteiro | TIMESTAMP | - | ❌ | ❌ | ❌ | ❌ | ❌ | CURRENT_TIMESTAMP | - |
 | id_viagem | Identificador da viagem | INTEGER | - | ❌ | ❌ | ✅ | ❌ | ❌ | - | - |
 
