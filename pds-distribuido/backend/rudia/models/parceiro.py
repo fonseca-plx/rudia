@@ -9,7 +9,7 @@ class Parceiro(Usuario):
     data_admissao = models.DateTimeField(blank=True, null=True)
 
     def __str__(self) -> str:
-        return f"Parceiro: @{self.username} - Ativo: {self.ativo}"
+        return f"Parceiro: @{self.username} - Ativo: {'SIM' if self.ativo else 'NÃO'}"
     
     class Meta:
         db_table = 'parceiro'

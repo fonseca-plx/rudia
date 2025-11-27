@@ -19,7 +19,7 @@ class HorarioFuncionamento(models.Model):
     servico = models.ForeignKey(Servico, on_delete=models.CASCADE, related_name='horarios_funcionamento')
 
     def __str__(self) -> str:
-        return f'Horário de {self.servico.nome} - {self.dia_semana}: {self.hora_abertura} às {self.hora_fechamento}'
+        return f'Horário de {self.servico.nome} - {self.get_dia_semana_display()}: {self.hora_abertura} às {self.hora_fechamento}'
     
     class Meta:
         db_table = 'horario_funcionamento'

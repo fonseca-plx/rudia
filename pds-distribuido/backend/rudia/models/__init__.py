@@ -1,7 +1,7 @@
 from .usuario import Usuario
 from .rudiero import Rudiero
 from .parceiro import Parceiro
-from .analise_proposta_parceria import AnalisePropostaParceria
+from .proposta import Proposta
 from .moderador import Moderador
 from .administrador import Administrador
 from .servico import Servico
@@ -13,15 +13,17 @@ from .tag import Tag
 from .cidade import Cidade
 from .estado import Estado
 from .imagem_cidade import ImagemCidade
-from .analise_proposta_servico import AnalisePropostaServico
 from .avalicao_servico import AvalicaoServico
+from .viagem import Viagem
 from .roteiro import Roteiro
+from .dia_roteiro import DiaRoteiro
+from .avaliacao_roteiro import AvalicaoRoteiro
 
 __all__ = [
     'Usuario',
     'Rudiero',
     'Parceiro',
-    'AnalisePropostaParceria',
+    'Proposta',
     'Moderador',
     'Administrador',
     'Servico',
@@ -33,7 +35,9 @@ __all__ = [
     'Cidade',
     'Estado',
     'ImagemCidade',
-    'AnalisePropostaServico',
     'AvalicaoServico',
+    'Viagem',
     'Roteiro',
+    'DiaRoteiro',
+    'AvalicaoRoteiro',
 ]
