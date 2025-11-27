@@ -4,10 +4,10 @@ from .rudiero import Rudiero
 
 class AvalicaoServico(models.Model):   
     nota = models.DecimalField(max_digits=2, decimal_places=1)
-    comentario = models.TextField()
+    comentario = models.TextField(blank=True, null=True)
     data_avaliacao = models.DateTimeField(auto_now_add=True)
     servico = models.ForeignKey(Servico, on_delete=models.CASCADE, related_name='avaliacoes')
-    rudiero = models.ForeignKey(Rudiero, on_delete=models.CASCADE, related_name='avaliacoes')
+    rudiero = models.ForeignKey(Rudiero, on_delete=models.CASCADE, related_name='avaliacoes_servico')
 
     def __str__(self):
         return f"Avaliação do Serviço {self.servico.nome}: {self.nota}"

@@ -1,5 +1,4 @@
 from django.db import models
-from decimal import Decimal
 from .parceiro import Parceiro
 from .categoria import Categoria
 from .tag import Tag
@@ -13,7 +12,7 @@ class Servico(models.Model):
     preco_minimo = models.DecimalField(max_digits=10, decimal_places=2)
     preco_maximo = models.DecimalField(max_digits=10, decimal_places=2)
     ativo = models.BooleanField(default=False)
-    foto_capa = models.ImageField(upload_to='fotos_servico/')
+    imagem_capa = models.ImageField(upload_to='fotos_servico/')
     data_admissao = models.DateTimeField(blank=True, null=True)
     data_atualizacao = models.DateTimeField(auto_now=True)
     parceiro = models.ForeignKey(Parceiro, on_delete=models.CASCADE, related_name='servicos')
@@ -22,13 +21,8 @@ class Servico(models.Model):
     endereco = models.OneToOneField(Endereco, on_delete=models.CASCADE, related_name='servico')
     tags = models.ManyToManyField(Tag, related_name='servicos')
 
-    '''Propriedades adicionais do Modelo Servico'''
-    @property
-    def preco_medio(self) -> Decimal:
-        return (self.preco_minimo + self.preco_maximo) / 2
-
     def __str__(self) -> str:
-        return f'{self.nome} - @{self.parceiro.username} - Ativo: {"SIM" if self.ativo else "NÃO" }'
+        return f'{self.nome} - @{self.parceiro.username} - Ativo: {'SIM' if self.ativo else 'NÃO'}'
     
     class Meta:
         db_table = 'servico'
