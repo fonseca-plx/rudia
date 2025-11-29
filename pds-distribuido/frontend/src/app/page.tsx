@@ -1,9 +1,10 @@
-"use client"
+"use client";
+
+import { Hero } from "@/components/Home/Hero";
 
 export default function Home() {
-  return (
-    <main className="flex flex-col mt-8 items-center">
-
-    </main>
-  );
+	return (
+		<Hero />
+		
+	);
 }

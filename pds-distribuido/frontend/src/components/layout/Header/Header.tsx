@@ -1,11 +1,21 @@
+"use client";
+
 import { BarraPesquisa } from "../../common/BarraPesquisa/BarraPesquisa";
 import { Logo } from "../../common/Logo/Logo";
 import { ActiveLink } from "../../common/ActiveLink/ActiveLink";
 import { ImagemUsuario } from "../../common/ImagemUsuario/ImagemUsuario";
+import { usePathname } from "next/navigation";
 
 export default function Header() {
+	const pathname = usePathname();
+	const isHome = pathname === "/";
+
 	return (
-		<header className="mx-4 md:mx-16 lg:mx-60 flex items-center justify-between m-auto mt-2 py-5 px-5 shadow-lg rounded-3xl">
+		<header className={`
+			${isHome ? 'absolute top-0 left-0 right-0 z-50' : 'fixed top-0 left-0 right-0 z-50'}
+			mx-4 md:mx-16 lg:mx-60 flex items-center justify-between m-auto mt-2 py-[10px] px-5 rounded-2xl
+			bg-white
+		`}>
 			{/* Esquerda — Logo */}
 			<div className="flex">
 				<Logo />
