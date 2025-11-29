@@ -1,8 +1,8 @@
 import React from "react";
 
-export const BarraPesquisa = () => {
+export const BarraPesquisa = ({ className }: any) => {
 	return (
-		<div className="w-full max-w-[263px] mx-auto">
+		<div className={`w-full max-w-[263px] mx-auto ${className}`}>
 			<div className="relative">
 				{/* Input */}
 				<input
