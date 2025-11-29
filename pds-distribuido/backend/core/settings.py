@@ -23,6 +23,7 @@ ALLOWED_HOSTS = [
     if h.strip()
 ]
 
+AUTH_USER_MODEL = 'usuarios.Usuario'
 
 # Application definition
 
@@ -41,8 +42,7 @@ INSTALLED_APPS = [
     # swagger
     "drf_yasg",
     # app
-    "rudia",
-
+    "usuarios",
 ]
 
 MIDDLEWARE = [
