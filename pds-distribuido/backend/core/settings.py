@@ -43,6 +43,8 @@ INSTALLED_APPS = [
     "drf_yasg",
     # app
     "usuarios",
+    "localizacao",
+    "servicos",
 ]
 
 MIDDLEWARE = [

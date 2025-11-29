@@ -1,9 +1,8 @@
 from django.db import models
 from usuarios.models import Parceiro
+from localizacao.models import Cidade, Endereco
 from .categoria import Categoria
 from .tag import Tag
-from .cidade import Cidade
-from .endereco import Endereco
 
 class Servico(models.Model):
     nome = models.CharField(max_length=255)
