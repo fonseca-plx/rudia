@@ -21,6 +21,7 @@ class Servico(models.Model):
     endereco = models.OneToOneField(Endereco, on_delete=models.CASCADE, related_name='servico')
     tags = models.ManyToManyField(Tag, related_name='servicos')
     avaliacoes = GenericRelation('avaliacoes.Avaliacao', related_query_name='servico')
+    propostas = GenericRelation('moderacao.Proposta', related_query_name='servico')
 
     def __str__(self) -> str:
         return f'{self.nome} - @{self.parceiro.username} - Ativo: {"SIM" if self.ativo else "NÃO"}'

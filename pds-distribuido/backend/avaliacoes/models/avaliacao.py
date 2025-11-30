@@ -23,7 +23,6 @@ class Avaliacao(models.Model):
         indexes = [
             models.Index(fields=['content_type', 'object_id']),
         ]
-        # Garante que um rudiero só avalie uma vez cada item
         constraints = [
             models.UniqueConstraint(
                 fields=['rudiero', 'content_type', 'object_id'],
