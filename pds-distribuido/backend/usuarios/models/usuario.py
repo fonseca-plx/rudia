@@ -21,6 +21,8 @@ class Usuario(AbstractUser):
         default=TipoUsuario.RUDIERO
     )
 
+    REQUIRED_FIELDS = ['email', 'nome']
+
     def __str__(self) -> str:
         return f'@{self.username} ({self.get_tipo_usuario_display()})'
     
