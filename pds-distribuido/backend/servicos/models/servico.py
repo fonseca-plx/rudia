@@ -1,5 +1,6 @@
 from django.db import models
 from usuarios.models import Parceiro
+from django.contrib.contenttypes.fields import GenericRelation
 from localizacao.models import Cidade, Endereco
 from .categoria import Categoria
 from .tag import Tag
@@ -19,6 +20,7 @@ class Servico(models.Model):
     cidade = models.ForeignKey(Cidade, on_delete=models.CASCADE, related_name='servicos')
     endereco = models.OneToOneField(Endereco, on_delete=models.CASCADE, related_name='servico')
     tags = models.ManyToManyField(Tag, related_name='servicos')
+    avaliacoes = GenericRelation('avaliacoes.Avaliacao', related_query_name='servico')
 
     def __str__(self) -> str:
         return f'{self.nome} - @{self.parceiro.username} - Ativo: {"SIM" if self.ativo else "NÃO"}'
