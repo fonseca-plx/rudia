@@ -1,3 +1,6 @@
 from django.contrib import admin
+from .models import Usuario, Parceiro, Rudiero
 
-# Register your models here.
+admin.site.register(Usuario)
+admin.site.register(Parceiro)
+admin.site.register(Rudiero)
