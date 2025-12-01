@@ -1,14 +1,27 @@
 from django.urls import path
-from .views import (
+from rest_framework_simplejwt.views import TokenRefreshView
+from usuarios.views import (
     RudieroRegistroView,
     ParceiroRegistroView,
     UsuarioRegistroView,
+    LoginView,
+    LogoutView,
+    UsuarioAtualView,
 )
 
 app_name = 'usuarios'
 
 urlpatterns = [
+    # Autenticação
+    path('auth/login/', LoginView.as_view(), name='login'),
+    path('auth/logout/', LogoutView.as_view(), name='logout'),
+    path('auth/refresh/', TokenRefreshView.as_view(), name='token-refresh'),
+    path('auth/me/', UsuarioAtualView.as_view(), name='usuario-atual'),
+
+    # Registro público
     path('rudieros/registro/', RudieroRegistroView.as_view(), name='rudiero-registro'),
     path('parceiros/registro/', ParceiroRegistroView.as_view(), name='parceiro-registro'),
+    
+    # Registro restrito (admin)
     path('registro/', UsuarioRegistroView.as_view(), name='usuario-registro'),
 ]

@@ -1,7 +1,6 @@
 from rest_framework import status, generics, permissions
 from rest_framework.response import Response
-from rest_framework.views import APIView
-from .serializers import (
+from usuarios.serializers import (
     UsuarioRegistroSerializer,
     RudieroRegistroSerializer,
     ParceiroRegistroSerializer,
@@ -9,7 +8,7 @@ from .serializers import (
     RudieroDetalheSerializer,
     ParceiroDetalheSerializer,
 )
-from .models import Usuario, Rudiero, Parceiro
+from usuarios.models import Usuario, Rudiero, Parceiro
 
 
 class RudieroRegistroView(generics.CreateAPIView):
@@ -65,7 +64,7 @@ class UsuarioRegistroView(generics.CreateAPIView):
     """
     queryset = Usuario.objects.all()
     serializer_class = UsuarioRegistroSerializer
-    permission_classes = [permissions.IsAdminUser]  # Apenas admins podem criar
+    permission_classes = [permissions.IsAdminUser]
     
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
