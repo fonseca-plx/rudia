@@ -1,5 +1,19 @@
 from django.db import models
-from django.contrib.auth.models import AbstractUser
+from django.contrib.auth.models import AbstractUser, UserManager
+
+class UsuarioManager(UserManager):
+    def create_superuser(self, username, email=None, password=None, **extra_fields):
+        """Cria um superusuário com tipo ADMINISTRADOR"""
+        extra_fields.setdefault('tipo_usuario', Usuario.TipoUsuario.ADMINISTRADOR)
+        extra_fields.setdefault('is_staff', True)
+        extra_fields.setdefault('is_superuser', True)
+        
+        if extra_fields.get('is_staff') is not True:
+            raise ValueError('Superuser deve ter is_staff=True.')
+        if extra_fields.get('is_superuser') is not True:
+            raise ValueError('Superuser deve ter is_superuser=True.')
+        
+        return self.create_user(username, email, password, **extra_fields)
 
 class Usuario(AbstractUser):
     class TipoUsuario(models.TextChoices):
@@ -20,6 +34,8 @@ class Usuario(AbstractUser):
         choices=TipoUsuario.choices,
         default=TipoUsuario.RUDIERO
     )
+
+    objects = UsuarioManager()
 
     REQUIRED_FIELDS = ['email', 'nome']
 
