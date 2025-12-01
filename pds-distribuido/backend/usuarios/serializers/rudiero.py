@@ -1,7 +1,7 @@
 from rest_framework import serializers
 from django.contrib.auth.password_validation import validate_password
 from datetime import date
-from models import Rudiero
+from usuarios.models import Rudiero
 
 class RudieroRegistroSerializer(serializers.ModelSerializer):
     """Serializer para registro de Rudieros (auto-cadastro)"""

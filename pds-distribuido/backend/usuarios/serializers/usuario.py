@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from django.contrib.auth.password_validation import validate_password
-from models import Usuario
+from usuarios.models import Usuario
 
 class UsuarioRegistroSerializer(serializers.ModelSerializer):
     """Serializer para registro de usuários (Administrador ou Moderador)"""
