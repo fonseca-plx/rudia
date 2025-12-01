@@ -2,7 +2,8 @@ from .auth import LoginView, LogoutView, UsuarioAtualView
 from .registro import (
     RudieroRegistroView,
     ParceiroRegistroView,
-    UsuarioRegistroView,
+    ModeradorRegistroView,
+    AdministradorRegistroView
 )
 
 __all__ = [
@@ -11,5 +12,6 @@ __all__ = [
     'UsuarioAtualView',
     'RudieroRegistroView',
     'ParceiroRegistroView',
-    'UsuarioRegistroView',
+    'ModeradorRegistroView',
+    'AdministradorRegistroView',
 ]

@@ -3,7 +3,8 @@ from rest_framework_simplejwt.views import TokenRefreshView
 from usuarios.views import (
     RudieroRegistroView,
     ParceiroRegistroView,
-    UsuarioRegistroView,
+    ModeradorRegistroView,
+    AdministradorRegistroView,
     LoginView,
     LogoutView,
     UsuarioAtualView,
@@ -23,5 +24,6 @@ urlpatterns = [
     path('parceiros/registro/', ParceiroRegistroView.as_view(), name='parceiro-registro'),
     
     # Registro restrito (admin)
-    path('registro/', UsuarioRegistroView.as_view(), name='usuario-registro'),
+    path('moderadores/registro/', ModeradorRegistroView.as_view(), name='moderador-registro'),
+    path('administradores/registro/', AdministradorRegistroView.as_view(), name='admin-registro'),
 ]

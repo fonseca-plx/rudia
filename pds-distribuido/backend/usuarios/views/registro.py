@@ -1,5 +1,6 @@
 from rest_framework import status, generics, permissions
 from rest_framework.response import Response
+from rest_framework.exceptions import PermissionDenied
 from usuarios.serializers import (
     UsuarioRegistroSerializer,
     RudieroRegistroSerializer,
@@ -8,8 +9,8 @@ from usuarios.serializers import (
     RudieroDetalheSerializer,
     ParceiroDetalheSerializer,
 )
+from usuarios.permissions import IsAdministrador
 from usuarios.models import Usuario, Rudiero, Parceiro
-
 
 class RudieroRegistroView(generics.CreateAPIView):
     """
@@ -33,7 +34,6 @@ class RudieroRegistroView(generics.CreateAPIView):
             status=status.HTTP_201_CREATED
         )
 
-
 class ParceiroRegistroView(generics.CreateAPIView):
     """
     Endpoint público para cadastro de Parceiros
@@ -56,25 +56,59 @@ class ParceiroRegistroView(generics.CreateAPIView):
             status=status.HTTP_201_CREATED
         )
 
-
-class UsuarioRegistroView(generics.CreateAPIView):
+class ModeradorRegistroView(generics.CreateAPIView):
     """
-    Endpoint para cadastro de Administradores e Moderadores (requer autenticação)
-    POST /api/usuarios/registro/
+    Endpoint para administradores cadastrarem moderadores
+    POST /api/usuarios/moderadores/registro/
+    Requer: token de administrador
+    """
+    queryset = Usuario.objects.all()
+    serializer_class = UsuarioRegistroSerializer
+    permission_classes = [IsAdministrador]
+    
+    def create(self, request, *args, **kwargs):
+        data = request.data.copy()
+        data['tipo_usuario'] = Usuario.TipoUsuario.MODERADOR
+        
+        serializer = self.get_serializer(data=data)
+        serializer.is_valid(raise_exception=True)
+        moderador = serializer.save()
+        
+        return Response(
+            {
+                "message": "Moderador cadastrado com sucesso!",
+                "moderador": UsuarioDetalheSerializer(moderador).data
+            },
+            status=status.HTTP_201_CREATED
+        )
+    
+class AdministradorRegistroView(generics.CreateAPIView):
+    """
+    Endpoint para criar outros administradores
+    POST /api/usuarios/administradores/registro/
+    Requer: superusuário (primeiro admin criado via createsuperuser)
     """
     queryset = Usuario.objects.all()
     serializer_class = UsuarioRegistroSerializer
     permission_classes = [permissions.IsAdminUser]
     
     def create(self, request, *args, **kwargs):
-        serializer = self.get_serializer(data=request.data)
+        if not request.user.is_superuser:
+            raise PermissionDenied(
+                "Apenas o superusuário pode criar outros administradores."
+            )
+        
+        data = request.data.copy()
+        data['tipo_usuario'] = Usuario.TipoUsuario.ADMINISTRADOR
+        
+        serializer = self.get_serializer(data=data)
         serializer.is_valid(raise_exception=True)
-        usuario = serializer.save()
+        admin = serializer.save()
         
         return Response(
             {
-                "message": f"{usuario.get_tipo_usuario_display()} cadastrado com sucesso!",
-                "usuario": UsuarioDetalheSerializer(usuario).data
+                "message": "Administrador cadastrado com sucesso!",
+                "administrador": UsuarioDetalheSerializer(admin).data
             },
             status=status.HTTP_201_CREATED
         )
