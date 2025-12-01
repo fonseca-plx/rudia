@@ -21,7 +21,7 @@ const testimonials = [
 
 export default function TestimonialsSection() {
 	return (
-		<section className="w-full px-4 lg:px-60 md:px-8">
+		<section className="mb-30 w-full px-4 lg:px-60 md:px-8">
 			<div className="flex justify-between items-center mb-6">
 				<h2 className="text-2xl font-bold text-[#0f1c40]">
 					O que estão dizendo

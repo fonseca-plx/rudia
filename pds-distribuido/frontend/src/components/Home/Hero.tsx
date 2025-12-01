@@ -1,9 +1,9 @@
-import React from 'react'
-import Image from 'next/image'
+import React from "react";
+import Image from "next/image";
 
 export const Hero = () => {
-  return (
-    		<main className="relative flex min-h-[534px] items-center justify-center">
+	return (
+		<main className="mb-20 relative flex min-h-[534px] items-center justify-center">
 			<div className="absolute inset-0 -z-10">
 				<Image
 					src="/imagens/paisagem1.jpg"
@@ -33,5 +33,5 @@ export const Hero = () => {
 				</div>
 			</section>
 		</main>
-  )
-}
+	);
+};

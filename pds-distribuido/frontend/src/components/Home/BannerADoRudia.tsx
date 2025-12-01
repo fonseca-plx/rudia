@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export function BannerADoRudia() {
 	return (
-		<section className="px-4 md:px-16 lg:px-60 my-8">
+		<section className="mb-30 px-4 md:px-16 lg:px-60 my-8">
 			<div className="relative bg-[#FFE4CC] rounded-2xl overflow-hidden px-5 md:px-10 py-20 lg:py-15">
 				{/* A mais suave no mobile/tablet, normal no desktop */}
 				<Image

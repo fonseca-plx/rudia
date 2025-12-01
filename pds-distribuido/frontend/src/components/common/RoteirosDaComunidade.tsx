@@ -88,7 +88,7 @@ export const SessaoDeCards = ({ titulo }: { titulo: string }) => {
 	const seisPrimeiros = roteiros.slice(0, 6);
 
 	return (
-		<div className="px-4 md:px-16 lg:px-60 py-8">
+		<div className="mb-30 px-4 md:px-16 lg:px-60">
 			<h2 className="text-2xl font-semibold mb-4">{titulo}</h2>
 
 			{/* Mobile e Tablet → só 6 cards */}
