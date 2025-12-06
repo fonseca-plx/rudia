@@ -1,11 +1,12 @@
 
 import { fetchApi } from "./fetchApi";
 
-import { formatarDataISO } from "@/lib/utils/formatarData";
+
 import { ProgressoRoteiro } from "@/app/roteiro/context/types";
+import { formatarDataISO } from "@/lib/utils/formatacao";
 import { ServicoCard, ServicoModal } from "@/lib/utils/interfacesRequisicao";
 
-export const servicosCardGet = async (state: ProgressoRoteiro): Promise<ServicoCard[] | null> => {
+export const fetchServicosCardGET = async (state: ProgressoRoteiro): Promise<ServicoCard[] | null> => {
     const { subEtapaAtual } = state.progresso;
     const { cidade_destino, data_partida, data_retorno, viajantes } = state.roteiro.etapa1;
 
@@ -24,6 +25,6 @@ export const servicosCardGet = async (state: ProgressoRoteiro): Promise<ServicoC
     return fetchApi<ServicoCard[]>(`/servico/categoria/${subEtapaAtual}?${params}`);
 };
 
-export const servicoModalGet = (servicoId: number): Promise<ServicoModal> => {
+export const fetchServicoModalGET = (servicoId: number): Promise<ServicoModal> => {
     return fetchApi<ServicoModal>(`/servico/${servicoId}`);
 };

@@ -5,18 +5,18 @@ import { ReactNode } from "react";
 export interface ProgressoRoteiro {
     roteiro: RoteiroPOST;
     progresso: {
-        etapaAtual: 1 | 2 | 3;
-        subEtapaAtual: CategoriaNome | null;
+      etapaAtual: EtapasType;
+      subEtapaAtual: CategoriaNome | null;
     }
 }
 
 export interface RoteiroContextType {
-    state: ProgressoRoteiro;
-    setAtributo: SetAtributo; 
-    setRoteiro: SetRoteiro;
-    setEtapaAtual: SetEtapaAtual;
-    setSubEtapaAtual: SetSubEtapaAtual;
-    resetProgressoRoteiro: ResetProgressoRoteiro;
+  state: ProgressoRoteiro;
+  setAtributo: SetAtributo; 
+  setRoteiro: SetRoteiro;
+  setEtapaAtual: SetEtapaAtual;
+  setSubEtapaAtual: SetSubEtapaAtual;
+  resetProgressoRoteiro: ResetProgressoRoteiro;
 }
 
 // Types - Contexto de Roteiro
@@ -40,9 +40,9 @@ export type SetSubEtapaAtual = (subEtapa: CategoriaNome | null) => void;
 export type ResetProgressoRoteiro = () => void;
 
 export type Action = 
-    | { type: "SET_ATRIBUTO", etapa: keyof RoteiroPOST, campo: string, valor: any}
-    | { type: "SET_ROTEIRO", payload: RoteiroPOST }
-    | { type: "SET_ETAPA", etapa: 1 | 2 | 3 }
-    | { type: "SET_SUB_ETAPA", subEtapa: CategoriaNome | null }
-    | { type: "LOAD_CACHE", payload: ProgressoRoteiro}
-    | { type: "RESET_PROGRESSO" }
+  | { type: "SET_ATRIBUTO", etapa: keyof RoteiroPOST, campo: string, valor: any}
+  | { type: "SET_ROTEIRO", payload: RoteiroPOST }
+  | { type: "SET_ETAPA", etapa: 1 | 2 | 3 }
+  | { type: "SET_SUB_ETAPA", subEtapa: CategoriaNome | null }
+  | { type: "LOAD_CACHE", payload: ProgressoRoteiro}
+  | { type: "RESET_PROGRESSO" }

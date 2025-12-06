@@ -1,13 +1,12 @@
 
-import { SubEtapaType } from "@/app/roteiro/context/types";
 import { CategoriaNome, Etapa2, ServicoCard } from "@/lib/utils/interfacesRequisicao";
 
 export const servicoEstaSelecionado = (
   etapa2: Etapa2,
   subEtapaAtual: CategoriaNome | null,
-  servico: ServicoCard
+  servico: ServicoCard | null
 ): boolean => {
-  if (!subEtapaAtual) return false;
+  if (!subEtapaAtual || !servico) return false;
   
   switch (subEtapaAtual) {
     case "Hospedagem":

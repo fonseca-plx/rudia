@@ -63,7 +63,7 @@ export function RoteiroProvider({ children }: { children: React.ReactNode}) {
 }
 
 // Hook
-export function useRoteiro() {
+export function useRoteiroContext() {
     const contexto = useContext(ContextoRoteiro);
     if (!contexto) throw new Error("useRoteiro deve ser usado dentro de RoteiroProvider");
     return contexto;

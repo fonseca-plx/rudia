@@ -4,7 +4,7 @@ import { Cidade } from "@/lib/utils/interfacesRequisicao";
 
 let cacheCidades: Cidade[] = [];
 
-export const fetchCidades = async (): Promise<Cidade[]> => {
+export const fetchCidadesGET = async (): Promise<Cidade[]> => {
   if (cacheCidades.length > 0) return cacheCidades;
 
   try {

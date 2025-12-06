@@ -3,132 +3,107 @@
 import "./ModalCardServico.css"
 
 import Image from "next/image";
-import { MapPin, Bed, Drama, ForkKnife, BusFront } from "lucide-react";
-import { JSX } from "react";
-
+import { MapPin } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import CardAvaliacao from "./CardAvaliacao";
-
 import { Avaliacao, CategoriaNome, Etapa2, ServicoModal, Tag } from "@/lib/utils/interfacesRequisicao";
 import { Estrelas } from "@/lib/utils/estrelasAvaliacao";
-import { montarEndereco } from "@/lib/utils/montarEndereco";
-import { formatarPreco } from "@/lib/utils/formatarPreco";
 import { servicoEstaSelecionado } from "@/lib/utils/servicoUtils";
-
 import { SetAtributo } from "@/app/roteiro/context/types";
 import { Spinner } from "@/components/ui/spinner";
-import { DialogClose } from "@radix-ui/react-dialog";
+import { formatarPreco, montarEndereco } from "@/lib/utils/formatacao";
+import { useFetchServicoModal } from "@/hooks/useServicoModal";
+import { subEtapas } from "@/app/roteiro/context/subEtapas";
 
 interface ModalCardProps {
   etapa2: Etapa2;
   setAtributo: SetAtributo;
   subEtapaAtual: CategoriaNome | null;
-  servico: ServicoModal | null;
-  loading: boolean;
-  error: string | null;
+  idServico: number | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
-export default function ModalCardServico({ 
-  etapa2, 
-  setAtributo, 
-  subEtapaAtual, 
-  servico, 
-  loading,
-  error,
-  open, 
-  onOpenChange 
-}: ModalCardProps) {
-    if(!servico) return;
+export default function ModalCardServico({ etapa2, setAtributo, subEtapaAtual, idServico, open, onOpenChange }: ModalCardProps) {
+    if (!idServico) return null;
+
+    const { servico, loading } = useFetchServicoModal(idServico);
 
     const listarTags = (tags: Tag[]) =>
         tags.map(tag => (
             <Tooltip key={tag.id}>
-            <TooltipTrigger asChild>
-                <li className="bg-zinc-100 p-1.5 text-[12px] rounded-lg cursor-pointer">{tag.nome}</li>
-            </TooltipTrigger>
-            <TooltipContent>
-                <p>{tag.descricao}</p>
-            </TooltipContent>
+                <TooltipTrigger asChild>
+                    <li className="bg-zinc-100 p-1.5 text-[12px] rounded-lg cursor-pointer">{tag.nome}</li>
+                </TooltipTrigger>
+                <TooltipContent>
+                    <p>{tag.descricao}</p>
+                </TooltipContent>
             </Tooltip>
-        ));
+        )
+    );
 
-    const iconesServico: Record<CategoriaNome, JSX.Element> = {
-        "Hospedagem": <Bed size={20} />,
-        "Lazer": <Drama size={20} />,
-        "Alimentação": <ForkKnife size={20} />,
-        "Transporte": <BusFront size={20} />, 
-    }
-
-    const duplicarAvaliacoesParaAnimacao = (avaliacoes: Avaliacao[] | undefined) => {
-        if (!avaliacoes) return [];
-        return avaliacoes.length > 2 ? [...avaliacoes, ...avaliacoes] : [...avaliacoes];
-    }
+    const duplicarAvaliacoesParaAnimacao = (avaliacoes?: Avaliacao[]) =>
+        !avaliacoes ? [] :
+        avaliacoes.length > 2 ? [...avaliacoes, ...avaliacoes] : avaliacoes;
 
     const toggleServicos = (id: number) => {
         if (!servico) return;
+        const categoria = servico.categoria.nome as CategoriaNome;
 
-        const categoria = servico.categoria.nome;
-
-        const novaEtapa2 = { ...etapa2 };
+        const atualizar = <K extends keyof Etapa2>(chave: K, novoValor: Etapa2[K]) =>
+            setAtributo("etapa2", chave, novoValor);
 
         switch (categoria) {
             case "Hospedagem":
-                setAtributo("etapa2", "hospedagem", 
-                    novaEtapa2.hospedagem = 
-                        etapa2.hospedagem === id ? null : id
-                );
-
-                break;
+            atualizar("hospedagem", etapa2.hospedagem === id ? null : id);
+            break;
 
             case "Transporte":
-                setAtributo("etapa2", "transporte", 
-                    novaEtapa2.transporte = 
-                        etapa2.transporte === id ? null : id
-                );
-
-                break;
+            atualizar("transporte", etapa2.transporte === id ? null : id);
+            break;
 
             case "Lazer":
-                setAtributo("etapa2", "lazer", 
-                    novaEtapa2.lazer = etapa2.lazer.includes(id)
-                        ? etapa2.lazer.filter(s => s !== id)
-                        : [...etapa2.lazer, id]
-                );
-
-                break;
+            atualizar(
+                "lazer",
+                etapa2.lazer.includes(id)
+                ? etapa2.lazer.filter(s => s !== id)
+                : [...etapa2.lazer, id]
+            );
+            break;
 
             case "Alimentação":
-                setAtributo("etapa2", "alimentacao", 
-                    novaEtapa2.alimentacao = etapa2.alimentacao.includes(id)
-                        ? etapa2.alimentacao.filter(s => s !== id)
-                        : [...etapa2.alimentacao, id]
-                );
-
-                break;
+            atualizar(
+                "alimentacao",
+                etapa2.alimentacao.includes(id)
+                ? etapa2.alimentacao.filter(s => s !== id)
+                : [...etapa2.alimentacao, id]
+            );
+            break;
 
             default:
-                console.warn("Categoria não reconhecida: ", categoria);
-                return;
+            console.warn("Categoria não reconhecida:", categoria);
         }
     };
+
+    const estaSelecionado = servicoEstaSelecionado(etapa2, subEtapaAtual, servico);
     
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="modal">
-                {loading ? (
-                    <div className="flex items-center justify-center p-8">
+                { loading ? (
+                    <div className="flex items-center justify-center w-full h-full">
+                        <DialogTitle className="hidden">
+                            Carregando serviço...
+                        </DialogTitle>
                         <Spinner className="w-8 h-8 text-amber-500" />
                     </div>
-                    ) : error ? (
-                    <div className="p-4 text-center">
-                        <p className="text-red-500">{error}</p>
-                    </div>
                     ) : !servico ? (
-                    <div className="p-4 text-center">
+                    <div className="flex items-center justify-center w-full h-full">
+                        <DialogTitle className="hidden">
+                            Serviço não encontrado
+                        </DialogTitle>
                         <p className="text-gray-500">Nenhuma informação disponível</p>
                     </div>
                     ) : (
@@ -146,10 +121,10 @@ export default function ModalCardServico({
                             </figure>
 
                             <div className="space-y-2">
-                                <DialogTitle className="flex items-center gap-3">
-                                    <p className="text-2xl">{servico.nome}</p>
+                                <div className="flex items-center gap-3">
+                                    <DialogTitle className="text-2xl">{servico.nome}</DialogTitle>
                                     <p className="text-sm font-normal">{servico.categoria.nome}</p>
-                                </DialogTitle>
+                                </div>
 
                                 <p className="flex gap-1 text-sm">
                                     <MapPin size={20}/>
@@ -177,23 +152,23 @@ export default function ModalCardServico({
                                         size="sm" 
                                         className="text-[12px] cursor-pointer"
                                         style={{ 
-                                            color: !servicoEstaSelecionado(etapa2, subEtapaAtual, servico) ? "#E56C00" : "#1D632E",
-                                            border: `1px solid ${!servicoEstaSelecionado(etapa2, subEtapaAtual, servico) ? "#E56C00" : "#1D632E"}`
+                                            color: estaSelecionado ? "#1D632E" : "#E56C00",
+                                            border: `2px solid ${ estaSelecionado ? "#1D632E" : "#E56C00" }`
                                         }}
                                     >
-                                        { !servicoEstaSelecionado(etapa2, subEtapaAtual, servico) ? (
+                                        { estaSelecionado ? (
                                                 <>
-                                                    Selecionar
+                                                    Selecionado
                                                 </>
                                             ) : (
                                                 <>
-                                                    Selecionado
+                                                    Selecionar
                                                 </>
                                             )
                                         }
                                     </Button>
-                                    <Button variant="outline" size="icon-sm" className="botao-categoria cursor-pointer">
-                                        {iconesServico[servico.categoria.nome] || null}
+                                    <Button variant="outline" size="icon-sm" className="text-blue-950 border-2 border-blue-950 cursor-pointer">
+                                        { subEtapas.find(subEtapa => subEtapa.nome === servico.categoria.nome)?.icone || null }
                                     </Button>
                                 </div>
                             </div>

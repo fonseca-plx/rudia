@@ -15,8 +15,10 @@ export default function RootLayout({
 	return (
 		<html lang="pt-BR">
 			<body className={inter.className}>
-				<Header />
-				{children}
+				<div className="relative min-h-screen">
+					<Header />
+					{children}
+				</div>
 			</body>
 		</html>
 	);

@@ -1,8 +1,8 @@
 import { Etapa1, Etapa2, Etapa3, RoteiroPOST } from "@/lib/utils/interfacesRequisicao";
 import { fetchApi } from "./fetchApi";
-import { formatarDataISO } from "@/lib/utils/formatarData";
+import { formatarDataISO } from "@/lib/utils/formatacao";
 
-export const salvarRoteiro = async (etapa1: Etapa1, etapa2: Etapa2, etapa3: Etapa3) => {
+export const fetchRoteiroPOST = async (etapa1: Etapa1, etapa2: Etapa2, etapa3: Etapa3) => {
   const body = {
     rudiero: 2,
     cidade: etapa1.cidade_destino,

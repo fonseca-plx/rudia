@@ -1,9 +1,0 @@
-@import '../../../../app/globals.css';
-
-/* Modal */
-.modal {
-    width: 80vw !important;
-    max-width: 745px !important;
-    max-height: 100vh !important;
-    color: #120F3D;
-}
