@@ -1,11 +1,11 @@
 'use client';
 
-import CampoFormulario from '@/components/common/Field';
+import { useCadastro } from '@/app/(public)/cadastro/context/ContextoCadastro';
+import CampoFormulario from '@/components/common/CampoFormulario';
 import { Button } from '@/components/ui/button';
 import { RegistroDTO } from '@/lib/utils/schemas/autenticacao.schema';
 import {
     ChevronDown,
-    ChevronFirst,
     ChevronLeft,
     ChevronUp,
     EyeIcon,
@@ -14,20 +14,16 @@ import {
     Mail,
 } from 'lucide-react';
 import { useState } from 'react';
-import { UseFormReturn } from 'react-hook-form';
 
-interface FormCadastroParte2Props {
-    formulario: UseFormReturn<RegistroDTO>;
-}
 
-export default function FormCadastroParte2({
-    formulario,
-}: FormCadastroParte2Props) {
+export default function FormCadastroParte2() {
     const [senhaBloqueada, setSenhaBloqueada] = useState<boolean>(true);
     const [confirmSenhaBloqueada, setConfirmSenhaBloqueada] =
         useState<boolean>(true);
     const [verRegras, setVerRegras] = useState<boolean>(false);
     const [carregando, setCarregando] = useState<boolean>(false);
+
+    const { formulario, setSecaoAtual } = useCadastro() 
 
     const textClass = 'text-[12px]';
     const iconClass = 'text-muted-foreground w-4 h-4';
@@ -38,12 +34,15 @@ export default function FormCadastroParte2({
                 variant="ghost"
                 size="icon-sm"
                 className={`hover:bg-transparent cursor-pointer ${textClass}`}
+                onClick={() => setSecaoAtual(1)}
+                disabled={carregando}
             >
                 <div className='flex items-center justify-center gap-2'>
                     <ChevronLeft className={iconClass}/> 
                     <span>Voltar</span>
                 </div>
             </Button>
+
             {/* CAMPO DE E-MAIL */}
             <CampoFormulario<RegistroDTO>
                 control={formulario.control}
@@ -53,6 +52,7 @@ export default function FormCadastroParte2({
                 placeholder="Digite seu endereço de e-mail"
                 leftIcon={<Mail className={iconClass} />}
                 className={textClass}
+                carregando={carregando}
             />
 
             {/* CAMPO DE SENHA */}
@@ -61,7 +61,7 @@ export default function FormCadastroParte2({
                 field="password"
                 type={senhaBloqueada ? 'password' : 'text'}
                 label={<p className={textClass}>Senha</p>}
-                placeholder="Senha"
+                placeholder="Digite sua senha"
                 leftIcon={<LockKeyhole className={iconClass} />}
                 rightIcon={
                     senhaBloqueada ? (
@@ -81,6 +81,7 @@ export default function FormCadastroParte2({
                     )
                 }
                 className={textClass}
+                carregando={carregando}
             />
 
             {/* REGRAS PARA A SENHA */}
@@ -92,6 +93,8 @@ export default function FormCadastroParte2({
                         size="icon-sm"
                         className="hover:bg-transparent cursor-pointer"
                         onClick={() => setVerRegras(verRegras ? false : true)}
+                        type='button'
+                        disabled={carregando}
                     >
                         {verRegras ? (
                             <ChevronDown className={iconClass} />
@@ -121,7 +124,7 @@ export default function FormCadastroParte2({
                 field="confirmPassword"
                 type={confirmSenhaBloqueada ? 'password' : 'text'}
                 label={<p className={textClass}>Confirma Senha</p>}
-                placeholder="Confirmar Senha"
+                placeholder="Confirmar sua senha"
                 leftIcon={<LockKeyhole className={iconClass} />}
                 rightIcon={
                     confirmSenhaBloqueada ? (
@@ -142,14 +145,17 @@ export default function FormCadastroParte2({
                     )
                 }
                 className={textClass}
+                carregando={carregando}
             />
 
             {/* BOTÃO PARA CRIAR CONTA */}
             <Button
                 variant="default"
                 className="bg-amber-600 hover:bg-amber-700 py-5 mt-3 mb-7 cursor-pointer"
+                type='submit'
+                disabled={carregando}
             >
-                Criar Conta
+                {carregando ? 'Carregando...' : 'Criar Conta'}
             </Button>
         </>
     );

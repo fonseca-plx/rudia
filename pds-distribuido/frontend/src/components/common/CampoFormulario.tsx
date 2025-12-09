@@ -22,7 +22,7 @@ interface CampoFormularioProps<T extends FieldValues> {
     rightIcon?: ReactNode;
     leftIcon?: ReactNode;
     className?: string;
-    loading?: boolean;
+    carregando?: boolean;
 }
 
 export default function CampoFormulario<T extends FieldValues>({
@@ -34,7 +34,7 @@ export default function CampoFormulario<T extends FieldValues>({
     rightIcon,
     leftIcon,
     className,
-    loading = false,
+    carregando = false,
 }: CampoFormularioProps<T>) {
     return (
         <FormField
@@ -66,7 +66,7 @@ export default function CampoFormulario<T extends FieldValues>({
                                     leftIcon && 'pl-10',
                                     className,
                                 )}
-                                disabled={loading}
+                                disabled={carregando}
                             />
 
                             {rightIcon && (

@@ -1,24 +1,21 @@
 'use client'
 
-import CampoFormulario from '@/components/common/Field';
+import CampoFormulario from '@/components/common/CampoFormulario';
 import { Button } from '@/components/ui/button';
 
 import { IdCard, User } from 'lucide-react';
-import { UseFormReturn } from 'react-hook-form';
 import { RegistroDTO } from '@/lib/utils/schemas/autenticacao.schema';
+import { useCadastro } from '@/app/(public)/cadastro/context/ContextoCadastro';
 
-interface FormCadastroParte1Props {
-    formulario: UseFormReturn<RegistroDTO>;
-}
+export default function FormCadastroParte1() {
+    const { formulario, setSecaoAtual } = useCadastro();
 
-export default function FormCadastroParte1({
-    formulario,
-}: FormCadastroParte1Props) {
     const textClass = 'text-[12px]';
     const iconClass = 'text-muted-foreground w-4 h-4';
 
     return (
         <>
+            {/* CAMPO DE NOME COMPLETO */}
             <CampoFormulario<RegistroDTO>
                 control={formulario.control}
                 field="nome"
@@ -29,6 +26,7 @@ export default function FormCadastroParte1({
                 className={textClass}
             />
 
+            {/* CAMPO DE NOME DE USUÁRIO */}
             <CampoFormulario<RegistroDTO>
                 control={formulario.control}
                 field="username"
@@ -39,7 +37,8 @@ export default function FormCadastroParte1({
                 className={textClass}
             />
 
-            <Button className="bg-amber-600 hover:bg-amber-700 mt-5 mb-10 py-5 cursor-pointer">
+            {/* BOTÃO DE CONTINUAR */}
+            <Button className="bg-amber-600 hover:bg-amber-700 mt-5 mb-10 py-5 cursor-pointer" onClick={() => setSecaoAtual(2)}>
                 Continuar
             </Button>
 
