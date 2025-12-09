@@ -1,11 +1,11 @@
 "use client";
 
-import AreaServico from "@/components/Roteiro/AreaServico/AreaServico";
-import BarraPesquisaServicos from "@/components/Roteiro/BarraPesquisaServicos/BarraPesquisaServicos";
-import BarraProgresso from "@/components/Roteiro/BarraProgresso/BarraProgresso";
-import FiltroGeral from "@/components/Roteiro/FiltroGeral/FiltroGeral";
-import FiltroServico from "@/components/Roteiro/FiltroServico/FiltroServico";
-import ModalFormFinal from "@/components/Roteiro/FormFinal/ModalFormFinal";
+import AreaServico from "@/components/roteiro/AreaServico/AreaServico";
+import BarraPesquisaServicos from "@/components/roteiro/BarraPesquisaServicos/BarraPesquisaServicos";
+import BarraProgresso from "@/components/roteiro/BarraProgresso/BarraProgresso";
+import FiltroGeral from "@/components/roteiro/FiltroGeral/FiltroGeral";
+import FiltroServico from "@/components/roteiro/FiltroServico/FiltroServico";
+import ModalFormFinal from "@/components/roteiro/FormFinal/ModalFormFinal";
 
 export default function PaginaRoteiroPersonalizado() {
   return (
