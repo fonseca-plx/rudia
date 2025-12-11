@@ -15,6 +15,7 @@ import {
     registrarRudiero,
     validarAutenticacao,
 } from '@/api/autenticacao/autenticacaoFetch';
+import { NOME_COOKIE_USUARIO } from '@/api/apiConfig';
 import { TipoContextoAutenticacao } from './types';
 import { Usuario } from '@/types/usuario';
 
@@ -33,6 +34,12 @@ export const AutenticacaoProvider = ({ children }: { children: ReactNode }) => {
 
         if (resposta.sucesso && resposta.usuario) {
             setUsuario(resposta.usuario);
+
+            // Definir cookie do usuário
+            document.cookie = `${NOME_COOKIE_USUARIO}=${encodeURIComponent(JSON.stringify({
+                id: resposta.usuario.id,
+                username: resposta.usuario.username,
+            }))}; path=/; samesite=lax`;
         }
 
         return resposta;
@@ -46,6 +53,9 @@ export const AutenticacaoProvider = ({ children }: { children: ReactNode }) => {
     const logout = async () => {
         await logoutUsuario();
         setUsuario(null);
+
+        // Remover cookie do usuário
+        document.cookie = `${NOME_COOKIE_USUARIO}=; path=/; max-age=0; samesite=lax`;
     };
 
     const refresh = async () => {

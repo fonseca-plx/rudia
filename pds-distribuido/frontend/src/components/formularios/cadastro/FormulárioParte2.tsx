@@ -1,9 +1,10 @@
 'use client';
 
-import { useCadastro } from '@/app/(public)/cadastro/context/ContextoCadastro';
 import CampoFormulario from '@/components/common/CampoFormulario';
 import { Button } from '@/components/ui/button';
-import { RegistroDTO } from '@/lib/utils/schemas/autenticacao.schema';
+
+import { useState } from 'react';
+import { UseFormReturn } from 'react-hook-form';
 import {
     ChevronDown,
     ChevronLeft,
@@ -13,28 +14,34 @@ import {
     LockKeyhole,
     Mail,
 } from 'lucide-react';
-import { useState } from 'react';
+
+import { useCadastro } from '@/contexts/ContextoCadastro/ContextoCadastro';
+import { RegistroDTO } from '@/lib/utils/schemas/autenticacao.schema';
+
+interface FormularioParte2Props {
+    formulario: UseFormReturn<RegistroDTO>;
+}
 
 
-export default function FormCadastroParte2() {
+export default function FormCadastroParte2({ formulario }: FormularioParte2Props) {
     const [senhaBloqueada, setSenhaBloqueada] = useState<boolean>(true);
     const [confirmSenhaBloqueada, setConfirmSenhaBloqueada] =
         useState<boolean>(true);
     const [verRegras, setVerRegras] = useState<boolean>(false);
-    const [carregando, setCarregando] = useState<boolean>(false);
 
-    const { formulario, setSecaoAtual } = useCadastro() 
+    const { setSecao, carregando } = useCadastro() 
 
     const textClass = 'text-[12px]';
     const iconClass = 'text-muted-foreground w-4 h-4';
 
     return (
         <>
+            {/* BOTÃO DE VOLTAR */}
             <Button
                 variant="ghost"
                 size="icon-sm"
                 className={`hover:bg-transparent cursor-pointer ${textClass}`}
-                onClick={() => setSecaoAtual(1)}
+                onClick={() => setSecao(1)}
                 disabled={carregando}
             >
                 <div className='flex items-center justify-center gap-2'>

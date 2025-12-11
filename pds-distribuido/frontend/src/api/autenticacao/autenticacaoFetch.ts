@@ -1,18 +1,23 @@
-import { LoginDTO, RegistroDTO } from '@/lib/utils/schemas/autenticacao.schema';
-import { API_BASE_URL, ENDPOINTS_AUTENTICACAO } from '../apiConfig';
+import { 
+    API_BASE_URL, 
+    ENDPOINTS_AUTENTICACAO, 
+    LOCAL_STORAGE_TOKEN_ACCESS, 
+    LOCAL_STORAGE_TOKEN_REFRESH 
+} from '../apiConfig';
 import {
     DadosResposta,
     DadosRespostaFalha,
     RespostaFalhaAutenticacao,
     RespostaFalhaRegistro,
+    TokensAutenticacao,
 } from '@/types/autenticacao';
 import { UsuarioDetalhe } from '@/types/usuario';
-import { guardarTokens, obterHeadersAutorizacao, obterToken } from './cookies';
+import { LoginDTO, RegistroDTO } from '@/lib/utils/schemas/autenticacao.schema';
 
 const ERRO_SERVIDOR: DadosRespostaFalha = {
     sucesso: false,
     mensagens: {
-        general: [
+        geral: [
             'Estamos enfrentando problemas com o servidor, tente novamente mais tarde.',
         ],
     },
@@ -90,6 +95,7 @@ export const validarAutenticacao = async (): Promise<DadosResposta> => {
     return processarDados(`${API_BASE_URL}${ENDPOINTS_AUTENTICACAO.ME}`, {
         method: 'GET',
         headers: headers,
+        credentials: 'include',
     });
 };
 
@@ -99,6 +105,7 @@ export const refreshToken = async (): Promise<DadosResposta> => {
     return processarDados(`${API_BASE_URL}${ENDPOINTS_AUTENTICACAO.REFRESH}`, {
         method: 'GET',
         headers: headers,
+        credentials: 'include',
     });
 };
 
@@ -107,19 +114,20 @@ export const logoutUsuario = async (): Promise<DadosResposta> => {
     const tokenRefresh = await obterToken('REFRESH');
 
     const body = {
-        refresh: tokenRefresh?.value,
+        refresh: tokenRefresh,
     };
 
-    return processarDados(`${ENDPOINTS_AUTENTICACAO.LOGOUT}`, {
+    return processarDados(`${API_BASE_URL}${ENDPOINTS_AUTENTICACAO.LOGOUT}`, {
         method: 'POST',
         headers: headers,
         body: JSON.stringify(body),
     });
 };
 
-export function normalizarErroAPI(
+// FUNÇÕES AUXILIARES PARA AUTENTICAÇÃO
+const normalizarErroAPI = (
     data: RespostaFalhaAutenticacao | RespostaFalhaRegistro,
-): DadosRespostaFalha {
+): DadosRespostaFalha => {
     if (
         typeof data === 'object' &&
         data !== null &&
@@ -146,16 +154,45 @@ export function normalizarErroAPI(
         const message = data.detail;
         return {
             sucesso: false,
-            mensagens: { general: [message] },
+            mensagens: { geral: [message] },
         };
     }
 
     if ('error' in data && typeof data.error === 'string') {
         return {
             sucesso: false,
-            mensagens: { general: [data.error] },
+            mensagens: { geral: [data.error] },
         };
     }
 
     return ERRO_SERVIDOR;
+}
+
+const guardarTokens = (tokens: TokensAutenticacao): void => {
+    localStorage.setItem('access', tokens.access);
+    localStorage.setItem('refresh', tokens.refresh);
+}
+
+export const obterToken = async (
+    tipo: 'ACCESS' | 'REFRESH',
+): Promise<string | null> => {
+    const tokenValue = localStorage.getItem(tipo === 'ACCESS' ? LOCAL_STORAGE_TOKEN_ACCESS : LOCAL_STORAGE_TOKEN_REFRESH);
+    if (tokenValue) {
+        return tokenValue;
+    }
+    
+    return null;
+}
+
+export const obterHeadersAutorizacao = async (
+    tipo: 'ACCESS' | 'REFRESH',
+): Promise<HeadersInit> => {
+    const token = await obterToken(tipo);
+    const headers: HeadersInit = {
+        'Content-Type': 'application/json',
+    };
+    if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+    }
+    return headers;
 }

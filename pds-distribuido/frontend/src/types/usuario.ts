@@ -6,7 +6,7 @@ const Generos = {
     N: 'Prefiro Não Informar',
 } as const;
 
-type GeneroRecord = typeof Generos;
+export type GeneroRecord = typeof Generos[keyof typeof Generos];
 
 export const StatusProposta = {
     EA: 'Em Análise',
@@ -14,7 +14,7 @@ export const StatusProposta = {
     RP: 'Reprovada',
 } as const;
 
-export type StatusPropostaRecord = typeof StatusProposta;
+export type StatusPropostaRecord = typeof StatusProposta[keyof typeof StatusProposta];
 
 const TipoUsuario = {
     RUDIERO: 'Rudiero',
@@ -23,7 +23,7 @@ const TipoUsuario = {
     ADMINISTRADOR: 'Administrador',
 } as const;
 
-export type TipoUsuarioRecord = typeof TipoUsuario;
+export type TipoUsuarioRecord = typeof TipoUsuario[keyof typeof TipoUsuario];
 
 // PADRÕES GERAIS PARA USUÁRIO
 interface UsuarioPadrao {

@@ -1,26 +1,22 @@
-import { zodResolver } from '@hookform/resolvers/zod';
 import { createContext, useContext, useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { dadosIniciaisRegistro, TipoContextoCadastro } from './types';
-import { RegistroSchema } from '@/lib/utils/schemas/autenticacao.schema';
+import { TipoContextoCadastro } from './types';
 
 const ContextoCadastro = createContext<TipoContextoCadastro | undefined>(undefined);
 
 export const CadastroProvider = ({ children }: { children: React.ReactNode }) => {
     const [secao, setSecao] = useState<1 | 2>(1);
+    const [carregando, setCarregando] = useState<boolean>(false);
 
-    const formulario = useForm({
-        resolver: zodResolver(RegistroSchema),
-        defaultValues: dadosIniciaisRegistro,
-        mode: 'onBlur',
-    });
-
-    const setSecaoAtual = (secao: 1 | 2) => {
+    const updateSecao = (secao: 1 | 2) => {
         setSecao(secao);
     }
 
+    const updateCarregando = (carregando: boolean) => {
+        setCarregando(carregando);
+    }
+
     return (
-        <ContextoCadastro.Provider value={{ formulario, secao, setSecaoAtual }}>
+        <ContextoCadastro.Provider value={{ secao, setSecao: updateSecao, carregando, setCarregando: updateCarregando }}>
             {children}
         </ContextoCadastro.Provider>
     )

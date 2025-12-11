@@ -5,7 +5,7 @@ export const Logo = () => {
 	return (
 		<Link href="/">
 			<Image
-				src="/logo_rudia.png"
+				src="/logo.png"
 				alt="Logo do Rudiá"
 				width={112}
 				height={30}

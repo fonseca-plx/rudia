@@ -1,6 +1,6 @@
 'use client';
 
-import { CadastroProvider } from "./context/ContextoCadastro";
+import { CadastroProvider } from "@/contexts/ContextoCadastro/ContextoCadastro";
 
 export default function LayoutCadastro({ children }: { children: React.ReactNode }) {
     return (

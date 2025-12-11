@@ -3,12 +3,27 @@
 import CampoFormulario from '@/components/common/CampoFormulario';
 import { Button } from '@/components/ui/button';
 
+import { UseFormReturn } from 'react-hook-form';
 import { IdCard, User } from 'lucide-react';
 import { RegistroDTO } from '@/lib/utils/schemas/autenticacao.schema';
-import { useCadastro } from '@/app/(public)/cadastro/context/ContextoCadastro';
+import { useCadastro } from '@/contexts/ContextoCadastro/ContextoCadastro';
+import Link from 'next/link';
 
-export default function FormCadastroParte1() {
-    const { formulario, setSecaoAtual } = useCadastro();
+interface FormularioParte1Props {
+    formulario: UseFormReturn<RegistroDTO>;
+}
+
+export default function FormCadastroParte1({ formulario }: FormularioParte1Props) {
+    const { setSecao, carregando } = useCadastro();
+
+    const avancarParaParte2 = async () => {
+        const isValid = await formulario.trigger(['nome', 'username']);
+
+        if (isValid) {
+            formulario.clearErrors();
+            setSecao(2);
+        }
+    };
 
     const textClass = 'text-[12px]';
     const iconClass = 'text-muted-foreground w-4 h-4';
@@ -24,6 +39,7 @@ export default function FormCadastroParte1() {
                 placeholder="Informe seu nome completo"
                 leftIcon={<IdCard className={iconClass} />}
                 className={textClass}
+                carregando={carregando}
             />
 
             {/* CAMPO DE NOME DE USUÁRIO */}
@@ -35,12 +51,20 @@ export default function FormCadastroParte1() {
                 placeholder="Dê um apelido a sua conta"
                 leftIcon={<User className={iconClass} />}
                 className={textClass}
+                carregando={carregando}
             />
 
             {/* BOTÃO DE CONTINUAR */}
-            <Button className="bg-amber-600 hover:bg-amber-700 mt-5 mb-10 py-5 cursor-pointer" onClick={() => setSecaoAtual(2)}>
+            <Button className="bg-amber-600 hover:bg-amber-700 mt-5 py-5 cursor-pointer" onClick={avancarParaParte2}>
                 Continuar
             </Button>
+
+            <p className='mb-10 text-[12px]'>
+                Já possui uma conta?{' '}
+                <Link href={carregando ? '#' : '/login'} className='text-amber-600'>
+                    Fazer login
+                </Link>
+            </p>
 
             <div className="relative text-muted-foreground">
                 <div className="border-2"></div>
@@ -54,6 +78,7 @@ export default function FormCadastroParte1() {
                     type="button"
                     variant="outline"
                     className="bg-transparent hover:bg-amber-600 hover:text-white w-40 border border-muted-foreground hover:border-none cursor-pointer gap-3"
+                    disabled={carregando}
                 >
                     <svg className="h-4 w-4" viewBox="0 0 24 24">
                         <path

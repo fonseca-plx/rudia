@@ -14,13 +14,9 @@ export const ENDPOINTS_AUTENTICACAO = {
     ME: '/auth/me',
 } as const;
 
-// TOKENS
-export const NOME_ACCESS_TOKEN_COOKIE = 'accessToken';
-export const NOME_REFRESH_TOKEN_COOKIE = 'refreshToken';
+// LOCAL STORAGE KEYS
+export const LOCAL_STORAGE_TOKEN_ACCESS = 'rudia_token_access';
+export const LOCAL_STORAGE_TOKEN_REFRESH = 'rudia_token_refresh';
 
-export const EXPIRACAO_ACCESS_TOKEN = new Date(
-    Date.now() + 7 * 24 * 60 * 60 * 1000,
-);
-export const EXPIRACAO_REFRESH_TOKEN = new Date(
-    Date.now() + 30 * 24 * 60 * 60 * 1000,
-);
+// COOKIES DO USUARIO
+export const NOME_COOKIE_USUARIO = 'rudia_usuario';

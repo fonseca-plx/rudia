@@ -11,8 +11,11 @@ import CampoFormulario from '@/components/common/CampoFormulario';
 import { LoginDTO, LoginSchema } from '@/lib/utils/schemas/autenticacao.schema';
 import { useAutenticacao } from '@/contexts/ContextoAutenticacao/ContextoAutenticacao';
 import Image from 'next/image';
+import Link from 'next/link';
+import { MensagensGerais } from '@/types/geral';
+import CaixaMensagens from '@/components/common/CaixaMensagens/CaixaMensagens';
 
-const initialLoginData: LoginDTO = {
+const dadosIniciaisLogin: LoginDTO = {
     email: '',
     password: '',
 };
@@ -25,6 +28,10 @@ export default function FormularioLogin({className}: FormularioLoginProps) {
     const [senhaBloqueada, setSenhaBloqueada] = useState<boolean>(true);
     const [carregando, setCarregando] = useState<boolean>(false);
 
+    // Estado para guarda mensagens gerais de sucesso ou falha sem corelação direta com os campos do formulário
+    const [mensagensGerais, setMensagensGerais] = useState<MensagensGerais | null>(null);
+    
+
     const { login } = useAutenticacao();
 
     const router = useRouter();
@@ -33,11 +40,55 @@ export default function FormularioLogin({className}: FormularioLoginProps) {
 
     const formulario = useForm<LoginDTO>({
         resolver: zodResolver(LoginSchema),
-        defaultValues: initialLoginData,
+        defaultValues: dadosIniciaisLogin,
     })
 
-    const logar = async (data: LoginDTO) => {
-        alert(`Logado com sucesso!\n\n${JSON.stringify(data, null, 2)}`);
+    const logar = async (dados: LoginDTO) => {
+        setMensagensGerais(null);
+        
+        try {
+            setCarregando(true);
+            const resposta = await login(dados);
+
+            if(!resposta.sucesso) {
+                const mensagens = resposta.mensagens;
+
+                // Respostas de erros vindo do backend relacionadas as validações dos campos do formulário (ZOD)
+                Object.keys(mensagens).forEach((chave) => {
+                    if (chave in formulario.getValues()) {
+                        formulario.setError(chave as keyof LoginDTO, {
+                            type: 'manual',
+                            message: mensagens[chave as keyof LoginDTO].join('\n'),
+                        });
+                    }
+                });
+
+                // Respostas de erros gerais vindos do backend sem relação direta com os campos do formulário (SERVIDOR)
+                if (mensagens.geral) {
+                    setMensagensGerais({
+                        sucesso: false,
+                        mensagens: { geral: mensagens.geral },
+                    })
+                }
+
+                return;
+            }
+
+            router.replace(redirectUrl ?? '/');
+            
+        } catch {
+            setCarregando(false);
+            setMensagensGerais({
+                sucesso: false,
+                mensagens: {
+                    geral: [
+                        'Houve um erro inesperado. Tente novamente mais tarde...',
+                    ],
+                },
+            });
+        } finally {
+            setCarregando(false);
+        }
     };
 
     const textClass = 'text-[12px]';
@@ -62,6 +113,8 @@ export default function FormularioLogin({className}: FormularioLoginProps) {
                         <p className='text-sm text-muted-foreground'>Bem-vindo de volta!</p>
                     </div>
                 </div>
+
+                {mensagensGerais && <CaixaMensagens mensagens={mensagensGerais} />}
 
                 <form onSubmit={formulario.handleSubmit(logar)} className="space-y-4 flex flex-col">
                     {/* CAMPO DE E-MAIL */}
@@ -93,17 +146,26 @@ export default function FormularioLogin({className}: FormularioLoginProps) {
                         className={textClass}
                         carregando={carregando}
                     />
+
+                    <Link href="#" className='text-[12px] text-end text-amber-600'>Esqueceu a senha?</Link>
                     
                     {/* BOTÃO DE SUBMIT */}
                     <Button
                         variant="default"
                         size="lg"
-                        className="bg-amber-600 hover:bg-amber-700 py-5 mt-3 mb-7 cursor-pointer"
+                        className="bg-amber-600 hover:bg-amber-700 py-5 cursor-pointer"
                         type="submit"
                         disabled={carregando}
                     >
                         {carregando ? 'Carregando...' : 'Entrar'}
                     </Button>
+                    
+                    <p className='mb-10 text-[12px]'>
+                        Não possui uma conta?{' '}
+                        <Link href={carregando ? '#' : '/cadastro'} className='text-amber-600'>
+                            Criar uma conta
+                        </Link>
+                    </p>
 
                     <div className="relative text-muted-foreground">
                         <div className="border-2"></div>
@@ -117,6 +179,7 @@ export default function FormularioLogin({className}: FormularioLoginProps) {
                             type="button"
                             variant="outline"
                             className="bg-transparent hover:bg-amber-600 hover:text-white w-40 border border-muted-foreground hover:border-none cursor-pointer gap-3"
+                            disabled={carregando}
                         >
                             <svg className="h-4 w-4" viewBox="0 0 24 24">
                                 <path
@@ -140,15 +203,15 @@ export default function FormularioLogin({className}: FormularioLoginProps) {
                         </Button>
                     </div>
 
-                    <p className="text-xs text-center text-gray-400 mt-4">
+                    <p className="text-[12px] mt-4">
                         Ao criar uma conta, você concorda com a nossa{' '}
-                        <a href="#" className="underline hover:text-gray-300">
-                            Política de privacidade
-                        </a>{' '}
-                        e{' '}
-                        <a href="#" className="underline hover:text-gray-300">
-                            nossos Termos de uso
-                        </a>
+                        <Link href="#" className="text-amber-600">
+                            Política de Privacidade
+                        </Link>{' '}
+                        e os nossos{' '}
+                        <Link href="#" className="text-amber-600">
+                            Termos de Uso
+                        </Link>
                         .
                     </p>
                 </form>

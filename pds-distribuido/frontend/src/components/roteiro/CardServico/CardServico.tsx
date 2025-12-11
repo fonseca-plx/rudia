@@ -3,7 +3,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { memo, useCallback } from 'react';
 import Image from 'next/image';
-import { Estrelas } from '@/lib/utils/EstrelasAvaliacao';
+import { Estrelas } from '@/components/common/EstrelasAvaliacao';
 import {
     CategoriaNome,
     Etapa2,
