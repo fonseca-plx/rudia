@@ -1,6 +1,6 @@
-import Header from "@/components/layout/Header/Header";
 import "./globals.css";
 import { Inter } from "next/font/google";
+import { AutenticacaoProvider } from "@/contexts/ContextoAutenticacao/ContextoAutenticacao";
 
 const inter = Inter({
 	weight: ['400', '500', '700'], 
@@ -16,8 +16,9 @@ export default function RootLayout({
 		<html lang="pt-BR">
 			<body className={inter.className}>
 				<div className="relative min-h-screen">
-					<Header />
-					{children}
+					<AutenticacaoProvider>
+						{children}
+					</AutenticacaoProvider>
 				</div>
 			</body>
 		</html>

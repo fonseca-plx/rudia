@@ -1,17 +1,18 @@
+import { fetchApi } from './fetchApi';
 
-import { fetchApi } from "./fetchApi";
+import { ProgressoRoteiro } from '@/app/roteiro/context/types';
+import { formatarDataISO } from '@/lib/utils/formatacao';
+import { ServicoCard, ServicoModal } from '@/types/InterfacesRequisicao';
 
-
-import { ProgressoRoteiro } from "@/app/roteiro/context/types";
-import { formatarDataISO } from "@/lib/utils/formatacao";
-import { ServicoCard, ServicoModal } from "@/lib/utils/interfacesRequisicao";
-
-export const fetchServicosCardGET = async (state: ProgressoRoteiro): Promise<ServicoCard[] | null> => {
+export const fetchServicosCardGET = async (
+    state: ProgressoRoteiro,
+): Promise<ServicoCard[] | null> => {
     const { subEtapaAtual } = state.progresso;
-    const { cidade_destino, data_partida, data_retorno, viajantes } = state.roteiro.etapa1;
+    const { cidade_destino, data_partida, data_retorno, viajantes } =
+        state.roteiro.etapa1;
 
     if (!cidade_destino || !data_partida || !data_retorno || !viajantes) {
-        console.warn("Parâmetros insuficientes para buscar serviços.");
+        console.warn('Parâmetros insuficientes para buscar serviços.');
         return null;
     }
 
@@ -22,9 +23,13 @@ export const fetchServicosCardGET = async (state: ProgressoRoteiro): Promise<Ser
         viajantes: viajantes.toString(),
     });
 
-    return fetchApi<ServicoCard[]>(`/servico/categoria/${subEtapaAtual}?${params}`);
+    return fetchApi<ServicoCard[]>(
+        `/servico/categoria/${subEtapaAtual}?${params}`,
+    );
 };
 
-export const fetchServicoModalGET = (servicoId: number): Promise<ServicoModal> => {
+export const fetchServicoModalGET = (
+    servicoId: number,
+): Promise<ServicoModal> => {
     return fetchApi<ServicoModal>(`/servico/${servicoId}`);
 };

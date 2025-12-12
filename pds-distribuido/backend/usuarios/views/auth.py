@@ -10,8 +10,7 @@ from usuarios.serializers import UsuarioDetalheSerializer
 class LoginView(TokenObtainPairView):
     """
     Endpoint para login
-    POST /api/auth/login/
-    """
+    POST /api/auth/login/    """
     serializer_class = CustomTokenObtainPairSerializer
     permission_classes = [permissions.AllowAny]
 
