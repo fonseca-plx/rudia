@@ -128,7 +128,7 @@ export default function FormCadastroParte2({ formulario }: FormularioParte2Props
             {/* CAMPO DE CONFIRMAÇÃO DE SENHA */}
             <CampoFormulario<RegistroDTO>
                 control={formulario.control}
-                field="confirmPassword"
+                field="password_confirm"
                 type={confirmSenhaBloqueada ? 'password' : 'text'}
                 label={<p className={textClass}>Confirma Senha</p>}
                 placeholder="Confirmar sua senha"

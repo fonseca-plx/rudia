@@ -85,7 +85,7 @@ export const registrarRudiero = async (
     return processarDados(`${API_BASE_URL}${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({...data, data_nascimento: "2000-01-01"}),
     });
 };
 

@@ -4,14 +4,14 @@ export const API_BASE_URL =
 
 // ENDPOINTS
 export const ENDPOINTS_AUTENTICACAO = {
-    LOGIN: '/auth/login',
-    REGISTRO_RUDIERO: '/rudieros/registro',
-    REGISTRO_PARCEIRO: '/parceiros/registro',
-    REGISTRO_MODERADOR: '/moderadores/registro',
-    REGISTRO_ADMINISTRADOR: '/administradores/registro',
-    LOGOUT: '/auth/logout',
-    REFRESH: '/auth/refresh',
-    ME: '/auth/me',
+    LOGIN: '/usuarios/auth/login',
+    REGISTRO_RUDIERO: '/usuarios/rudieros/registro',
+    REGISTRO_PARCEIRO: '/usuarios/parceiros/registro',
+    REGISTRO_MODERADOR: '/usuarios/moderadores/registro',
+    REGISTRO_ADMINISTRADOR: '/usuarios/administradores/registro',
+    LOGOUT: '/usuarios/auth/logout',
+    REFRESH: '/usuarios/auth/refresh',
+    ME: '/usuarios/auth/me',
 } as const;
 
 // LOCAL STORAGE KEYS

@@ -25,7 +25,7 @@ export const dadosIniciaisRegistro: RegistroDTO = {
     email: '',
     nome: '',
     password: '',
-    confirmPassword: '',
+    password_confirm: '',
 };
 
 export default function FormularioCadastro({ className }: FormularioCadastroProps) {

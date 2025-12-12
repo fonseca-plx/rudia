@@ -62,13 +62,13 @@ export const RegistroSchema = z
                 'A Senha é fraca e/ou possui caracteres inválidos.',
             ),
 
-        confirmPassword: z
+        password_confirm: z
             .string()
             .nonempty('Confirme a senha digitando-a novamente.'),
     })
-    .refine((data) => data.password === data.confirmPassword, {
+    .refine((data) => data.password === data.password_confirm, {
         message: 'As Senhas digitadas não coincidem. Verifique a confirmação.',
-        path: ['confirmPassword'],
+        path: ['password_confirm'],
     });
 
 export type RegistroDTO = z.infer<typeof RegistroSchema>;
