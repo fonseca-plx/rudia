@@ -42,6 +42,11 @@ class UsuarioRegistroSerializer(serializers.ModelSerializer):
                 'help_text': 'Tipo de usuário: MODERADOR ou ADMINISTRADOR'
             }
         }
+
+    def validate_email(self, value):
+        if Usuario.objects.filter(email=value).exists():
+            raise serializers.ValidationError("Este email já está em uso.")
+        return value
     
     def validate_tipo_usuario(self, value):
         """Valida que apenas MODERADOR ou ADMINISTRADOR podem ser criados por este serializer"""

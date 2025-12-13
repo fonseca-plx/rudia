@@ -23,6 +23,7 @@ class Usuario(AbstractUser):
         ADMINISTRADOR = 'ADMINISTRADOR', 'Administrador'
     
     nome = models.CharField(max_length=255)
+    email = models.EmailField(unique=True)
     telefone = models.CharField(max_length=15, blank=True, null=True, unique=True)
     foto_perfil = models.ImageField(upload_to='fotos_perfil/', blank=True, null=True)
     url_instagram = models.URLField(blank=True, null=True, unique=True)
@@ -37,7 +38,8 @@ class Usuario(AbstractUser):
 
     objects = UsuarioManager()
 
-    REQUIRED_FIELDS = ['email', 'nome']
+    USERNAME_FIELD = 'email'
+    REQUIRED_FIELDS = ['username', 'nome']
 
     def __str__(self) -> str:
         return f'@{self.username} ({self.get_tipo_usuario_display()})'

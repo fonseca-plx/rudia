@@ -3,6 +3,8 @@ from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
 class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
     """Serializer customizado para adicionar informações extras ao token"""
+
+    username_field = 'email'
     
     @classmethod
     def get_token(cls, user):

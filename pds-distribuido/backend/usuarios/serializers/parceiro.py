@@ -42,6 +42,11 @@ class ParceiroRegistroSerializer(serializers.ModelSerializer):
             'nome': {'required': True},
             'cnpj': {'required': True},
         }
+
+    def validate_email(self, value):
+        if Parceiro.objects.filter(email=value).exists():
+            raise serializers.ValidationError("Este email já está em uso.")
+        return value
     
     def validate_cnpj(self, value):
         """Valida formato do CNPJ (apenas números, 14 dígitos)"""

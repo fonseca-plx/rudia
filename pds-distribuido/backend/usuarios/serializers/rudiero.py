@@ -41,6 +41,11 @@ class RudieroRegistroSerializer(serializers.ModelSerializer):
             'nome': {'required': True},
             'data_nascimento': {'required': True},
         }
+
+    def validate_email(self, value):
+        if Rudiero.objects.filter(email=value).exists():
+            raise serializers.ValidationError("Este email já está em uso.")
+        return value
     
     def validate_data_nascimento(self, value):
         idade_minima = 13
