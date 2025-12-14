@@ -1,17 +1,24 @@
 // Cidade/Estado
-export interface Cidade {
+export interface CidadeGET {
     id: number;
     nome: string;
-    estado: Estado;
+    estado: EstadoGET;
+}
+export interface CidadePOST {
+    nome: string;
+    idEstado: number;
 }
 
 export type SiglaUF =
-  | "AC" | "AL" | "AP" | "AM" | "BA" | "CE" | "DF" | "ES" | "GO" | "MA"
-  | "MT" | "MS" | "MG" | "PA" | "PB" | "PR" | "PE" | "PI" | "RJ" | "RN"
-  | "RS" | "RO" | "RR" | "SC" | "SP" | "SE" | "TO";
+    | "AC" | "AL" | "AP" | "AM" | "BA" | "CE" | "DF" | "ES" | "GO" | "MA"
+    | "MT" | "MS" | "MG" | "PA" | "PB" | "PR" | "PE" | "PI" | "RJ" | "RN"
+    | "RS" | "RO" | "RR" | "SC" | "SP" | "SE" | "TO";
 
-export interface Estado {
+export interface EstadoGET extends EstadoPOST {
     id: number;
+}
+
+export interface EstadoPOST {
     nome: string;
     sigla: SiglaUF;
 }

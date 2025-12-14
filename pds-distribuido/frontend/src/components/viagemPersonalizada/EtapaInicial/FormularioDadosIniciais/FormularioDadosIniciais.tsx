@@ -1,6 +1,8 @@
 'use client';
 
 import CampoSelecao from "./CampoSelecao";
+import CampoNumerico from "./CampoNumerico";
+import CampoAdicao from "./CampoAdicao";
 
 export default function FormularioDadosIniciais() {
     return (
@@ -9,6 +11,10 @@ export default function FormularioDadosIniciais() {
             <CampoSelecao />
 
             {/* Informar a Quantidade de Dias */}
+            <CampoNumerico />
+
+            {/* Informa a Quantidade de Viajantes - Adultos e Crianças */}
+            <CampoAdicao />
         </div>
     )
 }

@@ -32,6 +32,8 @@ export default function CampoSelecao() {
     const [cidades, setCidades] = useState<Cidade[]>(cidadesMock);
     const [cidadeDestino, setCidadeDestino] = useState<number | null>(null);
 
+    const cidadeSelecionada = cidades.find((cidade) => cidade.id === cidadeDestino);
+
     const cidadesSelecionaveis = () => {
         return cidades.map((cidade: Cidade) => (
             <SelectItem key={cidade.id} value={`${cidade.id}`}>
@@ -47,21 +49,16 @@ export default function CampoSelecao() {
         >
             <SelectTrigger className="bg-neutral-100 border-none focus-visible:ring-0 focus:outline-none cursor-pointer">
                 <MapPin
-                    className={`size-4 ${
-                        cidadeDestino ? 'text-amber-600' : 'text-muted-foreground'
-                    }`}
+                    className={`size-4 
+                        ${ cidadeDestino ? 'text-amber-600' : 'text-muted-foreground' }
+                    `}
                 />
                 <span className={`text-sm ${cidadeDestino ? 'text-amber-600' : 'text-muted-foreground'}`}>
-                    { cidadeDestino
-                        ? cidades.find(
-                              (cidade) => cidade.id === cidadeDestino,
-                          )?.nome
-                        : 'Onde'
-                    }
+                    { cidadeSelecionada ? cidadeSelecionada.nome : 'Onde' }
                 </span>
             </SelectTrigger>
 
-            <SelectContent className="hidden">
+            <SelectContent>
                 { cidadesSelecionaveis() }
             </SelectContent>
         </Select>
