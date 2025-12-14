@@ -2,18 +2,19 @@
 
 import { Form } from '@/components/ui/form';
 import { Button } from '@/components/ui/button';
-import { useState } from 'react';
-import { EyeIcon, EyeOff, Mail } from 'lucide-react';
-import { useForm } from 'react-hook-form';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { zodResolver } from '@hookform/resolvers/zod';
-import CampoFormulario from '@/components/common/CampoFormulario';
-import { LoginDTO, LoginSchema } from '@/lib/utils/schemas/autenticacao.schema';
-import { useAutenticacao } from '@/contexts/ContextoAutenticacao/ContextoAutenticacao';
+import CampoFormularioPadrao from '@/components/common/CamposFormularios/CampoFormularioPadrao';
+import CaixaMensagens from '@/components/common/CaixaMensagens/CaixaMensagens';
 import Image from 'next/image';
 import Link from 'next/link';
+
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { EyeIcon, EyeOff, Mail } from 'lucide-react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useAutenticacao } from '@/contexts/ContextoAutenticacao/ContextoAutenticacao';
 import { MensagensGerais } from '@/types/geral';
-import CaixaMensagens from '@/components/common/CaixaMensagens/CaixaMensagens';
+import { LoginDTO, LoginSchema } from '@/lib/utils/schemas/autenticacao.schema';
 
 const dadosIniciaisLogin: LoginDTO = {
     email: '',
@@ -118,7 +119,7 @@ export default function FormularioLogin({className}: FormularioLoginProps) {
 
                 <form onSubmit={formulario.handleSubmit(logar)} className="space-y-4 flex flex-col">
                     {/* CAMPO DE E-MAIL */}
-                    <CampoFormulario<LoginDTO>
+                    <CampoFormularioPadrao<LoginDTO>
                         control={formulario.control}
                         field="email"
                         type="email"
@@ -130,7 +131,7 @@ export default function FormularioLogin({className}: FormularioLoginProps) {
                     />
 
                     {/* CAMPO DE SENHA */}
-                    <CampoFormulario<LoginDTO>
+                    <CampoFormularioPadrao<LoginDTO>
                         control={formulario.control}
                         field="password"
                         type={senhaBloqueada ? 'password' : 'text'}

@@ -1,19 +1,20 @@
 'use client';
 
 import { Form } from '@/components/ui/form';
-import Image from 'next/image';
-import Link from 'next/link';
 import FormCadastroParte1 from './FormularioParte1';
 import FormCadastroParte2 from './FormulárioParte2';
-import { useCadastro } from '@/contexts/ContextoCadastro/ContextoCadastro';
-import { RegistroDTO, RegistroSchema } from '@/lib/utils/schemas/autenticacao.schema';
-import { zodResolver } from '@hookform/resolvers/zod';
+import CaixaMensagens from '@/components/common/CaixaMensagens/CaixaMensagens';
+import Image from 'next/image';
+import Link from 'next/link';
+
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { useRouter } from 'next/navigation';
+import { useCadastro } from '@/contexts/ContextoCadastro/ContextoCadastro';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useAutenticacao } from '@/contexts/ContextoAutenticacao/ContextoAutenticacao';
 import { MensagensGerais } from '@/types/geral';
-import { useState } from 'react';
-import CaixaMensagens from '@/components/common/CaixaMensagens/CaixaMensagens';
-import { useRouter } from 'next/navigation';
+import { RegistroDTO, RegistroSchema } from '@/lib/utils/schemas/autenticacao.schema';
 
 interface FormularioCadastroProps {
     className?: string;

@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils';
 import { ReactNode } from 'react';
 import { Control, FieldValues, Path } from 'react-hook-form';
 
-interface CampoFormularioProps<T extends FieldValues> {
+interface CampoFormularioPadraoProps<T extends FieldValues> {
     control: Control<T>;
     field: Path<T>;
     placeholder: string;
@@ -25,7 +25,7 @@ interface CampoFormularioProps<T extends FieldValues> {
     carregando?: boolean;
 }
 
-export default function CampoFormulario<T extends FieldValues>({
+export default function CampoFormularioPadrao<T extends FieldValues>({
     control,
     field,
     placeholder,
@@ -35,7 +35,7 @@ export default function CampoFormulario<T extends FieldValues>({
     leftIcon,
     className,
     carregando = false,
-}: CampoFormularioProps<T>) {
+}: CampoFormularioPadraoProps<T>) {
     return (
         <FormField
             control={control}

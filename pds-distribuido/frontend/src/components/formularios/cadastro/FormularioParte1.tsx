@@ -1,13 +1,13 @@
 'use client'
 
-import CampoFormulario from '@/components/common/CampoFormulario';
+import CampoFormularioPadrao from '@/components/common/CamposFormularios/CampoFormularioPadrao';
 import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 import { UseFormReturn } from 'react-hook-form';
 import { IdCard, User } from 'lucide-react';
-import { RegistroDTO } from '@/lib/utils/schemas/autenticacao.schema';
 import { useCadastro } from '@/contexts/ContextoCadastro/ContextoCadastro';
-import Link from 'next/link';
+import { RegistroDTO } from '@/lib/utils/schemas/autenticacao.schema';
 
 interface FormularioParte1Props {
     formulario: UseFormReturn<RegistroDTO>;
@@ -31,7 +31,7 @@ export default function FormCadastroParte1({ formulario }: FormularioParte1Props
     return (
         <>
             {/* CAMPO DE NOME COMPLETO */}
-            <CampoFormulario<RegistroDTO>
+            <CampoFormularioPadrao<RegistroDTO>
                 control={formulario.control}
                 field="nome"
                 type="text"
@@ -43,7 +43,7 @@ export default function FormCadastroParte1({ formulario }: FormularioParte1Props
             />
 
             {/* CAMPO DE NOME DE USUÁRIO */}
-            <CampoFormulario<RegistroDTO>
+            <CampoFormularioPadrao<RegistroDTO>
                 control={formulario.control}
                 field="username"
                 type="text"

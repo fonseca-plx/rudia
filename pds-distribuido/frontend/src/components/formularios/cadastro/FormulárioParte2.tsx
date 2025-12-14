@@ -1,6 +1,6 @@
 'use client';
 
-import CampoFormulario from '@/components/common/CampoFormulario';
+import CampoFormularioPadrao from '@/components/common/CamposFormularios/CampoFormularioPadrao';
 import { Button } from '@/components/ui/button';
 
 import { useState } from 'react';
@@ -14,7 +14,6 @@ import {
     LockKeyhole,
     Mail,
 } from 'lucide-react';
-
 import { useCadastro } from '@/contexts/ContextoCadastro/ContextoCadastro';
 import { RegistroDTO } from '@/lib/utils/schemas/autenticacao.schema';
 
@@ -51,7 +50,7 @@ export default function FormCadastroParte2({ formulario }: FormularioParte2Props
             </Button>
 
             {/* CAMPO DE E-MAIL */}
-            <CampoFormulario<RegistroDTO>
+            <CampoFormularioPadrao<RegistroDTO>
                 control={formulario.control}
                 field="email"
                 type="email"
@@ -63,7 +62,7 @@ export default function FormCadastroParte2({ formulario }: FormularioParte2Props
             />
 
             {/* CAMPO DE SENHA */}
-            <CampoFormulario<RegistroDTO>
+            <CampoFormularioPadrao<RegistroDTO>
                 control={formulario.control}
                 field="password"
                 type={senhaBloqueada ? 'password' : 'text'}
@@ -126,7 +125,7 @@ export default function FormCadastroParte2({ formulario }: FormularioParte2Props
             </div>
 
             {/* CAMPO DE CONFIRMAÇÃO DE SENHA */}
-            <CampoFormulario<RegistroDTO>
+            <CampoFormularioPadrao<RegistroDTO>
                 control={formulario.control}
                 field="password_confirm"
                 type={confirmSenhaBloqueada ? 'password' : 'text'}
