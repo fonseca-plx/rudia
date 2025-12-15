@@ -5,7 +5,7 @@ import ProgressoViagemPersonalizada from "@/components/viagemPersonalizada/Progr
 
 export default function PaginaCriarViagemPersonalizada() {
   return (
-    <main className="flex flex-col w-sm md:w-md lg:w-lg m-auto my-28">
+    <main className="flex flex-col w-fit m-auto my-28">
         {/* BARRA DE PROGRESSO + DADOS PARCIAIS (DADOS INICIAIS E VALOR PARCIAL) */}
         <ProgressoViagemPersonalizada />
 

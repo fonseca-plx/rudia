@@ -1,11 +1,11 @@
 'use client';
 
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
-import { Cidade } from "@/types/cidadeEstado";
+import { CidadeGET } from "@/types/cidadeEstado";
 import { MapPin } from "lucide-react";
 import { useState } from "react";
 
-const cidadesMock: Cidade[] = [
+const cidadesMock: CidadeGET[] = [
     { id: 1, nome: "Rio de Janeiro", estado: { id: 1, nome: "Rio de Janeiro", sigla: "RJ" } },
     { id: 2, nome: "São Paulo", estado: { id: 2, nome: "São Paulo", sigla: "SP" } },
     { id: 3, nome: "Belo Horizonte", estado: { id: 3, nome: "Minas Gerais", sigla: "MG" } },
@@ -29,13 +29,13 @@ const cidadesMock: Cidade[] = [
 ];
 
 export default function CampoSelecao() {
-    const [cidades, setCidades] = useState<Cidade[]>(cidadesMock);
+    const [cidades, setCidades] = useState<CidadeGET[]>(cidadesMock);
     const [cidadeDestino, setCidadeDestino] = useState<number | null>(null);
 
     const cidadeSelecionada = cidades.find((cidade) => cidade.id === cidadeDestino);
 
     const cidadesSelecionaveis = () => {
-        return cidades.map((cidade: Cidade) => (
+        return cidades.map((cidade: CidadeGET) => (
             <SelectItem key={cidade.id} value={`${cidade.id}`}>
                 {cidade.nome}
             </SelectItem>

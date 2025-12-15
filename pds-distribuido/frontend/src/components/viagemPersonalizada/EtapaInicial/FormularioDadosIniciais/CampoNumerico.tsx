@@ -1,26 +1,13 @@
 'use client';
 
 import { Input } from "@/components/ui/input";
-import { Calendar } from "lucide-react";
+
 import { useState } from "react";
+import { Calendar } from "lucide-react";
+import { converterDias, formatarDias } from "@/lib/utils/formatacao";
 
 export default function CampoNumerico() {
     const [dias, setDias] = useState<number | null>(null);
-
-    const formatarDias = (valor: number | null): string => {
-        if (valor === null) return "";
-        return `${valor} ${valor === 1 ? "dia" : "dias"}`;
-    };
-
-    const converterDias = (valor: string): number | null => {
-        const apenasNumeros = valor.replace(/\D/g, "");
-
-        if (!apenasNumeros) return null;
-
-        const numero = Number(apenasNumeros);
-
-        return Math.min(Math.max(numero, 1), 999);
-    };
 
     return (
         <div className={`bg-neutral-100 ${ dias ? 'text-amber-600' : 'text-muted-foreground' } flex items-center px-4 rounded-md`}>

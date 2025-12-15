@@ -1,4 +1,5 @@
-import { ServicoModal } from '../../types/InterfacesRequisicao';
+import { ServicoGET } from "@/types/servico";
+
 
 // Formatação para Datas no Formato ISO - AAAA-MM-DD
 export const formatarDataISO = (data: Date | string | null) => {
@@ -21,8 +22,24 @@ export const formatarCEP = (cep?: string) => {
     return `${numeros?.slice(0, 5)}-${numeros?.slice(5, 8)}`;
 };
 
-export const montarEndereco = ({ endereco, cidade }: ServicoModal) => {
+export const montarEndereco = ({ endereco, cidade }: ServicoGET) => {
     return `${endereco.logradouro}, ${endereco.numero}, ${cidade.nome} - ${
         cidade.estado.sigla
     }, ${formatarCEP(endereco.cep)}`;
+};
+
+// Mascara de Formatação para os Dias da Viagem
+export const formatarDias = (valor: number | null): string => {
+    if (valor === null) return "";
+    return `${valor} ${valor === 1 ? "dia" : "dias"}`;
+};
+
+export const converterDias = (valor: string): number | null => {
+    const apenasNumeros = valor.replace(/\D/g, "");
+
+    if (!apenasNumeros) return null;
+
+    const numero = Number(apenasNumeros);
+
+    return Math.min(Math.max(numero, 1), 999);
 };
