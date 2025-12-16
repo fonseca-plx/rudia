@@ -6,7 +6,7 @@ const testimonials = [
 		username: "Username",
 		time: "há 2 dias",
 		text: "Descobrindo um pouco da vida noturna de Pipa. Experiência incrível!",
-		image: "/imagens/lazer.png",
+		image: "/imagens/informativos/comunidade.png",
 		likes: 124,
 	},
 	{
@@ -14,7 +14,7 @@ const testimonials = [
 		username: "Username",
 		time: "há 5 dias",
 		text: "Experimentando um pouco do frio da serra de Martins. Ótima opção nesse inverno!",
-		image: "/imagens/lazer.png",
+		image: "/imagens/informativos/comunidade.png",
 		likes: 185,
 	},
 ];

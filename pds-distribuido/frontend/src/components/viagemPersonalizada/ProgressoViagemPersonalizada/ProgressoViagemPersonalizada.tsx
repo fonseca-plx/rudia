@@ -9,14 +9,14 @@ export default function ProgressoViagemPersonalizada() {
     const [etapa, setEtapa] = useState<number>(1);
 
     // Classes CSS para os diferentes estados das etapas e linhas de progresso
-    const classesBaseEtapa = "flex justify-center items-center w-6 h-6 rounded-full text-white transition-all duration-300 ease-in-out";
+    const classesBaseEtapa = "flex justify-center items-center w-8 h-8 rounded-full text-white transition-all duration-300 ease-in-out";
     const classesBaseLinha = "h-1 w-8 md:w-16 lg:w-24";
 
     const classesEtapaConcluida = `${classesBaseEtapa} bg-green-800 scale-110`;
     const classesEtapaAtual = `${classesBaseEtapa} bg-amber-600 scale-120`;
     const classesEtapaAConcluir = `${classesBaseEtapa} bg-muted-foreground scale-100`;
 
-    const classesIcones = "size-4";
+    const classesIcones = "size-5";
 
     const classesLinhaProgressoConcluidaAtual = `${classesBaseLinha} bg-linear-to-r from-green-800 to-amber-600`;
     const classesLinhaProgressoConcluida = `${classesBaseLinha} bg-green-800`;
@@ -35,7 +35,7 @@ export default function ProgressoViagemPersonalizada() {
 
             {/* Barra de progresso com as etapas da criação da viagem personalizada */}
             <div className="flex justify-center items-center gap-2">
-                <Button variant="ghost" className="hover:bg-transparent cursor-pointer" onClick={() => setEtapa(etapa - 1  < 1 ? etapa : etapa - 1)}><ArrowLeft /></Button>
+                <Button variant="ghost" size="icon-sm" className="hover:bg-transparent cursor-pointer" onClick={() => setEtapa(etapa - 1  < 1 ? etapa : etapa - 1)} ><ArrowLeft className={classesIcones} /></Button>
 
                 <div className="flex justify-center items-center">
                     <div className={etapa === 1 ? classesEtapaAtual : etapa > 1 ? classesEtapaConcluida : classesEtapaAConcluir}>
@@ -63,7 +63,7 @@ export default function ProgressoViagemPersonalizada() {
                     </div>
                 </div>
 
-                <Button variant="ghost" className="hover:bg-transparent cursor-pointer" onClick={() => setEtapa(etapa + 1 > 6 ? etapa : etapa + 1)}><ArrowRight /></Button>
+                <Button variant="ghost" size="icon-sm" className="hover:bg-transparent cursor-pointer" onClick={() => setEtapa(etapa + 1 > 6 ? etapa : etapa + 1)} ><ArrowRight className={classesIcones} /></Button>
             </div>
         </div>
     )
