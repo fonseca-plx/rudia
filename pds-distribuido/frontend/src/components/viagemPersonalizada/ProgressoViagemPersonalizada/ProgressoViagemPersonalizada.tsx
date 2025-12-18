@@ -23,7 +23,7 @@ export default function ProgressoViagemPersonalizada() {
     const classesLinhaProgressoAConcluir = `${classesBaseLinha} bg-muted-foreground`;
 
     return (
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-5">
             {/* Dados parciais da viagem personalizada em criação */}
             <div className="flex justify-between items-center">
                 <p className="text-foreground text-sm">Planejando uma nova viagem</p>

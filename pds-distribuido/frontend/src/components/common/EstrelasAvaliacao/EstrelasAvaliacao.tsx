@@ -1,7 +1,7 @@
 
 import { Star, StarHalf, Star as StarEmpty } from "lucide-react";
 
-export const Estrelas = (nota: number) => {
+export const EstrelasAvaliacao = (nota: number) => {
     const estrelas = [];
 
     for (let i = 1; i <= 5; i++) {

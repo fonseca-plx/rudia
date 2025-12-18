@@ -1,6 +1,6 @@
 'use client';
 
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Image from "next/image";
 
 interface CardInformativoProps {
@@ -16,7 +16,7 @@ export default function CardInformativo({ titulo, descricao, imagemUrl }: CardIn
             focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary
         ">
             {/* Imagem representativa do card */}
-            <figure className="relative bg-muted-foreground flex justify-center items-center w-[220px] h-[180px]">
+            <figure className="relative w-[220px] h-[180px]">
                 <Image 
                     src={imagemUrl}
                     alt={titulo}
@@ -25,7 +25,7 @@ export default function CardInformativo({ titulo, descricao, imagemUrl }: CardIn
                 />
             </figure>
             <CardHeader className="mt-4 px-4 h-8">
-                <h1 className="text-xl text-foreground font-bold">{titulo}</h1>
+                <CardTitle className="text-foreground text-xl font-bold">{titulo}</CardTitle>
             </CardHeader>
             <CardContent className="py-0 px-4">
                 <p className="text-xs text-muted-foreground">{descricao}</p>

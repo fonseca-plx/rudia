@@ -6,7 +6,7 @@ export interface ServicoGET {
     id: number;
     nome: string;
     descricao: string;
-    avaliacao_geral: number;
+    avaliacao_geral: number;    // Vem do Backend
     preco_medio: number;        // Vem do Backend
     imagem_capa: string;
     capacidade_maxima?: number;

@@ -101,7 +101,7 @@ export default function FormularioLogin({className}: FormularioLoginProps) {
                 <div className="flex flex-col gap-6 mb-6">
                     <div className='m-auto'>
                         <Image
-                            src="/logo.png"
+                            src="/imagens/logo.png"
                             alt="Logo Rudiá"
                             width={150}
                             height={75}
