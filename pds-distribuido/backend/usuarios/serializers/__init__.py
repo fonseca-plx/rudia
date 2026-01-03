@@ -1,6 +1,6 @@
 from .usuario import UsuarioRegistroSerializer, UsuarioDetalheSerializer
 from .rudiero import RudieroRegistroSerializer, RudieroDetalheSerializer
-from .parceiro import ParceiroRegistroSerializer, ParceiroDetalheSerializer
+from .parceiro import ParceiroRegistroSerializer, ParceiroDetalheSerializer, ParceiroResumoSerializer
 
 __all__ = [
     'UsuarioRegistroSerializer',
@@ -9,4 +9,5 @@ __all__ = [
     'RudieroDetalheSerializer',
     'ParceiroRegistroSerializer',
     'ParceiroDetalheSerializer',
+    'ParceiroResumoSerializer',
 ]

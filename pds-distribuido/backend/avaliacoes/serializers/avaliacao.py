@@ -116,3 +116,21 @@ class AvaliacaoResumoSerializer(serializers.ModelSerializer):
             'rudiero_username',
         ]
         read_only_fields = ['id', 'data_avaliacao']
+
+
+class AvaliacaoPreviewSerializer(serializers.Serializer):
+    """Serializer para preview de avaliação (últimas 3)"""
+    id = serializers.IntegerField(read_only=True)
+    nota = serializers.DecimalField(max_digits=2, decimal_places=1, read_only=True)
+    comentario = serializers.CharField(read_only=True)
+    rudiero_username = serializers.CharField(source='rudiero.username', read_only=True)
+    rudiero_nome = serializers.CharField(source='rudiero.nome', read_only=True)
+    rudiero_foto = serializers.SerializerMethodField(read_only=True)
+    data_avaliacao = serializers.DateTimeField(read_only=True)
+    
+    def get_rudiero_foto(self, obj):
+        """Retorna URL da foto do rudiero"""
+        request = self.context.get('request')
+        if obj.rudiero.foto_perfil and request:
+            return request.build_absolute_uri(obj.rudiero.foto_perfil.url)
+        return None
