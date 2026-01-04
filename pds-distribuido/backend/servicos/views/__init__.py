@@ -1,12 +1,12 @@
 from .servico import (
-    ServicoListView,
+    ServicoView,
     ServicoCategoriasListView,
     ServicoDetalheView,
     ServicoAvaliacoesView
 )
 
 __all__ = [
-    'ServicoListView',
+    'ServicoView',
     'ServicoCategoriasListView',
     'ServicoDetalheView',
     'ServicoAvaliacoesView',

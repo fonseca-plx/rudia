@@ -5,17 +5,20 @@ from django.db.models import Avg, Count
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from servicos.models import Servico, Categoria
 from servicos.serializers import ServicoListaSerializer, ServicoDetalheSerializer
+from servicos.serializers.servico_create import ServicoCreateSerializer
+from servicos.permissions import IsParceiroOrReadOnly
 from avaliacoes.serializers import AvaliacaoSerializer
 
 
-class ServicoListView(APIView):
+class ServicoView(APIView):
     """
-    View para listagem geral de serviços
+    View para listagem e criação de serviços
     
     GET /api/servicos/
     GET /api/servicos/?page=2&size=20
+    POST /api/servicos/
     """
-    permission_classes = [permissions.AllowAny]
+    permission_classes = [IsParceiroOrReadOnly]
     
     def get(self, request):
         """
@@ -94,6 +97,43 @@ class ServicoListView(APIView):
                 {'error': f'Erro ao buscar serviços: {str(e)}'},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
+    
+    def post(self, request):
+        """
+        Cria um novo serviço
+        
+        Requer autenticação como PARCEIRO
+        O serviço é criado com status PENDENTE até ser aprovado por um moderador
+        """
+        serializer = ServicoCreateSerializer(
+            data=request.data,
+            context={'request': request}
+        )
+        
+        if serializer.is_valid():
+            try:
+                servico = serializer.save()
+                
+                # Retorna os dados completos do serviço criado
+                response_serializer = ServicoDetalheSerializer(
+                    servico,
+                    context={'request': request}
+                )
+                
+                return Response(
+                    response_serializer.data,
+                    status=status.HTTP_201_CREATED
+                )
+            except Exception as e:
+                return Response(
+                    {'error': f'Erro ao criar serviço: {str(e)}'},
+                    status=status.HTTP_500_INTERNAL_SERVER_ERROR
+                )
+        
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
 
 class ServicoCategoriasListView(APIView):
     """
