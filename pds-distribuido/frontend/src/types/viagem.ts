@@ -8,7 +8,7 @@ export interface ViagemGET {
     nome: string;
     descricao: string;
     dias: number
-    orcamento_total: number;    // Vem do Backend
+    orcamento_total: number;
     viajantes_adultos: number;
     viajantes_criancas: number;
     visibilidade: Visibilidade;
@@ -27,6 +27,6 @@ export interface ViagemPOST {
     idCidadeDestino: number;
     hospedagem: number;
     lazer: number[];
-    alimentacao: number[]
+    alimentacao: number[];
     transporte: number;
 }

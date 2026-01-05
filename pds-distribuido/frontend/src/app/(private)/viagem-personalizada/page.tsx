@@ -1,5 +1,6 @@
 "use client";
 
+import EtapaFinal from "@/components/viagemPersonalizada/EtapaFinal/EtapaFinal";
 import EtapaInicial from "@/components/viagemPersonalizada/EtapaInicial/EtapaInicial";
 import AreaServico from "@/components/viagemPersonalizada/EtapaServicos/AreaServico";
 import ProgressoViagemPersonalizada from "@/components/viagemPersonalizada/ProgressoViagemPersonalizada/ProgressoViagemPersonalizada";
@@ -14,9 +15,10 @@ export default function PaginaCriarViagemPersonalizada() {
         {/* <EtapaInicial /> */}
 
         {/* ESCOLHA DOS SERVIÇOS - HOSPEDAGEM, LAZER, ALIMENTAÇÃO, TRANSPORTE */}
-        <AreaServico />
+        {/* <AreaServico /> */}
  
         {/* FORMULÁRIO DE DADOS FINAIS (NOME, DESCRIÇÃO E VISIILIDADE) */}
+        {/* <EtapaFinal /> */}
     </main>
   );
 }
