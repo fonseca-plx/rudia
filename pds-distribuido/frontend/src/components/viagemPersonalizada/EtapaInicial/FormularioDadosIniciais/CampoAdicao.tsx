@@ -1,16 +1,19 @@
 'use client';
 
+import { Button } from "@/components/ui/button";
+
+import { useViagemPersonalizada } from "@/contexts/ContextoViagemPersonalizada/ContextoViagemPersonalizada";
+import { useClickOutside } from "@/hooks/useClickOutside";
 import { useRef, useState } from "react"; 
 import { Minus, Plus, UsersRound } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useClickOutside } from "@/hooks/useClickOutside";
 
 export default function CampoAdicao() {
-    const [adultos, setAdultos] = useState<number>(1);
-    const [criancas, setCriancas] = useState<number>(0);
+    const { estado, atualizarAtributo } = useViagemPersonalizada();
+    const { viagem } = estado;
+
     const [dropdownAberto, setDropdownAberto] = useState<boolean>(false);
 
-    const viajantes = adultos + criancas;
+    const viajantes = viagem.viajantes_adultos + viagem.viajantes_criancas;
 
     // Fechar o dropdown ao clicar fora dele
     const referenciaParaFechar = useRef<HTMLDivElement | null>(null);
@@ -85,7 +88,7 @@ export default function CampoAdicao() {
                 <div className="flex flex-col items-center gap-4">
                     <div className="flex justify-between items-center w-full">
                         { rotulo('Adultos', '18 anos ou mais') }
-                        { controle(adultos, setAdultos) }
+                        { controle(viagem.viajantes_adultos, (valor) => atualizarAtributo("viajantes_adultos", valor)) }
                     </div>
                     
                     {/* Borda de separação */}
@@ -93,7 +96,7 @@ export default function CampoAdicao() {
 
                     <div className="flex justify-between items-center w-full">
                         { rotulo('Crianças', '0 a 17 anos') }
-                        { controle(criancas, setCriancas) }
+                        { controle(viagem.viajantes_criancas, (valor) => atualizarAtributo("viajantes_criancas", valor)) }
                     </div>
                 </div>
             </div>

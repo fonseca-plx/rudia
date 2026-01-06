@@ -12,7 +12,7 @@ export default function PaginaCriarViagemPersonalizada() {
         <ProgressoViagemPersonalizada />
 
         {/* FORMULÁRIO DE DADOS INICIAIS (DESTINO, DIAS, QUANTIDADE DE PESSOAS - ADULTOS E CRIANÇAS) */}
-        {/* <EtapaInicial /> */}
+        <EtapaInicial />
 
         {/* ESCOLHA DOS SERVIÇOS - HOSPEDAGEM, LAZER, ALIMENTAÇÃO, TRANSPORTE */}
         {/* <AreaServico /> */}

@@ -1,9 +1,11 @@
 'use client';
 
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
-import { CidadeGET } from "@/types/cidadeEstado";
-import { MapPin } from "lucide-react";
+
+import { useViagemPersonalizada } from "@/contexts/ContextoViagemPersonalizada/ContextoViagemPersonalizada";
 import { useState } from "react";
+import { MapPin } from "lucide-react";
+import { CidadeGET } from "@/types/cidadeEstado";
 
 const cidadesMock: CidadeGET[] = [
     { id: 1, nome: "Rio de Janeiro", estado: { id: 1, nome: "Rio de Janeiro", sigla: "RJ" } },
@@ -29,10 +31,13 @@ const cidadesMock: CidadeGET[] = [
 ];
 
 export default function CampoSelecao() {
-    const [cidades, setCidades] = useState<CidadeGET[]>(cidadesMock);
-    const [cidadeDestino, setCidadeDestino] = useState<number | null>(null);
+    const { estado, atualizarAtributo } = useViagemPersonalizada();
+    const { viagem } = estado;
 
-    const cidadeSelecionada = cidades.find((cidade) => cidade.id === cidadeDestino);
+    // SUBSTITUIR PELO HOOK QUE LIDARÁ COM O FETCH DAS CIDADES
+    const [cidades, setCidades] = useState<CidadeGET[]>(cidadesMock);
+
+    const cidadeSelecionada = cidades.find((cidade) => cidade.id === viagem.destino);
 
     const cidadesSelecionaveis = () => {
         return cidades.map((cidade: CidadeGET) => (
@@ -44,16 +49,16 @@ export default function CampoSelecao() {
 
     return (
         <Select
-            value={cidadeDestino?.toString() ?? undefined}
-            onValueChange={(novoValor) => setCidadeDestino(novoValor ? Number(novoValor) : null)}
+            value={viagem.destino?.toString() ?? undefined}
+            onValueChange={(novoValor) => atualizarAtributo("destino", parseInt(novoValor))}
         >
             <SelectTrigger className="bg-neutral-100 border-none focus-visible:ring-0 focus:outline-none cursor-pointer">
                 <MapPin
                     className={`size-4 
-                        ${ cidadeDestino ? 'text-amber-600' : 'text-muted-foreground' }
+                        ${ viagem.destino ? 'text-amber-600' : 'text-muted-foreground' }
                     `}
                 />
-                <span className={`text-sm ${cidadeDestino ? 'text-amber-600' : 'text-muted-foreground'}`}>
+                <span className={`text-sm ${ viagem.destino ? 'text-amber-600' : 'text-muted-foreground' }`}>
                     { cidadeSelecionada ? cidadeSelecionada.nome : 'Onde' }
                 </span>
             </SelectTrigger>
