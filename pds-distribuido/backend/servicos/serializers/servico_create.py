@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from django.db import transaction
+from drf_extra_fields.fields import Base64ImageField
 from servicos.models import Servico, Categoria, Tag, HorarioFuncionamento
 from moderacao.models import Proposta
 from localizacao.models import Cidade, Endereco
@@ -9,6 +10,8 @@ from servicos.serializers.horario_funcionamento import HorarioFuncionamentoSeria
 
 class ServicoCreateSerializer(serializers.ModelSerializer):
     """Serializer para criação de Serviços com objetos relacionados"""
+
+    imagem_capa = Base64ImageField()
     
     # Nested serializers para criação
     endereco = EnderecoSerializer()
