@@ -3,6 +3,7 @@ from django.db import transaction
 from drf_extra_fields.fields import Base64ImageField
 from servicos.models import Servico, Categoria, Tag, HorarioFuncionamento
 from moderacao.models import Proposta
+from usuarios.models import Parceiro
 from localizacao.models import Cidade, Endereco
 from localizacao.serializers import EnderecoSerializer
 from servicos.serializers.horario_funcionamento import HorarioFuncionamentoSerializer
@@ -89,7 +90,7 @@ class ServicoCreateSerializer(serializers.ModelSerializer):
         tags_data = validated_data.pop('tags')
         
         # Obtém o parceiro do request
-        parceiro = self.context['request'].user.parceiro
+        parceiro = Parceiro.objects.get(pk=self.context['request'].user.pk)
         
         # 1. Cria o endereço
         endereco = Endereco.objects.create(**endereco_data)
