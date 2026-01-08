@@ -5,6 +5,7 @@ import CardServico from "../Cards/CardServico";
 import BarraPesquisa from "@/components/common/BarraPesquisa/BarraPesquisaGeral";
 import { Button } from "@/components/ui/button";
 import { ArrowUpDown, Filter } from "lucide-react";
+import { useViagemPersonalizada } from "@/contexts/ContextoViagemPersonalizada/ContextoViagemPersonalizada";
 
 export const servicosMock: ServicoGET[] = [
     {
@@ -235,15 +236,21 @@ export const servicosMock: ServicoGET[] = [
     },
 ];
 
-export default function AreaServico() {
+interface AreaServicoProps {
+    titulo: string;
+    placeholder: string;
+    categoriaId: number;
+}
+
+export default function AreaServico({ titulo, placeholder, categoriaId }: AreaServicoProps) {
     return (
         <div className="flex flex-col mt-5 space-y-5">
-            <h1 className="text-muted-foreground text-xl text-center my-5">Escolha a sua hospedagem</h1>
+            <h1 className="text-muted-foreground text-xl text-center my-5">{titulo}</h1>
 
             {/* Area de Filtro */}
             <div className="flex justify-center items-center gap-3">
                 <BarraPesquisa 
-                    placeholder="Pesquise Hospedagens"
+                    placeholder={placeholder}
                 />
                 <div>
                     <Button variant="ghost" size="icon-lg" className="cursor-pointer"><Filter className="text-indigo-950 size-5"/></Button>
@@ -254,7 +261,9 @@ export default function AreaServico() {
             {/* Area de Cards */}
             <div className="flex flex-wrap w-[220px] md:w-[460px] lg:w-[700px] m-auto mt-8 gap-5">
                 {
-                    servicosMock.map((servico) => (
+                    servicosMock
+                        .filter(servico => servico.categoria.id === categoriaId)
+                        .map((servico) => (
                         <CardServico
                             key={ servico.id }
                             servico={ servico }

@@ -3,7 +3,6 @@
 import { createContext, useContext, useEffect, useReducer } from "react";
 import { estadoInicialViagemPersonalizada, reducer } from "./reducer";
 import { EstadoViagemPersonalizada, TipoContextoViagemPersonalizada } from "./types";
-import { keyof } from "zod";
 import { ViagemPOST } from "@/types/viagem";
 
 const ContextoViagemPersonalizada = createContext<TipoContextoViagemPersonalizada | undefined>(undefined);
@@ -19,7 +18,7 @@ export const ViagemPersonalizadaProvider = ({ children }: { children: React.Reac
         if (cache) {
             try {
                 const dados: EstadoViagemPersonalizada = JSON.parse(cache);
-                if (dados && dados.viagem && dados.etapaAtual) {
+                if (dados && dados.viagem && dados.etapa) {
                     despachar({ type: "CARREGAR_DADOS_SALVOS", payload: dados });
                 }
             } catch (error) {

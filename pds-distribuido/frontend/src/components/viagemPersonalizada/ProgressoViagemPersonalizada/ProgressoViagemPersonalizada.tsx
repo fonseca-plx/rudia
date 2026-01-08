@@ -1,12 +1,16 @@
 'use client';
 
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, ArrowRight, BusFront, FerrisWheel, Hotel, Luggage, Utensils } from "lucide-react";
-import { useState } from "react";
+
+import { useViagemPersonalizada } from "@/contexts/ContextoViagemPersonalizada/ContextoViagemPersonalizada";
+import { formatarDias } from "@/lib/utils/formatacao";
+import { ArrowLeft, ArrowRight, BusFront, FerrisWheel, Hotel, Luggage, Plane, Utensils } from "lucide-react";
+import { cidadesMock } from "../EtapaInicial/FormularioDadosIniciais/CampoSelecao";
 
 
 export default function ProgressoViagemPersonalizada() {
-    const [etapa, setEtapa] = useState<number>(1);
+    const { estado, atualizarEtapa } = useViagemPersonalizada();
+    const { etapa, viagem } = estado;
 
     // Classes CSS para os diferentes estados das etapas e linhas de progresso
     const classesBaseEtapa = "flex justify-center items-center w-8 h-8 rounded-full text-white transition-all duration-300 ease-in-out";
@@ -22,11 +26,30 @@ export default function ProgressoViagemPersonalizada() {
     const classesLinhaProgressoConcluida = `${classesBaseLinha} bg-green-800`;
     const classesLinhaProgressoAConcluir = `${classesBaseLinha} bg-muted-foreground`;
 
+    const etapaPosterior = () => {
+        if (etapa < 6) {
+            atualizarEtapa(etapa + 1);
+        }
+    }
+
+    const etapaAnterior = () => {
+        if (etapa > 1) {
+            atualizarEtapa(etapa - 1);
+        }
+    }
+
+    const dadosIniciais = () => {
+        const rudieros = viagem.viajantes_adultos + viagem.viajantes_criancas;
+        const destino = cidadesMock.find((cidade) => cidade.id === viagem.destino)?.nome || "Destino não selecionado";
+
+        return <>Viagem de <strong>{formatarDias(viagem.dias)}</strong> para <strong>{destino}</strong> com <strong>{rudieros} {rudieros === 1 ? 'rudiero' : 'rudieros'}</strong></>;
+    }
+
     return (
         <div className="flex flex-col gap-5">
             {/* Dados parciais da viagem personalizada em criação */}
             <div className="flex justify-between items-center">
-                <p className="text-foreground text-sm">Planejando uma nova viagem</p>
+                <p className="text-foreground text-sm">{etapa === 1 ? "Planejando uma nova viagem" : dadosIniciais()}</p>
                 <div className="flex items-center gap-1.5">
                     <p className="text-muted-foreground text-sm">Orçamento necessário</p>
                     <span className="text-indigo-950 text-sm">R$ 0,00</span>
@@ -35,7 +58,7 @@ export default function ProgressoViagemPersonalizada() {
 
             {/* Barra de progresso com as etapas da criação da viagem personalizada */}
             <div className="flex justify-center items-center gap-2">
-                <Button variant="ghost" size="icon-sm" className="hover:bg-transparent cursor-pointer" onClick={() => setEtapa(etapa - 1  < 1 ? etapa : etapa - 1)} ><ArrowLeft className={classesIcones} /></Button>
+                <Button variant="ghost" size="icon-sm" className="hover:bg-transparent cursor-pointer" onClick={etapaAnterior} ><ArrowLeft className={classesIcones} /></Button>
 
                 <div className="flex justify-center items-center">
                     <div className={etapa === 1 ? classesEtapaAtual : etapa > 1 ? classesEtapaConcluida : classesEtapaAConcluir}>
@@ -59,11 +82,11 @@ export default function ProgressoViagemPersonalizada() {
                     </div>
                     <div className={etapa === 6 ? classesLinhaProgressoConcluidaAtual : etapa > 6 ? classesLinhaProgressoConcluida : classesLinhaProgressoAConcluir}></div>
                     <div className={etapa === 6 ? classesEtapaAtual : etapa > 6 ? classesEtapaConcluida : classesEtapaAConcluir}>
-                        <Hotel className={classesIcones}/>
+                        <Plane className={classesIcones}/>
                     </div>
                 </div>
 
-                <Button variant="ghost" size="icon-sm" className="hover:bg-transparent cursor-pointer" onClick={() => setEtapa(etapa + 1 > 6 ? etapa : etapa + 1)} ><ArrowRight className={classesIcones} /></Button>
+                <Button variant="ghost" size="icon-sm" className="hover:bg-transparent cursor-pointer" onClick={etapaPosterior} ><ArrowRight className={classesIcones} /></Button>
             </div>
         </div>
     )

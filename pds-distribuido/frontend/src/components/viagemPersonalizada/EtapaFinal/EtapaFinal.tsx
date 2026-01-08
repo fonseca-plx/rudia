@@ -3,11 +3,21 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { useViagemPersonalizada } from "@/contexts/ContextoViagemPersonalizada/ContextoViagemPersonalizada";
+
 import { Check, Lock, Unlock, X } from "lucide-react";
-import { useState } from "react";
+import { Visibilidade } from "@/types/geral";
 
 export default function EtapaFinal() {
-    const [visibilidade, setVisibilidade] = useState<boolean>(true);
+    const { estado, atualizarAtributo, atualizarEtapa, resetarViagemPersonalizada } = useViagemPersonalizada();
+    const { viagem } = estado;
+
+    const { nome, descricao, visibilidade } = viagem;
+
+    const descartar = () => {
+        atualizarEtapa(1);
+        resetarViagemPersonalizada();
+    }
 
     return (
         <div className="mt-12 space-y-6">
@@ -23,6 +33,8 @@ export default function EtapaFinal() {
                             border border-muted-foreground
                             focus-visible:outline-none focus-visible:ring-0 focus-visible:border-muted-foreground
                         "
+                        value={nome}
+                        onChange={ (e) => { atualizarAtributo("nome", e.target.value) } }
                     />
 
                     <Textarea 
@@ -33,6 +45,8 @@ export default function EtapaFinal() {
                             border border-muted-foreground
                             focus-visible:outline-none focus-visible:ring-0 focus-visible:border-muted-foreground
                         "
+                        value={descricao}
+                        onChange={ (e) => { atualizarAtributo("descricao", e.target.value) } }
                     />
                 </div>
 
@@ -40,12 +54,12 @@ export default function EtapaFinal() {
                     {/* Visibilidade */}
                     <div className="flex items-center gap-4">
                         <span className="text-muted-foreground">Visibilidade</span>
-                        <button type="button" className="border border-foreground w-16 h-8 rounded-full cursor-pointer" onClick={ () => { setVisibilidade(!visibilidade) } }>
+                        <button type="button" className="border border-foreground w-16 h-8 rounded-full cursor-pointer" onClick={ () => { atualizarAtributo("visibilidade", visibilidade === Visibilidade.PUBLICO ? Visibilidade.PRIVADO : Visibilidade.PUBLICO ) } }>
                             <div className={`
                                 bg-indigo-950 flex justify-center items-center w-8 h-full rounded-full 
-                                ${visibilidade ? "translate-x-0" : "translate-x-8"} transition-transform
+                                ${visibilidade === Visibilidade.PRIVADO ? "translate-x-0" : "translate-x-8"} transition-transform
                             `}>
-                                { visibilidade ? <Lock className="text-white font-bold size-5" /> : <Unlock className="text-white font-bold size-5" /> }
+                                { visibilidade === Visibilidade.PRIVADO ? <Lock className="text-white font-bold size-5" /> : <Unlock className="text-white font-bold size-5" /> }
                             </div>
                         </button>
                     </div>
@@ -56,7 +70,11 @@ export default function EtapaFinal() {
                             <Check />
                             Salvar
                         </Button>
-                        <Button variant="outline" className="text-accent-foreground border-accent-foreground hover:text-accent-foreground hover:border-accent-foreground cursor-pointer">
+                        <Button 
+                            variant="outline" 
+                            className="text-accent-foreground border-accent-foreground hover:text-accent-foreground hover:border-accent-foreground cursor-pointer"
+                            onClick={ () => { descartar() } }        
+                        >
                             <X />
                             Descartar
                         </Button>

@@ -2,7 +2,7 @@ import { Visibilidade } from '@/types/geral';
 import { AcaoViagemPersonalizada, EstadoViagemPersonalizada } from './types';
 
 export const estadoInicialViagemPersonalizada: EstadoViagemPersonalizada = {
-    etapaAtual: 1,
+    etapa: 1,
     viagem: {
         nome: '',
         descricao: '',
@@ -38,7 +38,7 @@ export const reducer = (
             return { ...state, viagem: action.payload };
 
         case 'ATUALIZAR_ETAPA':
-            return { ...state, etapaAtual: action.payload };
+            return { ...state, etapa: action.payload };
         
         case 'CARREGAR_DADOS_SALVOS':
             return action.payload;

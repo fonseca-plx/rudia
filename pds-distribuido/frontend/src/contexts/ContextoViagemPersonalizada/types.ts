@@ -9,11 +9,9 @@ export interface TipoContextoViagemPersonalizada {
 }
 
 export interface EstadoViagemPersonalizada {
-    etapaAtual: Etapas;
+    etapa: number;
     viagem: ViagemPOST;
 }
-
-export type Etapas = 1 | 2 | 3 | 4 | 5 | 6;
 
 export type AtualizarAtributo = <
   C extends keyof ViagemPOST, 
@@ -30,12 +28,12 @@ export type AcaoAtualizarAtributo<
 };
 
 export type AtualizarViagem = (payload: ViagemPOST) => void;
-export type AtualizarEtapa = (etapa: Etapas) => void;
+export type AtualizarEtapa = (etapa: number) => void;
 export type ResetarViagemPersonalizada = () => void;
 
 export type AcaoViagemPersonalizada =
     | AcaoAtualizarAtributo
     | { type: "ATUALIZAR_VIAGEM"; payload: ViagemPOST }
-    | { type: "ATUALIZAR_ETAPA"; payload: Etapas }
+    | { type: "ATUALIZAR_ETAPA"; payload: number }
     | { type: "CARREGAR_DADOS_SALVOS"; payload: EstadoViagemPersonalizada }
     | { type: "RESETAR_VIAGEM_PERSONALIZADA" };

@@ -7,7 +7,7 @@ import { useState } from "react";
 import { MapPin } from "lucide-react";
 import { CidadeGET } from "@/types/cidadeEstado";
 
-const cidadesMock: CidadeGET[] = [
+export const cidadesMock: CidadeGET[] = [
     { id: 1, nome: "Rio de Janeiro", estado: { id: 1, nome: "Rio de Janeiro", sigla: "RJ" } },
     { id: 2, nome: "São Paulo", estado: { id: 2, nome: "São Paulo", sigla: "SP" } },
     { id: 3, nome: "Belo Horizonte", estado: { id: 3, nome: "Minas Gerais", sigla: "MG" } },
