@@ -22,7 +22,6 @@ class ServicoListaSerializer(serializers.ModelSerializer):
             'id',
             'nome',
             'descricao',
-            'imagem_capa',
             'imagem_capa_url',
             'avaliacao_geral',
             'preco_medio',

@@ -317,7 +317,7 @@ class ServicoDetalheView(APIView):
                     'endereco'
                 ).prefetch_related(
                     'tags',
-                    'horarios',
+                    'horarios_funcionamento',
                     'avaliacoes',
                     'avaliacoes__rudiero'
                 ).get(id=servico_id)

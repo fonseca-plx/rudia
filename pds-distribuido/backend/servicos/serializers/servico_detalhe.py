@@ -41,7 +41,6 @@ class ServicoDetalheSerializer(serializers.ModelSerializer):
             'preco_minimo',
             'preco_maximo',
             'preco_medio',
-            'imagem_capa',
             'imagem_capa_url',
             'ativo',
             'data_admissao',
@@ -73,13 +72,12 @@ class ServicoDetalheSerializer(serializers.ModelSerializer):
     
     def get_horarios_funcionamento(self, obj):
         """Retorna horários de funcionamento ordenados por dia da semana"""
-        # Ordem customizada dos dias da semana
         ordem_dias = {
             'SEG': 1, 'TER': 2, 'QUA': 3, 'QUI': 4,
             'SEX': 5, 'SAB': 6, 'DOM': 7
         }
         
-        horarios = obj.horarios.all()
+        horarios = obj.horarios_funcionamento.all()
         horarios_ordenados = sorted(
             horarios,
             key=lambda h: ordem_dias.get(h.dia_semana, 8)
