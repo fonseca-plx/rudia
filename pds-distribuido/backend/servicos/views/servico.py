@@ -4,8 +4,7 @@ from rest_framework import status, permissions
 from django.db.models import Avg, Count
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from servicos.models import Servico, Categoria
-from servicos.serializers import ServicoListaSerializer, ServicoDetalheSerializer
-from servicos.serializers.servico_create import ServicoCreateSerializer
+from servicos.serializers import ServicoListaSerializer, ServicoDetalheSerializer, ServicoCreateSerializer
 from servicos.permissions import IsParceiroOrReadOnly
 from avaliacoes.serializers import AvaliacaoSerializer
 
@@ -134,6 +133,7 @@ class ServicoView(APIView):
             serializer.errors,
             status=status.HTTP_400_BAD_REQUEST
         )
+
 
 class ServicoCategoriasListView(APIView):
     """
