@@ -64,21 +64,21 @@ export const etapasServico: Record<number, { categoriaId: number; titulo: string
     2: {
         categoriaId: 1, // Hospedagem
         titulo: 'Escolha a sua hospedagem',
-        placeholder: 'Pesquise hospedagens',
+        placeholder: 'Pesquise por hospedagens',
     },
     3: {
         categoriaId: 3, // Lazer
-        titulo: 'Escolha seu lazer',
-        placeholder: 'Pesquise atividades de lazer',
+        titulo: 'Escolha sua diversão',
+        placeholder: 'Pesquise por atividades de lazer',
     },
     4: {
         categoriaId: 2, // Alimentação
         titulo: 'Escolha onde comer',
-        placeholder: 'Pesquise restaurantes',
+        placeholder: 'Pesquise por restaurantes',
     },
     5: {
         categoriaId: 4, // Transporte
         titulo: 'Escolha seu transporte',
-        placeholder: 'Pesquise opções de transporte',
+        placeholder: 'Pesquise por transportes',
     },
 } as const;

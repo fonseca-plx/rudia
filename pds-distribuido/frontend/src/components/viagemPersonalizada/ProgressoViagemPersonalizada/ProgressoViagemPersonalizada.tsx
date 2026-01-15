@@ -4,12 +4,14 @@ import { Button } from "@/components/ui/button";
 
 import { useViagemPersonalizada } from "@/contexts/ContextoViagemPersonalizada/ContextoViagemPersonalizada";
 import { formatarDias } from "@/lib/utils/formatacao";
+import { useState } from "react";
 import { ArrowLeft, ArrowRight, BusFront, FerrisWheel, Hotel, Luggage, Plane, Utensils } from "lucide-react";
+
 import { cidadesMock } from "../EtapaInicial/FormularioDadosIniciais/CampoSelecao";
 
-
 export default function ProgressoViagemPersonalizada() {
-    const { estado, atualizarEtapa } = useViagemPersonalizada();
+    const [erros, setErros] = useState<string[]>([]);
+    const { estado, atualizarEtapa, valorTotalViagem } = useViagemPersonalizada();
     const { etapa, viagem } = estado;
 
     // Classes CSS para os diferentes estados das etapas e linhas de progresso
@@ -22,13 +24,20 @@ export default function ProgressoViagemPersonalizada() {
 
     const classesIcones = "size-5";
 
-    const classesLinhaProgressoConcluidaAtual = `${classesBaseLinha} bg-linear-to-r from-green-800 to-amber-600`;
     const classesLinhaProgressoConcluida = `${classesBaseLinha} bg-green-800`;
+    const classesLinhaProgressoConcluidaAtual = `${classesBaseLinha} bg-linear-to-r from-green-800 to-amber-600`;
     const classesLinhaProgressoAConcluir = `${classesBaseLinha} bg-muted-foreground`;
+    const classesLinhaProgressoAConcluirAtual = `${classesBaseLinha} bg-linear-to-r from-muted-foreground to-amber-600`;
+    const classesLinhaProgressoAConcluirConcluida = `${classesBaseLinha} bg-linear-to-r from-muted-foreground to-green-800`;
 
     const etapaPosterior = () => {
+        if (!viagem.destino || !viagem.dias || !(viagem.viajantes_adultos + viagem.viajantes_criancas > 0)) {
+            setErros(["Por favor, preencha todos os dados iniciais antes de avançar."]);
+            return;
+        }
         if (etapa < 6) {
             atualizarEtapa(etapa + 1);
+            setErros([]);
         }
     }
 
@@ -52,7 +61,7 @@ export default function ProgressoViagemPersonalizada() {
                 <p className="text-foreground text-sm">{etapa === 1 ? "Planejando uma nova viagem" : dadosIniciais()}</p>
                 <div className="flex items-center gap-1.5">
                     <p className="text-muted-foreground text-sm">Orçamento necessário</p>
-                    <span className="text-indigo-950 text-sm">R$ 0,00</span>
+                    <span className="text-indigo-950 text-sm">{valorTotalViagem}</span>
                 </div>
             </div>
 
@@ -65,28 +74,79 @@ export default function ProgressoViagemPersonalizada() {
                         <Luggage className={classesIcones}/>
                     </div>
                     <div className={etapa === 2 ? classesLinhaProgressoConcluidaAtual : etapa > 2 ? classesLinhaProgressoConcluida : classesLinhaProgressoAConcluir}></div>
-                    <div className={etapa === 2 ? classesEtapaAtual : etapa > 2 ? classesEtapaConcluida : classesEtapaAConcluir}>
+                    <div className={etapa === 2 ? classesEtapaAtual : etapa > 2 && viagem.hospedagem ? classesEtapaConcluida : classesEtapaAConcluir}>
                         <Hotel className={classesIcones}/>
                     </div>
-                    <div className={etapa === 3 ? classesLinhaProgressoConcluidaAtual : etapa > 3 ? classesLinhaProgressoConcluida : classesLinhaProgressoAConcluir}></div>
-                    <div className={etapa === 3 ? classesEtapaAtual : etapa > 3 ? classesEtapaConcluida : classesEtapaAConcluir}>
+                    <div 
+                        className={
+                            etapa === 3 && viagem.hospedagem 
+                                ? classesLinhaProgressoConcluidaAtual // ETAPA ANTERIOR OK, ETAPA ATUAL EM PROGRESSO 
+                            : etapa === 3 && !viagem.hospedagem 
+                                ? classesLinhaProgressoAConcluirAtual // ETAPA ANTERIOR A CONCLUIR, ETAPA ATUAL EM PROGRESSO
+                            : etapa > 3 && viagem.hospedagem 
+                                ? classesLinhaProgressoConcluida // ETAPA ANTERIOR OK, ETAPA ATUAL OK
+                            : etapa > 3 && viagem.lazer.length >= 1 
+                                ? classesLinhaProgressoAConcluirConcluida // ETAPA ANTERIOR A CONCLUIR, ETAPA ATUAL OK
+                            : classesLinhaProgressoAConcluir // ETAPA ANTERIOR A CONCLUIR, ETAPA ATUAL A CONCLUIR
+                        } 
+                    ></div>
+                    <div className={etapa === 3 ? classesEtapaAtual : etapa > 3 && viagem.lazer.length >= 1 ? classesEtapaConcluida : classesEtapaAConcluir}>
                         <FerrisWheel className={classesIcones}/>
                     </div>
-                    <div className={etapa === 4 ? classesLinhaProgressoConcluidaAtual : etapa > 4 ? classesLinhaProgressoConcluida : classesLinhaProgressoAConcluir}></div>
-                    <div className={etapa === 4 ? classesEtapaAtual : etapa > 4 ? classesEtapaConcluida : classesEtapaAConcluir}>
+                    <div 
+                        className={
+                            etapa === 4 && viagem.lazer.length >= 1 
+                                ? classesLinhaProgressoConcluidaAtual // ETAPA ANTERIOR OK, ETAPA ATUAL EM PROGRESSO
+                            : etapa === 4 && !(viagem.lazer.length >= 1)
+                                ? classesLinhaProgressoAConcluirAtual // ETAPA ANTERIOR A CONCLUIR, ETAPA ATUAL EM PROGRESSO
+                            : etapa > 4 && viagem.lazer.length >= 1 
+                                ? classesLinhaProgressoConcluida // ETAPA ANTERIOR OK, ETAPA ATUAL OK
+                            : etapa > 4 && viagem.alimentacao.length >= 1
+                                ? classesLinhaProgressoAConcluirConcluida // ETAPA ANTERIOR A CONCLUIR, ETAPA ATUAL OK
+                            : classesLinhaProgressoAConcluir // ETAPA ANTERIOR A CONCLUIR, ETAPA ATUAL A CONCLUIR
+                        }
+                    ></div>
+                    <div className={etapa === 4 ? classesEtapaAtual : etapa > 4 && viagem.alimentacao.length >= 1 ? classesEtapaConcluida : classesEtapaAConcluir}>
                         <Utensils className={classesIcones}/>
                     </div>
-                    <div className={etapa === 5 ? classesLinhaProgressoConcluidaAtual : etapa > 5 ? classesLinhaProgressoConcluida : classesLinhaProgressoAConcluir}></div>
-                    <div className={etapa === 5 ? classesEtapaAtual : etapa > 5 ? classesEtapaConcluida : classesEtapaAConcluir}>
+                    <div 
+                        className={
+                            etapa === 5 && viagem.alimentacao.length >= 1 
+                                ? classesLinhaProgressoConcluidaAtual // ETAPA ANTERIOR OK, ETAPA ATUAL EM PROGRESSO
+                            : etapa === 5 && !(viagem.alimentacao.length >= 1)
+                                ? classesLinhaProgressoAConcluirAtual // ETAPA ANTERIOR A CONCLUIR, ETAPA ATUAL EM PROGRESSO
+                            : etapa > 5 && viagem.alimentacao.length >= 1 
+                                ? classesLinhaProgressoConcluida // ETAPA ANTERIOR OK, ETAPA ATUAL OK
+                            : etapa > 5 && viagem.transporte 
+                                ? classesLinhaProgressoAConcluirConcluida // ETAPA ANTERIOR A CONCLUIR, ETAPA ATUAL OK
+                            : classesLinhaProgressoAConcluir // ETAPA ANTERIOR A CONCLUIR, ETAPA ATUAL A CONCLUIR
+                        }
+                    ></div>
+                    <div className={etapa === 5 ? classesEtapaAtual : etapa > 5 && viagem.transporte ? classesEtapaConcluida : classesEtapaAConcluir}>
                         <BusFront className={classesIcones}/>
                     </div>
-                    <div className={etapa === 6 ? classesLinhaProgressoConcluidaAtual : etapa > 6 ? classesLinhaProgressoConcluida : classesLinhaProgressoAConcluir}></div>
+                    <div 
+                        className={
+                            etapa === 6 && viagem.transporte 
+                                ? classesLinhaProgressoConcluidaAtual // ETAPA ANTERIOR OK, ETAPA ATUAL EM PROGRESSO
+                            : etapa === 6 && !viagem.transporte
+                                ? classesLinhaProgressoAConcluirAtual // ETAPA ANTERIOR A CONCLUIR, ETAPA ATUAL EM PROGRESSO
+                            : classesLinhaProgressoAConcluir // ETAPA ANTERIOR A CONCLUIR, ETAPA ATUAL A CONCLUIR
+                        }
+                    ></div>  
                     <div className={etapa === 6 ? classesEtapaAtual : etapa > 6 ? classesEtapaConcluida : classesEtapaAConcluir}>
                         <Plane className={classesIcones}/>
                     </div>
                 </div>
 
                 <Button variant="ghost" size="icon-sm" className="hover:bg-transparent cursor-pointer" onClick={etapaPosterior} ><ArrowRight className={classesIcones} /></Button>
+            </div>
+
+            {/* Colocar os erros */}
+            <div className={`m-auto mt-2 ${erros.length > 0 ? 'block' : 'hidden'}`}>
+                {erros.map((erro, index) => (
+                    <p key={index} className="text-red-600 text-sm">{erro}</p>
+                ))}
             </div>
         </div>
     )

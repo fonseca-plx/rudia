@@ -6,6 +6,7 @@ export interface TipoContextoViagemPersonalizada {
     atualizarViagem: AtualizarViagem;
     atualizarEtapa: AtualizarEtapa;
     resetarViagemPersonalizada: ResetarViagemPersonalizada;
+    valorTotalViagem: string;
 }
 
 export interface EstadoViagemPersonalizada {

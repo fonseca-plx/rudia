@@ -6,12 +6,14 @@ import BarraPesquisa from "@/components/common/BarraPesquisa/BarraPesquisaGeral"
 import { Button } from "@/components/ui/button";
 import { ArrowUpDown, Filter } from "lucide-react";
 import { useViagemPersonalizada } from "@/contexts/ContextoViagemPersonalizada/ContextoViagemPersonalizada";
+import { useState } from "react";
+import ModalCardServico from "../Cards/ModalCardServico";
 
 export const servicosMock: ServicoGET[] = [
     {
         id: 1,
         nome: "Hotel Vista Azul",
-        descricao: "Hotel confortável com vista para o mar e café da manhã incluso.",
+        descricao: "Hotel confortável com vista para o mar e café da manhã incluso. lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
         avaliacao_geral: 4.6,
         preco_medio: 320,
         preco_minimo: 280,
@@ -243,6 +245,17 @@ interface AreaServicoProps {
 }
 
 export default function AreaServico({ titulo, placeholder, categoriaId }: AreaServicoProps) {
+    const { estado, atualizarAtributo } = useViagemPersonalizada();
+    const [servicoSelecionado, setServicoSelecionado] = useState<ServicoGET | null>(null);
+
+    const abrirModal = (servico: ServicoGET) => {
+        setServicoSelecionado(servico);
+    }
+
+    const fecharModal = () => {
+        setServicoSelecionado(null);
+    }
+
     return (
         <div className="flex flex-col mt-5 space-y-5">
             <h1 className="text-muted-foreground text-xl text-center my-5">{titulo}</h1>
@@ -267,11 +280,20 @@ export default function AreaServico({ titulo, placeholder, categoriaId }: AreaSe
                         <CardServico
                             key={ servico.id }
                             servico={ servico }
-                            onClick={ () => {alert("Click")} }
+                            onClick={ abrirModal }
+                            className="border border-amber-600"
                         />
                     ))
                 }
             </div>
+
+            {/* Modal do Card Clicado */}
+            <ModalCardServico 
+                servico={servicoSelecionado}
+                viagem={estado.viagem}
+                atualizarAtributo={atualizarAtributo}
+                onClose={fecharModal}
+            />
         </div>
     )
 }

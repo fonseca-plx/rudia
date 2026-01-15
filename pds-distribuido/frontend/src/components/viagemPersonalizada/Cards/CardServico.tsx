@@ -10,15 +10,15 @@ import { formatarPreco } from "@/lib/utils/formatacao";
 
 interface CardServicoProps {
     servico: ServicoGET;
-    onClick: () => void;
+    onClick: (servico: ServicoGET) => void;
     className?: string;
 }
 
 export default function CardServico({ servico, onClick, className }: CardServicoProps) {
     return (
         <Card 
-            onClick={onClick}
-            onKeyDown={(evento) => evento.key === 'Enter' && onClick()} 
+            onClick={() => onClick(servico)}
+            onKeyDown={(evento) => evento.key === 'Enter' && onClick(servico)} 
             tabIndex={0}
             role="button"
             aria-label={`Abrir detalhes do serviço ${servico.nome}`}
@@ -42,7 +42,7 @@ export default function CardServico({ servico, onClick, className }: CardServico
             </CardHeader>
             <CardContent className="flex items-center justify-between px-4 text-sm">
                 <div className="flex gap-0.5">
-                    {EstrelasAvaliacao(5)}
+                    {EstrelasAvaliacao(servico.avaliacao_geral)}
                 </div>
                 <p>{formatarPreco(servico.preco_medio)}</p>
             </CardContent>

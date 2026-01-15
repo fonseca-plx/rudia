@@ -1,9 +1,11 @@
 'use client';
 
-import { createContext, useContext, useEffect, useReducer } from "react";
+import { createContext, useContext, useEffect, useMemo, useReducer } from "react";
 import { estadoInicialViagemPersonalizada, reducer } from "./reducer";
 import { EstadoViagemPersonalizada, TipoContextoViagemPersonalizada } from "./types";
 import { ViagemPOST } from "@/types/viagem";
+import { servicosMock } from "@/components/viagemPersonalizada/EtapaServicos/AreaServico";
+import { formatarPreco } from "@/lib/utils/formatacao";
 
 const ContextoViagemPersonalizada = createContext<TipoContextoViagemPersonalizada | undefined>(undefined);
 
@@ -51,13 +53,47 @@ export const ViagemPersonalizadaProvider = ({ children }: { children: React.Reac
         despachar({ type: "RESETAR_VIAGEM_PERSONALIZADA" });
     }
 
+    const precoPorId = useMemo(() => {
+        return new Map(
+            servicosMock.map(s => [s.id, s.preco_medio])
+        );
+    }, [servicosMock]);
+
+    const calcularValorTotalViagem = (viagem: ViagemPOST) => {
+        const total = 
+            (viagem.hospedagem
+                ? precoPorId.get(viagem.hospedagem) ?? 0
+                : 0) +
+
+                (viagem.transporte
+                ? precoPorId.get(viagem.transporte) ?? 0
+                : 0) +
+
+                viagem.lazer.reduce(
+                (acc, id) => acc + (precoPorId.get(id) ?? 0),
+                0
+                ) +
+
+                viagem.alimentacao.reduce(
+                (acc, id) => acc + (precoPorId.get(id) ?? 0),
+                0
+            )
+
+        return formatarPreco(total);
+    }
+
+    const valorTotalViagem = useMemo(() => {
+        return calcularValorTotalViagem(estado.viagem);
+    }, [estado.viagem]);
+
     return (
         <ContextoViagemPersonalizada.Provider value={{
             estado,
             atualizarAtributo,
             atualizarViagem,
             atualizarEtapa,
-            resetarViagemPersonalizada
+            resetarViagemPersonalizada,
+            valorTotalViagem
         }}>
             {children}
         </ContextoViagemPersonalizada.Provider>

@@ -14,6 +14,10 @@ export default function EtapaFinal() {
 
     const { nome, descricao, visibilidade } = viagem;
 
+    const salvar = () => {
+        alert(JSON.stringify(viagem));
+    }
+
     const descartar = () => {
         atualizarEtapa(1);
         resetarViagemPersonalizada();
@@ -66,7 +70,11 @@ export default function EtapaFinal() {
 
                     {/* Salvar e Descartar Viagem */}
                     <div className="flex gap-2">
-                        <Button variant="outline" className="text-green-800 border-green-800 hover:text-green-800 hover:border-green-800 cursor-pointer">
+                        <Button 
+                            variant="outline" 
+                            className="text-green-800 border-green-800 hover:text-green-800 hover:border-green-800 cursor-pointer"
+                            onClick={ () => { salvar() } }
+                        >
                             <Check />
                             Salvar
                         </Button>
