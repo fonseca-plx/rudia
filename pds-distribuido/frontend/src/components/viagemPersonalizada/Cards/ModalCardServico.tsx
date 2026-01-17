@@ -20,6 +20,8 @@ import { BusFront, FerrisWheel, Hotel, MapPin, Utensils } from 'lucide-react';
 import { formatarPreco, montarEndereco } from '@/lib/utils/formatacao';
 import { EstrelasAvaliacao } from '@/components/common/EstrelasAvaliacao/EstrelasAvaliacao';
 import { TagGET } from '@/types/categoria';
+import CardAvaliacao from './CardAvaliacao';
+import { avaliacoes } from '@/lib/utils/dados/DadosMocados';
 
 interface ModalCardServicoProps {
     servico: ServicoGET | null;
@@ -160,7 +162,7 @@ export default function ModalCardServico({
                                 </p>
 
                                 <ul className="flex items-center gap-2">
-                                    {/* {listarTags(servico.)} */}
+                                    {listarTags(servico.tags)}
                                 </ul>
 
                                 <div className="flex items-center my-3 gap-2">
@@ -217,6 +219,17 @@ export default function ModalCardServico({
                                     Avaliações ({servico.total_avaliacoes})
                                 </h2>
                                 {/* CARDS DE AVALIAÇÃO LIMITADOS E SEM ANIMAÇÃO DE SCROLL INFINITO */}
+                                <div className='flex gap-3'>
+                                    { avaliacoes.slice(0, 3).map((avaliacao) => (
+                                        <CardAvaliacao
+                                            key={avaliacao.id}
+                                            avaliacao={avaliacao}
+                                        />
+                                    ))}
+                                </div>
+                                <div className='flex justify-end mt-4'>
+                                    <Button variant='default' size='sm' className='bg-amber-600 text-white hover:bg-amber-600 cursor-pointer'>Ver Mais</Button>
+                                </div>
                             </section>
                         </div>
                     </>

@@ -24,7 +24,7 @@ export default function PaginaCriarViagemPersonalizada() {
             return <AreaServico 
                 titulo={configServicos.titulo}
                 placeholder={configServicos.placeholder}
-                categoriaId={configServicos.categoriaId}
+                categoria={configServicos.categoria}
             />;
         }
 

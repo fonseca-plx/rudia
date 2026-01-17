@@ -23,8 +23,8 @@ export default function CardServico({ servico, onClick, className }: CardServico
             role="button"
             aria-label={`Abrir detalhes do serviço ${servico.nome}`}
             className={cn(
-                "w-[220px] h-[300px] p-0 gap-0 border-none rounded-sm overflow-hidden cursor-pointer transition-transform duration-300 ease-in-out hover:-translate-y-1",
-                className   
+                "w-[220px] h-[300px] p-0 gap-0 rounded-sm overflow-hidden cursor-pointer transition-transform duration-300 ease-in-out hover:-translate-y-1",
+                className  
             )}
         >
             <figure className="relative w-[220px] h-[180px]">

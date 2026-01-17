@@ -4,8 +4,8 @@ import { createContext, useContext, useEffect, useMemo, useReducer } from "react
 import { estadoInicialViagemPersonalizada, reducer } from "./reducer";
 import { EstadoViagemPersonalizada, TipoContextoViagemPersonalizada } from "./types";
 import { ViagemPOST } from "@/types/viagem";
-import { servicosMock } from "@/components/viagemPersonalizada/EtapaServicos/AreaServico";
 import { formatarPreco } from "@/lib/utils/formatacao";
+import { servicos } from "@/lib/utils/dados/DadosMocados";
 
 const ContextoViagemPersonalizada = createContext<TipoContextoViagemPersonalizada | undefined>(undefined);
 
@@ -55,9 +55,9 @@ export const ViagemPersonalizadaProvider = ({ children }: { children: React.Reac
 
     const precoPorId = useMemo(() => {
         return new Map(
-            servicosMock.map(s => [s.id, s.preco_medio])
+            servicos.map(s => [s.id, s.preco_medio])
         );
-    }, [servicosMock]);
+    }, [servicos]);
 
     const calcularValorTotalViagem = (viagem: ViagemPOST) => {
         const total = 

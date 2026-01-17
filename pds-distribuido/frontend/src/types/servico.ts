@@ -1,5 +1,5 @@
 import { Parceiro } from './usuario';
-import { CategoriaGET } from './categoria';
+import { CategoriaGET, TagGET } from './categoria';
 import { CidadeGET } from './cidadeEstado';
 
 export interface ServicoGET {
@@ -20,6 +20,7 @@ export interface ServicoGET {
     categoria: CategoriaGET;
     cidade: CidadeGET;
     endereco: EnderecoGET;
+    tags: TagGET[];
     total_avaliacoes: number; // Vem do Backend
 }
 
@@ -60,25 +61,25 @@ export interface EnderecoPOST {
     complemento?: string;
 }
 
-export const etapasServico: Record<number, { categoriaId: number; titulo: string; placeholder: string }> = {
+export const etapasServico: Record<number, { categoria: string; titulo: string; placeholder: string }> = {
     2: {
-        categoriaId: 1, // Hospedagem
-        titulo: 'Escolha a sua hospedagem',
-        placeholder: 'Pesquise por hospedagens',
+        categoria: 'Hospedagem',
+        titulo: 'Selecione onde deseja ficar',
+        placeholder: 'Pesquise por pousada, hotel...',
     },
     3: {
-        categoriaId: 3, // Lazer
-        titulo: 'Escolha sua diversão',
-        placeholder: 'Pesquise por atividades de lazer',
+        categoria: 'Lazer',
+        titulo: 'Selecione como deseja se divertir',
+        placeholder: 'Pesquise por passeios, parques...',
     },
     4: {
-        categoriaId: 2, // Alimentação
-        titulo: 'Escolha onde comer',
-        placeholder: 'Pesquise por restaurantes',
+        categoria: 'Alimentação',
+        titulo: 'Selecione o que deseja comer',
+        placeholder: 'Pesquise por restaurantes, bares...',
     },
     5: {
-        categoriaId: 4, // Transporte
-        titulo: 'Escolha seu transporte',
-        placeholder: 'Pesquise por transportes',
+        categoria: 'Transporte',
+        titulo: 'Selecione como deseja se locomover',
+        placeholder: 'Pesquise por ônibus, carro...',
     },
 } as const;
