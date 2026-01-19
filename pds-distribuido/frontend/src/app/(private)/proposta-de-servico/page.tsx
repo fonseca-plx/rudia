@@ -1,13 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { UploadCloud, X, Check } from "lucide-react";
-
-// Importações dos componentes Shadcn
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
   Select,
@@ -16,296 +11,217 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
+import { UploadCloud, X } from "lucide-react";
 
-export default function BusinessRegistration() {
+export default function FormularioDeServico() {
   const [step, setStep] = useState(1);
+  const [selectedDays, setSelectedDays] = useState<string[]>([]);
 
-  const nextStep = () => setStep((prev) => prev + 1);
-  const prevStep = () => setStep((prev) => (prev > 1 ? prev - 1 : prev));
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    alert("Dados enviados com sucesso!");
+  const toggleDay = (day: string) => {
+    setSelectedDays((prev) =>
+      prev.includes(day) ? prev.filter((d) => d !== day) : [...prev, day],
+    );
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] flex flex-col items-center py-10 px-4">
+    <div className="min-h-screen bg-[#f5f5f2] flex flex-col items-center py-12 px-4 font-sans">
       {/* Header */}
       <div className="text-center mb-8">
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">
+        <h1 className="text-2xl font-bold text-gray-900">
           A Rudiá abre as portas para a sua empresa!
         </h1>
-        <p className="text-gray-500 text-sm max-w-md mx-auto">
+        <p className="text-sm text-gray-500 max-w-md mt-2">
           Fale-nos um pouco sobre a sua empresa para que possamos posicioná-la
           da melhor forma em nossa plataforma
         </p>
       </div>
 
       {/* Card Principal */}
-      <div className="bg-white rounded-3xl shadow-sm w-full max-w-2xl p-6 md:p-10 border border-gray-100">
-        {/* Stepper Laranja */}
-        <div className="flex items-center justify-between mb-10 relative px-4">
-          <div className="absolute top-1/2 left-0 w-full h-[2px] bg-gray-200 -translate-y-1/2 z-0" />
+      <div className="bg-white rounded-2xl shadow-sm w-full max-w-2xl p-8 md:p-12">
+        {/* Progress Bar */}
+        <div className="relative flex items-center justify-between mb-12 w-full">
+          <div className="absolute h-0.5 w-full bg-gray-200 top-1/2 -translate-y-1/2 z-0" />
           <div
-            className="absolute top-1/2 left-0 h-[2px] bg-orange-500 transition-all duration-500 -translate-y-1/2 z-0"
-            style={{ width: `${((step - 1) / 2) * 100}%` }}
+            className="absolute h-0.5 bg-orange-500 top-1/2 -translate-y-1/2 z-0 transition-all duration-300"
+            style={{ width: step === 1 ? "0%" : "100%" }}
           />
-          {[1, 2, 3].map((s) => (
-            <div
-              key={s}
-              className={`w-5 h-5 rounded-full z-10 transition-colors duration-300 border-4 border-white shadow-sm flex items-center justify-center ${
-                s <= step ? "bg-orange-500" : "bg-gray-300"
-              }`}
-            >
-              {s < step && <Check className="text-white w-3 h-3" />}
-            </div>
-          ))}
+          <div
+            className={`w-4 h-4 rounded-full z-10 transition-colors duration-300 ${step >= 1 ? "bg-orange-500" : "bg-gray-300"}`}
+          />
+          <div
+            className={`w-4 h-4 rounded-full z-10 transition-colors duration-300 ${step === 2 ? "bg-orange-500" : "bg-gray-300"}`}
+          />
         </div>
 
-        <form onSubmit={step === 3 ? handleSubmit : (e) => e.preventDefault()}>
-          {/* ETAPA 1 */}
-          {step === 1 && (
-            <div className="space-y-4 animate-in fade-in duration-500">
-              <div className="space-y-2 text-center">
-                <Label className="text-sm font-bold">
-                  Selecione a categoria do seu negócio
-                </Label>
+        {step === 1 ? (
+          <div className="space-y-6">
+            <div className="text-center">
+              <Label className="text-lg font-semibold block mb-4">
+                Selecione a categoria do seu negócio
+              </Label>
+              <Select>
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Selecione a Categoria" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="gastronomia">Gastronomia</SelectItem>
+                  <SelectItem value="lazer">Lazer</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label>CNPJ</Label>
+                <Input placeholder="Digite o CNPJ" />
+              </div>
+              <div className="space-y-2">
+                <Label>Razão Social</Label>
+                <Input placeholder="Digite a Razão Social" />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label>CEP</Label>
+                <Input placeholder="Digite o CEP" />
+              </div>
+              <div className="space-y-2">
+                <Label>Endereço</Label>
+                <Input placeholder="Rua / Avenida" />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-4 gap-4">
+              <div className="space-y-2">
+                <Label>Número</Label>
+                <Input placeholder="Nº" />
+              </div>
+              <div className="space-y-2 col-span-2">
+                <Label>Cidade</Label>
+                <Input placeholder="Sua cidade" />
+              </div>
+              <div className="space-y-2">
+                <Label>Estado</Label>
+                <Input placeholder="UF" />
+              </div>
+            </div>
+
+            <div className="border-2 border-dashed border-gray-200 rounded-lg p-8 flex flex-col items-center justify-center text-gray-400 cursor-pointer hover:bg-gray-50 transition-colors">
+              <UploadCloud className="w-10 h-10 mb-2" />
+              <p>Envie-nos algumas fotos do seu negócio</p>
+            </div>
+
+            <Button
+              onClick={() => setStep(2)}
+              className="w-full bg-green-600 hover:bg-green-700 text-white font-bold h-[44px] rounded-xl transition-all"
+            >
+              Continuar
+            </Button>
+          </div>
+        ) : (
+          <div className="space-y-6">
+            <div className="text-center space-y-4">
+              <Label className="text-lg font-semibold block">
+                Faixa de Preço
+              </Label>
+              <p className="text-xs text-gray-500">
+                Defina um preço mínimo e máximo para os serviços
+              </p>
+              <div className="grid grid-cols-2 gap-4">
+                <Input placeholder="Preço mínimo (R$)" />
+                <Input placeholder="Preço máximo (R$)" />
+              </div>
+            </div>
+
+            <div className="text-center space-y-4">
+              <Label className="text-lg font-semibold block">
+                Horários e Dias da Semana
+              </Label>
+              <div className="grid grid-cols-2 gap-4">
                 <Select>
-                  <SelectTrigger className="w-full h-10 rounded-xl bg-gray-50/50">
-                    <SelectValue placeholder="Selecione a Categoria" />
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="00:00 h" />
                   </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="gastronomia">Gastronomia</SelectItem>
-                    <SelectItem value="hospedagem">Hospedagem</SelectItem>
-                  </SelectContent>
+                </Select>
+                <Select>
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="00:00 h" />
+                  </SelectTrigger>
                 </Select>
               </div>
-
-              {/* CNPJ e Razão Social lado a lado */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-1">
-                  <Label className="text-xs font-bold">CNPJ</Label>
-                  <Input
-                    placeholder="Digite o CNPJ"
-                    className="h-10 rounded-xl"
-                  />
-                </div>
-                <div className="space-y-1">
-                  <Label className="text-xs font-bold">Razão Social</Label>
-                  <Input
-                    placeholder="Digite a Razão Social"
-                    className="h-10 rounded-xl"
-                  />
-                </div>
-              </div>
-
-              {/* CPF e Endereço lado a lado */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-1">
-                  <Label className="text-xs font-bold">CPF</Label>
-                  <Input
-                    placeholder="Digite o CPF"
-                    className="h-10 rounded-xl"
-                  />
-                </div>
-                <div className="space-y-1">
-                  <Label className="text-xs font-bold">Endereço</Label>
-                  <Input
-                    placeholder="Digite a Rua / Avenida"
-                    className="h-10 rounded-xl"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-4 md:grid-cols-6 gap-3">
-                <div className="col-span-1 space-y-1">
-                  <Label className="text-xs font-bold">Nº</Label>
-                  <Input placeholder="Nº" className="h-10 rounded-xl" />
-                </div>
-                <div className="col-span-2 md:col-span-4 space-y-1">
-                  <Label className="text-xs font-bold block text-center">
-                    Cidade
-                  </Label>
-                  <Input
-                    placeholder="Digite a Cidade"
-                    className="h-10 rounded-xl"
-                  />
-                </div>
-                <div className="col-span-1 space-y-1">
-                  <Label className="text-xs font-bold">UF</Label>
-                  <Input placeholder="UF" className="h-10 rounded-xl" />
-                </div>
-              </div>
-
-              <div className="space-y-1">
-                <Label className="text-xs font-bold">Complemento</Label>
-                <Input
-                  placeholder="Digite o complemento"
-                  className="h-10 rounded-xl"
-                />
-              </div>
-
-              <div className="text-center pt-4 border-t space-y-2">
-                <Label className="text-sm font-bold block text-center">
-                  Capacidade
-                </Label>
-                <p className="text-[10px] text-gray-400">
-                  Capacidade máxima de pessoas*
-                </p>
-                <Input
-                  placeholder="Apenas números"
-                  className="h-10 rounded-xl text-center"
-                />
-              </div>
-
-              <Button
-                onClick={nextStep}
-                type="button"
-                className="w-full h-10 bg-green-600 hover:bg-green-700 text-white rounded-xl font-bold transition-all"
-              >
-                Continuar
-              </Button>
-            </div>
-          )}
-
-          {/* ETAPA 2 */}
-          {step === 2 && (
-            <div className="space-y-6 animate-in slide-in-from-right-4 duration-500">
-              <div className="space-y-2 text-center">
-                <Label className="text-sm font-bold block text-center">
-                  Faixa de Preço
-                </Label>
-                <p className="text-xs text-gray-500 text-center">
-                  Defina um preço mínimo e máximo para os serviços ofertados por
-                  sua empresa
-                </p>
-              </div>
-              <div className="flex gap-4 justify-center">
-                <Input placeholder="Mínimo (R$)" className="h-10 rounded-xl" />
-                <Input placeholder="Máximo (R$)" className="h-10 rounded-xl" />
-              </div>
-
-              <div className="space-y-3">
-                <h3 className="font-bold text-center text-sm mb-4">
-                  Horários e Dias da Semana
-                </h3>
-                {[
-                  "Segunda-feira",
-                  "Terça-feira",
-                  "Quarta-feira",
-                  "Quinta-feira",
-                  "Sexta-feira",
-                  "Sábado",
-                  "Domingo",
-                ].map((day) => (
-                  <div key={day} className="flex items-center justify-between">
-                    <div className="flex items-center space-x-2">
-                      <Checkbox
-                        id={day}
-                        defaultChecked
-                        className="w-4 h-4 data-[state=checked]:bg-orange-500"
-                      />
-                      <Label htmlFor={day} className="text-xs">
-                        {day}
-                      </Label>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-[10px] text-gray-400">De:</span>
-                      <Input
-                        placeholder="00:00 h"
-                        className="w-16 h-8 text-[10px] text-center rounded-lg"
-                      />
-                      <span className="text-[10px] text-gray-400">Às:</span>
-                      <Input
-                        placeholder="00:00 h"
-                        className="w-16 h-8 text-[10px] text-center rounded-lg"
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex gap-3">
-                <Button
-                  onClick={prevStep}
-                  variant="ghost"
-                  className="w-1/4 h-10 rounded-xl font-bold"
-                >
-                  Voltar
-                </Button>
-                <Button
-                  onClick={nextStep}
-                  type="button"
-                  className="w-3/4 h-10 bg-green-600 hover:bg-green-700 text-white rounded-xl font-bold transition-all"
-                >
-                  Continuar
-                </Button>
+              <div className="flex justify-between gap-1">
+                {["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sab"].map(
+                  (day) => (
+                    <button
+                      key={day}
+                      type="button"
+                      onClick={() => toggleDay(day)}
+                      className={`px-3 py-1 text-xs border rounded-full transition-colors cursor-pointer ${
+                        selectedDays.includes(day)
+                          ? "bg-zinc-800 text-white border-zinc-800"
+                          : "bg-white text-gray-500 border-gray-300"
+                      }`}
+                    >
+                      {day}
+                    </button>
+                  ),
+                )}
               </div>
             </div>
-          )}
 
-          {/* ETAPA 3 */}
-          {step === 3 && (
-            <div className="space-y-6 animate-in slide-in-from-right-4 duration-500">
-              <div className="space-y-2">
-                <Label className="text-center block text-sm font-bold">
-                  Descrição
-                </Label>
+            <div className="space-y-2">
+              <Label className="text-lg font-semibold block text-center">
+                Descrição
+              </Label>
+              <div className="px-2">
                 <Textarea
                   placeholder="Forneça uma descrição do seu negócio"
-                  className="min-h-[120px] rounded-xl" // Mantido maior conforme solicitado
+                  className="min-h-[100px] resize-none"
                 />
-              </div>
-
-              <div className="space-y-3">
-                <Label className="text-center block text-sm font-bold">
-                  Tags
-                </Label>
-                <Input
-                  placeholder="Selecione Tags"
-                  className="h-10 rounded-xl"
-                />
-                <div className="flex flex-wrap gap-2 justify-center">
-                  {["Praia", "Lazer", "Gastronomia"].map((tag) => (
-                    <div
-                      key={tag}
-                      className="bg-zinc-800 text-white px-2 py-1 rounded-lg text-[10px] flex items-center gap-2"
-                    >
-                      {tag} <X size={12} className="cursor-pointer" />
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* UploadCloud mantido maior conforme solicitado */}
-              <div className="border-2 border-dashed border-gray-200 rounded-2xl p-8 flex flex-col items-center justify-center text-gray-400 hover:bg-orange-50/30 cursor-pointer transition-all group">
-                <UploadCloud
-                  size={32}
-                  className="mb-2 group-hover:text-orange-500"
-                />
-                <p className="text-xs font-medium">
-                  Envie-nos algumas fotos do seu negócio
-                </p>
-              </div>
-
-              <div className="flex gap-3">
-                <Button
-                  onClick={prevStep}
-                  variant="ghost"
-                  className="w-1/4 h-10 rounded-xl font-bold text-xs"
-                >
-                  Voltar
-                </Button>
-                <Button
-                  type="submit"
-                  className="w-3/4 h-10 bg-orange-500 hover:bg-orange-600 text-white rounded-xl font-bold transition-all"
-                >
-                  Enviar
-                </Button>
               </div>
             </div>
-          )}
-        </form>
+
+            <div className="space-y-4 text-center">
+              <Label className="text-lg font-semibold block">Tags</Label>
+              <Input placeholder="Selecione Tags que representem seu negócio" />
+              {/* Tags selecionadas */}
+              {/*
+              <div className="flex flex-wrap gap-2 justify-center">
+                {["Praia", "Lazer", "Gastronomia", "Família", "Natureza"].map(
+                  (tag) => (
+                    <span
+                      key={tag}
+                      className="bg-zinc-800 text-white px-3 py-1 rounded-xl flex items-center gap-2 text-xs"
+                    >
+                      {tag}{" "}
+                      <X className="w-3 h-3 cursor-pointer hover:text-red-400 transition-colors" />
+                    </span>
+                  ),
+                )}
+              </div>
+              */}
+            </div>
+
+            {/* Container de Botões da Etapa 2 */}
+            <div className="flex gap-4 w-full">
+              <Button
+                variant="outline"
+                onClick={() => setStep(1)}
+                className="flex-1 border-gray-300 text-gray-700 font-bold h-11 rounded-xl hover:bg-gray-100 transition-all"
+              >
+                Voltar
+              </Button>
+              <Button
+                className="flex-2 bg-orange-500 hover:bg-orange-600 text-white font-bold h-11 rounded-xl transition-all"
+                onClick={() => alert("Formulário Enviado!")}
+              >
+                Enviar
+              </Button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
