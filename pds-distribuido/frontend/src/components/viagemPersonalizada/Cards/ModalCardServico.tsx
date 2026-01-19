@@ -177,19 +177,15 @@ export default function ModalCardServico({
                                         onClick={() =>
                                             selecionarServico(servico.id)
                                         }
-                                        variant="outline"
+                                        variant="default"
                                         type="button"
                                         size="sm"
-                                        className="text-xs cursor-pointer"
+                                        className="text-xs text-white cursor-pointer border-0"
                                         style={{
-                                            color: estaSelecionado()
-                                                ? '#1D632E'
-                                                : '#E56C00',
-                                            border: `2px solid ${
+                                            backgroundColor: 
                                                 estaSelecionado()
                                                     ? '#1D632E'
-                                                    : '#E56C00'
-                                            }`,
+                                                    : '#E56C00',
                                         }}
                                     >
                                         {estaSelecionado() ? (
@@ -228,7 +224,7 @@ export default function ModalCardServico({
                                     ))}
                                 </div>
                                 <div className='flex justify-end mt-4'>
-                                    <Button variant='default' size='sm' className='bg-amber-600 text-white hover:bg-amber-600 cursor-pointer'>Ver Mais</Button>
+                                    <Button variant='outline' size='sm' className='border-amber-600 text-amber-600 hover:border-amber-600 hover:text-amber-600 cursor-pointer'>Ver Mais</Button>
                                 </div>
                             </section>
                         </div>

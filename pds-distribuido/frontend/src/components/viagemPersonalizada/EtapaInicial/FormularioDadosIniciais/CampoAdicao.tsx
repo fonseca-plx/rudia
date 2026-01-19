@@ -104,7 +104,7 @@ export default function CampoAdicao() {
             >
                 <div className="flex flex-col items-center gap-4">
                     <div className="flex justify-between items-center w-full">
-                        {rotulo('Adultos', '18 anos ou mais')}
+                        {rotulo('Adultos', '13 anos ou mais')}
                         {controle(viagem.viajantes_adultos, (valor) =>
                             atualizarAtributo('viajantes_adultos', valor),
                         )}
@@ -114,7 +114,7 @@ export default function CampoAdicao() {
                     <div className="w-full border"></div>
 
                     <div className="flex justify-between items-center w-full">
-                        {rotulo('Crianças', '0 a 17 anos')}
+                        {rotulo('Crianças', '0 a 12 anos')}
                         {controle(viagem.viajantes_criancas, (valor) =>
                             atualizarAtributo('viajantes_criancas', valor),
                         )}
