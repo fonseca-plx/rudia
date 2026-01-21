@@ -1,0 +1,52 @@
+import { Visibilidade } from '@/types/geral';
+import { AcaoViagemPersonalizada, EstadoViagemPersonalizada } from './types';
+
+export const estadoInicialViagemPersonalizada: EstadoViagemPersonalizada = {
+    etapa: 1,
+    viagem: {
+        nome: '',
+        descricao: '',
+        dias: null,
+        viajantes_adultos: 0,
+        viajantes_criancas: 0,
+        visibilidade: Visibilidade.PRIVADO,
+        destino: null,
+        hospedagem: null,
+        lazer: [],
+        alimentacao: [],
+        transporte: null,
+    },
+};
+
+export const reducer = (
+    state: EstadoViagemPersonalizada,
+    action: AcaoViagemPersonalizada,
+): EstadoViagemPersonalizada => {
+    switch (action.type) {
+        case 'ATUALIZAR_ATRIBUTO':
+            const campo = action.payload.campo;
+
+            return {
+                ...state,
+                viagem: {
+                    ...state.viagem,
+                    [campo]: action.payload.valor,
+                },
+            };
+
+        case 'ATUALIZAR_VIAGEM':
+            return { ...state, viagem: action.payload };
+
+        case 'ATUALIZAR_ETAPA':
+            return { ...state, etapa: action.payload };
+        
+        case 'CARREGAR_DADOS_SALVOS':
+            return action.payload;
+
+        case 'RESETAR_VIAGEM_PERSONALIZADA':
+            return estadoInicialViagemPersonalizada;
+        
+        default:
+            return state;
+    }
+};
