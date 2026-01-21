@@ -6,7 +6,7 @@ export const SessaoDeCards = ({ titulo }: { titulo: string }) => {
 		{
 			id: 1,
 			titulo: "Praias de Natal",
-			imagem: "/imagens/lazer.png",
+			imagem: "/imagens/informativos/lazer.png",
 			usuario: {
 				nome: "João Silva",
 				avatar: "https://i.pravatar.cc/150?u=joao",
@@ -16,7 +16,7 @@ export const SessaoDeCards = ({ titulo }: { titulo: string }) => {
 		{
 			id: 2,
 			titulo: "Comida de Rua em SP",
-			imagem: "/imagens/alimentacao.png",
+			imagem: "/imagens/informativos/alimentacao.png",
 			usuario: {
 				nome: "Maria Costa",
 				avatar: "https://i.pravatar.cc/150?u=maria",
@@ -26,7 +26,7 @@ export const SessaoDeCards = ({ titulo }: { titulo: string }) => {
 		{
 			id: 3,
 			titulo: "Hospedagem em Foz",
-			imagem: "/imagens/hospedagem.png",
+			imagem: "/imagens/informativos/hospedagem.png",
 			usuario: {
 				nome: "Carlos Pereira",
 				avatar: "https://i.pravatar.cc/150?u=carlos",
@@ -36,7 +36,7 @@ export const SessaoDeCards = ({ titulo }: { titulo: string }) => {
 		{
 			id: 4,
 			titulo: "Transporte no Rio",
-			imagem: "/imagens/transporte.png",
+			imagem: "/imagens/informativos/transporte.png",
 			usuario: {
 				nome: "Ana Souza",
 				avatar: "https://i.pravatar.cc/150?u=ana",
@@ -46,7 +46,7 @@ export const SessaoDeCards = ({ titulo }: { titulo: string }) => {
 		{
 			id: 5,
 			titulo: "Passeio em Curitiba",
-			imagem: "/imagens/lazer.png",
+			imagem: "/imagens/informativos/lazer.png",
 			usuario: {
 				nome: "Pedro Martins",
 				avatar: "https://i.pravatar.cc/150?u=pedro",
@@ -56,7 +56,7 @@ export const SessaoDeCards = ({ titulo }: { titulo: string }) => {
 		{
 			id: 6,
 			titulo: "Sabores da Bahia",
-			imagem: "/imagens/alimentacao.png",
+			imagem: "/imagens/informativos/alimentacao.png",
 			usuario: {
 				nome: "Juliana Lima",
 				avatar: "https://i.pravatar.cc/150?u=juliana",
@@ -66,7 +66,7 @@ export const SessaoDeCards = ({ titulo }: { titulo: string }) => {
 		{
 			id: 7,
 			titulo: "Descanso em Minas",
-			imagem: "/imagens/hospedagem.png",
+			imagem: "/imagens/informativos/hospedagem.png",
 			usuario: {
 				nome: "Lucas Fernandes",
 				avatar: "https://i.pravatar.cc/150?u=lucas",
@@ -76,7 +76,7 @@ export const SessaoDeCards = ({ titulo }: { titulo: string }) => {
 		{
 			id: 8,
 			titulo: "Aventura na Amazônia",
-			imagem: "/imagens/transporte.png",
+			imagem: "/imagens/informativos/transporte.png",
 			usuario: {
 				nome: "Beatriz Alves",
 				avatar: "https://i.pravatar.cc/150?u=beatriz",

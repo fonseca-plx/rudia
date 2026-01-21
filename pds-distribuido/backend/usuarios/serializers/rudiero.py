@@ -103,3 +103,11 @@ class RudieroDetalheSerializer(serializers.ModelSerializer):
             'last_login',
         ]
         read_only_fields = ['id', 'date_joined', 'last_login']
+
+class RudieroResumoSerializer(serializers.ModelSerializer):
+    """Serializer resumido de Rudiero (para uso em nested serializers)"""
+    
+    class Meta:
+        model = Rudiero
+        fields = ['id', 'username', 'nome', 'email']
+        read_only_fields = ['id']

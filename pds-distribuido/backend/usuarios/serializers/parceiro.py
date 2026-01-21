@@ -116,3 +116,18 @@ class ParceiroDetalheSerializer(serializers.ModelSerializer):
                 'comentario_moderador': proposta.comentario_moderador,
             }
         return None
+
+
+class ParceiroResumoSerializer(serializers.Serializer):
+    """Serializer resumido de Parceiro (para nested)"""
+    id = serializers.IntegerField(read_only=True)
+    username = serializers.CharField(read_only=True)
+    nome_fantasia = serializers.CharField(read_only=True)
+    foto_perfil_url = serializers.SerializerMethodField(read_only=True)
+    
+    def get_foto_perfil_url(self, obj):
+        """Retorna URL completa da foto de perfil"""
+        request = self.context.get('request')
+        if obj.foto_perfil and request:
+            return request.build_absolute_uri(obj.foto_perfil.url)
+        return None
