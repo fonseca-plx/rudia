@@ -14,6 +14,15 @@ export const ENDPOINTS_AUTENTICACAO = {
     ME: '/usuarios/auth/me',
 } as const;
 
+export const ENDPOINTS_CIDADES_ESTADOS = {
+    CIDADES: '/localizacao/cidades',
+    ESTADOS: '/localizacao/estados',
+} as const;
+
+export const ENDPOINTS_SERVICOS = {
+    SERVICOS: '/servicos/categorias',
+} as const;
+
 // LOCAL STORAGE KEYS
 export const LOCAL_STORAGE_TOKEN_ACCESS = 'rudia_token_access';
 export const LOCAL_STORAGE_TOKEN_REFRESH = 'rudia_token_refresh';

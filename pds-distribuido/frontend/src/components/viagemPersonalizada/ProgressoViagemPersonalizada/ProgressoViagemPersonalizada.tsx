@@ -6,11 +6,11 @@ import { useViagemPersonalizada } from "@/contexts/ContextoViagemPersonalizada/C
 import { formatarDias } from "@/lib/utils/formatacao";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, BusFront, FerrisWheel, Hotel, Luggage, Plane, Utensils } from "lucide-react";
-
-import { cidadesMock } from "../EtapaInicial/FormularioDadosIniciais/CampoSelecao";
+import { useObterCidades } from "@/hooks/useObterCidades";
 
 export default function ProgressoViagemPersonalizada() {
     const [erros, setErros] = useState<string[]>([]);
+    const { cidades, carregando, erro } = useObterCidades();
     const { estado, atualizarEtapa, valorTotalViagem } = useViagemPersonalizada();
     const { etapa, viagem } = estado;
 
@@ -49,7 +49,7 @@ export default function ProgressoViagemPersonalizada() {
 
     const dadosIniciais = () => {
         const rudieros = viagem.viajantes_adultos + viagem.viajantes_criancas;
-        const destino = cidadesMock.find((cidade) => cidade.id === viagem.destino)?.nome || "Destino não selecionado";
+        const destino = cidades?.results.find((cidade) => cidade.id === viagem.destino)?.nome || "Destino não selecionado";
 
         return <>Viagem de <strong>{formatarDias(viagem.dias)}</strong> para <strong>{destino}</strong> com <strong>{rudieros} {rudieros === 1 ? 'rudiero' : 'rudieros'}</strong></>;
     }

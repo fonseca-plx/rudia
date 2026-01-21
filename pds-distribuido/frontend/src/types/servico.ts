@@ -83,3 +83,10 @@ export const etapasServico: Record<number, { categoria: string; titulo: string; 
         placeholder: 'Pesquise por ônibus, carro...',
     },
 } as const;
+
+// Fetchs Servicos
+
+export interface RespostaServicos {
+    count: number;
+    results: ServicoGET[];
+}

@@ -3,6 +3,7 @@ export interface CidadeGET {
     id: number;
     nome: string;
     estado: EstadoGET;
+    total_imagens: number;
 }
 export interface CidadePOST {
     nome: string;
@@ -21,4 +22,11 @@ export interface EstadoGET extends EstadoPOST {
 export interface EstadoPOST {
     nome: string;
     sigla: SiglaUF;
+}
+
+// Fetchs Cidades/Estado
+
+export interface RespostaCidades {
+    count: number;
+    results: CidadeGET[];
 }
