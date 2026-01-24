@@ -2,12 +2,22 @@ import React from "react";
 import { Label } from "@/components/ui/label";
 import { Select, SelectTrigger, SelectValue } from "@/components/ui/select";
 
+interface Horarios {
+  inicio: string;
+  fim: string;
+  dias: string[];
+}
+
 interface HorariosDiasSemanaFormProps {
+  value: Horarios;
+  onChange: (value: Horarios) => void;
   selectedDays: string[];
   toggleDay: (day: string) => void;
 }
 
 export default function HorariosDiasSemanaForm({
+  value,
+  onChange,
   selectedDays,
   toggleDay,
 }: HorariosDiasSemanaFormProps) {
@@ -17,12 +27,12 @@ export default function HorariosDiasSemanaForm({
         Horários e Dias da Semana
       </Label>
       <div className="grid grid-cols-2 gap-4">
-        <Select>
+        <Select value={value.inicio} onValueChange={v => onChange({ ...value, inicio: v })}>
           <SelectTrigger className="w-full">
             <SelectValue placeholder="00:00 h" />
           </SelectTrigger>
         </Select>
-        <Select>
+        <Select value={value.fim} onValueChange={v => onChange({ ...value, fim: v })}>
           <SelectTrigger className="w-full">
             <SelectValue placeholder="00:00 h" />
           </SelectTrigger>

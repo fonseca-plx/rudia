@@ -8,13 +8,18 @@ import {
   SelectItem,
 } from "@/components/ui/select";
 
-export default function CategoriaNegocioForm() {
+interface CategoriaNegocioFormProps {
+  value: string;
+  onChange: (value: string) => void;
+}
+
+export default function CategoriaNegocioForm({ value, onChange }: CategoriaNegocioFormProps) {
   return (
     <div className="text-center">
       <Label className="text-lg font-semibold block mb-4">
         Selecione a categoria do seu negócio
       </Label>
-      <Select>
+      <Select value={value} onValueChange={onChange}>
         <SelectTrigger className="w-full">
           <SelectValue placeholder="Selecione a Categoria" />
         </SelectTrigger>
