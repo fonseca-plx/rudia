@@ -5,13 +5,14 @@ export interface TipoContextoViagemPersonalizada {
     atualizarAtributo: AtualizarAtributo;
     atualizarViagem: AtualizarViagem;
     atualizarEtapa: AtualizarEtapa;
+    atualizarValorTotal: AtualizarValorTotal;
     resetarViagemPersonalizada: ResetarViagemPersonalizada;
-    valorTotalViagem: string;
 }
 
 export interface EstadoViagemPersonalizada {
     etapa: number;
     viagem: ViagemPOST;
+    valor_total: number;
 }
 
 export type AtualizarAtributo = <
@@ -31,10 +32,12 @@ export type AcaoAtualizarAtributo<
 export type AtualizarViagem = (payload: ViagemPOST) => void;
 export type AtualizarEtapa = (etapa: number) => void;
 export type ResetarViagemPersonalizada = () => void;
+export type AtualizarValorTotal = (valor_total: number) => void;
 
 export type AcaoViagemPersonalizada =
     | AcaoAtualizarAtributo
     | { type: "ATUALIZAR_VIAGEM"; payload: ViagemPOST }
     | { type: "ATUALIZAR_ETAPA"; payload: number }
     | { type: "CARREGAR_DADOS_SALVOS"; payload: EstadoViagemPersonalizada }
-    | { type: "RESETAR_VIAGEM_PERSONALIZADA" };
+    | { type: "RESETAR_VIAGEM_PERSONALIZADA" }
+    | { type: "ATUALIZAR_VALOR_TOTAL"; payload: number };

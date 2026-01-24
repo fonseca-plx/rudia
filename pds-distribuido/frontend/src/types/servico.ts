@@ -2,9 +2,8 @@ import { Parceiro } from './usuario';
 import { CategoriaGET, TagGET } from './categoria';
 import { CidadeGET } from './cidadeEstado';
 
-// Mudanças
-
-export interface ServicoTemporario1 {
+// Mudanças Temporarias
+export interface ServicoCompleto {
     id: number;
     nome: string;
     descricao: string;
@@ -48,7 +47,7 @@ export interface ServicoTemporario1 {
         hora_abertura: string;
         hora_fechamento: string;
     }[];
-    avaliacao_resumo: {
+    avaliacoes_resumo: {
         media_geral: number;
         total: number;
         distribucao: {
@@ -59,11 +58,35 @@ export interface ServicoTemporario1 {
             uma_estrela: number;
         }[];
     }
-    ultimas_avaliacoes: [];
-    
+    ultimas_avaliacoes: {
+        id: number;
+        nota: number;
+        comentario: string;
+        rudiero_username: string;
+        rudiero_nome: string;
+        rudiero_foto: string | null;
+        data_avaliacao: Date;
+    }[];
+    links: {
+        avaliacoes: string;
+        categoria: string;
+    }
+}
+
+export interface ServicosCard {
+    id: number;
+    nome: string;
+    descricao: string;
+    imagem_capa_url: string;
+    avaliacao_geral: number;
+    preco_medio: number;
+    categoria_nome: string;
+    cidade_nome: string;
+    cidade_estado: string;
 }
 
 
+// Serviço (Geral)
 export interface ServicoGET {
     id: number;
     nome: string;

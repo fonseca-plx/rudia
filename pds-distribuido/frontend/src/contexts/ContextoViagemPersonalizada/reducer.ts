@@ -16,6 +16,7 @@ export const estadoInicialViagemPersonalizada: EstadoViagemPersonalizada = {
         alimentacao: [],
         transporte: null,
     },
+    valor_total: 0,
 };
 
 export const reducer = (
@@ -45,6 +46,9 @@ export const reducer = (
 
         case 'RESETAR_VIAGEM_PERSONALIZADA':
             return estadoInicialViagemPersonalizada;
+        
+        case 'ATUALIZAR_VALOR_TOTAL':
+            return { ...state, valor_total: action.payload };
         
         default:
             return state;

@@ -52,6 +52,7 @@ export type DadosResposta = DadosRespostaSucesso | DadosRespostaFalha;
 export interface TokensAutenticacao {
     access: string;
     refresh: string;
+    identificador_usuario: number;
 }
 
 export type TipoTokenAutenticacao = 'ACCESS' | 'REFRESH';

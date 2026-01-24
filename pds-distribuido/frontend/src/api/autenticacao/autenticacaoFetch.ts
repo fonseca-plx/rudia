@@ -35,13 +35,6 @@ const processarDados = async (
             return normalizarErroAPI(dados);
         }
 
-        if (dados?.access && dados?.refresh) {
-            guardarTokens({
-                access: dados.access,
-                refresh: dados.refresh,
-            });
-        }
-
         const chavesUsuario = [
             'rudiero',
             'parceiro',
@@ -55,6 +48,14 @@ const processarDados = async (
 
         if (chave) {
             usuario = dados[chave] as UsuarioDetalhe;
+        }
+
+        if (dados?.access && dados?.refresh) {
+            guardarTokens({
+                access: dados.access,
+                refresh: dados.refresh,
+                identificador_usuario: usuario?.id!,
+            });
         }
 
         return {
@@ -171,6 +172,7 @@ const normalizarErroAPI = (
 const guardarTokens = (tokens: TokensAutenticacao): void => {
     localStorage.setItem('access', tokens.access);
     localStorage.setItem('refresh', tokens.refresh);
+    localStorage.setItem('identificador_usuario', tokens.identificador_usuario.toString());
 }
 
 export const obterToken = async (

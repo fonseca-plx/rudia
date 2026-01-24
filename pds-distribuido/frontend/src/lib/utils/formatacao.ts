@@ -1,4 +1,4 @@
-import { ServicoGET } from "@/types/servico";
+import { ServicoCompleto, ServicoGET } from "@/types/servico";
 
 
 // Formatação para Datas no Formato ISO - AAAA-MM-DD
@@ -22,9 +22,16 @@ export const formatarCEP = (cep?: string) => {
     return `${numeros?.slice(0, 5)}-${numeros?.slice(5, 8)}`;
 };
 
-export const montarEndereco = ({ endereco, cidade }: ServicoGET) => {
+// Montar Endereço Correto!
+// export const montarEndereco = ({ endereco, cidade }: ServicoGET) => {
+//     return `${endereco.logradouro}, ${endereco.numero}, ${cidade.nome} - ${
+//         cidade.estado.sigla
+//     }, ${formatarCEP(endereco.cep)}`;
+// };
+
+export const montarEndereco = ({ endereco, cidade }: ServicoCompleto) => {
     return `${endereco.logradouro}, ${endereco.numero}, ${cidade.nome} - ${
-        cidade.estado.sigla
+        cidade.estado_sigla
     }, ${formatarCEP(endereco.cep)}`;
 };
 

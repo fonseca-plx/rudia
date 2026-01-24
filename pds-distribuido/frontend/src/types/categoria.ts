@@ -1,6 +1,13 @@
 // Categoria/TAG (SERVIÇOS)
 export type CategoriaNome = "Hospedagem" | "Lazer" | "Alimentação" | "Transporte";
 
+// Temporario
+export interface CategoriaServico {
+    id: number;
+    nome: string;
+    total_servicos: number;
+}
+
 export interface CategoriaGET extends CategoriaPOST {
     id: number;
 }

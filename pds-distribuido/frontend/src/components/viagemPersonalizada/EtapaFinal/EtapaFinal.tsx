@@ -1,31 +1,72 @@
 'use client';
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { useViagemPersonalizada } from "@/contexts/ContextoViagemPersonalizada/ContextoViagemPersonalizada";
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada/ContextoViagemPersonalizada';
 
-import { Check, Lock, Unlock, X } from "lucide-react";
-import { Visibilidade } from "@/types/geral";
+import { Check, Lock, Unlock, X } from 'lucide-react';
+import { Visibilidade } from '@/types/geral';
+import { useState } from 'react';
+import CaixaMensagens from '@/components/common/CaixaMensagens/CaixaMensagens';
 
 export default function EtapaFinal() {
-    const { estado, atualizarAtributo, atualizarEtapa, resetarViagemPersonalizada } = useViagemPersonalizada();
+    const {
+        estado,
+        atualizarAtributo,
+        atualizarEtapa,
+        resetarViagemPersonalizada,
+    } = useViagemPersonalizada();
     const { viagem } = estado;
 
-    const { nome, descricao, visibilidade } = viagem;
+    const {
+        nome,
+        descricao,
+        visibilidade,
+        hospedagem,
+        lazer,
+        alimentacao,
+        transporte,
+    } = viagem;
+
+    const [erro, setErro] = useState<string | null>(null);
 
     const salvar = () => {
+        if (
+            !nome ||
+            !descricao ||
+            !hospedagem ||
+            !lazer ||
+            !alimentacao ||
+            !transporte
+        ) {
+            setErro('Por favor, preencha as informações faltantes.');
+            return;
+        }
+
+        // CHAMAR O FETCH POST PARA SALVAR A VIAGEM AQUI
         alert(JSON.stringify(viagem));
-    }
+    };
 
     const descartar = () => {
         atualizarEtapa(1);
         resetarViagemPersonalizada();
-    }
+    };
 
     return (
         <div className="mt-12 space-y-6">
-            <h1 className="text-foreground text-xl text-center">Salve a sua viagem!</h1>
+            {erro && (
+                <CaixaMensagens
+                    mensagens={{
+                        sucesso: false,
+                        mensagens: { general: [erro] },
+                    }}
+                />
+            )}
+
+            <h1 className="text-foreground text-xl text-center">
+                Salve a sua viagem!
+            </h1>
 
             {/* Área do Formulário */}
             <div className="max-w-lg m-auto">
@@ -38,10 +79,12 @@ export default function EtapaFinal() {
                             focus-visible:outline-none focus-visible:ring-0 focus-visible:border-muted-foreground
                         "
                         value={nome}
-                        onChange={ (e) => { atualizarAtributo("nome", e.target.value) } }
+                        onChange={(e) => {
+                            atualizarAtributo('nome', e.target.value);
+                        }}
                     />
 
-                    <Textarea 
+                    <Textarea
                         placeholder="Descrição da Viagem"
                         className="
                             min-h-64
@@ -50,38 +93,63 @@ export default function EtapaFinal() {
                             focus-visible:outline-none focus-visible:ring-0 focus-visible:border-muted-foreground
                         "
                         value={descricao}
-                        onChange={ (e) => { atualizarAtributo("descricao", e.target.value) } }
+                        onChange={(e) => {
+                            atualizarAtributo('descricao', e.target.value);
+                        }}
                     />
                 </div>
 
                 <div className="flex justify-between items-center mt-8">
                     {/* Visibilidade */}
                     <div className="flex items-center gap-4">
-                        <span className="text-muted-foreground">Visibilidade</span>
-                        <button type="button" className="border border-foreground w-16 h-8 rounded-full cursor-pointer" onClick={ () => { atualizarAtributo("visibilidade", visibilidade === Visibilidade.PUBLICO ? Visibilidade.PRIVADO : Visibilidade.PUBLICO ) } }>
-                            <div className={`
+                        <span className="text-muted-foreground">
+                            Visibilidade
+                        </span>
+                        <button
+                            type="button"
+                            className="border border-foreground w-16 h-8 rounded-full cursor-pointer"
+                            onClick={() => {
+                                atualizarAtributo(
+                                    'visibilidade',
+                                    visibilidade === Visibilidade.PUBLICO
+                                        ? Visibilidade.PRIVADO
+                                        : Visibilidade.PUBLICO,
+                                );
+                            }}
+                        >
+                            <div
+                                className={`
                                 bg-indigo-950 flex justify-center items-center w-8 h-full rounded-full 
-                                ${visibilidade === Visibilidade.PRIVADO ? "translate-x-0" : "translate-x-8"} transition-transform
-                            `}>
-                                { visibilidade === Visibilidade.PRIVADO ? <Lock className="text-white font-bold size-5" /> : <Unlock className="text-white font-bold size-5" /> }
+                                ${visibilidade === Visibilidade.PRIVADO ? 'translate-x-0' : 'translate-x-8'} transition-transform
+                            `}
+                            >
+                                {visibilidade === Visibilidade.PRIVADO ? (
+                                    <Lock className="text-white font-bold size-5" />
+                                ) : (
+                                    <Unlock className="text-white font-bold size-5" />
+                                )}
                             </div>
                         </button>
                     </div>
 
                     {/* Salvar e Descartar Viagem */}
                     <div className="flex gap-2">
-                        <Button 
-                            variant="outline" 
+                        <Button
+                            variant="outline"
                             className="text-green-800 border-green-800 hover:text-green-800 hover:border-green-800 cursor-pointer"
-                            onClick={ () => { salvar() } }
+                            onClick={() => {
+                                salvar();
+                            }}
                         >
                             <Check />
                             Salvar
                         </Button>
-                        <Button 
-                            variant="outline" 
+                        <Button
+                            variant="outline"
                             className="text-accent-foreground border-accent-foreground hover:text-accent-foreground hover:border-accent-foreground cursor-pointer"
-                            onClick={ () => { descartar() } }        
+                            onClick={() => {
+                                descartar();
+                            }}
                         >
                             <X />
                             Descartar
@@ -90,6 +158,5 @@ export default function EtapaFinal() {
                 </div>
             </div>
         </div>
-        
-    )
+    );
 }
