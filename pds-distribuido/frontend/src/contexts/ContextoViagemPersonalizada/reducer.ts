@@ -10,7 +10,7 @@ export const estadoInicialViagemPersonalizada: EstadoViagemPersonalizada = {
         viajantes_adultos: 0,
         viajantes_criancas: 0,
         visibilidade: Visibilidade.PRIVADO,
-        destino: null,
+        cidade_destino: null,
         hospedagem: null,
         lazer: [],
         alimentacao: [],

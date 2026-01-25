@@ -13,19 +13,19 @@ export default function CampoSelecao() {
     const { viagem } = estado;
 
     const cidadeSelecionada = cidades.results.find(
-        (cidade) => cidade.id === viagem.destino
+        (cidade) => cidade.id === viagem.cidade_destino
     );
 
     return (
         <Select
-            value={viagem.destino?.toString() ?? undefined}
-            onValueChange={(novoValor) => atualizarAtributo("destino", parseInt(novoValor))}
+            value={viagem.cidade_destino?.toString() ?? undefined}
+            onValueChange={(novoValor) => atualizarAtributo("cidade_destino", parseInt(novoValor))}
             disabled={carregando || !!erro}
         >
             <SelectTrigger className="bg-neutral-100 border-none focus-visible:ring-0 focus:outline-none cursor-pointer">
                 <MapPin
                     className={`size-4 
-                        ${ carregando ? 'text-muted-foreground' : erro ? 'text-red-600' : viagem.destino ? 'text-amber-600' : 'text-muted-foreground' }
+                        ${ carregando ? 'text-muted-foreground' : erro ? 'text-red-600' : viagem.cidade_destino ? 'text-amber-600' : 'text-muted-foreground' }
                     `}
                 />
                 { carregando ?
@@ -33,7 +33,7 @@ export default function CampoSelecao() {
                     : erro ?
                         (<span className="text-sm text-red-600">Erro ao carregar cidades</span>)
                     : (
-                        <span className={`text-sm ${ viagem.destino ? 'text-amber-600' : 'text-muted-foreground' }`}>
+                        <span className={`text-sm ${ viagem.cidade_destino ? 'text-amber-600' : 'text-muted-foreground' }`}>
                             { cidadeSelecionada ? cidadeSelecionada.nome : 'Onde' }
                         </span>
                     )

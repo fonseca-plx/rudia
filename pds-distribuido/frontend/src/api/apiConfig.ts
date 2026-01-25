@@ -25,6 +25,10 @@ export const ENDPOINTS_SERVICOS = {
     CATEGORIAS_SERVICOS: '/servicos/categorias',
 } as const;
 
+export const ENDPOINTS_VIAGENS = {
+    VIAGENS: '/viagens/',
+} as const;
+
 // LOCAL STORAGE KEYS
 export const LOCAL_STORAGE_TOKEN_ACCESS = 'rudia_token_access';
 export const LOCAL_STORAGE_TOKEN_REFRESH = 'rudia_token_refresh';

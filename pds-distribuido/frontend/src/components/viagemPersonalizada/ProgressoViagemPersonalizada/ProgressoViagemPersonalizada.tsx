@@ -43,7 +43,7 @@ export default function ProgressoViagemPersonalizada() {
 
     const etapaPosterior = () => {
         if (
-            !viagem.destino ||
+            !viagem.cidade_destino ||
             !viagem.dias ||
             !(viagem.viajantes_adultos + viagem.viajantes_criancas > 0)
         ) {
@@ -68,7 +68,7 @@ export default function ProgressoViagemPersonalizada() {
     const dadosIniciais = () => {
         const rudieros = viagem.viajantes_adultos + viagem.viajantes_criancas;
         const destino =
-            cidades?.results.find((cidade) => cidade.id === viagem.destino)
+            cidades?.results.find((cidade) => cidade.id === viagem.cidade_destino)
                 ?.nome || 'Destino não selecionado';
 
         return (

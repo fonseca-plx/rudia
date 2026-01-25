@@ -31,7 +31,7 @@ export default function AreaServico({
 
     const { servicos, carregando: carregandoServicos } = useServicosPorCategoria(
         categoriaAtual,
-        estado.viagem.destino ?? 0,
+        estado.viagem.cidade_destino ?? 0,
         estado.viagem.viajantes_adultos + estado.viagem.viajantes_criancas,
         carregandoCategorias,
     );

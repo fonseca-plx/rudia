@@ -24,7 +24,7 @@ export interface ViagemPOST {
     viajantes_adultos: number;
     viajantes_criancas: number;
     visibilidade: Visibilidade;
-    destino: number | null;
+    cidade_destino: number | null;
     hospedagem: number | null;
     lazer: number[];
     alimentacao: number[];
