@@ -20,15 +20,12 @@ export const Hero = () => {
 					Preparado para a sua próxima viagem?
 				</h1>
 				<h2 className="text-lg md:text-2xl">
-					Crie um roteiro perfeito para uma viagem inesquecível!
+					Crie uma viagem perfeita e inesquecível!
 				</h2>
-				<h3 className="text-base md:text-lg">
-					Comece nos dizendo o seu destino.
-				</h3>
 
 				<div className="mt-6">
-					<button className="rounded-full bg-primary px-6 py-3 text-base font-medium text-primary-foreground shadow-lg transition hover:opacity-90">
-						Crie um roteiro rápido
+					<button className="rounded-full bg-amber-600 px-6 py-3 text-base font-medium text-primary-foreground shadow-lg transition cursor-pointer">
+						Crie uma viagem rápida
 					</button>
 				</div>
 			</section>

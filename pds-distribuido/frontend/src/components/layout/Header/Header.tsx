@@ -32,7 +32,7 @@ export default function Header() {
                 <BarraPesquisa />
 
                 <nav className="flex items-center gap-5">
-                    <ActiveLink href="/roteiro">Criar Roteiro</ActiveLink>
+                    <ActiveLink href="/viagem-personalizada">Criar Viagem</ActiveLink>
                     <ActiveLink href="#">Descobrir</ActiveLink>
                     <ActiveLink href="#">Comunidade</ActiveLink>
                 </nav>
