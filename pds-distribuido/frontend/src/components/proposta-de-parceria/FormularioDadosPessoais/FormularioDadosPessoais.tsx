@@ -2,13 +2,7 @@ import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+import CampoEstadoCidade from './CampoEstadoCidade';
 
 interface FormularioDadosPessoaisProps {
   aoEnviar: (e: React.FormEvent) => void;
@@ -59,36 +53,8 @@ export default function FormularioDadosPessoais({ aoEnviar }: FormularioDadosPes
           />
         </div>
 
-        {/* Bloco de seleção - Estado */}
-        <div className="grid grid-cols-2 gap-4">
-          <div className="space-y-1">
-            <Label className="text-sm font-bold ml-1">Estado</Label>
-            <Select>
-              <SelectTrigger className="h-12 rounded-xl bg-gray-50/50 w-full">
-                <SelectValue placeholder="UF" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="sp">SP</SelectItem>
-                <SelectItem value="rj">RJ</SelectItem>
-                <SelectItem value="rn">RN</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-
-        {/* Bloco de seleção - Cidade */}
-          <div className="space-y-1">
-            <Label className="text-sm font-bold ml-1">Cidade</Label>
-            <Select>
-              <SelectTrigger className="h-12 rounded-xl bg-gray-50/50 w-full">
-                <SelectValue placeholder="Cidade" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="natal">Natal</SelectItem>
-                <SelectItem value="pipa">Pipa</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
+        {/* Bloco de seleção - Estado e Cidade */}
+        <CampoEstadoCidade />
 
         {/* Botão de Ação */}
         <div className="pt-4">
