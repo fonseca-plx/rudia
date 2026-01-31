@@ -1,32 +1,36 @@
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
-import { NOME_COOKIE_USUARIO } from "./api/apiConfig";
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+import { NOME_COOKIE_USUARIO } from './api/apiConfig';
 
 export function middleware(request: NextRequest) {
-  // const cookie = request.cookies.get(NOME_COOKIE_USUARIO)?.value;
+    const cookie = request.cookies.get(NOME_COOKIE_USUARIO)?.value;
+    const estaLogado = Boolean(cookie);
 
-  // const estaLogado = Boolean(cookie);
+    const rotasPublicas = ['/', '/login', '/cadastro'];
+    const pathname = request.nextUrl.pathname;
 
-  // const rotasPublicas = ["/", "/login", "/cadastro"];
+    const ehRotaPublica = rotasPublicas.includes(pathname);
 
-  // const pathname = request.nextUrl.pathname;
-  // const ehRotaPublica = rotasPublicas.includes(pathname);
+    // 1️⃣ Tentou acessar rota privada sem login
+    if (!ehRotaPublica && !estaLogado) {
+        const loginUrl = new URL('/login', request.url);
 
-  // // 1) Tentou acessar rota privada sem estar logado → vai para /login
-  // if (!ehRotaPublica && !estaLogado) {
-  //   return NextResponse.redirect(new URL("/login", request.url));
-  // }
+        // guarda a rota original
+        loginUrl.searchParams.set('redirect', pathname);
 
-  // // 2) Tentou acessar /login ou /cadastro estando logado → vai para /
-  // if (estaLogado && (pathname === "/login" || pathname === "/cadastro")) {
-  //   return NextResponse.redirect(new URL("/", request.url));
-  // }
+        return NextResponse.redirect(loginUrl);
+    }
 
-  return NextResponse.next();
+    // 2️⃣ Tentou acessar login/cadastro estando logado
+    if (estaLogado && (pathname === '/login' || pathname === '/cadastro')) {
+        return NextResponse.redirect(new URL('/', request.url));
+    }
+
+    return NextResponse.next();
 }
 
 export const config = {
-   matcher: [
-      '/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    matcher: [
+        '/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
     ],
 };

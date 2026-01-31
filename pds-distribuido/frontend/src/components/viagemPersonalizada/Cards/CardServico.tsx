@@ -4,21 +4,21 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { EstrelasAvaliacao } from "@/components/common/EstrelasAvaliacao/EstrelasAvaliacao";
 import Image from "next/image";
 
-import { ServicoGET } from "@/types/servico";
+import { ServicoGET, ServicosCard } from "@/types/servico";
 import { cn } from "@/lib/utils";
 import { formatarPreco } from "@/lib/utils/formatacao";
 
 interface CardServicoProps {
-    servico: ServicoGET;
-    onClick: (servico: ServicoGET) => void;
+    servico: ServicosCard;
+    onClick: (servicoId: number) => void;
     className?: string;
 }
 
 export default function CardServico({ servico, onClick, className }: CardServicoProps) {
     return (
         <Card 
-            onClick={() => onClick(servico)}
-            onKeyDown={(evento) => evento.key === 'Enter' && onClick(servico)} 
+            onClick={() => onClick(servico.id)}
+            onKeyDown={(evento) => evento.key === 'Enter' && onClick(servico.id)} 
             tabIndex={0}
             role="button"
             aria-label={`Abrir detalhes do serviço ${servico.nome}`}
@@ -29,7 +29,7 @@ export default function CardServico({ servico, onClick, className }: CardServico
         >
             <figure className="relative w-[220px] h-[180px]">
                 <Image
-                    src={servico.imagem_capa}
+                    src={servico.imagem_capa_url}
                     alt={`Imagem do Serviço ${servico.nome}`}
                     fill
                     unoptimized

@@ -2,10 +2,10 @@
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { EstrelasAvaliacao } from '@/components/common/EstrelasAvaliacao/EstrelasAvaliacao';
 
-import { AvaliacaoGET } from '@/types/geral';
+import { AvaliacaoServico } from '@/types/geral';
 
 interface CardAvaliacaoProps {
-    avaliacao: AvaliacaoGET;
+    avaliacao: AvaliacaoServico;
 }
 
 export default function CardAvaliacao({ avaliacao }: CardAvaliacaoProps) {
@@ -20,7 +20,7 @@ export default function CardAvaliacao({ avaliacao }: CardAvaliacaoProps) {
                     "{avaliacao.comentario}"
                 </p>
                 <div className="flex justify-end gap-0.5">
-                    {EstrelasAvaliacao(avaliacao.nota)}
+                    {EstrelasAvaliacao(Number(avaliacao.nota))}
                 </div>
             </CardContent>
         </Card>

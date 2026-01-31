@@ -49,6 +49,10 @@ export const ViagemPersonalizadaProvider = ({ children }: { children: React.Reac
         despachar({ type: "ATUALIZAR_ETAPA", payload: etapa });
     }
 
+    const atualizarValorTotal: TipoContextoViagemPersonalizada["atualizarValorTotal"] = (valor_total) => {
+        despachar({ type: "ATUALIZAR_VALOR_TOTAL", payload: valor_total });
+    }
+
     const resetarViagemPersonalizada: TipoContextoViagemPersonalizada["resetarViagemPersonalizada"] = () => {
         despachar({ type: "RESETAR_VIAGEM_PERSONALIZADA" });
     }
@@ -92,8 +96,8 @@ export const ViagemPersonalizadaProvider = ({ children }: { children: React.Reac
             atualizarAtributo,
             atualizarViagem,
             atualizarEtapa,
+            atualizarValorTotal,
             resetarViagemPersonalizada,
-            valorTotalViagem
         }}>
             {children}
         </ContextoViagemPersonalizada.Provider>

@@ -1,7 +1,6 @@
 'use client';
 
-import { AtualizarAtributo } from '@/contexts/ContextoViagemPersonalizada/types';
-import { ServicoGET } from '@/types/servico';
+import { AtualizarAtributo, AtualizarValorTotal } from '@/contexts/ContextoViagemPersonalizada/types';
 import { ViagemPOST } from '@/types/viagem';
 import {
     Dialog,
@@ -12,38 +11,75 @@ import {
 import { Button } from '@/components/ui/button';
 import {
     Tooltip,
-    TooltipContent,
     TooltipTrigger,
 } from '@/components/ui/tooltip';
 import Image from 'next/image';
 import { BusFront, FerrisWheel, Hotel, MapPin, Utensils } from 'lucide-react';
 import { formatarPreco, montarEndereco } from '@/lib/utils/formatacao';
 import { EstrelasAvaliacao } from '@/components/common/EstrelasAvaliacao/EstrelasAvaliacao';
-import { TagGET } from '@/types/categoria';
 import CardAvaliacao from './CardAvaliacao';
 import { avaliacoes } from '@/lib/utils/dados/DadosMocados';
+import { useServicoPorId } from '@/hooks/useServicosPorId';
+import { useEffect, useState } from 'react';
+import { AvaliacaoServico } from '@/types/geral';
 
 interface ModalCardServicoProps {
-    servico: ServicoGET | null;
+    servicoId: number | null;
     viagem: ViagemPOST;
+    valor_total: number;
     atualizarAtributo: AtualizarAtributo;
+    atualizarValorTotal: AtualizarValorTotal;
     onClose: () => void;
 }
 
 export default function ModalCardServico({
-    servico,
+    servicoId,
     viagem,
+    valor_total,
     atualizarAtributo,
+    atualizarValorTotal,
     onClose,
 }: ModalCardServicoProps) {
-    if (!servico) return null;
+    const { servico } = useServicoPorId(servicoId);
+
+    const [avaliacoes, setAvaliacoes] = useState<AvaliacaoServico[]>([]);
+    const [carregandoAvaliacoes, setCarregandoAvaliacoes] = useState(true);
+    const [erroAvaliacoes, setErroAvaliacoes] = useState<string | null>(null);
+
+    // FORMA NÃO RECOMENDADA, REALIZAR O FETCH DIRETO NO COMPONENTE
+    useEffect(()=> {
+        if(!servicoId || !servico) return;
+
+        async function carregarAvaliacoes() {
+            try {
+                setCarregandoAvaliacoes(true);
+                setErroAvaliacoes(null);
+                setAvaliacoes([]);
+
+                const reposta = await fetch(servico?.links.avaliacoes || '');
+                const dados = await reposta.json();
+                setAvaliacoes(dados.avaliacoes as AvaliacaoServico[]);
+            } catch {
+                setErroAvaliacoes('Erro ao carregar avaliações.');
+            } finally {
+                setCarregandoAvaliacoes(false);
+            }
+        }
+
+        carregarAvaliacoes();
+    }, [servicoId, servico]);
 
     const selecionarServico = (idServico: number) => {
-        switch (servico.categoria.nome) {
+        switch (servico?.categoria.nome) {
             case 'Hospedagem':
                 atualizarAtributo(
                     'hospedagem',
                     viagem.hospedagem === idServico ? null : idServico,
+                );
+                atualizarValorTotal(
+                    viagem.hospedagem === idServico
+                        ? valor_total - (servico?.preco_medio || 0)
+                        : valor_total + (servico?.preco_medio || 0)
                 );
                 break;
             case 'Lazer':
@@ -53,6 +89,11 @@ export default function ModalCardServico({
                         ? viagem.lazer.filter((id) => id !== idServico)
                         : [...viagem.lazer, idServico],
                 );
+                atualizarValorTotal(
+                    viagem.lazer.includes(idServico)
+                        ? valor_total - (servico?.preco_medio || 0)
+                        : valor_total + (servico?.preco_medio || 0)
+                );
                 break;
             case 'Alimentação':
                 atualizarAtributo(
@@ -61,19 +102,29 @@ export default function ModalCardServico({
                         ? viagem.alimentacao.filter((id) => id !== idServico)
                         : [...viagem.alimentacao, idServico],
                 );
+                atualizarValorTotal(
+                    viagem.alimentacao.includes(idServico)
+                        ? valor_total - (servico?.preco_medio || 0)
+                        : valor_total + (servico?.preco_medio || 0)
+                );
                 break;
             case 'Transporte':
                 atualizarAtributo(
                     'transporte',
                     viagem.transporte === idServico ? null : idServico,
                 );
+                atualizarValorTotal(
+                    viagem.transporte === idServico
+                        ? valor_total - (servico?.preco_medio || 0)
+                        : valor_total + (servico?.preco_medio || 0)
+                )
             default:
                 break;
         }
     };
 
     const estaSelecionado = () => {
-        switch (servico.categoria.nome) {
+        switch (servico?.categoria.nome) {
             case 'Hospedagem':
                 return viagem.hospedagem === servico.id;
             case 'Lazer':
@@ -88,7 +139,7 @@ export default function ModalCardServico({
     };
 
     const categoriaServico = () => {
-        switch (servico.categoria.nome) {
+        switch (servico?.categoria.nome) {
             case 'Hospedagem':
                 return <Hotel />;
             case 'Lazer':
@@ -102,7 +153,7 @@ export default function ModalCardServico({
         }
     };
 
-    const listarTags = (tags: TagGET[]) =>
+    const listarTags = (tags: { id: number; nome: string }[]) =>
         tags.map((tag) => (
             <Tooltip key={tag.id}>
                 <TooltipTrigger asChild>
@@ -110,14 +161,14 @@ export default function ModalCardServico({
                         {tag.nome}
                     </li>
                 </TooltipTrigger>
-                <TooltipContent>
+                {/* <TooltipContent>
                     <p>{tag.descricao}</p>
-                </TooltipContent>
+                </TooltipContent> */}
             </Tooltip>
         ));
 
     return (
-        <Dialog open={!!servico} onOpenChange={onClose}>
+        <Dialog open={!!servicoId} onOpenChange={onClose}>
             <DialogContent className="modal">
                 {!servico ? (
                     <div className="flex items-center justify-center w-full h-full">
@@ -133,7 +184,7 @@ export default function ModalCardServico({
                         <DialogHeader className="flex-row gap-4">
                             <figure className="relative w-[200px]">
                                 <Image
-                                    src={servico.imagem_capa}
+                                    src={servico.imagem_capa_url}
                                     alt={`Imagem do Serviço ${servico.nome}`}
                                     fill
                                     unoptimized
@@ -158,7 +209,7 @@ export default function ModalCardServico({
                                 </p>
 
                                 <p className="flex my-3 gap-0.5">
-                                    {EstrelasAvaliacao(servico.avaliacao_geral)}
+                                    {EstrelasAvaliacao(servico.avaliacoes_resumo.media_geral)}
                                 </p>
 
                                 <ul className="flex items-center gap-2">
@@ -212,7 +263,7 @@ export default function ModalCardServico({
                             </section>
                             <section className="space-y-2.5">
                                 <h2 className="text-lg font-bold">
-                                    Avaliações ({servico.total_avaliacoes})
+                                    Avaliações ({servico.avaliacoes_resumo.total})
                                 </h2>
                                 {/* CARDS DE AVALIAÇÃO LIMITADOS E SEM ANIMAÇÃO DE SCROLL INFINITO */}
                                 <div className='flex gap-3'>
@@ -223,7 +274,7 @@ export default function ModalCardServico({
                                         />
                                     ))}
                                 </div>
-                                <div className='flex justify-end mt-4'>
+                                <div className={`flex justify-end mt-4 ${avaliacoes.length <= 3 ? 'hidden' : ''}`}>
                                     <Button variant='outline' size='sm' className='border-amber-600 text-amber-600 hover:border-amber-600 hover:text-amber-600 cursor-pointer'>Ver Mais</Button>
                                 </div>
                             </section>

@@ -99,11 +99,11 @@ class ServicoDetalheSerializer(serializers.ModelSerializer):
         
         # Calcular distribuição por estrelas
         distribuicao = {
-            '5_estrelas': avaliacoes.filter(nota=5.0).count(),
-            '4_estrelas': avaliacoes.filter(nota__gte=4.0, nota__lt=5.0).count(),
-            '3_estrelas': avaliacoes.filter(nota__gte=3.0, nota__lt=4.0).count(),
-            '2_estrelas': avaliacoes.filter(nota__gte=2.0, nota__lt=3.0).count(),
-            '1_estrela': avaliacoes.filter(nota__lt=2.0).count(),
+            'cinco_estrelas': avaliacoes.filter(nota=5.0).count(),
+            'quatro_estrelas': avaliacoes.filter(nota__gte=4.0, nota__lt=5.0).count(),
+            'tres_estrelas': avaliacoes.filter(nota__gte=3.0, nota__lt=4.0).count(),
+            'dois_estrelas': avaliacoes.filter(nota__gte=2.0, nota__lt=3.0).count(),
+            'uma_estrela': avaliacoes.filter(nota__lt=2.0).count(),
         }
         
         return {

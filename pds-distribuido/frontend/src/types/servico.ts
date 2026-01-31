@@ -2,26 +2,111 @@ import { Parceiro } from './usuario';
 import { CategoriaGET, TagGET } from './categoria';
 import { CidadeGET } from './cidadeEstado';
 
+// Mudanças Temporarias
+export interface ServicoCompleto {
+    id: number;
+    nome: string;
+    descricao: string;
+    capacidade_maxima: number | null;
+    preco_minimo: number;
+    preco_maximo: number;
+    preco_medio: number;
+    imagem_capa_url: string;
+    ativo: boolean;
+    data_admissao: Date;
+    categoria: {
+        id: number;
+        nome: string;
+    };
+    cidade: {
+        id: number;
+        nome: string;
+        estado_sigla: string;
+    };
+    parceiro: {
+        id: number;
+        username: string;
+        foto_perfil_url: string | null;
+    };
+    endereco: {
+        id: number;
+        cep: string;
+        logradouro: string;
+        numero: string;
+        complemento: string | null;
+        endereco_completo: string;
+    }
+    tags: {
+        id: number;
+        nome: string;
+    }[];
+    horarios_funcionamento: {
+        id: number;
+        dia_semana: string;
+        dia_semana_display: string;
+        hora_abertura: string;
+        hora_fechamento: string;
+    }[];
+    avaliacoes_resumo: {
+        media_geral: number;
+        total: number;
+        distribucao: {
+            cinco_estrelas: number;
+            quatro_estrelas: number;
+            tres_estrelas: number;
+            dois_estrelas: number;
+            uma_estrela: number;
+        }[];
+    }
+    ultimas_avaliacoes: {
+        id: number;
+        nota: number;
+        comentario: string;
+        rudiero_username: string;
+        rudiero_nome: string;
+        rudiero_foto: string | null;
+        data_avaliacao: Date;
+    }[];
+    links: {
+        avaliacoes: string;
+        categoria: string;
+    }
+}
+
+export interface ServicosCard {
+    id: number;
+    nome: string;
+    descricao: string;
+    imagem_capa_url: string;
+    avaliacao_geral: number;
+    preco_medio: number;
+    categoria_nome: string;
+    cidade_nome: string;
+    cidade_estado: string;
+}
+
+
+// Serviço (Geral)
 export interface ServicoGET {
     id: number;
     nome: string;
     descricao: string;
-    avaliacao_geral: number; // Vem do Backend
-    preco_medio: number; // Vem do Backend
-    imagem_capa: string;
+    avaliacao_geral: number;
+    preco_medio: number;
+    imagem_capa_url: string;
     capacidade_maxima?: number;
     preco_minimo: number;
     preco_maximo: number;
-    ativo: boolean; // Vem do Backend
-    data_admissao: Date; // Vem do Backend
-    data_atualizacao: Date; // Vem do Backend
+    ativo: boolean;
+    data_admissao: Date;
+    data_atualizacao: Date;
     parceiro: Parceiro;
     horarios_funcionamento: HorarioFuncionamentoGET[];
     categoria: CategoriaGET;
     cidade: CidadeGET;
     endereco: EnderecoGET;
     tags: TagGET[];
-    total_avaliacoes: number; // Vem do Backend
+    total_avaliacoes: number;
 }
 
 export interface ServicoPOST {
@@ -83,3 +168,10 @@ export const etapasServico: Record<number, { categoria: string; titulo: string; 
         placeholder: 'Pesquise por ônibus, carro...',
     },
 } as const;
+
+// Fetchs Servicos
+
+export interface RespostaServicos {
+    count: number;
+    results: ServicoGET[];
+}
