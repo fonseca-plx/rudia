@@ -1,4 +1,4 @@
-import { salvarViagemPersonalizada } from '@/api/viagens/viagensFetch';
+import { salvarViagemPersonalizada } from '@/api/viagem/viagem.fetch';
 import { ViagemPOST } from '@/types/viagem';
 import { useState } from 'react';
 

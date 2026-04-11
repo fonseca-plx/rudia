@@ -17,7 +17,7 @@ export const LoginSchema = z.object({
 
 export type LoginDTO = z.infer<typeof LoginSchema>;
 
-export const RegistroSchema = z
+export const RegistroRudieroSchema = z
     .object({
         username: z
             .string()
@@ -71,4 +71,4 @@ export const RegistroSchema = z
         path: ['password_confirm'],
     });
 
-export type RegistroDTO = z.infer<typeof RegistroSchema>;
+export type RegistroRudieroDTO = z.infer<typeof RegistroRudieroSchema>;

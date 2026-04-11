@@ -1,9 +1,9 @@
 'use client';
 
-import EtapaFinal from '@/components/viagemPersonalizada/EtapaFinal/EtapaFinal';
-import EtapaInicial from '@/components/viagemPersonalizada/EtapaInicial/EtapaInicial';
-import AreaServico from '@/components/viagemPersonalizada/EtapaServicos/AreaServico';
-import ProgressoViagemPersonalizada from '@/components/viagemPersonalizada/ProgressoViagemPersonalizada/ProgressoViagemPersonalizada';
+import EtapaFinal from '@/components/viagem-personalizada/EtapaFinal/EtapaFinal';
+import EtapaInicial from '@/components/viagem-personalizada/EtapaInicial/EtapaInicial';
+import AreaServico from '@/components/viagem-personalizada/EtapaServicos/AreaServico';
+import ProgressoViagemPersonalizada from '@/components/viagem-personalizada/ProgressoViagemPersonalizada/ProgressoViagemPersonalizada';
 import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada/ContextoViagemPersonalizada';
 import { etapasServico } from '@/types/servico';
 
@@ -21,11 +21,13 @@ export default function PaginaCriarViagemPersonalizada() {
 
         /* ESCOLHA DOS SERVIÇOS - HOSPEDAGEM, LAZER, ALIMENTAÇÃO, TRANSPORTE */
         if (etapa >= 2 && etapa <= 5) {
-            return <AreaServico 
-                titulo={configServicos.titulo}
-                placeholder={configServicos.placeholder}
-                categoria={configServicos.categoria}
-            />;
+            return (
+                <AreaServico
+                    titulo={configServicos.titulo}
+                    placeholder={configServicos.placeholder}
+                    categoria={configServicos.categoria}
+                />
+            );
         }
 
         /* FORMULÁRIO DE DADOS FINAIS (NOME, DESCRIÇÃO E VISIILIDADE) */

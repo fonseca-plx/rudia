@@ -1,4 +1,4 @@
-'use client'
+'use client';
 
 import { Form } from '@/components/ui/form';
 import { Button } from '@/components/ui/button';
@@ -14,24 +14,24 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAutenticacao } from '@/contexts/ContextoAutenticacao/ContextoAutenticacao';
 import { MensagensGerais } from '@/types/geral';
-import { LoginDTO, LoginSchema } from '@/lib/utils/schemas/autenticacao.schema';
+import { LoginDTO, LoginSchema } from '@/schemas/autenticacao.schema';
 
 const dadosIniciaisLogin: LoginDTO = {
     email: '',
     password: '',
 };
 
-interface FormularioLoginProps{
+interface FormularioLoginProps {
     className?: string;
 }
 
-export default function FormularioLogin({className}: FormularioLoginProps) {
+export default function FormularioLogin({ className }: FormularioLoginProps) {
     const [senhaBloqueada, setSenhaBloqueada] = useState<boolean>(true);
     const [carregando, setCarregando] = useState<boolean>(false);
 
     // Estado para guarda mensagens gerais de sucesso ou falha sem corelação direta com os campos do formulário
-    const [mensagensGerais, setMensagensGerais] = useState<MensagensGerais | null>(null);
-    
+    const [mensagensGerais, setMensagensGerais] =
+        useState<MensagensGerais | null>(null);
 
     const { login } = useAutenticacao();
 
@@ -39,19 +39,19 @@ export default function FormularioLogin({className}: FormularioLoginProps) {
     const searchParams = useSearchParams();
     const redirectUrl = searchParams.get('redirect');
 
-    const formulario = useForm<LoginDTO>({
+    const { register, handleSubmit, formState: { errors } } = useForm<LoginDTO>({
         resolver: zodResolver(LoginSchema),
         defaultValues: dadosIniciaisLogin,
-    })
+    });
 
     const logar = async (dados: LoginDTO) => {
         setMensagensGerais(null);
-        
+
         try {
             setCarregando(true);
             const resposta = await login(dados);
 
-            if(!resposta.sucesso) {
+            if (!resposta.sucesso) {
                 const mensagens = resposta.mensagens;
 
                 // Respostas de erros vindo do backend relacionadas as validações dos campos do formulário (ZOD)
@@ -59,7 +59,8 @@ export default function FormularioLogin({className}: FormularioLoginProps) {
                     if (chave in formulario.getValues()) {
                         formulario.setError(chave as keyof LoginDTO, {
                             type: 'manual',
-                            message: mensagens[chave as keyof LoginDTO].join('\n'),
+                            message:
+                                mensagens[chave as keyof LoginDTO].join('\n'),
                         });
                     }
                 });
@@ -69,14 +70,13 @@ export default function FormularioLogin({className}: FormularioLoginProps) {
                     setMensagensGerais({
                         sucesso: false,
                         mensagens: { geral: mensagens.geral },
-                    })
+                    });
                 }
 
                 return;
             }
 
             router.replace(redirectUrl ?? '/');
-            
         } catch {
             setCarregando(false);
             setMensagensGerais({
@@ -97,9 +97,11 @@ export default function FormularioLogin({className}: FormularioLoginProps) {
 
     return (
         <Form {...formulario}>
-            <div className={`flex flex-col w-sm md:w-md lg:w-lg p-4 space-y-5 ${className}`}>
+            <div
+                className={`flex flex-col w-sm md:w-md lg:w-lg p-4 space-y-5 ${className}`}
+            >
                 <div className="flex flex-col gap-6 mb-6">
-                    <div className='m-auto'>
+                    <div className="m-auto">
                         <Image
                             src="/imagens/logo.png"
                             alt="Logo Rudiá"
@@ -107,17 +109,22 @@ export default function FormularioLogin({className}: FormularioLoginProps) {
                             height={75}
                         />
                     </div>
-                    <div className='flex flex-col items-start'>
-                        <span className="text-3xl font-bold">
-                            Faça Login
-                        </span>
-                        <p className='text-sm text-muted-foreground'>Bem-vindo de volta!</p>
+                    <div className="flex flex-col items-start">
+                        <span className="text-3xl font-bold">Faça Login</span>
+                        <p className="text-sm text-muted-foreground">
+                            Bem-vindo de volta!
+                        </p>
                     </div>
                 </div>
 
-                {mensagensGerais && <CaixaMensagens mensagens={mensagensGerais} />}
+                {mensagensGerais && (
+                    <CaixaMensagens mensagens={mensagensGerais} />
+                )}
 
-                <form onSubmit={formulario.handleSubmit(logar)} className="space-y-4 flex flex-col">
+                <form
+                    onSubmit={formulario.handleSubmit(logar)}
+                    className="space-y-4 flex flex-col"
+                >
                     {/* CAMPO DE E-MAIL */}
                     <CampoFormularioPadrao<LoginDTO>
                         control={formulario.control}
@@ -139,17 +146,28 @@ export default function FormularioLogin({className}: FormularioLoginProps) {
                         placeholder="Digite sua senha"
                         rightIcon={
                             senhaBloqueada ? (
-                                <EyeOff className={iconClass} onClick={() => setSenhaBloqueada(false)} />
+                                <EyeOff
+                                    className={iconClass}
+                                    onClick={() => setSenhaBloqueada(false)}
+                                />
                             ) : (
-                                <EyeIcon className={iconClass} onClick={() => setSenhaBloqueada(true)} />
+                                <EyeIcon
+                                    className={iconClass}
+                                    onClick={() => setSenhaBloqueada(true)}
+                                />
                             )
                         }
                         className={textClass}
                         carregando={carregando}
                     />
 
-                    <Link href="#" className='text-[12px] text-end text-amber-600'>Esqueceu a senha?</Link>
-                    
+                    <Link
+                        href="#"
+                        className="text-[12px] text-end text-amber-600"
+                    >
+                        Esqueceu a senha?
+                    </Link>
+
                     {/* BOTÃO DE SUBMIT */}
                     <Button
                         variant="default"
@@ -160,10 +178,13 @@ export default function FormularioLogin({className}: FormularioLoginProps) {
                     >
                         {carregando ? 'Carregando...' : 'Entrar'}
                     </Button>
-                    
-                    <p className='mb-10 text-[12px]'>
+
+                    <p className="mb-10 text-[12px]">
                         Não possui uma conta?{' '}
-                        <Link href={carregando ? '#' : '/cadastro'} className='text-amber-600'>
+                        <Link
+                            href={carregando ? '#' : '/cadastro'}
+                            className="text-amber-600"
+                        >
                             Criar uma conta
                         </Link>
                     </p>

@@ -1,5 +1,9 @@
-import { LoginDTO, RegistroDTO } from '@/lib/utils/schemas/autenticacao.schema';
-import { DadosResposta, RespostaAutenticacao, RespostaRegistro } from '@/types/autenticacao';
+import { LoginDTO, RegistroDTO } from '@/schemas/autenticacao.schema';
+import {
+    DadosResposta,
+    RespostaAutenticacao,
+    RespostaRegistro,
+} from '@/types/autenticacao';
 import { Usuario } from '@/types/usuario';
 
 export interface TipoContextoAutenticacao {

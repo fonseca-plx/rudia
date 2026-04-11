@@ -17,7 +17,7 @@ import { CornerDownLeft, Check, X, Eye, EyeOff } from 'lucide-react';
 import { Visibilidade } from '@/types/InterfacesRequisicao';
 import { fetchRoteiroPOST } from '@/api/requisicaoRoteiro';
 import { useRoteiroContext } from '@/app/roteiro/context/RoteiroContext';
-import ModalSucesso from '../../viagemPersonalizada/Cards/ModalSucesso';
+import ModalSucesso from '../../viagem-personalizada/Cards/ModalSucesso';
 
 export default function ModalFormFinal() {
     const {

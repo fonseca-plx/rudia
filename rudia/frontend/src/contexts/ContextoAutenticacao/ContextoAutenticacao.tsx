@@ -14,7 +14,7 @@ import {
     refreshToken,
     registrarRudiero,
     validarAutenticacao,
-} from '@/api/autenticacao/autenticacaoFetch';
+} from '@/api/Authentication/autenticacaoFetch';
 import { NOME_COOKIE_USUARIO } from '@/api/apiConfig';
 import { TipoContextoAutenticacao } from './types';
 import { Usuario } from '@/types/usuario';

@@ -1,13 +1,10 @@
-import { obterCidades } from '@/api/cidades/cidadesFetch';
-import { RespostaCidades } from '@/types/cidadeEstado';
+import { obterCidades } from '@/api/cidade/cidade.fetch';
+import { Cidade } from '@/api/cidade/types';
 import { useEffect, useState } from 'react';
 
 // Observação: no momento apenas uma função para obter todas as cidades, futuramente colocar filtros
 export function useObterCidades() {
-    const [cidades, setCidades] = useState<RespostaCidades>({
-        count: 0,
-        results: [],
-    });
+    const [cidades, setCidades] = useState<Cidade[]>([]);
     const [carregando, setCarregando] = useState(true);
     const [erro, setErro] = useState<string | null>(null);
 
@@ -22,10 +19,12 @@ export function useObterCidades() {
                 }
 
                 const resposta = await obterCidades();
-                localStorage.setItem('cidades', JSON.stringify(resposta));
-                setCidades(resposta);
+                const cidades = resposta.result;
+
+                localStorage.setItem('cidades', JSON.stringify(cidades));
+                setCidades(cidades);
             } catch {
-                setErro('Erro ao obter cidades');
+                setErro('Ocorreu um erro ao buscar as cidades');
             } finally {
                 setCarregando(false);
             }

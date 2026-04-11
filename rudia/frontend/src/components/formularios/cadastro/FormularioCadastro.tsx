@@ -14,7 +14,7 @@ import { useCadastro } from '@/contexts/ContextoCadastro/ContextoCadastro';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAutenticacao } from '@/contexts/ContextoAutenticacao/ContextoAutenticacao';
 import { MensagensGerais } from '@/types/geral';
-import { RegistroDTO, RegistroSchema } from '@/lib/utils/schemas/autenticacao.schema';
+import { RegistroDTO, RegistroSchema } from '@/schemas/autenticacao.schema';
 
 interface FormularioCadastroProps {
     className?: string;
@@ -29,9 +29,12 @@ export const dadosIniciaisRegistro: RegistroDTO = {
     password_confirm: '',
 };
 
-export default function FormularioCadastro({ className }: FormularioCadastroProps) {
+export default function FormularioCadastro({
+    className,
+}: FormularioCadastroProps) {
     // Estado para guarda mensagens gerais de sucesso ou falha sem corelação direta com os campos do formulário
-    const [mensagensGerais, setMensagensGerais] = useState<MensagensGerais | null>(null);
+    const [mensagensGerais, setMensagensGerais] =
+        useState<MensagensGerais | null>(null);
 
     const { secao, setSecao, setCarregando } = useCadastro();
     const { registro } = useAutenticacao();
@@ -51,7 +54,7 @@ export default function FormularioCadastro({ className }: FormularioCadastroProp
             setCarregando(true);
             const resposta = await registro(dados);
 
-            if(!resposta.sucesso) {
+            if (!resposta.sucesso) {
                 const mensagens = resposta.mensagens;
 
                 // Respostas de erros vindo do backend relacionadas as validações dos campos do formulário (ZOD)
@@ -59,7 +62,10 @@ export default function FormularioCadastro({ className }: FormularioCadastroProp
                     if (chave in formulario.getValues()) {
                         formulario.setError(chave as keyof RegistroDTO, {
                             type: 'manual',
-                            message: mensagens[chave as keyof RegistroDTO].join('\n'),
+                            message:
+                                mensagens[chave as keyof RegistroDTO].join(
+                                    '\n',
+                                ),
                         });
                     }
                 });
@@ -69,7 +75,7 @@ export default function FormularioCadastro({ className }: FormularioCadastroProp
                     setMensagensGerais({
                         sucesso: false,
                         mensagens: { geral: mensagens.geral },
-                    })
+                    });
                 }
 
                 setSecao(1);
@@ -78,7 +84,6 @@ export default function FormularioCadastro({ className }: FormularioCadastroProp
             }
 
             router.replace('/login');
-            
         } catch {
             setCarregando(false);
             setMensagensGerais({
@@ -92,13 +97,15 @@ export default function FormularioCadastro({ className }: FormularioCadastroProp
         } finally {
             setCarregando(false);
         }
-    }
+    };
 
     return (
         <Form {...formulario}>
-            <div className={`flex flex-col w-sm md:w-md lg:w-lg p-4 space-y-5 ${className}`}>
+            <div
+                className={`flex flex-col w-sm md:w-md lg:w-lg p-4 space-y-5 ${className}`}
+            >
                 <div className="flex flex-col gap-6 mb-6">
-                    <div className='m-auto'>
+                    <div className="m-auto">
                         <Image
                             src="/imagens/logo.png"
                             alt="Logo Rudiá"
@@ -106,11 +113,11 @@ export default function FormularioCadastro({ className }: FormularioCadastroProp
                             height={75}
                         />
                     </div>
-                    <div className='flex flex-col items-start'>
-                        <span className="text-3xl font-bold">
-                            Cadastre-se
-                        </span>
-                        <p className='text-sm text-muted-foreground'>Aproveite as vantagens</p>
+                    <div className="flex flex-col items-start">
+                        <span className="text-3xl font-bold">Cadastre-se</span>
+                        <p className="text-sm text-muted-foreground">
+                            Aproveite as vantagens
+                        </p>
                     </div>
                 </div>
 
@@ -118,7 +125,9 @@ export default function FormularioCadastro({ className }: FormularioCadastroProp
                     onSubmit={formulario.handleSubmit(cadastrar)}
                     className="flex flex-col space-y-5"
                 >
-                    { mensagensGerais && <CaixaMensagens mensagens={mensagensGerais} />}
+                    {mensagensGerais && (
+                        <CaixaMensagens mensagens={mensagensGerais} />
+                    )}
 
                     {secao === 1 ? (
                         <FormCadastroParte1 formulario={formulario} />
@@ -126,7 +135,7 @@ export default function FormularioCadastro({ className }: FormularioCadastroProp
                         <FormCadastroParte2 formulario={formulario} />
                     )}
                 </form>
-                
+
                 <p className="text-[12px] mt-4">
                     Ao criar uma conta, você concorda com a nossa{' '}
                     <Link href="#" className="text-amber-600">

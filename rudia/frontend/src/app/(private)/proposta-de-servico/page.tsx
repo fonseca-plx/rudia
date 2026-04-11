@@ -10,7 +10,7 @@ import FaixaPrecoForm from "@/components/formularios/propostaDeServico/FaixaPrec
 import HorariosDiasSemanaForm from "@/components/formularios/propostaDeServico/HorariosDiasSemanaForm";
 import DescricaoForm from "@/components/formularios/propostaDeServico/DescricaoForm";
 import TagsForm from "@/components/formularios/propostaDeServico/TagsForm";
-import { criarPropostaServico } from "@/api/propostaServicoFetch";
+import { criarPropostaServico } from "@/api/service/service-proposal.fetch";
 
 
 export default function FormularioDeServico() {

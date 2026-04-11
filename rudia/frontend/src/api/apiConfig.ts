@@ -1,37 +1,30 @@
 // URL BASE DA API
-export const API_BASE_URL =
-    process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000/api';
+export const URL_BASE_API =
+    process.env.URL_BASE_API || 'http://127.0.0.1:8000/api';
+
+// LOCAL STORAGE KEYS
+export const ACCESS_TOKEN = process.env.ACCESS_TOKEN || 'access';
+export const REFRESH_TOKEN = process.env.REFRESH_TOKEN || 'refresh';
+export const USER_ID = process.env.USER_ID || 'user';
 
 // ENDPOINTS
-export const ENDPOINTS_AUTENTICACAO = {
+export const ENDPOINTS = {
     LOGIN: '/usuarios/auth/login/',
     REGISTRO_RUDIERO: '/usuarios/rudieros/registro/',
     REGISTRO_PARCEIRO: '/usuarios/parceiros/registro/',
-    REGISTRO_MODERADOR: '/usuarios/moderadores/registro/',
-    REGISTRO_ADMINISTRADOR: '/usuarios/administradores/registro/',
+    REGISTRO_MODER: '/usuarios/moderadores/registro/',
+    REGISTRO_ADM: '/usuarios/administradores/registro/',
     LOGOUT: '/usuarios/auth/logout/',
     REFRESH: '/usuarios/auth/refresh/',
     ME: '/usuarios/auth/me',
-} as const;
 
-export const ENDPOINTS_CIDADES_ESTADOS = {
     CIDADES: '/localizacao/cidades',
     ESTADOS: '/localizacao/estados',
-} as const;
 
-export const ENDPOINTS_SERVICOS = {
-    SERVICO_ID: '/servicos',
-    SERVICOS_CATEGORIA: '/servicos/categoria',
-    CATEGORIAS_SERVICOS: '/servicos/categorias',
-} as const;
+    SERVICO_POR_ID: '/servicos',
+    SERVICOS_POR_CATEGORIA: '/servicos/categoria',
+    CATEGORIAS_SERVICO: '/servicos/categorias',
+    REGISTRO_PROPOSTA_SERVICO: '/propostas-servico/',
 
-export const ENDPOINTS_VIAGENS = {
-    VIAGENS: '/viagens/',
-} as const;
-
-// LOCAL STORAGE KEYS
-export const LOCAL_STORAGE_TOKEN_ACCESS = 'rudia_token_access';
-export const LOCAL_STORAGE_TOKEN_REFRESH = 'rudia_token_refresh';
-
-// COOKIES DO USUARIO
-export const NOME_COOKIE_USUARIO = 'rudia_usuario';
+    VIAGEM: '/viagens/',
+};

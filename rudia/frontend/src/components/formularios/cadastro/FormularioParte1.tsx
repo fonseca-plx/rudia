@@ -1,4 +1,4 @@
-'use client'
+'use client';
 
 import CampoFormularioPadrao from '@/components/common/CamposFormularios/CampoFormularioPadrao';
 import { Button } from '@/components/ui/button';
@@ -7,13 +7,15 @@ import Link from 'next/link';
 import { UseFormReturn } from 'react-hook-form';
 import { IdCard, User } from 'lucide-react';
 import { useCadastro } from '@/contexts/ContextoCadastro/ContextoCadastro';
-import { RegistroDTO } from '@/lib/utils/schemas/autenticacao.schema';
+import { RegistroDTO } from '@/schemas/autenticacao.schema';
 
 interface FormularioParte1Props {
     formulario: UseFormReturn<RegistroDTO>;
 }
 
-export default function FormCadastroParte1({ formulario }: FormularioParte1Props) {
+export default function FormCadastroParte1({
+    formulario,
+}: FormularioParte1Props) {
     const { setSecao, carregando } = useCadastro();
 
     const avancarParaParte2 = async () => {
@@ -55,13 +57,19 @@ export default function FormCadastroParte1({ formulario }: FormularioParte1Props
             />
 
             {/* BOTÃO DE CONTINUAR */}
-            <Button className="bg-amber-600 hover:bg-amber-700 mt-5 py-5 cursor-pointer" onClick={avancarParaParte2}>
+            <Button
+                className="bg-amber-600 hover:bg-amber-700 mt-5 py-5 cursor-pointer"
+                onClick={avancarParaParte2}
+            >
                 Continuar
             </Button>
 
-            <p className='mb-10 text-[12px]'>
+            <p className="mb-10 text-[12px]">
                 Já possui uma conta?{' '}
-                <Link href={carregando ? '#' : '/login'} className='text-amber-600'>
+                <Link
+                    href={carregando ? '#' : '/login'}
+                    className="text-amber-600"
+                >
                     Fazer login
                 </Link>
             </p>
