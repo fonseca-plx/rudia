@@ -1,5 +1,9 @@
-import { ENDPOINTS } from '@/api/apiConfig';
-import { fetchPadrao } from '@/api/utilsApi';
+import { ENDPOINTS } from '@/api/ApiConfig';
+import { fetchPadrao } from '@/api/UtilsApi';
+import {
+    ServicoCompletoSchema,
+    ServicosCategoriaResponseSchema,
+} from '@/schemas/servico.schema';
 
 export const obterServicoPorId = async (id: number) => {
     return await fetchPadrao({
@@ -8,7 +12,7 @@ export const obterServicoPorId = async (id: number) => {
         options: {
             method: 'GET',
         },
-        // zodSchema:
+        zodSchema: ServicoCompletoSchema,
     });
 };
 
@@ -27,6 +31,6 @@ export const obterServicosPorCategoria = async ({
         options: {
             method: 'GET',
         },
-        // zodSchema:
+        zodSchema: ServicosCategoriaResponseSchema,
     });
 };

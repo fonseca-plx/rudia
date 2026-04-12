@@ -69,7 +69,10 @@ export const GeneroDisplaySchema = z.enum([
     'Prefiro Não Informa',
 ]);
 
-export const RudieroSchema = UsuarioSchema.extend({
+export const RudieroSchema = UsuarioSchema.omit({
+    tipo_usuario: true,
+    tipo_usuario_display: true,
+}).extend({
     data_nascimento: z.date(),
     genero: GeneroTypeSchema,
     genero_display: GeneroDisplaySchema,

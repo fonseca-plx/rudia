@@ -26,14 +26,6 @@ const UsuarioDisplaySchema = z.enum([
     'Moderador',
 ]);
 
-export const UsuarioDetalheSchema = z.object({
-    id: z.number(),
-    nome: z.string(),
-    username: z.string(),
-    tipo_usuario: UsuarioTypeSchema,
-    tipo_usuario_display: UsuarioDisplaySchema,
-});
-
 export const UsuarioSchema = z.object({
     id: z.number(),
     nome: z.string(),
@@ -47,6 +39,8 @@ export const UsuarioSchema = z.object({
     url_tiktok: z.string().url().nullish(),
     date_joined: z.iso.datetime(),
     last_login: z.string().nullish(),
+    tipo_usuario: UsuarioTypeSchema,
+    tipo_usuario_display: UsuarioDisplaySchema,
 });
 
 export const RefreshResponseSchema = z.object({
@@ -55,11 +49,10 @@ export const RefreshResponseSchema = z.object({
 });
 
 export const LoginResponseSchema = RefreshResponseSchema.extend({
-    user: UsuarioDetalheSchema,
+    user: UsuarioSchema,
 });
 
 // Exportações dos Tipos DTO
-export type UsuarioDetalheDTO = z.infer<typeof UsuarioDetalheSchema>;
 export type UsuarioDTO = z.infer<typeof UsuarioSchema>;
 
 export type LoginRequestDTO = z.infer<typeof LoginRequestSchema>;

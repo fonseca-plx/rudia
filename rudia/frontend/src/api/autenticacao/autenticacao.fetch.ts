@@ -3,8 +3,8 @@ import {
     ACCESS_TOKEN,
     REFRESH_TOKEN,
     USER_ID,
-} from '@/api/apiConfig';
-import { fetchPadrao, obterTokens } from '@/api/utilsApi';
+} from '@/api/ApiConfig';
+import { fetchPadrao, obterTokens } from '@/api/UtilsApi';
 import {
     LoginRequestDTO,
     LoginResponseSchema,
@@ -43,6 +43,8 @@ export const logout = async () => {
             }),
         },
     });
+
+    removerTokens();
 };
 
 export const refreshToken = async () => {
@@ -88,4 +90,10 @@ const guardarTokens = (tokens: TokensAutenticacao): void => {
 
     if (tokens.usuarioId)
         localStorage.setItem(USER_ID, tokens.usuarioId.toString());
+};
+
+const removerTokens = (): void => {
+    localStorage.removeItem(ACCESS_TOKEN);
+    localStorage.removeItem(REFRESH_TOKEN);
+    localStorage.removeItem(USER_ID);
 };

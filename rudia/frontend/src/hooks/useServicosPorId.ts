@@ -1,9 +1,9 @@
 import { obterServicoPorId } from '@/api/servico/servico.fetch';
-import { ServicoCompleto } from '@/api/servico/types';
+import { ServicoCompletoDTO } from '@/schemas/servico.schema';
 import { useEffect, useState } from 'react';
 
 export function useServicoPorId(id: number) {
-    const [servico, setServico] = useState<ServicoCompleto | null>(null);
+    const [servico, setServico] = useState<ServicoCompletoDTO | null>(null);
     const [carregando, setCarregando] = useState(true);
     const [erro, setErro] = useState<string | null>(null);
 

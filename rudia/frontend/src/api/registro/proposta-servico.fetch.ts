@@ -1,5 +1,5 @@
-import { ENDPOINTS } from '@/api/apiConfig';
-import { fetchPadrao } from '@/api/utilsApi';
+import { ENDPOINTS } from '@/api/ApiConfig';
+import { fetchPadrao } from '@/api/UtilsApi';
 import { PropostaServicoRequestDTO } from '@/schemas/proposta-servico.schema';
 
 export const registroPropostaServico = async (

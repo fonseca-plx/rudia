@@ -1,6 +1,9 @@
-import { fetchPadrao } from '@/api/utilsApi';
-import { ENDPOINTS } from '@/api/apiConfig';
-import { RegistroRudieroRequestDTO, RegistroRudieroResponseSchema } from '@/schemas/registro-rudiero.schema';
+import { fetchPadrao } from '@/api/UtilsApi';
+import { ENDPOINTS } from '@/api/ApiConfig';
+import {
+    RegistroRudieroRequestDTO,
+    RegistroRudieroResponseSchema,
+} from '@/schemas/registro-rudiero.schema';
 
 // Cadastro de Rudiero na aplicação
 export const registroRudiero = (data: RegistroRudieroRequestDTO) => {
@@ -11,6 +14,6 @@ export const registroRudiero = (data: RegistroRudieroRequestDTO) => {
             method: 'POST',
             body: JSON.stringify(data),
         },
-        zodSchema: RegistroRudieroResponseSchema
+        zodSchema: RegistroRudieroResponseSchema,
     });
 };

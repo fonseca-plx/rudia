@@ -1,8 +1,15 @@
-import { LoginDTO } from '@/schemas/autenticacao.schema';
+import {
+    LoginRequestDTO,
+    UsuarioDetalheDTO,
+} from '@/schemas/autenticacao.schema';
 
-export interface IAuthContextType {
+export interface IAutenticacaoContextType {
+    // Valores
+    usuario: UsuarioDetalheDTO | null;
+    estaAutenticado: boolean;
+    carregando: boolean;
 
     // Funções
-    login: (dados: LoginDTO) => void;
-    logout: () => void;
+    autenticar: (dados: LoginRequestDTO) => void;
+    desconectar: () => void;
 }

@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { ACCESS_TOKEN, REFRESH_TOKEN, URL_BASE_API } from './apiConfig';
+import { ACCESS_TOKEN, REFRESH_TOKEN, URL_BASE_API } from './ApiConfig';
+import { ApiError } from './ApiError';
 
 interface FetchPadraoParams<T> {
     resource: string;
@@ -19,12 +20,16 @@ export const fetchPadrao = async <T>({
         headers: obterHeaders(authorization, options),
     });
 
-    const json = await response.json();
+    const json = await response.json().catch(() => {});
 
     if (!response.ok) {
         // DEBUG
         console.error('Erro na API:', json);
-        throw new Error('Ocorreu um erro na requisição!');
+        throw new ApiError(
+            'Ocorreu um erro na requisição!',
+            response.status,
+            json,
+        );
     }
 
     if (schema) {

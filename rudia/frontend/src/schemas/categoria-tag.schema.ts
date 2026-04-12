@@ -22,6 +22,10 @@ export const CategoriaSchema = z.object({
     total_servicos: z.number(),
 });
 
+export const CategoriaParcialSchema = CategoriaSchema.omit({
+    total_servicos: true,
+});
+
 export const ListaCategoriasResponseSchema = criarListaSchema(CategoriaSchema);
 
 export const ListaTagsResponseSchema = criarListaSchema(TagSchema);
@@ -30,6 +34,7 @@ export const ListaTagsResponseSchema = criarListaSchema(TagSchema);
 export type CategoriaTypeDTO = z.infer<typeof CategoriaTypeSchema>;
 
 export type CategoriaDTO = z.infer<typeof CategoriaSchema>;
+export type CategoriaParcialDTO = z.infer<typeof CategoriaParcialSchema>;
 export type TagDTO = z.infer<typeof TagSchema>;
 
 export type ListaCategoriasResponseDTO = z.infer<

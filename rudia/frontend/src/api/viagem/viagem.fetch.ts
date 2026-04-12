@@ -1,6 +1,9 @@
-import { ENDPOINTS } from '@/api/apiConfig';
-import { fetchPadrao } from '@/api/utilsApi';
-import { CriarViagemRequestDTO } from '@/schemas/viagem.schema';
+import { ENDPOINTS } from '@/api/ApiConfig';
+import { fetchPadrao } from '@/api/UtilsApi';
+import {
+    CriarViagemRequestDTO,
+    ViagemResponseSchema,
+} from '@/schemas/viagem.schema';
 
 export const criarViagem = (data: CriarViagemRequestDTO) => {
     return fetchPadrao({
@@ -10,6 +13,6 @@ export const criarViagem = (data: CriarViagemRequestDTO) => {
             method: 'POST',
             body: JSON.stringify(data),
         },
-        // zodSchema
+        zodSchema: ViagemResponseSchema,
     });
-}
+};
