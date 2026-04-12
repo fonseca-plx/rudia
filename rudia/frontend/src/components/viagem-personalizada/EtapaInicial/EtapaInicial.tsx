@@ -2,7 +2,7 @@
 
 import CardInformativo from "../Cards/CardInformativo";
 import FormularioDadosIniciais from "./FormularioDadosIniciais/FormularioDadosIniciais";
-import { infoViagemPersonalizada } from "@/lib/utils/dados/CardsInformativos";
+import { infoViagemPersonalizada } from "@/lib/card-informativo";
 
 export default function EtapaInicial() {
     return (

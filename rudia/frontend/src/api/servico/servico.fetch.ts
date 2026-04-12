@@ -1,39 +1,32 @@
 import { ENDPOINTS } from '@/api/apiConfig';
 import { fetchPadrao } from '@/api/utilsApi';
-import { PropostaServicoDTO } from '@/schemas/proposta-servico.schema';
-import {
-    FiltrosServico,
-    ServicoCompleto,
-    ServicosCategoriaResponse,
-} from './types';
 
 export const obterServicoPorId = async (id: number) => {
-    return await fetchPadrao<ServicoCompleto>(
-        `${ENDPOINTS.SERVICO_POR_ID}/${id}`,
-        false,
-        {
+    return await fetchPadrao({
+        resource: `${ENDPOINTS.SERVICO_POR_ID}/${id}`,
+        authorization: false,
+        options: {
             method: 'GET',
         },
-    );
+        // zodSchema:
+    });
 };
+
+interface FiltrosServico {
+    categoria: number;
+    destino: number;
+    viajantes: number;
+}
 
 export const obterServicosPorCategoria = async ({
     ...filtros
 }: FiltrosServico) => {
-    return await fetchPadrao<ServicosCategoriaResponse>(
-        `${ENDPOINTS.SERVICOS_POR_CATEGORIA}/${filtros.categoria}?destino=${filtros.destino}`,
-        false,
-        { method: 'GET' },
-    );
-};
-
-export const registroPropostaServico = async (data: PropostaServicoDTO) => {
-    return await fetchPadrao<ServicoCompleto>(
-        ENDPOINTS.REGISTRO_PROPOSTA_SERVICO,
-        true,
-        {
-            method: 'POST',
-            body: JSON.stringify(data),
+    return await fetchPadrao({
+        resource: `${ENDPOINTS.SERVICOS_POR_CATEGORIA}/${filtros.categoria}?destino=${filtros.destino}`,
+        authorization: false,
+        options: {
+            method: 'GET',
         },
-    );
+        // zodSchema:
+    });
 };

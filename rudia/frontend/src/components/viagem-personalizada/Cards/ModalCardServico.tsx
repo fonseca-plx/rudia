@@ -1,6 +1,9 @@
 'use client';
 
-import { AtualizarAtributo, AtualizarValorTotal } from '@/contexts/ContextoViagemPersonalizada/types';
+import {
+    AtualizarAtributo,
+    AtualizarValorTotal,
+} from '@/contexts/ContextoViagemPersonalizada/types';
 import { ViagemPOST } from '@/types/viagem';
 import {
     Dialog,
@@ -9,13 +12,10 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import {
-    Tooltip,
-    TooltipTrigger,
-} from '@/components/ui/tooltip';
+import { Tooltip, TooltipTrigger } from '@/components/ui/tooltip';
 import Image from 'next/image';
 import { BusFront, FerrisWheel, Hotel, MapPin, Utensils } from 'lucide-react';
-import { formatarPreco, montarEndereco } from '@/lib/utils/formatacao';
+import { formatarPreco, montarEndereco } from '@/lib/formatacao';
 import { EstrelasAvaliacao } from '@/components/common/EstrelasAvaliacao/EstrelasAvaliacao';
 import CardAvaliacao from './CardAvaliacao';
 import { avaliacoes } from '@/lib/utils/dados/DadosMocados';
@@ -47,8 +47,8 @@ export default function ModalCardServico({
     const [erroAvaliacoes, setErroAvaliacoes] = useState<string | null>(null);
 
     // FORMA NÃO RECOMENDADA, REALIZAR O FETCH DIRETO NO COMPONENTE
-    useEffect(()=> {
-        if(!servicoId || !servico) return;
+    useEffect(() => {
+        if (!servicoId || !servico) return;
 
         async function carregarAvaliacoes() {
             try {
@@ -79,7 +79,7 @@ export default function ModalCardServico({
                 atualizarValorTotal(
                     viagem.hospedagem === idServico
                         ? valor_total - (servico?.preco_medio || 0)
-                        : valor_total + (servico?.preco_medio || 0)
+                        : valor_total + (servico?.preco_medio || 0),
                 );
                 break;
             case 'Lazer':
@@ -92,7 +92,7 @@ export default function ModalCardServico({
                 atualizarValorTotal(
                     viagem.lazer.includes(idServico)
                         ? valor_total - (servico?.preco_medio || 0)
-                        : valor_total + (servico?.preco_medio || 0)
+                        : valor_total + (servico?.preco_medio || 0),
                 );
                 break;
             case 'Alimentação':
@@ -105,7 +105,7 @@ export default function ModalCardServico({
                 atualizarValorTotal(
                     viagem.alimentacao.includes(idServico)
                         ? valor_total - (servico?.preco_medio || 0)
-                        : valor_total + (servico?.preco_medio || 0)
+                        : valor_total + (servico?.preco_medio || 0),
                 );
                 break;
             case 'Transporte':
@@ -116,8 +116,8 @@ export default function ModalCardServico({
                 atualizarValorTotal(
                     viagem.transporte === idServico
                         ? valor_total - (servico?.preco_medio || 0)
-                        : valor_total + (servico?.preco_medio || 0)
-                )
+                        : valor_total + (servico?.preco_medio || 0),
+                );
             default:
                 break;
         }
@@ -209,7 +209,9 @@ export default function ModalCardServico({
                                 </p>
 
                                 <p className="flex my-3 gap-0.5">
-                                    {EstrelasAvaliacao(servico.avaliacoes_resumo.media_geral)}
+                                    {EstrelasAvaliacao(
+                                        servico.avaliacoes_resumo.media_geral,
+                                    )}
                                 </p>
 
                                 <ul className="flex items-center gap-2">
@@ -233,10 +235,9 @@ export default function ModalCardServico({
                                         size="sm"
                                         className="text-xs text-white cursor-pointer border-0"
                                         style={{
-                                            backgroundColor: 
-                                                estaSelecionado()
-                                                    ? '#1D632E'
-                                                    : '#E56C00',
+                                            backgroundColor: estaSelecionado()
+                                                ? '#1D632E'
+                                                : '#E56C00',
                                         }}
                                     >
                                         {estaSelecionado() ? (
@@ -263,19 +264,28 @@ export default function ModalCardServico({
                             </section>
                             <section className="space-y-2.5">
                                 <h2 className="text-lg font-bold">
-                                    Avaliações ({servico.avaliacoes_resumo.total})
+                                    Avaliações (
+                                    {servico.avaliacoes_resumo.total})
                                 </h2>
                                 {/* CARDS DE AVALIAÇÃO LIMITADOS E SEM ANIMAÇÃO DE SCROLL INFINITO */}
-                                <div className='flex gap-3'>
-                                    { avaliacoes.slice(0, 3).map((avaliacao) => (
+                                <div className="flex gap-3">
+                                    {avaliacoes.slice(0, 3).map((avaliacao) => (
                                         <CardAvaliacao
                                             key={avaliacao.id}
                                             avaliacao={avaliacao}
                                         />
                                     ))}
                                 </div>
-                                <div className={`flex justify-end mt-4 ${avaliacoes.length <= 3 ? 'hidden' : ''}`}>
-                                    <Button variant='outline' size='sm' className='border-amber-600 text-amber-600 hover:border-amber-600 hover:text-amber-600 cursor-pointer'>Ver Mais</Button>
+                                <div
+                                    className={`flex justify-end mt-4 ${avaliacoes.length <= 3 ? 'hidden' : ''}`}
+                                >
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        className="border-amber-600 text-amber-600 hover:border-amber-600 hover:text-amber-600 cursor-pointer"
+                                    >
+                                        Ver Mais
+                                    </Button>
                                 </div>
                             </section>
                         </div>

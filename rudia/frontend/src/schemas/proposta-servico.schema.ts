@@ -1,3 +1,11 @@
 import { z } from 'zod';
 
-export type PropostaServicoDTO = {};
+// Schema Zod para Requisições
+export const PropostaServicoRequestSchema = z.object({});
+
+// Schema Zod para Respostas
+
+// Exportações dos Tipos DTO
+export type PropostaServicoRequestDTO = z.infer<
+    typeof PropostaServicoRequestSchema
+>;

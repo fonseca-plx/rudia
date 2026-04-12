@@ -28,7 +28,7 @@ import { Estrelas } from '@/lib/utils/estrelasAvaliacao';
 import { servicoEstaSelecionado } from '@/lib/utils/servicoUtils';
 import { SetAtributo } from '@/app/roteiro/context/types';
 import { Spinner } from '@/components/ui/spinner';
-import { formatarPreco, montarEndereco } from '@/lib/utils/formatacao';
+import { formatarPreco, montarEndereco } from '@/lib/formatacao';
 import { useFetchServicoModal } from '@/hooks/useServicoModal';
 import { subEtapas } from '@/app/roteiro/context/subEtapas';
 
@@ -71,8 +71,8 @@ export default function ModalCardServico({
         !avaliacoes
             ? []
             : avaliacoes.length > 2
-            ? [...avaliacoes, ...avaliacoes]
-            : avaliacoes;
+              ? [...avaliacoes, ...avaliacoes]
+              : avaliacoes;
 
     const toggleServicos = (id: number) => {
         if (!servico) return;

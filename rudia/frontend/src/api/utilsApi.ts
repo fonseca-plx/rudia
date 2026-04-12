@@ -1,25 +1,37 @@
+import { z } from 'zod';
 import { ACCESS_TOKEN, REFRESH_TOKEN, URL_BASE_API } from './apiConfig';
 
+interface FetchPadraoParams<T> {
+    resource: string;
+    authorization: boolean;
+    options?: RequestInit;
+    zodSchema?: z.ZodType<T>;
+}
+
 // Fetch de API padrão
-export const fetchPadrao = async <T>(
-    resource: string,
-    authorization: boolean,
-    options?: RequestInit,
-): Promise<T> => {
-    const resposta = await fetch(`${URL_BASE_API}${resource}`, {
+export const fetchPadrao = async <T>({
+    ...params
+}: FetchPadraoParams<T>): Promise<T> => {
+    const { resource, authorization, options, zodSchema: schema } = params;
+
+    const response = await fetch(`${URL_BASE_API}${resource}`, {
         ...options,
         headers: obterHeaders(authorization, options),
     });
 
-    const json = resposta.json();
+    const json = await response.json();
 
-    if (!resposta.ok) {
+    if (!response.ok) {
         // DEBUG
-        console.error(json);
+        console.error('Erro na API:', json);
         throw new Error('Ocorreu um erro na requisição!');
     }
 
-    return json;
+    if (schema) {
+        return schema.parse(json);
+    }
+
+    return json as T;
 };
 
 // Obter os tokens de acesso e refresh
@@ -29,6 +41,7 @@ export const obterTokens = (type: 'ACCESS' | 'REFRESH') => {
     );
 };
 
+// Obter o header da requisição
 export const obterHeaders = (authorization: boolean, options?: RequestInit) => {
     const token = obterTokens('ACCESS');
 

@@ -9,7 +9,7 @@ import { useState } from 'react';
 import { useServicosPorCategoria } from '@/hooks/useServicosPorCategoria';
 import ModalCardServico from '../Cards/ModalCardServico';
 import { Spinner } from '@/components/ui/spinner';
-import { useCategoriaServico } from '@/hooks/useCategoriaServico';
+import { useCategoriaServico } from '@/hooks/useCategoriasServico';
 
 interface AreaServicoProps {
     titulo: string;

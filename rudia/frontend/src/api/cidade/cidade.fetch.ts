@@ -1,13 +1,28 @@
 import { ENDPOINTS } from '@/api/apiConfig';
 import { fetchPadrao } from '@/api/utilsApi';
-import { Cidade, CidadesEstadosResponse } from './types';
+import {
+    ListaCidadesResponseSchema,
+    ListaEstadosResponseSchema,
+} from '@/schemas/cidade-estado.schema';
 
-export const obterCidades = async () => {
-    return await fetchPadrao<CidadesEstadosResponse<Cidade[]>>(
-        ENDPOINTS.CIDADES,
-        false,
-        {
+export const obterCidades = () => {
+    return fetchPadrao({
+        resource: ENDPOINTS.CIDADES,
+        authorization: false,
+        options: {
             method: 'GET',
         },
-    );
+        zodSchema: ListaCidadesResponseSchema,
+    });
+};
+
+export const obterEstados = () => {
+    return fetchPadrao({
+        resource: ENDPOINTS.ESTADOS,
+        authorization: false,
+        options: {
+            method: 'GET',
+        },
+        zodSchema: ListaEstadosResponseSchema,
+    });
 };

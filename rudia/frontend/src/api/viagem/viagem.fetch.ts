@@ -1,11 +1,15 @@
 import { ENDPOINTS } from '@/api/apiConfig';
 import { fetchPadrao } from '@/api/utilsApi';
-import { ViagemDTO } from '@/schemas/viagem.schema';
-import { ViagemResponse } from './types';
+import { CriarViagemRequestDTO } from '@/schemas/viagem.schema';
 
-export async function registroViagem(data: ViagemDTO) {
-    return await fetchPadrao<ViagemResponse>(ENDPOINTS.VIAGEM, true, {
-        method: 'POST',
-        body: JSON.stringify(data),
+export const criarViagem = (data: CriarViagemRequestDTO) => {
+    return fetchPadrao({
+        resource: ENDPOINTS.VIAGEM,
+        authorization: true,
+        options: {
+            method: 'POST',
+            body: JSON.stringify(data),
+        },
+        // zodSchema
     });
 }

@@ -3,7 +3,7 @@
 import { Button } from '@/components/ui/button';
 
 import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada/ContextoViagemPersonalizada';
-import { formatarDias, formatarPreco } from '@/lib/utils/formatacao';
+import { formatarDias, formatarPreco } from '@/lib/formatacao';
 import { useState } from 'react';
 import {
     ArrowLeft,
@@ -15,7 +15,7 @@ import {
     Plane,
     Utensils,
 } from 'lucide-react';
-import { useObterCidades } from '@/hooks/useObterCidades';
+import { useObterCidades } from '@/hooks/useCidades';
 import CaixaMensagens from '@/components/common/CaixaMensagens/CaixaMensagens';
 
 export default function ProgressoViagemPersonalizada() {
@@ -68,8 +68,9 @@ export default function ProgressoViagemPersonalizada() {
     const dadosIniciais = () => {
         const rudieros = viagem.viajantes_adultos + viagem.viajantes_criancas;
         const destino =
-            cidades?.results.find((cidade) => cidade.id === viagem.cidade_destino)
-                ?.nome || 'Destino não selecionado';
+            cidades?.results.find(
+                (cidade) => cidade.id === viagem.cidade_destino,
+            )?.nome || 'Destino não selecionado';
 
         return (
             <>

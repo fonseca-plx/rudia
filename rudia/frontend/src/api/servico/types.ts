@@ -3,12 +3,6 @@ import { Usuario } from '@/api/autenticacao/types';
 import { Cidade, CidadeParcial, SiglaUF } from '@/api/cidade/types';
 
 // Types e Displays
-export type CategoriaType =
-    | 'Hospedagem'
-    | 'Lazer'
-    | 'Alimentação'
-    | 'Transporte';
-
 export type DiaSemanaType =
     | 'DOM'
     | 'SEG'
@@ -41,17 +35,6 @@ export interface HorarioFuncionamento {
     dia_semana_display: DiaSemanaDisplay;
     hora_abertura: string;
     hora_fechamento: string;
-}
-
-export interface Categoria {
-    id: number;
-    nome: CategoriaType;
-    total_servicos: number;
-}
-
-export interface Tag {
-    id: number;
-    nome: string;
 }
 
 // Avaliações
@@ -115,16 +98,6 @@ export type ServicoParcial = Pick<
     cidade_estado: SiglaUF;
 };
 
-export interface PropostaServico {
-    
-}
-
-export interface FiltrosServico {
-    categoria: number;
-    destino: number;
-    viajantes: number;
-}
-
 // Interfaces de Resposta de Requisição
 export interface ServicosCategoriaResponse {
     categoria: Omit<Categoria, 'total_servicos'>;
@@ -136,7 +109,3 @@ export interface ServicosCategoriaResponse {
     servico: ServicoParcial[];
 }
 
-export interface CategoriasServicoResponse {
-    count: number;
-    results: Categoria[];
-}

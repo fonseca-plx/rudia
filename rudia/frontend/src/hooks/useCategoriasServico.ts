@@ -1,9 +1,9 @@
 import { obterCategoriasServico } from '@/api/servico/categoria.fetch';
-import { Categoria } from '@/api/servico/types';
+import { CategoriaDTO } from '@/schemas/categoria-tag.schema';
 import { useEffect, useState } from 'react';
 
 export function useCategoriasServico() {
-    const [categorias, setCategorias] = useState<Categoria[]>([]);
+    const [categorias, setCategorias] = useState<CategoriaDTO[]>([]);
     const [carregando, setCarregando] = useState<boolean>(true);
     const [erro, setErro] = useState<string | null>(null);
 

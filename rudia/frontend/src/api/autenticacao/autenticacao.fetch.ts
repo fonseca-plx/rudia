@@ -1,4 +1,3 @@
-import { LoginDTO, RegistroRudieroDTO } from '@/schemas/autenticacao.schema';
 import {
     ENDPOINTS,
     ACCESS_TOKEN,
@@ -7,80 +6,86 @@ import {
 } from '@/api/apiConfig';
 import { fetchPadrao, obterTokens } from '@/api/utilsApi';
 import {
-    TokensAutenticacao,
-    RespostaAutenticacao,
-    RespostaRegistro,
-    UsuarioDetalhe,
-    Usuario,
-    Rudiero,
-} from './types';
+    LoginRequestDTO,
+    LoginResponseSchema,
+    RefreshResponseSchema,
+    UsuarioSchema,
+} from '@/schemas/autenticacao.schema';
 
-// Fecth de Login para todos os usuários
-export const login = async (dados: LoginDTO) => {
-    const resposta = await fetchPadrao<RespostaAutenticacao<UsuarioDetalhe>>(
-        ENDPOINTS.LOGIN,
-        false,
-        {
-            method: 'POST',
-            body: JSON.stringify(dados),
-        },
-    );
-
-    guardarTokens({
-        access: resposta.access ?? '',
-        refresh: resposta.refresh ?? '',
-        usuarioId: resposta.user?.id ?? '',
-    });
-
-    return resposta;
-};
-
-// Logout de usuário da aplicação
-export const logout = async () => {
-    return await fetchPadrao<RespostaAutenticacao>(ENDPOINTS.LOGOUT, true, {
-        method: 'POST',
-        body: JSON.stringify({
-            refresh: obterTokens('REFRESH'),
-        }),
-    });
-};
-
-// Atualizar o token JWT
-export const refreshToken = async () => {
-    return await fetchPadrao<RespostaAutenticacao>(ENDPOINTS.REFRESH, true, {
-        method: 'GET',
-        body: JSON.stringify({
-            refresh: obterTokens('REFRESH'),
-        }),
-    });
-};
-
-// Validar a autenticação do usuário atual
-export const obterUsuarioAtual = async () => {
-    return await fetchPadrao<RespostaAutenticacao<Usuario>>(
-        ENDPOINTS.ME,
-        true,
-        {
-            method: 'GET',
-        },
-    );
-};
-
-// Cadastro de Rudiero na aplicação
-export const registroRudiero = async (data: RegistroRudieroDTO) => {
-    return await fetchPadrao<RespostaRegistro<Rudiero>>(
-        ENDPOINTS.REGISTRO_RUDIERO,
-        false,
-        {
+export const login = async (data: LoginRequestDTO) => {
+    const response = await fetchPadrao({
+        resource: ENDPOINTS.LOGIN,
+        authorization: false,
+        options: {
             method: 'POST',
             body: JSON.stringify(data),
         },
-    );
+        zodSchema: LoginResponseSchema,
+    });
+
+    guardarTokens({
+        access: response.access,
+        refresh: response.refresh,
+        usuarioId: response.user.id,
+    });
+
+    return response.user;
+};
+
+export const logout = async () => {
+    await fetchPadrao({
+        resource: ENDPOINTS.LOGOUT,
+        authorization: true,
+        options: {
+            method: 'POST',
+            body: JSON.stringify({
+                refresh: obterTokens('REFRESH'),
+            }),
+        },
+    });
+};
+
+export const refreshToken = async () => {
+    const response = await fetchPadrao({
+        resource: ENDPOINTS.REFRESH,
+        authorization: true,
+        options: {
+            method: 'GET',
+            body: JSON.stringify({
+                refresh: obterTokens('REFRESH'),
+            }),
+        },
+        zodSchema: RefreshResponseSchema,
+    });
+
+    guardarTokens({
+        access: response.access,
+        refresh: response.refresh,
+    });
+};
+
+export const obterUsuarioAtual = () => {
+    return fetchPadrao({
+        resource: ENDPOINTS.ME,
+        authorization: true,
+        options: {
+            method: 'GET',
+        },
+        zodSchema: UsuarioSchema,
+    });
 };
 
 // Função auxiliar para guardar os tokens e o ID do usuário logado em LocalStorage
+interface TokensAutenticacao {
+    access: string;
+    refresh: string;
+    usuarioId?: number | string;
+}
+
 const guardarTokens = (tokens: TokensAutenticacao): void => {
     localStorage.setItem(ACCESS_TOKEN, tokens.access);
     localStorage.setItem(REFRESH_TOKEN, tokens.refresh);
-    localStorage.setItem(USER_ID, tokens.usuarioId.toString());
+
+    if (tokens.usuarioId)
+        localStorage.setItem(USER_ID, tokens.usuarioId.toString());
 };
