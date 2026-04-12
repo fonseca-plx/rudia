@@ -1,10 +1,10 @@
 'use client';
 
 import CardServico from '../Cards/CardServico';
-import BarraPesquisa from '@/components/common/BarraPesquisa/BarraPesquisaGeral';
+import BarraPesquisa from '@/components/common/BarraPesquisa/BarraPesquisa';
 import { Button } from '@/components/ui/button';
 import { ArrowUpDown, Filter } from 'lucide-react';
-import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada/ContextoViagemPersonalizada';
+import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada';
 import { useState } from 'react';
 import { useServicosPorCategoria } from '@/hooks/useServicosPorCategoria';
 import ModalCardServico from '../Cards/ModalCardServico';
@@ -22,19 +22,21 @@ export default function AreaServico({
     placeholder,
     categoria,
 }: AreaServicoProps) {
-    const { estado, atualizarAtributo, atualizarValorTotal } = useViagemPersonalizada();
+    const { estado, atualizarAtributo, atualizarValorTotal } =
+        useViagemPersonalizada();
 
     const { categorias, carregando: carregandoCategorias } =
         useCategoriaServico();
     const categoriaAtual =
         categorias.find((c) => c.nome === categoria)?.id ?? 0;
 
-    const { servicos, carregando: carregandoServicos } = useServicosPorCategoria(
-        categoriaAtual,
-        estado.viagem.cidade_destino ?? 0,
-        estado.viagem.viajantes_adultos + estado.viagem.viajantes_criancas,
-        carregandoCategorias,
-    );
+    const { servicos, carregando: carregandoServicos } =
+        useServicosPorCategoria(
+            categoriaAtual,
+            estado.viagem.cidade_destino ?? 0,
+            estado.viagem.viajantes_adultos + estado.viagem.viajantes_criancas,
+            carregandoCategorias,
+        );
 
     const [servicoSelecionado, setServicoSelecionado] = useState<number | null>(
         null,

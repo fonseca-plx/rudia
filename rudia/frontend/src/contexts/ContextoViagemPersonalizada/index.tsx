@@ -12,9 +12,7 @@ import {
     EstadoViagemPersonalizada,
     TipoContextoViagemPersonalizada,
 } from './types';
-import { ViagemPOST } from '@/types/viagem';
 import { formatarPreco } from '@/lib/formatacao';
-import { servicos } from '@/lib/utils/dados/DadosMocados';
 
 const ContextoViagemPersonalizada = createContext<
     TipoContextoViagemPersonalizada | undefined

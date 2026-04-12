@@ -7,7 +7,7 @@ import {
     SelectTrigger,
 } from '@/components/ui/select';
 
-import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada/ContextoViagemPersonalizada';
+import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada';
 import { MapPin } from 'lucide-react';
 import { CidadeGET } from '@/types/cidadeEstado';
 import { useObterCidades } from '@/hooks/useCidades';

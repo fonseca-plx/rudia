@@ -2,7 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 
-import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada/ContextoViagemPersonalizada';
+import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada';
 import { formatarDias, formatarPreco } from '@/lib/formatacao';
 import { useState } from 'react';
 import {

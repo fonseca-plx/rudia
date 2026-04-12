@@ -1,5 +1,5 @@
-import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+// import { NextResponse } from 'next/server';
 // import { NOME_COOKIE_USUARIO } from './api/apiConfig';
 
 export function middleware(request: NextRequest) {

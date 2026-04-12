@@ -1,6 +1,5 @@
-
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import { EstrelasAvaliacao } from '@/components/common/EstrelasAvaliacao/EstrelasAvaliacao';
+import { EstrelasAvaliacao } from '@/lib/EstrelasAvaliacao';
 
 import { AvaliacaoServico } from '@/types/geral';
 
@@ -24,5 +23,5 @@ export default function CardAvaliacao({ avaliacao }: CardAvaliacaoProps) {
                 </div>
             </CardContent>
         </Card>
-    )
+    );
 }

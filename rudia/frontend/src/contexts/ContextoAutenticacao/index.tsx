@@ -13,6 +13,7 @@ import {
     login,
     logout,
     obterUsuarioAtual,
+    refreshToken,
 } from '@/api/autenticacao/autenticacao.fetch';
 import { UsuarioDTO } from '@/schemas/autenticacao.schema';
 import { ApiError } from '@/api/ApiError';
@@ -44,11 +45,7 @@ export const AutenticacaoProvider = ({ children }: { children: ReactNode }) => {
             //                 username: resposta.usuario.username,
             //             }))}; path=/; samesite=lax`;
         } catch (err) {
-            if (err instanceof ApiError) {
-                console.error(`Erro ${err.status}: ${err.message}`);
-            } else {
-                console.error('Erro desconhecido ou de rede:', err);
-            }
+            centralizarError(err);
         }
     };
 
@@ -59,33 +56,42 @@ export const AutenticacaoProvider = ({ children }: { children: ReactNode }) => {
             //          Remover cookie do usuário - Verificar se vai usar SSR
             //          document.cookie = `${NOME_COOKIE_USUARIO}=; path=/; max-age=0; samesite=lax`;
         } catch (err) {
-            if (err instanceof ApiError) {
-                console.error(`Erro ${err.status}: ${err.message}`);
-            } else {
-                console.error('Erro desconhecido ou de rede:', err);
-            }
+            centralizarError(err);
+        }
+    };
+
+    // Somente para DEBUG - Temporario
+    const centralizarError = (err: unknown) => {
+        if (err instanceof ApiError) {
+            console.error(`Erro ${err.status}: ${err.message}`);
+        } else {
+            console.error('Erro desconhecido ou de rede:', err);
         }
     };
 
     useEffect(() => {
         const carregarUsuario = async () => {
-            try {
-                const response = await obterUsuarioAtual();
-                setUsuario(response);
-            } catch (err) {
-                if (err instanceof ApiError) {
-                    console.error(`Erro ${err.status}: ${err.message}`);
+            let usuarioAtual = null;
 
-                    if (err.status === 401 || err.status === 403) {
-                        setUsuario(null);
+            try {
+                usuarioAtual = await obterUsuarioAtual();
+            } catch (err) {
+                // Token Expirado
+                if (err instanceof ApiError && err.status === 401) {
+                    try {
+                        await refreshToken();
+                        usuarioAtual = await obterUsuarioAtual();
+                    } catch {
+                        console.error('Sessão expirado permanentemente');
+                        await desconectar();
                     }
-                } else {
-                    console.error('Erro desconhecido ou de rede:', err);
                 }
             } finally {
+                setUsuario(usuarioAtual);
                 setCarregando(false);
             }
         };
+
         carregarUsuario();
     }, []);
 
@@ -99,7 +105,9 @@ export const AutenticacaoProvider = ({ children }: { children: ReactNode }) => {
                 autenticar,
                 desconectar,
             }}
-        ></AutenticacaoContext.Provider>
+        >
+            {children}
+        </AutenticacaoContext.Provider>
     );
 };
 

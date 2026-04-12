@@ -12,7 +12,7 @@ import { useForm } from 'react-hook-form';
 import { useRouter } from 'next/navigation';
 import { useCadastro } from '@/contexts/ContextoCadastro/ContextoCadastro';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useAutenticacao } from '@/contexts/ContextoAutenticacao/ContextoAutenticacao';
+import { useAutenticacao } from '@/contexts/ContextoAutenticacao';
 import { MensagensGerais } from '@/types/geral';
 import { RegistroDTO, RegistroSchema } from '@/schemas/autenticacao.schema';
 

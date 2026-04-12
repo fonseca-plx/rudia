@@ -1,6 +1,6 @@
 'use client';
 
-import CampoFormularioPadrao from '@/components/common/CamposFormularios/CampoFormularioPadrao';
+import CampoFormularioPadrao from '@/components/common/CamposFormularios/FormFieldPattern';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 

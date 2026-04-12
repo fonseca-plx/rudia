@@ -4,7 +4,7 @@ import EtapaFinal from '@/components/viagem-personalizada/EtapaFinal/EtapaFinal'
 import EtapaInicial from '@/components/viagem-personalizada/EtapaInicial/EtapaInicial';
 import AreaServico from '@/components/viagem-personalizada/EtapaServicos/AreaServico';
 import ProgressoViagemPersonalizada from '@/components/viagem-personalizada/ProgressoViagemPersonalizada/ProgressoViagemPersonalizada';
-import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada/ContextoViagemPersonalizada';
+import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada';
 import { etapasServico } from '@/types/servico';
 
 export default function PaginaCriarViagemPersonalizada() {

@@ -9,11 +9,10 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
-
 import { ReactNode } from 'react';
 import { Control, FieldValues, Path } from 'react-hook-form';
 
-interface CampoFormularioPadraoProps<T extends FieldValues> {
+interface FormFieldPatternProps<T extends FieldValues> {
     control: Control<T>;
     field: Path<T>;
     placeholder: string;
@@ -22,62 +21,54 @@ interface CampoFormularioPadraoProps<T extends FieldValues> {
     rightIcon?: ReactNode;
     leftIcon?: ReactNode;
     className?: string;
-    carregando?: boolean;
+    loading?: boolean;
 }
 
-export default function CampoFormularioPadrao<T extends FieldValues>({
-    control,
-    field,
-    placeholder,
-    type = 'text',
-    label,
-    rightIcon,
-    leftIcon,
-    className,
-    carregando = false,
-}: CampoFormularioPadraoProps<T>) {
+export default function FormFieldPattern<T extends FieldValues>({
+    ...props
+}: FormFieldPatternProps<T>) {
     return (
         <FormField
-            control={control}
-            name={field}
+            control={props.control}
+            name={props.field}
             render={({ field }) => (
                 <FormItem>
-                    {label && (
+                    {props.label && (
                         <FormLabel className="data-[error=true]:text-primary text-sm font-medium">
-                            {label}
+                            {props.label}
                         </FormLabel>
                     )}
 
                     <FormControl>
                         <div className="relative flex items-center">
-                            {leftIcon && (
+                            {props.leftIcon && (
                                 <span className="absolute left-3 text-muted-foreground">
-                                    {leftIcon}
+                                    {props.leftIcon}
                                 </span>
                             )}
 
                             <Input
                                 {...field}
-                                type={type}
-                                placeholder={placeholder}
+                                type={props.type}
+                                placeholder={props.placeholder}
                                 className={cn(
                                     'px-4 py-5 focus-visible:outline-none focus-visible:ring-0',
-                                    rightIcon && 'pr-10',
-                                    leftIcon && 'pl-10',
-                                    className,
+                                    props.rightIcon && 'pr-10',
+                                    props.leftIcon && 'pl-10',
+                                    props.className,
                                 )}
-                                disabled={carregando}
+                                disabled={props.loading}
                             />
 
-                            {rightIcon && (
+                            {props.rightIcon && (
                                 <span className="absolute right-3 cursor-pointer">
-                                    {rightIcon}
+                                    {props.rightIcon}
                                 </span>
                             )}
                         </div>
                     </FormControl>
 
-                    <FormMessage className="text-[12px] text-red-700" />
+                    <FormMessage className="text-xs text-red-700" />
                 </FormItem>
             )}
         />

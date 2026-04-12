@@ -3,7 +3,7 @@
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada/ContextoViagemPersonalizada';
+import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada';
 import { Check, Lock, Unlock, X } from 'lucide-react';
 import { Visibilidade } from '@/types/geral';
 import { useState } from 'react';
@@ -110,7 +110,9 @@ export default function EtapaFinal() {
 
                 <div className="flex justify-between items-center mt-8">
                     <div className="flex items-center gap-4">
-                        <span className="text-muted-foreground">Visibilidade</span>
+                        <span className="text-muted-foreground">
+                            Visibilidade
+                        </span>
                         <button
                             type="button"
                             className="border border-foreground w-16 h-8 rounded-full cursor-pointer"
@@ -129,9 +131,9 @@ export default function EtapaFinal() {
                 ${visibilidade === Visibilidade.PRIVADO ? 'translate-x-0' : 'translate-x-8'}`}
                             >
                                 {visibilidade === Visibilidade.PRIVADO ? (
-                                    <Lock className="text-white font-bold size-5"/>
+                                    <Lock className="text-white font-bold size-5" />
                                 ) : (
-                                    <Unlock className="text-white font-bold size-5"/>
+                                    <Unlock className="text-white font-bold size-5" />
                                 )}
                             </div>
                         </button>

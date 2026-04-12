@@ -5,7 +5,12 @@ export const LoginRequestSchema = z.object({
     email: z
         .string()
         .trim()
-        .nonempty('Informe o seu E-mail para acessar a conta.'),
+        .nonempty('Informe o seu E-mail para acessar a conta.')
+        .email({
+            pattern: z.regexes.html5Email,
+            message:
+                'O formato do E-mail digitado é inválido. Ex: nome@dominio.com',
+        }),
     password: z
         .string()
         .trim()

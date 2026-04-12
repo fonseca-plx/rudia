@@ -16,7 +16,7 @@ import { Tooltip, TooltipTrigger } from '@/components/ui/tooltip';
 import Image from 'next/image';
 import { BusFront, FerrisWheel, Hotel, MapPin, Utensils } from 'lucide-react';
 import { formatarPreco, montarEndereco } from '@/lib/formatacao';
-import { EstrelasAvaliacao } from '@/components/common/EstrelasAvaliacao/EstrelasAvaliacao';
+import { EstrelasAvaliacao } from '@/lib/EstrelasAvaliacao';
 import CardAvaliacao from './CardAvaliacao';
 import { avaliacoes } from '@/lib/utils/dados/DadosMocados';
 import { useServicoPorId } from '@/hooks/useServicosPorId';

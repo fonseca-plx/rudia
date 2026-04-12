@@ -1,7 +1,7 @@
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { EstrelasAvaliacao } from '@/components/common/EstrelasAvaliacao/EstrelasAvaliacao';
+import { EstrelasAvaliacao } from '@/lib/EstrelasAvaliacao';
 import Image from 'next/image';
 
 import { ServicoGET, ServicosCard } from '@/types/servico';

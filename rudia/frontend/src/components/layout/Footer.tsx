@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-export function FooterRudia() {
+export default function Footer() {
 	return (
 		<footer className="bg-[#1F6B3A] text-white rounded-t-2xl px-6 md:px-16 lg:px-60 pt-12 pb-8">
 			{/* GRID SUPERIOR */}

@@ -2,7 +2,7 @@
 
 import { Input } from '@/components/ui/input';
 
-import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada/ContextoViagemPersonalizada';
+import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada';
 import { Calendar } from 'lucide-react';
 import { converterDias, formatarDias } from '@/lib/formatacao';
 

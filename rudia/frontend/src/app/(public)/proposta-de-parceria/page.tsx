@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import BlocoTextoEtapas from "@/components/proposta-de-parceria/BlocoTextoEtapas/BlocoTextoEtapas";
-import FormularioDadosPessoais from "@/components/proposta-de-parceria/FormularioDadosPessoais/FormularioDadosPessoais";
+import BlocoTextoEtapas from "@/components/proposta-parceria/BlocoTextoEtapas/BlocoTextoEtapas";
+import FormularioDadosPessoais from "@/components/proposta-parceria/FormularioDadosPessoais/FormularioDadosPessoais";
 
 // Função que registra o parceiro
 export default function RegistroParceiro() {

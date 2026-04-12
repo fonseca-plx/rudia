@@ -2,7 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 
-import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada/ContextoViagemPersonalizada';
+import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada';
 import { useClickOutside } from '@/hooks/useClickOutside';
 import { useRef, useState } from 'react';
 import { Minus, Plus, UsersRound } from 'lucide-react';

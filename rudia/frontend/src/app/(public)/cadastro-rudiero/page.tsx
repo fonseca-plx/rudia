@@ -1,4 +1,4 @@
-import FormularioCadastro from '@/components/formularios/cadastro/FormularioCadastro';
+import FormularioCadastro from '@/components/cadastro-rudiero/FormularioCadastro';
 
 export default function CadastroRudiero() {
     return (
