@@ -1,4 +1,4 @@
-import { obterServicosPorCategoria } from '@/api/servicos/servicosFetch';
+import { obterServicosPorCategoria } from '@/api/servico/servico.fetch';
 import { ServicosCard } from '@/types/servico';
 import { useEffect, useState } from 'react';
 
@@ -6,7 +6,7 @@ export function useServicosPorCategoria(
     categoria: number | null,
     destino: number | null,
     viajantes: number | null,
-    bloqueado: boolean
+    bloqueado: boolean,
 ) {
     const [servicos, setServicos] = useState<ServicosCard[]>([]);
     const [carregando, setCarregando] = useState(true);

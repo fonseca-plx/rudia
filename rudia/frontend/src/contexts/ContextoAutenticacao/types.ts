@@ -1,14 +1,12 @@
-import { LoginDTO, RegistroDTO } from '@/lib/utils/schemas/autenticacao.schema';
-import { DadosResposta, RespostaAutenticacao, RespostaRegistro } from '@/types/autenticacao';
-import { Usuario } from '@/types/usuario';
+import { LoginRequestDTO, UsuarioDTO } from '@/schemas/autenticacao.schema';
 
-export interface TipoContextoAutenticacao {
-    usuario: Usuario | null;
+export interface IAutenticacaoContextType {
+    // Valores
+    usuario: UsuarioDTO | null;
+    estaAutenticado: boolean;
     carregando: boolean;
-    autenticado: boolean;
 
-    login: (data: LoginDTO) => Promise<DadosResposta>;
-    registro: (data: RegistroDTO) => Promise<DadosResposta>;
-    logout: () => Promise<void>;
-    refresh: () => Promise<void>;
+    // Funções
+    autenticar: (dados: LoginRequestDTO) => void;
+    desconectar: () => void;
 }

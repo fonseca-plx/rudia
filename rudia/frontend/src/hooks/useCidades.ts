@@ -1,0 +1,37 @@
+import { obterCidades } from '@/api/cidade/cidade.fetch';
+import { CidadeDTO } from '@/schemas/cidade-estado.schema';
+import { useEffect, useState } from 'react';
+
+// Observação: no momento apenas uma função para obter todas as cidades, futuramente colocar filtros
+export function useCidades() {
+    const [cidades, setCidades] = useState<CidadeDTO[]>([]);
+    const [carregando, setCarregando] = useState(true);
+    const [erro, setErro] = useState<string | null>(null);
+
+    useEffect(() => {
+        const carregarCidades = async () => {
+            try {
+                const cache = localStorage.getItem('cidades');
+
+                if (cache) {
+                    setCidades(JSON.parse(cache));
+                    return;
+                }
+
+                const resposta = await obterCidades();
+                const cidades = resposta.results;
+
+                localStorage.setItem('cidades', JSON.stringify(cidades));
+                setCidades(cidades);
+            } catch {
+                setErro('Ocorreu um erro ao buscar as cidades');
+            } finally {
+                setCarregando(false);
+            }
+        };
+
+        carregarCidades();
+    }, []);
+
+    return { cidades, carregando, erro };
+}

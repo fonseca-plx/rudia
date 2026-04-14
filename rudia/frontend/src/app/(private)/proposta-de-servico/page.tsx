@@ -3,14 +3,14 @@
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 
-import CategoriaNegocioForm from "@/components/formularios/propostaDeServico/CategoriaNegocioForm";
-import EnderecoEmpresaForm from "@/components/formularios/propostaDeServico/EnderecoEmpresaForm";
-import UploadFotosNegocio from "@/components/formularios/propostaDeServico/UploadFotosNegocio";
-import FaixaPrecoForm from "@/components/formularios/propostaDeServico/FaixaPrecoForm";
-import HorariosDiasSemanaForm from "@/components/formularios/propostaDeServico/HorariosDiasSemanaForm";
-import DescricaoForm from "@/components/formularios/propostaDeServico/DescricaoForm";
-import TagsForm from "@/components/formularios/propostaDeServico/TagsForm";
-import { criarPropostaServico } from "@/api/propostaServicoFetch";
+import CategoriaNegocioForm from "@/components/proposta-servico/CategoriaNegocioForm";
+import EnderecoEmpresaForm from "@/components/proposta-servico/EnderecoEmpresaForm";
+import UploadFotosNegocio from "@/components/proposta-servico/UploadFotosNegocio";
+import FaixaPrecoForm from "@/components/proposta-servico/FaixaPrecoForm";
+import HorariosDiasSemanaForm from "@/components/proposta-servico/HorariosDiasSemanaForm";
+import DescricaoForm from "@/components/proposta-servico/DescricaoForm";
+import TagsForm from "@/components/proposta-servico/TagsForm";
+import { criarPropostaServico } from "@/api/service/service-proposal.fetch";
 
 
 export default function FormularioDeServico() {
