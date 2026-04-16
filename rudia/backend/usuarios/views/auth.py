@@ -54,4 +54,4 @@ class UsuarioAtualView(APIView):
     
     def get(self, request):
         serializer = UsuarioDetalheSerializer(request.user)
-        return Response(serializer.data)
+        return Response({"user": serializer.data})
