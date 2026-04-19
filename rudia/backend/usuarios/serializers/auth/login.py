@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
+from usuarios.serializers.usuario import UsuarioDetalheSerializer
 
 class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
     """Serializer customizado para adicionar informações extras ao token"""
@@ -22,14 +23,10 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
         data = super().validate(attrs)
         
         # Adiciona informações do usuário na resposta
-        data['user'] = {
-            'id': self.user.id,
-            'username': self.user.username,
-            'email': self.user.email,
-            'nome': self.user.nome,
-            'tipo_usuario': self.user.tipo_usuario,
-            'tipo_usuario_display': self.user.get_tipo_usuario_display(),
-        }
+        data['user'] = UsuarioDetalheSerializer(
+            self.user,
+            context=self.context
+        ).data
         
         return data
 

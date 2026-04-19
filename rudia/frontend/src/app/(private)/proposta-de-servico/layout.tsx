@@ -1,17 +1,16 @@
-'use client';
+"use client";
 
-import Header from '@/components/layout/Header';
-import { ViagemPersonalizadaProvider } from '@/contexts/ContextoViagemPersonalizada';
+import Header from "@/components/layout/Header";
 
-export default function ViagemPersonalizadaLayout({
-    children,
+export default function PropostaDeServicoLayout({
+  children,
 }: {
-    children: React.ReactNode;
+  children: React.ReactNode;
 }) {
-    return (
-        <ViagemPersonalizadaProvider>
-            <Header />
-            {children}
-        </ViagemPersonalizadaProvider>
-    );
+  return (
+    <>
+      <Header />
+      {children}
+    </>
+  );
 }
