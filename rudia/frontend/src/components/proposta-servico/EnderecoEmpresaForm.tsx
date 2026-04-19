@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-
+import { obterEnderecoPorCep } from "@/api/cidade/cep.fetch";
 
 interface Endereco {
   cep: string;
@@ -12,8 +12,7 @@ interface Endereco {
   bairro: string;
   localidade: string;
   uf: string;
-  cnpj: string;
-  razaoSocial: string;
+  complemento?: string;
 }
 
 interface EnderecoEmpresaFormProps {
@@ -21,60 +20,45 @@ interface EnderecoEmpresaFormProps {
   onChange: (value: Endereco) => void;
 }
 
-export default function EnderecoEmpresaForm({ value, onChange }: EnderecoEmpresaFormProps) {
+export default function EnderecoEmpresaForm({
+  value,
+  onChange,
+}: EnderecoEmpresaFormProps) {
   const [isLocked, setIsLocked] = useState(false);
+  const [erroCep, setErroCep] = useState<string | null>(null);
 
   const handleCepBlur = async () => {
     const sanitizedCep = value.cep.replace(/\D/g, "");
     if (sanitizedCep.length !== 8) return;
 
     try {
-      const res = await fetch(`https://viacep.com.br/ws/${sanitizedCep}/json/`);
-      const data = await res.json();
-
-      if (data.erro) {
-        alert("CEP não encontrado");
-        onChange({ ...value, logradouro: "", bairro: "", localidade: "", uf: "" });
-        setIsLocked(false);
-        return;
-      }
+      setErroCep(null);
+      const endereco = await obterEnderecoPorCep(sanitizedCep);
 
       // Preenche o endereço e bloqueia campos
       onChange({
         ...value,
-        logradouro: data.logradouro || "",
-        bairro: data.bairro || "",
-        localidade: data.localidade || "",
-        uf: data.uf || "",
+        logradouro: endereco.logradouro,
+        bairro: endereco.bairro,
+        localidade: endereco.localidade,
+        uf: endereco.uf,
       });
       setIsLocked(true);
     } catch (error) {
-      console.error(error);
-      alert("Erro ao consultar o CEP");
+      onChange({
+        ...value,
+        logradouro: "",
+        bairro: "",
+        localidade: "",
+        uf: "",
+      });
+      setIsLocked(false);
+      setErroCep("Nao foi possivel consultar o CEP informado.");
     }
   };
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-4">
-        <div className="space-y-2">
-          <Label>CNPJ</Label>
-          <Input
-            placeholder="Digite o CNPJ"
-            value={value.cnpj}
-            onChange={(e) => onChange({ ...value, cnpj: e.target.value })}
-          />
-        </div>
-        <div className="space-y-2">
-          <Label>Razão Social</Label>
-          <Input
-            placeholder="Digite a Razão Social"
-            value={value.razaoSocial}
-            onChange={(e) => onChange({ ...value, razaoSocial: e.target.value })}
-          />
-        </div>
-      </div>
-
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-2">
           <Label>CEP</Label>
@@ -94,6 +78,17 @@ export default function EnderecoEmpresaForm({ value, onChange }: EnderecoEmpresa
             disabled={isLocked}
           />
         </div>
+      </div>
+
+      {erroCep && <p className="text-xs text-red-500">{erroCep}</p>}
+
+      <div className="space-y-2">
+        <Label>Complemento (Opcional)</Label>
+        <Input
+          placeholder="Apartamento, bloco, sala..."
+          value={value.complemento || ""}
+          onChange={(e) => onChange({ ...value, complemento: e.target.value })}
+        />
       </div>
 
       <div className="grid grid-cols-4 gap-4">
