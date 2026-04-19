@@ -71,7 +71,7 @@ export default function FormularioLogin({ ...props }: FormularioLoginProps) {
     };
 
     return (
-        <div className={`flex flex-col space-y-5 ${props.className}`}>
+        <div className={`flex flex-col h-[440px] space-y-5 ${props.className}`}>
             <Form {...form}>
                 {/* Cabeçalho do Formulário */}
                 <div className="flex flex-col gap-6 mb-6">
@@ -113,26 +113,26 @@ export default function FormularioLogin({ ...props }: FormularioLoginProps) {
                         loading={carregando}
                     />
 
-                    {/* Trocar a Senha */}
+                    {/* Trocar a Senha
                     <Link
                         href="#"
                         className="text-[12px] text-end text-amber-600"
                     >
                         Esqueceu a senha?
-                    </Link>
+                    </Link> */}
 
                     {/* Botão de Submit */}
                     <Button
                         variant="default"
                         size="lg"
-                        className="bg-amber-600 hover:bg-amber-700 py-5 cursor-pointer"
+                        className="bg-amber-600 hover:bg-amber-700 my-5 py-5 cursor-pointer"
                         type="submit"
                         disabled={carregando}
                     >
                         {carregando ? 'Carregando...' : 'Entrar'}
                     </Button>
 
-                    <p className="mb-10 flex gap-1 text-xs">
+                    <p className="flex gap-1 text-xs">
                         <span>Não possui uma conta?</span>
                         <Link
                             href={carregando ? '#' : '/cadastro-rudiero'}
@@ -140,18 +140,6 @@ export default function FormularioLogin({ ...props }: FormularioLoginProps) {
                         >
                             Criar uma conta
                         </Link>
-                    </p>
-
-                    <p className="text-xs">
-                        Ao criar uma conta, você concorda com a nossa{' '}
-                        <Link href="#" className="text-amber-600">
-                            Política de Privacidade
-                        </Link>{' '}
-                        e os nossos{' '}
-                        <Link href="#" className="text-amber-600">
-                            Termos de Uso
-                        </Link>
-                        .
                     </p>
                 </form>
             </Form>

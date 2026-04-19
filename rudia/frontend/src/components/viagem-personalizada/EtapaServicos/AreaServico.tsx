@@ -9,7 +9,7 @@ import { useState } from 'react';
 import { useServicosPorCategoria } from '@/hooks/useServicosPorCategoria';
 import ModalCardServico from '../Cards/ModalCardServico';
 import { Spinner } from '@/components/ui/spinner';
-import { useCategoriaServico } from '@/hooks/useCategoriasServico';
+import { useCategoriasServico } from '@/hooks/useCategoriasServico';
 
 interface AreaServicoProps {
     titulo: string;
@@ -22,19 +22,22 @@ export default function AreaServico({
     placeholder,
     categoria,
 }: AreaServicoProps) {
-    const { estado, atualizarAtributo, atualizarValorTotal } =
-        useViagemPersonalizada();
+    const {
+        state: { viagem, valor_total },
+        atualizarAtributo,
+        atualizarValorTotal,
+    } = useViagemPersonalizada();
 
     const { categorias, carregando: carregandoCategorias } =
-        useCategoriaServico();
+        useCategoriasServico();
     const categoriaAtual =
         categorias.find((c) => c.nome === categoria)?.id ?? 0;
 
     const { servicos, carregando: carregandoServicos } =
         useServicosPorCategoria(
             categoriaAtual,
-            estado.viagem.cidade_destino ?? 0,
-            estado.viagem.viajantes_adultos + estado.viagem.viajantes_criancas,
+            viagem.cidade_destino ?? 0,
+            viagem.viajantes_adultos + viagem.viajantes_criancas,
             carregandoCategorias,
         );
 
@@ -53,18 +56,18 @@ export default function AreaServico({
     const servicosSelecionadosIds = (servicoId: number | number[]) => {
         switch (categoria) {
             case 'Hospedagem':
-                const hospedagem = estado.viagem.hospedagem;
+                const hospedagem = viagem.hospedagem;
                 return hospedagem ? hospedagem === servicoId : false;
             case 'Lazer':
-                const lazer = estado.viagem.lazer;
+                const lazer = viagem.lazer;
                 return lazer ? lazer.includes(servicoId as number) : false;
             case 'Alimentação':
-                const alimentacao = estado.viagem.alimentacao;
+                const alimentacao = viagem.alimentacao;
                 return alimentacao
                     ? alimentacao.includes(servicoId as number)
                     : false;
             case 'Transporte':
-                const transporte = estado.viagem.transporte;
+                const transporte = viagem.transporte;
                 return transporte ? transporte === servicoId : false;
             default:
                 return false;
@@ -121,8 +124,8 @@ export default function AreaServico({
             {/* Modal do Card Clicado */}
             <ModalCardServico
                 servicoId={servicoSelecionado}
-                viagem={estado.viagem}
-                valor_total={estado.valor_total}
+                viagem={viagem}
+                valor_total={valor_total}
                 atualizarAtributo={atualizarAtributo}
                 atualizarValorTotal={atualizarValorTotal}
                 onClose={fecharModal}

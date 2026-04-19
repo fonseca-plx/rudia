@@ -1,8 +1,6 @@
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { EstrelasAvaliacao } from '@/lib/EstrelasAvaliacao';
 
-import { AvaliacaoServico } from '@/types/geral';
-
 interface CardAvaliacaoProps {
     avaliacao: AvaliacaoServico;
 }

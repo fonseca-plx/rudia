@@ -5,13 +5,11 @@ import EtapaInicial from '@/components/viagem-personalizada/EtapaInicial/EtapaIn
 import AreaServico from '@/components/viagem-personalizada/EtapaServicos/AreaServico';
 import ProgressoViagemPersonalizada from '@/components/viagem-personalizada/ProgressoViagemPersonalizada/ProgressoViagemPersonalizada';
 import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada';
-import { etapasServico } from '@/types/servico';
 
 export default function PaginaCriarViagemPersonalizada() {
-    const { estado } = useViagemPersonalizada();
-    const { etapa } = estado;
+    const { state: { etapa } } = useViagemPersonalizada();
 
-    const configServicos = etapasServico[etapa];
+    // const configServicos = etapasServico[etapa];
 
     function renderizarEtapa(etapa: number) {
         /* FORMULÁRIO DE DADOS INICIAIS (DESTINO, DIAS, QUANTIDADE DE PESSOAS - ADULTOS E CRIANÇAS) */
@@ -20,17 +18,17 @@ export default function PaginaCriarViagemPersonalizada() {
         }
 
         /* ESCOLHA DOS SERVIÇOS - HOSPEDAGEM, LAZER, ALIMENTAÇÃO, TRANSPORTE */
-        if (etapa >= 2 && etapa <= 5) {
-            return (
-                <AreaServico
-                    titulo={configServicos.titulo}
-                    placeholder={configServicos.placeholder}
-                    categoria={configServicos.categoria}
-                />
-            );
-        }
+        // if (etapa >= 2 && etapa <= 5) {
+        //     return (
+        //         <AreaServico
+        //             titulo={configServicos.titulo}
+        //             placeholder={configServicos.placeholder}
+        //             categoria={configServicos.categoria}
+        //         />
+        //     );
+        // }
 
-        /* FORMULÁRIO DE DADOS FINAIS (NOME, DESCRIÇÃO E VISIILIDADE) */
+        /* FORMULÁRIO DE DADOS FINAIS (NOME, DESCRIÇÃO E VISIBILIDADE) */
         if (etapa === 6) {
             return <EtapaFinal />;
         }
