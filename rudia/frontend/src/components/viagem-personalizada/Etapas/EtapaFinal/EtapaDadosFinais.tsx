@@ -3,15 +3,13 @@
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import CaixaMensagem from '@/components/common/CaixaMensagem/CaixaMensage';
-import ModalSucesso from '../Cards/ModalSucesso';
+import ModalSucesso from './ModalSucesso';
 import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada';
 import { VisibilidadeTypeDTO } from '@/schemas/geral.schema';
 import { useState } from 'react';
 import { Check, Lock, Unlock, X } from 'lucide-react';
-import { CriarViagemRequestDTO } from '@/schemas/viagem.schema';
 
-export default function EtapaFinal() {
+export default function EtapaDadosFinais() {
     const {
         state: { viagem },
         atualizarAtributo,
@@ -26,7 +24,6 @@ export default function EtapaFinal() {
         PRIVADO: 'PRIVADO',
     };
 
-    const [erros, setErros] = useState<string[]>([]);
     const [abrirModalSucesso, setAbrirModalSucesso] = useState(false);
 
     const handlerModalSucesso = (isOpen: boolean) => {
@@ -39,18 +36,13 @@ export default function EtapaFinal() {
     };
 
     const salvar = async () => {
-        setErros([]);
-        // Validar se todas as etapas foram preenchidas corretamente
-
         try {
             // Centralizar o fecth para a API
-            // const dados = CriarViagemRequestSchema.safeParse(viagem);
-            // if (!dados.success)
             alert(JSON.stringify(viagem));
 
             setAbrirModalSucesso(true);
         } catch (err) {
-            setErros(['Erro ao salvar a viagem personalizada.']);
+            // Centralizar a lógica de tratamento de erros
         }
     };
 
@@ -61,10 +53,6 @@ export default function EtapaFinal() {
 
     return (
         <div className="mt-12 space-y-6">
-            {erros.length > 0 && (
-                <CaixaMensagem mensagens={erros} status="ERRO" />
-            )}
-
             <h1 className="text-xl text-center">Salve a sua viagem!</h1>
 
             <div className="max-w-lg m-auto">

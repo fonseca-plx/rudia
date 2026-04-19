@@ -1,13 +1,13 @@
 'use client';
 
-import CardServico from '../Cards/CardServico';
+import CardServico from './CardServico';
 import BarraPesquisa from '@/components/common/BarraPesquisa/BarraPesquisa';
 import { Button } from '@/components/ui/button';
 import { ArrowUpDown, Filter } from 'lucide-react';
 import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada';
 import { useState } from 'react';
 import { useServicosPorCategoria } from '@/hooks/useServicosPorCategoria';
-import ModalCardServico from '../Cards/ModalCardServico';
+import ModalCardServico from './ModalCardServico';
 import { Spinner } from '@/components/ui/spinner';
 import { useCategoriasServico } from '@/hooks/useCategoriasServico';
 
@@ -17,7 +17,7 @@ interface AreaServicoProps {
     categoria: string;
 }
 
-export default function AreaServico({
+export default function EtapaCategoriaServico({
     titulo,
     placeholder,
     categoria,

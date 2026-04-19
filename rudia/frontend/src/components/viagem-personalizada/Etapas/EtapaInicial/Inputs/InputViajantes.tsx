@@ -6,7 +6,7 @@ import { useClickOutside } from '@/hooks/useClickOutside';
 import { useRef, useState } from 'react';
 import { Minus, Plus, UsersRound } from 'lucide-react';
 
-export default function CampoAdicao() {
+export default function InputViajantes() {
     const {
         state: { viagem },
         atualizarAtributo,
@@ -17,8 +17,8 @@ export default function CampoAdicao() {
     const viajantes = viagem.viajantes_adultos + viagem.viajantes_criancas;
 
     // Fechar o dropdown ao clicar fora dele
-    const refClose = useRef<HTMLDivElement | null>(null);
-    useClickOutside(refClose, () => setDropdownAberto(false));
+    const close = useRef<HTMLDivElement | null>(null);
+    useClickOutside(close, () => setDropdownAberto(false));
 
     const rotulo = (nome: string, restricao: string) => {
         return (
@@ -64,7 +64,7 @@ export default function CampoAdicao() {
     };
 
     return (
-        <div ref={refClose} className="relative">
+        <div ref={close} className="relative">
             {/* TRIGGER - Ativa o dropdown */}
             <div
                 className="bg-neutral-100 text-muted-foreground flex items-center px-4 rounded-md"

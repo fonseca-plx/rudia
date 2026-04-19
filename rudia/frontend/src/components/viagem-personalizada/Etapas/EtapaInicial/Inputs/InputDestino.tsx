@@ -12,7 +12,7 @@ import { CidadeDTO } from '@/schemas/cidade-estado.schema';
 import { ReactNode } from 'react';
 import { MapPin } from 'lucide-react';
 
-export default function CampoSelecao() {
+export default function InputDestino() {
     const { cidades, carregando, erro } = useCidades();
 
     const {

@@ -5,7 +5,7 @@ import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada';
 import { Calendar } from 'lucide-react';
 import { converterDias, formatarDias } from '@/lib/formatacao';
 
-export default function CampoNumerico() {
+export default function InputDuracao() {
     const {
         state: { viagem },
         atualizarAtributo,
