@@ -4,7 +4,7 @@ import InputViajantes from './Inputs/InputViajantes';
 
 export default function FormularioDadosIniciais() {
     return (
-        <div className="flex flex-col items-center gap-2">
+        <div className="flex flex-col items-center gap-3">
             <p className="text-muted-foreground text-sm">
                 Preencha os dados básicos da sua viagem
             </p>

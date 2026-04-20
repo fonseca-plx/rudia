@@ -15,8 +15,7 @@ export default function ConteudoEtapaAtual() {
             case etapa === 1:
                 return <EtapaDadosIniciais />;
             case etapa >= 2 && etapa <= 5:
-                return;
-                // return <EtapaCategoriaServico />;
+                return <EtapaCategoriaServico />;
             case etapa === 6:
                 return <EtapaDadosFinais />;
             default:

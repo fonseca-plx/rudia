@@ -16,7 +16,7 @@ export const obterServicoPorId = async (id: number) => {
     });
 };
 
-interface FiltrosServico {
+export interface FiltrosServico {
     categoria: number;
     destino: number;
     viajantes: number;

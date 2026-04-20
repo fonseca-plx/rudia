@@ -1,4 +1,4 @@
-import { CriarViagemRequestDTO } from '@/schemas/viagem.schema';
+import { ViagemPersonalizadaStateDTO } from '@/schemas/viagem.schema';
 import {
     BusFront,
     FerrisWheel,
@@ -21,7 +21,7 @@ export type LinhaStatus =
 export type ConfiguracaoEtapa = {
     id: number;
     icon: React.ReactNode;
-    check: (v: CriarViagemRequestDTO) => boolean;
+    check: (v: ViagemPersonalizadaStateDTO) => boolean;
 };
 
 // ─── Classes Base ───

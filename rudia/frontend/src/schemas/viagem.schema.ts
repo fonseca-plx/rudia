@@ -33,9 +33,7 @@ export const CriarViagemRequestSchema = z.object({
     dias: z.coerce
         .number()
         .int('A quantidade de dias deve ser um valor inteiro.')
-        .min(1, 'A viagem deve ter pelo menos 1 dia de duração.')
-        .nullable()
-        .refine((val) => val !== null, 'Este campo é obrigatório'),
+        .min(1, 'A viagem deve ter pelo menos 1 dia de duração.'),
 
     viajantes_adultos: z.coerce
         .number()
@@ -52,23 +50,17 @@ export const CriarViagemRequestSchema = z.object({
     cidade_destino: z.coerce
         .number()
         .int()
-        .min(1, 'Selecione uma cidade de destino válida.')
-        .nullable()
-        .refine((val) => val !== null, 'Este campo é obrigatório'),
+        .min(1, 'Selecione uma cidade de destino válida.'),
 
     hospedagem: z.coerce
         .number()
         .int()
-        .min(1, 'Selecione uma hospedagem válida.')
-        .nullable()
-        .refine((val) => val !== null, 'Este campo é obrigatório'),
+        .min(1, 'Selecione uma hospedagem válida.'),
 
     transporte: z.coerce
         .number()
         .int()
-        .min(1, 'Selecione um meio de transporte válido.')
-        .nullable()
-        .refine((val) => val !== null, 'Este campo é obrigatório'),
+        .min(1, 'Selecione um meio de transporte válido.'),
 
     alimentacao: z
         .array(z.number().int())
@@ -77,6 +69,13 @@ export const CriarViagemRequestSchema = z.object({
     lazer: z
         .array(z.number().int())
         .nonempty('Selecione pelo menos uma opção de lazer.'),
+});
+
+export const ViagemPersonalizadaStateSchema = CriarViagemRequestSchema.extend({
+    dias: z.number().int().nullable(),
+    cidade_destino: z.number().int().nullable(),
+    hospedagem: z.number().int().nullable(),
+    transporte: z.number().int().nullable(),
 });
 
 // Schema Zod para Respostas
@@ -128,6 +127,8 @@ export type ServicoViagemDTO = z.infer<typeof ServicoViagemSchema>;
 export type ServicosViagemDTO = z.infer<typeof ServicosViagemSchema>;
 
 export type ViagemDTO = z.infer<typeof ViagemSchema>;
+
+export type ViagemPersonalizadaStateDTO = z.infer<typeof ViagemPersonalizadaStateSchema>;
 
 export type CriarViagemRequestDTO = z.infer<typeof CriarViagemRequestSchema>;
 export type ViagemResponseDTO = z.infer<typeof ViagemResponseSchema>;

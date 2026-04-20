@@ -12,7 +12,7 @@ import {
     ViagemPersonalizadaState,
 } from './types';
 import { initialState, reducer } from './reducer';
-import { CriarViagemRequestDTO } from '@/schemas/viagem.schema';
+import { ViagemPersonalizadaStateDTO } from '@/schemas/viagem.schema';
 
 const ViagemPersonalizadaContext = createContext<
     IViagemPersonalizadaContextType | undefined
@@ -47,19 +47,15 @@ export const ViagemPersonalizadaProvider = ({
     }, [state]);
 
     const atualizarAtributo: IViagemPersonalizadaContextType['atualizarAtributo'] =
-        <C extends keyof CriarViagemRequestDTO>(
+        <C extends keyof ViagemPersonalizadaStateDTO>(
             campo: C,
-            valor: CriarViagemRequestDTO[C],
+            valor: ViagemPersonalizadaStateDTO[C],
         ) =>
             dispatch({ type: 'ATUALIZAR_ATRIBUTO', payload: { campo, valor } });
 
     const atualizarEtapa: IViagemPersonalizadaContextType['atualizarEtapa'] = (
         payload: number,
     ) => dispatch({ type: 'ATUALIZAR_ETAPA', payload });
-
-    const atualizarValorTotal: IViagemPersonalizadaContextType['atualizarValorTotal'] =
-        (payload: number) =>
-            dispatch({ type: 'ATUALIZAR_VALOR_TOTAL', payload });
 
     const resetViagemPersonalizada: IViagemPersonalizadaContextType['resetViagemPersonalizada'] =
         () => dispatch({ type: 'RESET_VIAGEM_PERSONALIZADA' });
@@ -70,7 +66,6 @@ export const ViagemPersonalizadaProvider = ({
                 state,
                 atualizarAtributo,
                 atualizarEtapa,
-                atualizarValorTotal,
                 resetViagemPersonalizada,
             }}
         >

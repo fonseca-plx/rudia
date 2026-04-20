@@ -1,134 +1,61 @@
 'use client';
 
-import CardServico from './CardServico';
-import BarraPesquisa from '@/components/common/BarraPesquisa/BarraPesquisa';
-import { Button } from '@/components/ui/button';
-import { ArrowUpDown, Filter } from 'lucide-react';
+import AreaFiltros from './AssetsServico/AreaFiltros';
+import ListaServicos from './AssetsServico/ListaServicos';
+import ModalCardServico from './ModalServico/ModalCardServico';
 import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada';
-import { useState } from 'react';
 import { useServicosPorCategoria } from '@/hooks/useServicosPorCategoria';
-import ModalCardServico from './ModalCardServico';
-import { Spinner } from '@/components/ui/spinner';
 import { useCategoriasServico } from '@/hooks/useCategoriasServico';
+import { useSelecaoServicosViagem } from '@/hooks/useSelecaoServicosViagem';
+import { HEADER_CONTEUDO_SERVICO } from './EtapaServicoUtils';
+import { useState } from 'react';
 
-interface AreaServicoProps {
-    titulo: string;
-    placeholder: string;
-    categoria: string;
-}
-
-export default function EtapaCategoriaServico({
-    titulo,
-    placeholder,
-    categoria,
-}: AreaServicoProps) {
-    const {
-        state: { viagem, valor_total },
-        atualizarAtributo,
-        atualizarValorTotal,
-    } = useViagemPersonalizada();
-
-    const { categorias, carregando: carregandoCategorias } =
-        useCategoriasServico();
-    const categoriaAtual =
-        categorias.find((c) => c.nome === categoria)?.id ?? 0;
-
-    const { servicos, carregando: carregandoServicos } =
-        useServicosPorCategoria(
-            categoriaAtual,
-            viagem.cidade_destino ?? 0,
-            viagem.viajantes_adultos + viagem.viajantes_criancas,
-            carregandoCategorias,
-        );
-
+export default function EtapaCategoriaServico() {
     const [servicoSelecionado, setServicoSelecionado] = useState<number | null>(
         null,
     );
 
-    const abrirModal = (servicoId: number) => {
-        setServicoSelecionado(servicoId);
-    };
+    const {
+        state: { etapa, viagem },
+    } = useViagemPersonalizada();
 
-    const fecharModal = () => {
-        setServicoSelecionado(null);
-    };
+    const { cidade_destino, viajantes_adultos, viajantes_criancas } = viagem;
+    const { titulo, placeholder, categoria } = HEADER_CONTEUDO_SERVICO[etapa];
 
-    const servicosSelecionadosIds = (servicoId: number | number[]) => {
-        switch (categoria) {
-            case 'Hospedagem':
-                const hospedagem = viagem.hospedagem;
-                return hospedagem ? hospedagem === servicoId : false;
-            case 'Lazer':
-                const lazer = viagem.lazer;
-                return lazer ? lazer.includes(servicoId as number) : false;
-            case 'Alimentação':
-                const alimentacao = viagem.alimentacao;
-                return alimentacao
-                    ? alimentacao.includes(servicoId as number)
-                    : false;
-            case 'Transporte':
-                const transporte = viagem.transporte;
-                return transporte ? transporte === servicoId : false;
-            default:
-                return false;
-        }
-    };
+    const { categorias, carregando: carregandoCategorias } =
+        useCategoriasServico();
+
+    const { servicos, carregando: carregandoServicos } =
+        useServicosPorCategoria(
+            {
+                categoria:
+                    categorias.find((c) => c.nome === categoria)?.id ?? 0,
+                destino: cidade_destino ?? 0,
+                viajantes: viajantes_adultos + viajantes_criancas,
+            },
+            carregandoCategorias,
+        );
+
+    const { estaSelecionado } = useSelecaoServicosViagem(categoria);
 
     return (
-        <div className="flex flex-col mt-5 space-y-5">
-            <h1 className="text-muted-foreground text-xl text-center my-5">
-                {titulo}
-            </h1>
+        <div className="flex flex-col mt-10 space-y-6">
+            <h1 className="text-xl text-center">{titulo}</h1>
 
-            {/* Area de Filtro */}
-            <div className="flex justify-center items-center gap-3">
-                <BarraPesquisa placeholder={placeholder} />
-                <div>
-                    <Button
-                        variant="ghost"
-                        size="icon-lg"
-                        className="cursor-pointer"
-                    >
-                        <Filter className="text-indigo-950 size-5" />
-                    </Button>
-                    <Button
-                        variant="ghost"
-                        size="icon-lg"
-                        className="cursor-pointer"
-                    >
-                        <ArrowUpDown className="text-indigo-950 size-5" />
-                    </Button>
-                </div>
-            </div>
+            <AreaFiltros placeholder={placeholder} />
 
-            {/* Area de Cards */}
             <div className="flex flex-wrap w-[220px] md:w-[460px] lg:w-[700px] m-auto mt-8 gap-5">
-                {carregandoServicos || carregandoCategorias ? (
-                    <Spinner className="text-amber-600 size-10 w-full" />
-                ) : (
-                    servicos.map((servico) => (
-                        <CardServico
-                            key={servico.id}
-                            servico={servico}
-                            onClick={() => abrirModal(servico.id)}
-                            className={
-                                servicosSelecionadosIds(servico.id)
-                                    ? 'border-2 border-amber-600'
-                                    : 'border-none'
-                            }
-                        />
-                    ))
-                )}
+                <ListaServicos
+                    servicos={servicos?.servicos}
+                    carregando={carregandoServicos || carregandoCategorias}
+                    estaSelecionado={estaSelecionado}
+                    onCardClick={setServicoSelecionado}
+                />
             </div>
 
-            {/* Modal do Card Clicado */}
             <ModalCardServico
                 servicoId={servicoSelecionado}
-                viagem={viagem}
-                valor_total={valor_total}
-                atualizarAtributo={atualizarAtributo}
-                atualizarValorTotal={atualizarValorTotal}
-                onClose={fecharModal}
+                onClose={() => setServicoSelecionado(null)}
             />
         </div>
     );

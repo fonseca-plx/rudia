@@ -52,7 +52,7 @@ export default function EtapaDadosFinais() {
     };
 
     return (
-        <div className="mt-12 space-y-6">
+        <div className="mt-10 space-y-6">
             <h1 className="text-xl text-center">Salve a sua viagem!</h1>
 
             <div className="max-w-lg m-auto">
@@ -95,7 +95,7 @@ export default function EtapaDadosFinais() {
 
                         <button
                             type="button"
-                            className="border border-foreground w-20 h-10 rounded-full cursor-pointer"
+                            className="border border-amber-600 w-16 h-9 rounded-full cursor-pointer"
                             onClick={() =>
                                 atualizarAtributo(
                                     'visibilidade',
@@ -110,8 +110,8 @@ export default function EtapaDadosFinais() {
                             // disabled={carregando}
                         >
                             <div
-                                className={`bg-indigo-950 flex justify-center items-center w-8 h-8 rounded-full transition-transform
-                                    ${visibilidade === VisibilidadeType.PRIVADO ? 'translate-x-2' : 'translate-x-10'}`}
+                                className={`bg-amber-600 flex justify-center items-center w-7 h-7 rounded-full transition-transform
+                                    ${visibilidade === VisibilidadeType.PRIVADO ? 'translate-x-1' : 'translate-x-7.5'}`}
                             >
                                 {visibilidade === VisibilidadeType.PRIVADO ? (
                                     <Lock className="text-white font-bold size-4" />

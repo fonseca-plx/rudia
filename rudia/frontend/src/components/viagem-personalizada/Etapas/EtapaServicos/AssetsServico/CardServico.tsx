@@ -1,22 +1,22 @@
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { ServicoParcialDTO } from '@/schemas/servico.schema';
 import { EstrelasAvaliacao } from '@/lib/EstrelasAvaliacao';
+import { formatarPreco } from '@/lib/formatacao';
 import Image from 'next/image';
 
-import { ServicoGET, ServicosCard } from '@/types/servico';
-import { cn } from '@/lib/utils';
-import { formatarPreco } from '@/lib/formatacao';
-
 interface CardServicoProps {
-    servico: ServicosCard;
+    servico: ServicoParcialDTO;
     onClick: (servicoId: number) => void;
+    selecionado?: boolean;
     className?: string;
 }
 
 export default function CardServico({
     servico,
     onClick,
+    selecionado = false,
     className,
 }: CardServicoProps) {
     return (
@@ -28,15 +28,17 @@ export default function CardServico({
             tabIndex={0}
             role="button"
             aria-label={`Abrir detalhes do serviço ${servico.nome}`}
-            className={cn(
-                'w-[220px] h-[300px] p-0 gap-0 rounded-sm overflow-hidden cursor-pointer transition-transform duration-300 ease-in-out hover:-translate-y-1',
-                className,
-            )}
+            aria-pressed={selecionado}
+            className={`
+                w-[220px] h-[300px] p-0 gap-0 rounded-sm overflow-hidden cursor-pointer transition-transform duration-300 ease-in-out hover:-translate-y-1,
+                ${selecionado && 'border-2 border-amber-600'},
+                ${className},
+            `}
         >
             <figure className="relative w-[220px] h-[180px]">
                 <Image
                     src={servico.imagem_capa_url}
-                    alt={`Imagem do Serviço ${servico.nome}`}
+                    alt={`Imagem do serviço ${servico.nome}`}
                     fill
                     unoptimized
                     priority

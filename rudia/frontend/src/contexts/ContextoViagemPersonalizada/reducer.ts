@@ -5,8 +5,8 @@ export const initialState: ViagemPersonalizadaState = {
     viagem: {
         nome: '',
         descricao: '',
-        dias: 1,
-        viajantes_adultos: 1,
+        dias: null,
+        viajantes_adultos: 0,
         viajantes_criancas: 0,
         visibilidade: 'PRIVADO',
         cidade_destino: null,
@@ -15,7 +15,6 @@ export const initialState: ViagemPersonalizadaState = {
         alimentacao: [],
         lazer: [],
     },
-    valor_total: 0,
 };
 
 export const reducer = (
@@ -33,8 +32,6 @@ export const reducer = (
             };
         case 'ATUALIZAR_ETAPA':
             return { ...state, etapa: action.payload };
-        case 'ATUALIZAR_VALOR_TOTAL':
-            return { ...state, valor_total: action.payload };
         case 'RESET_VIAGEM_PERSONALIZADA':
             return initialState;
         case 'LOAD_CACHE':

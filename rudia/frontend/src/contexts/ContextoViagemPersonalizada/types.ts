@@ -1,35 +1,32 @@
-import { CriarViagemRequestDTO } from '@/schemas/viagem.schema';
+import { ViagemPersonalizadaStateDTO } from '@/schemas/viagem.schema';
 
 export interface IViagemPersonalizadaContextType {
     state: ViagemPersonalizadaState;
-    atualizarAtributo: <C extends keyof CriarViagemRequestDTO>(
+    atualizarAtributo: <C extends keyof ViagemPersonalizadaStateDTO>(
         campo: C,
-        valor: CriarViagemRequestDTO[C],
+        valor: ViagemPersonalizadaStateDTO[C],
     ) => void;
     atualizarEtapa: (payload: number) => void;
-    atualizarValorTotal: (payload: number) => void;
     resetViagemPersonalizada: () => void;
 }
 
 export interface ViagemPersonalizadaState {
     etapa: number;
-    viagem: CriarViagemRequestDTO;
-    valor_total: number;
+    viagem: ViagemPersonalizadaStateDTO;
 }
 
 export type AtualizarAtributoActionType<
-    C extends keyof CriarViagemRequestDTO = keyof CriarViagemRequestDTO,
+    C extends keyof ViagemPersonalizadaStateDTO = keyof ViagemPersonalizadaStateDTO,
 > = {
     type: 'ATUALIZAR_ATRIBUTO';
     payload: {
         campo: C;
-        valor: CriarViagemRequestDTO[C];
+        valor: ViagemPersonalizadaStateDTO[C];
     };
 };
 
 export type ViagemPersonalizadaAction =
     | AtualizarAtributoActionType
     | { type: 'ATUALIZAR_ETAPA'; payload: number }
-    | { type: 'ATUALIZAR_VALOR_TOTAL'; payload: number }
     | { type: 'RESET_VIAGEM_PERSONALIZADA' }
     | { type: 'LOAD_CACHE'; payload: ViagemPersonalizadaState };

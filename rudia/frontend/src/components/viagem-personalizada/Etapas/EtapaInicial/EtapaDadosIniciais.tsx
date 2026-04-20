@@ -5,7 +5,7 @@ import VitrineFuncionalidades from './Vitrine/VitrineFuncionalidades';
 
 export default function EtapaDadosIniciais() {
     return (
-        <div className="flex flex-col items-center mt-6 space-y-4">
+        <div className="flex flex-col items-center mt-10 space-y-6">
             <FormularioDadosIniciais />
             <VitrineFuncionalidades />
         </div>
