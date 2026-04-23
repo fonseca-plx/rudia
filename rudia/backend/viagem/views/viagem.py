@@ -53,7 +53,7 @@ class ViagemView(APIView):
                 
                 return Response(
                     {
-                        **response_serializer.data,
+                        'viagem': response_serializer.data,
                         'mensagem': 'Viagem criada com sucesso!'
                     },
                     status=status.HTTP_201_CREATED
