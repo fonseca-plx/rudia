@@ -46,7 +46,7 @@ export default function CardServico({
                 />
             </figure>
             <CardHeader className="my-5 px-4 h-8">
-                <CardTitle className="text-foreground text-xl font-bold truncate">
+                <CardTitle className="text-foreground text-xl font-bold">
                     {servico.nome}
                 </CardTitle>
             </CardHeader>

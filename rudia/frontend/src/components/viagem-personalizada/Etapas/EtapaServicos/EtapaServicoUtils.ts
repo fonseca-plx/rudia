@@ -1,6 +1,3 @@
-import { BusFront, FerrisWheel, Hotel, Utensils } from 'lucide-react';
-import { ReactNode } from 'react';
-
 export const HEADER_CONTEUDO_SERVICO: Record<
     number,
     { titulo: string; placeholder: string; categoria: string }
@@ -25,11 +22,4 @@ export const HEADER_CONTEUDO_SERVICO: Record<
         titulo: 'Selecione como deseja se locomover',
         placeholder: 'Pesquise por ônibus, carro...',
     },
-};
-
-export const ICONES_CATEGORIA: Record<string, ReactNode> = {
-    Hospedagem: <Hotel />,
-    Lazer: <FerrisWheel />,
-    Alimentação: <Utensils />,
-    Transporte: <BusFront />,
 };

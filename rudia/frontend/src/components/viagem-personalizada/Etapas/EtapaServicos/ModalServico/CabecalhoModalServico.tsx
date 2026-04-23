@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button';
 import { ServicoCompletoDTO } from '@/schemas/servico.schema';
 import { formatarPreco } from '@/lib/formatacao';
 import { EstrelasAvaliacao } from '@/lib/EstrelasAvaliacao';
-import { ICONES_CATEGORIA } from '../EtapaServicoUtils';
 import { MapPin } from 'lucide-react';
 import Image from 'next/image';
 
@@ -21,8 +20,6 @@ export default function CabecalhoModalServico({
     selecionado,
     onSelecionar,
 }: CabecalhoModalServicoProps) {
-    const iconeCategoria = ICONES_CATEGORIA[servico.categoria.nome] ?? null;
-
     return (
         <DialogHeader className="flex-row gap-4">
             <figure className="relative w-[200px]">
@@ -89,17 +86,6 @@ export default function CabecalhoModalServico({
                     >
                         {selecionado ? 'Selecionado' : 'Selecionar'}
                     </Button>
-
-                    {iconeCategoria && (
-                        <Button
-                            variant="outline"
-                            size="icon-sm"
-                            aria-label={`Categoria: ${servico.categoria.nome}`}
-                            className="text-indigo-900 border-2 border-indigo-900 cursor-pointer"
-                        >
-                            {iconeCategoria}
-                        </Button>
-                    )}
                 </div>
             </div>
         </DialogHeader>
