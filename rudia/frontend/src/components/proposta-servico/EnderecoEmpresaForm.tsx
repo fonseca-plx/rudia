@@ -9,9 +9,6 @@ interface Endereco {
   cep: string;
   logradouro: string;
   numero: string;
-  bairro: string;
-  localidade: string;
-  uf: string;
   complemento?: string;
 }
 
@@ -39,18 +36,12 @@ export default function EnderecoEmpresaForm({
       onChange({
         ...value,
         logradouro: endereco.logradouro,
-        bairro: endereco.bairro,
-        localidade: endereco.localidade,
-        uf: endereco.uf,
       });
       setIsLocked(true);
     } catch (error) {
       onChange({
         ...value,
         logradouro: "",
-        bairro: "",
-        localidade: "",
-        uf: "",
       });
       setIsLocked(false);
       setErroCep("Nao foi possivel consultar o CEP informado.");
@@ -91,7 +82,7 @@ export default function EnderecoEmpresaForm({
         />
       </div>
 
-      <div className="grid grid-cols-4 gap-4">
+      <div className="space-y-2">
         <div className="space-y-2">
           <Label>Número</Label>
           <Input
@@ -100,34 +91,9 @@ export default function EnderecoEmpresaForm({
             onChange={(e) => onChange({ ...value, numero: e.target.value })}
           />
         </div>
-        <div className="space-y-2 col-span-2">
-          <Label>Cidade</Label>
-          <Input
-            placeholder="Sua cidade"
-            value={value.localidade}
-            onChange={(e) => onChange({ ...value, localidade: e.target.value })}
-            disabled={isLocked}
-          />
-        </div>
-        <div className="space-y-2">
-          <Label>Estado</Label>
-          <Input
-            placeholder="UF"
-            value={value.uf}
-            onChange={(e) => onChange({ ...value, uf: e.target.value })}
-            disabled={isLocked}
-          />
-        </div>
-      </div>
-
-      <div className="space-y-2">
-        <Label>Bairro</Label>
-        <Input
-          placeholder="Bairro"
-          value={value.bairro}
-          onChange={(e) => onChange({ ...value, bairro: e.target.value })}
-          disabled={isLocked}
-        />
+        <p className="text-xs text-gray-500">
+          A rua pode ser preenchida automaticamente ao informar o CEP.
+        </p>
       </div>
     </>
   );

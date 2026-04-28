@@ -22,6 +22,8 @@ export default function CidadeAtuacaoForm({
   cidades,
   carregando,
 }: CidadeAtuacaoFormProps) {
+  const cidadesDisponiveis = Array.isArray(cidades) ? cidades : [];
+
   return (
     <div className="text-center">
       <Label className="text-lg font-semibold block mb-4">
@@ -41,7 +43,7 @@ export default function CidadeAtuacaoForm({
             </SelectItem>
           )}
           {!carregando &&
-            cidades.map((cidade) => (
+            cidadesDisponiveis.map((cidade) => (
               <SelectItem key={cidade.id} value={String(cidade.id)}>
                 {cidade.nome} - {cidade.estado.sigla}
               </SelectItem>
