@@ -3,77 +3,56 @@
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import ModalSucesso from './ModalSucesso';
 import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada';
-import { Check, Lock, Unlock, X } from 'lucide-react';
-import { Visibilidade } from '@/types/geral';
+import { VisibilidadeTypeDTO } from '@/schemas/geral.schema';
 import { useState } from 'react';
-import CaixaMensagens from '@/components/common/CaixaMensagens/CaixaMensagens';
-import { useSalvarViagem } from '@/hooks/useSalvarViagem';
-import ModalSucesso from '../Cards/ModalSucesso';
+import { Check, Lock, Unlock, X } from 'lucide-react';
 
-export default function EtapaFinal() {
+export default function EtapaDadosFinais() {
     const {
-        estado,
+        state: { viagem },
         atualizarAtributo,
         atualizarEtapa,
-        resetarViagemPersonalizada,
+        resetViagemPersonalizada,
     } = useViagemPersonalizada();
 
-    const { viagem } = estado;
-    const {
-        nome,
-        descricao,
-        visibilidade,
-        hospedagem,
-        lazer,
-        alimentacao,
-        transporte,
-    } = viagem;
+    const { nome, descricao, visibilidade } = viagem;
 
-    const { salvar: salvarViagem, carregando } = useSalvarViagem();
+    const VisibilidadeType: Record<VisibilidadeTypeDTO, VisibilidadeTypeDTO> = {
+        PUBLICO: 'PUBLICO',
+        PRIVADO: 'PRIVADO',
+    };
 
-    const [erro, setErro] = useState<string | null>(null);
-    const [modalSucessoOpen, setModalSucessoOpen] = useState(false);
+    const [abrirModalSucesso, setAbrirModalSucesso] = useState(false);
 
-    const salvar = async () => {
-        setErro(null);
-
-        if (
-            !nome ||
-            !descricao ||
-            !hospedagem ||
-            !lazer ||
-            !alimentacao ||
-            !transporte
-        ) {
-            setErro('Por favor, preencha todas as informações.');
-            return;
+    const handlerModalSucesso = (isOpen: boolean) => {
+        if (!isOpen) {
+            setAbrirModalSucesso(false);
+            resetViagemPersonalizada();
         }
 
+        setAbrirModalSucesso(isOpen);
+    };
+
+    const salvar = async () => {
         try {
-            const resposta = await salvarViagem(viagem);
-            setModalSucessoOpen(true);
-        } catch {
-            setErro('Erro ao salvar a viagem personalizada.');
+            // Centralizar o fecth para a API
+            alert(JSON.stringify(viagem));
+
+            setAbrirModalSucesso(true);
+        } catch (err) {
+            // Centralizar a lógica de tratamento de erros
         }
     };
 
     const descartar = () => {
         atualizarEtapa(1);
-        resetarViagemPersonalizada();
+        resetViagemPersonalizada();
     };
 
     return (
-        <div className="mt-12 space-y-6">
-            {erro && (
-                <CaixaMensagens
-                    mensagens={{
-                        sucesso: false,
-                        mensagens: { general: [erro] },
-                    }}
-                />
-            )}
-
+        <div className="mt-10 space-y-6">
             <h1 className="text-xl text-center">Salve a sua viagem!</h1>
 
             <div className="max-w-lg m-auto">
@@ -89,7 +68,7 @@ export default function EtapaFinal() {
                         onChange={(e) =>
                             atualizarAtributo('nome', e.target.value)
                         }
-                        disabled={carregando}
+                        // disabled={carregando}
                     />
 
                     <Textarea
@@ -104,7 +83,7 @@ export default function EtapaFinal() {
                         onChange={(e) =>
                             atualizarAtributo('descricao', e.target.value)
                         }
-                        disabled={carregando}
+                        // disabled={carregando}
                     />
                 </div>
 
@@ -113,27 +92,31 @@ export default function EtapaFinal() {
                         <span className="text-muted-foreground">
                             Visibilidade
                         </span>
+
                         <button
                             type="button"
-                            className="border border-foreground w-16 h-8 rounded-full cursor-pointer"
+                            className="border border-amber-600 w-16 h-9 rounded-full cursor-pointer"
                             onClick={() =>
                                 atualizarAtributo(
                                     'visibilidade',
-                                    visibilidade === Visibilidade.PUBLICO
-                                        ? Visibilidade.PRIVADO
-                                        : Visibilidade.PUBLICO,
+                                    VisibilidadeType[
+                                        visibilidade ===
+                                        VisibilidadeType.PRIVADO
+                                            ? VisibilidadeType.PUBLICO
+                                            : VisibilidadeType.PRIVADO
+                                    ],
                                 )
                             }
-                            disabled={carregando}
+                            // disabled={carregando}
                         >
                             <div
-                                className={`bg-indigo-950 flex justify-center items-center w-8 h-full rounded-full transition-transform
-                ${visibilidade === Visibilidade.PRIVADO ? 'translate-x-0' : 'translate-x-8'}`}
+                                className={`bg-amber-600 flex justify-center items-center w-7 h-7 rounded-full transition-transform
+                                    ${visibilidade === VisibilidadeType.PRIVADO ? 'translate-x-1' : 'translate-x-7.5'}`}
                             >
-                                {visibilidade === Visibilidade.PRIVADO ? (
-                                    <Lock className="text-white font-bold size-5" />
+                                {visibilidade === VisibilidadeType.PRIVADO ? (
+                                    <Lock className="text-white font-bold size-4" />
                                 ) : (
-                                    <Unlock className="text-white font-bold size-5" />
+                                    <Unlock className="text-white font-bold size-4" />
                                 )}
                             </div>
                         </button>
@@ -144,17 +127,17 @@ export default function EtapaFinal() {
                             variant="outline"
                             className="text-green-800 border-green-800 hover:text-green-800 hover:border-green-800 cursor-pointer"
                             onClick={salvar}
-                            disabled={carregando}
+                            // disabled={carregando}
                         >
                             <Check />
-                            {carregando ? 'Salvando...' : 'Salvar'}
+                            {/* {carregando ? 'Salvando...' : 'Salvar'} */}
                         </Button>
 
                         <Button
                             variant="outline"
                             className="text-accent-foreground border-accent-foreground hover:text-accent-foreground hover:border-accent-foreground cursor-pointer"
                             onClick={descartar}
-                            disabled={carregando}
+                            // disabled={carregando}
                         >
                             <X /> Descartar
                         </Button>
@@ -163,12 +146,8 @@ export default function EtapaFinal() {
             </div>
 
             <ModalSucesso
-                open={modalSucessoOpen}
-                onOpenChange={setModalSucessoOpen}
-                onFinish={() => {
-                    setModalSucessoOpen(false);
-                    resetarViagemPersonalizada();
-                }}
+                open={abrirModalSucesso}
+                onOpenChange={handlerModalSucesso}
             />
         </div>
     );

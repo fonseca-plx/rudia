@@ -22,8 +22,8 @@ export default function Header() {
                     ? 'absolute top-0 left-0 right-0 z-50'
                     : 'fixed top-0 left-0 right-0 z-50'
             }
-			mx-4 md:mx-16 lg:mx-60 flex items-center justify-between m-auto mt-2 py-2.5 px-5 rounded-2xl
-			bg-white
+			mx-4 md:mx-16 lg:mx-60 flex items-center justify-between m-auto mt-2 py-4 px-6 rounded-2xl
+			bg-white shadow-md
 		`}
         >
             {/* Esquerda — Logo */}

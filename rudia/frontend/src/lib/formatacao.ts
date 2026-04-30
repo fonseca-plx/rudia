@@ -15,12 +15,12 @@ export const formatarPreco = (preco: number | string) => {
 
 // Mascara de Formatação para os Dias da Viagem
 export const formatarDias = (valor: number | null): string => {
-    if (valor === null) return "";
-    return `${valor} ${valor === 1 ? "dia" : "dias"}`;
+    if (valor === null) return '';
+    return valor.toString();
 };
 
 export const converterDias = (valor: string): number | null => {
-    const apenasNumeros = valor.replace(/\D/g, "");
+    const apenasNumeros = valor.replace(/\D/g, '');
 
     if (!apenasNumeros) return null;
 

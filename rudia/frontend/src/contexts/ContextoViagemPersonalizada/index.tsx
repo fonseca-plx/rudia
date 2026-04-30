@@ -2,136 +2,84 @@
 
 import {
     createContext,
+    ReactNode,
     useContext,
     useEffect,
-    useMemo,
     useReducer,
 } from 'react';
-import { estadoInicialViagemPersonalizada, reducer } from './reducer';
 import {
-    EstadoViagemPersonalizada,
-    TipoContextoViagemPersonalizada,
+    IViagemPersonalizadaContextType,
+    ViagemPersonalizadaState,
 } from './types';
-import { formatarPreco } from '@/lib/formatacao';
+import { initialState, reducer } from './reducer';
+import { ViagemPersonalizadaStateDTO } from '@/schemas/viagem.schema';
 
-const ContextoViagemPersonalizada = createContext<
-    TipoContextoViagemPersonalizada | undefined
+const ViagemPersonalizadaContext = createContext<
+    IViagemPersonalizadaContextType | undefined
 >(undefined);
 
 export const ViagemPersonalizadaProvider = ({
     children,
 }: {
-    children: React.ReactNode;
+    children: ReactNode;
 }) => {
-    const [estado, despachar] = useReducer(
-        reducer,
-        estadoInicialViagemPersonalizada,
-    );
+    const [state, dispatch] = useReducer(reducer, initialState);
 
-    // Carregar dados salvos do localStorage ao montar o componente
+    // Carregar o cache da viagem personalizada a cada refresh de tela
     useEffect(() => {
         if (typeof window === 'undefined') return;
 
-        const cache = localStorage.getItem('viagem_rudia');
+        const cache = localStorage.getItem('viagem_personalizada');
         if (cache) {
             try {
-                const dados: EstadoViagemPersonalizada = JSON.parse(cache);
-                if (dados && dados.viagem && dados.etapa) {
-                    despachar({
-                        type: 'CARREGAR_DADOS_SALVOS',
-                        payload: dados,
-                    });
-                }
-            } catch (error) {
-                console.error(
-                    'Erro ao carregar dados salvos da viagem personalizada:',
-                    error,
-                );
+                const dados: ViagemPersonalizadaState = JSON.parse(cache);
+                if (dados) dispatch({ type: 'LOAD_CACHE', payload: dados });
+            } catch (err) {
+                console.error(`Error ao recarregar os dados em cache: ${err}`);
             }
         }
     }, []);
 
-    // Salvar dados no localStorage sempre que o estado mudar
+    // Salvar o cache da viagem personalizada a cada mudança de estado
     useEffect(() => {
         if (typeof window === 'undefined') return;
-        localStorage.setItem('viagem_rudia', JSON.stringify(estado));
-    }, [estado]);
+        localStorage.setItem('viagem_personalizada', JSON.stringify(state));
+    }, [state]);
 
-    const atualizarAtributo: TipoContextoViagemPersonalizada['atualizarAtributo'] =
-        <C extends keyof ViagemPOST>(campo: C, valor: ViagemPOST[C]) => {
-            despachar({
-                type: 'ATUALIZAR_ATRIBUTO',
-                payload: { campo, valor },
-            });
-        };
+    const atualizarAtributo: IViagemPersonalizadaContextType['atualizarAtributo'] =
+        <C extends keyof ViagemPersonalizadaStateDTO>(
+            campo: C,
+            valor: ViagemPersonalizadaStateDTO[C],
+        ) =>
+            dispatch({ type: 'ATUALIZAR_ATRIBUTO', payload: { campo, valor } });
 
-    const atualizarViagem: TipoContextoViagemPersonalizada['atualizarViagem'] =
-        (payload) => {
-            despachar({ type: 'ATUALIZAR_VIAGEM', payload });
-        };
+    const atualizarEtapa: IViagemPersonalizadaContextType['atualizarEtapa'] = (
+        payload: number,
+    ) => dispatch({ type: 'ATUALIZAR_ETAPA', payload });
 
-    const atualizarEtapa: TipoContextoViagemPersonalizada['atualizarEtapa'] = (
-        etapa,
-    ) => {
-        despachar({ type: 'ATUALIZAR_ETAPA', payload: etapa });
-    };
-
-    const atualizarValorTotal: TipoContextoViagemPersonalizada['atualizarValorTotal'] =
-        (valor_total) => {
-            despachar({ type: 'ATUALIZAR_VALOR_TOTAL', payload: valor_total });
-        };
-
-    const resetarViagemPersonalizada: TipoContextoViagemPersonalizada['resetarViagemPersonalizada'] =
-        () => {
-            despachar({ type: 'RESETAR_VIAGEM_PERSONALIZADA' });
-        };
-
-    const precoPorId = useMemo(() => {
-        return new Map(servicos.map((s) => [s.id, s.preco_medio]));
-    }, [servicos]);
-
-    const calcularValorTotalViagem = (viagem: ViagemPOST) => {
-        const total =
-            (viagem.hospedagem ? (precoPorId.get(viagem.hospedagem) ?? 0) : 0) +
-            (viagem.transporte ? (precoPorId.get(viagem.transporte) ?? 0) : 0) +
-            viagem.lazer.reduce(
-                (acc, id) => acc + (precoPorId.get(id) ?? 0),
-                0,
-            ) +
-            viagem.alimentacao.reduce(
-                (acc, id) => acc + (precoPorId.get(id) ?? 0),
-                0,
-            );
-
-        return formatarPreco(total);
-    };
-
-    const valorTotalViagem = useMemo(() => {
-        return calcularValorTotalViagem(estado.viagem);
-    }, [estado.viagem]);
+    const resetViagemPersonalizada: IViagemPersonalizadaContextType['resetViagemPersonalizada'] =
+        () => dispatch({ type: 'RESET_VIAGEM_PERSONALIZADA' });
 
     return (
-        <ContextoViagemPersonalizada.Provider
+        <ViagemPersonalizadaContext.Provider
             value={{
-                estado,
+                state,
                 atualizarAtributo,
-                atualizarViagem,
                 atualizarEtapa,
-                atualizarValorTotal,
-                resetarViagemPersonalizada,
+                resetViagemPersonalizada,
             }}
         >
             {children}
-        </ContextoViagemPersonalizada.Provider>
+        </ViagemPersonalizadaContext.Provider>
     );
 };
 
 export const useViagemPersonalizada = () => {
-    const contexto = useContext(ContextoViagemPersonalizada);
-    if (!contexto) {
+    const contexto = useContext(ViagemPersonalizadaContext);
+    if (!contexto)
         throw new Error(
             'useViagemPersonalizada deve ser usado dentro de um <ViagemPersonalizadaProvider>',
-        );
-    }
+        ); 
+
     return contexto;
 };

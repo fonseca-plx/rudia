@@ -1,6 +1,6 @@
-import { obterCidades } from "@/api/cidade/cidade.fetch";
-import { CidadeDTO } from "@/schemas/cidade-estado.schema";
-import { useEffect, useState } from "react";
+import { obterCidades } from '@/api/cidade/cidade.fetch';
+import { CidadeDTO, ListaCidadesResponseDTO } from '@/schemas/cidade-estado.schema';
+import { useEffect, useState } from 'react';
 
 // Observação: no momento apenas uma função para obter todas as cidades, futuramente colocar filtros
 const normalizarCidades = (dados: unknown): CidadeDTO[] => {
@@ -21,34 +21,34 @@ const normalizarCidades = (dados: unknown): CidadeDTO[] => {
 };
 
 export function useCidades() {
-  const [cidades, setCidades] = useState<CidadeDTO[]>([]);
-  const [carregando, setCarregando] = useState(true);
-  const [erro, setErro] = useState<string | null>(null);
+    const [cidades, setCidades] = useState<ListaCidadesResponseDTO | null>(null);
+    const [carregando, setCarregando] = useState(true);
+    const [erro, setErro] = useState<string | null>(null);
 
-  useEffect(() => {
-    const carregarCidades = async () => {
-      try {
-        const cache = localStorage.getItem("cidades");
+    useEffect(() => {
+        const carregarCidades = async () => {
+            try {
+                const cache = localStorage.getItem('cidades');
 
-        if (cache) {
-          setCidades(normalizarCidades(JSON.parse(cache)));
-          return;
-        }
+                if (cache) {
+                    setCidades(JSON.parse(cache));
+                    return;
+                }
 
-        const resposta = await obterCidades();
-        const cidades = normalizarCidades(resposta);
+                const resposta = await obterCidades();
+                const cidades = resposta;
 
-        localStorage.setItem("cidades", JSON.stringify(cidades));
-        setCidades(cidades);
-      } catch {
-        setErro("Ocorreu um erro ao buscar as cidades");
-      } finally {
-        setCarregando(false);
-      }
-    };
+                localStorage.setItem('cidades', JSON.stringify(cidades));
+                setCidades(cidades);
+            } catch {
+                setErro('Ocorreu um erro ao buscar as cidades');
+            } finally {
+                setCarregando(false);
+            }
+        };
 
-    carregarCidades();
-  }, []);
+        carregarCidades();
+    }, []);
 
-  return { cidades, carregando, erro };
+    return { cidades, carregando, erro };
 }

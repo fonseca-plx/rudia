@@ -1,43 +1,32 @@
-import { ViagemPOST } from "@/types/viagem";
+import { ViagemPersonalizadaStateDTO } from '@/schemas/viagem.schema';
 
-export interface TipoContextoViagemPersonalizada {
-    estado: EstadoViagemPersonalizada;
-    atualizarAtributo: AtualizarAtributo;
-    atualizarViagem: AtualizarViagem;
-    atualizarEtapa: AtualizarEtapa;
-    atualizarValorTotal: AtualizarValorTotal;
-    resetarViagemPersonalizada: ResetarViagemPersonalizada;
+export interface IViagemPersonalizadaContextType {
+    state: ViagemPersonalizadaState;
+    atualizarAtributo: <C extends keyof ViagemPersonalizadaStateDTO>(
+        campo: C,
+        valor: ViagemPersonalizadaStateDTO[C],
+    ) => void;
+    atualizarEtapa: (payload: number) => void;
+    resetViagemPersonalizada: () => void;
 }
 
-export interface EstadoViagemPersonalizada {
+export interface ViagemPersonalizadaState {
     etapa: number;
-    viagem: ViagemPOST;
-    valor_total: number;
+    viagem: ViagemPersonalizadaStateDTO;
 }
 
-export type AtualizarAtributo = <
-  C extends keyof ViagemPOST, 
-> (campo: C, valor: ViagemPOST[C]) => void;
-
-export type AcaoAtualizarAtributo<
-  C extends keyof ViagemPOST = keyof ViagemPOST
+export type AtualizarAtributoActionType<
+    C extends keyof ViagemPersonalizadaStateDTO = keyof ViagemPersonalizadaStateDTO,
 > = {
-  type: "ATUALIZAR_ATRIBUTO";
-  payload: {
-    campo: C;
-    valor: ViagemPOST[C];
-  };
+    type: 'ATUALIZAR_ATRIBUTO';
+    payload: {
+        campo: C;
+        valor: ViagemPersonalizadaStateDTO[C];
+    };
 };
 
-export type AtualizarViagem = (payload: ViagemPOST) => void;
-export type AtualizarEtapa = (etapa: number) => void;
-export type ResetarViagemPersonalizada = () => void;
-export type AtualizarValorTotal = (valor_total: number) => void;
-
-export type AcaoViagemPersonalizada =
-    | AcaoAtualizarAtributo
-    | { type: "ATUALIZAR_VIAGEM"; payload: ViagemPOST }
-    | { type: "ATUALIZAR_ETAPA"; payload: number }
-    | { type: "CARREGAR_DADOS_SALVOS"; payload: EstadoViagemPersonalizada }
-    | { type: "RESETAR_VIAGEM_PERSONALIZADA" }
-    | { type: "ATUALIZAR_VALOR_TOTAL"; payload: number };
+export type ViagemPersonalizadaAction =
+    | AtualizarAtributoActionType
+    | { type: 'ATUALIZAR_ETAPA'; payload: number }
+    | { type: 'RESET_VIAGEM_PERSONALIZADA' }
+    | { type: 'LOAD_CACHE'; payload: ViagemPersonalizadaState };

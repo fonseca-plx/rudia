@@ -1,23 +1,24 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-
 import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada';
 import { useClickOutside } from '@/hooks/useClickOutside';
 import { useRef, useState } from 'react';
 import { Minus, Plus, UsersRound } from 'lucide-react';
 
-export default function CampoAdicao() {
-    const { estado, atualizarAtributo } = useViagemPersonalizada();
-    const { viagem } = estado;
+export default function InputViajantes() {
+    const {
+        state: { viagem },
+        atualizarAtributo,
+    } = useViagemPersonalizada();
 
     const [dropdownAberto, setDropdownAberto] = useState<boolean>(false);
 
     const viajantes = viagem.viajantes_adultos + viagem.viajantes_criancas;
 
     // Fechar o dropdown ao clicar fora dele
-    const referenciaParaFechar = useRef<HTMLDivElement | null>(null);
-    useClickOutside(referenciaParaFechar, () => setDropdownAberto(false));
+    const close = useRef<HTMLDivElement | null>(null);
+    useClickOutside(close, () => setDropdownAberto(false));
 
     const rotulo = (nome: string, restricao: string) => {
         return (
@@ -63,7 +64,7 @@ export default function CampoAdicao() {
     };
 
     return (
-        <div ref={referenciaParaFechar} className="relative">
+        <div ref={close} className="relative">
             {/* TRIGGER - Ativa o dropdown */}
             <div
                 className="bg-neutral-100 text-muted-foreground flex items-center px-4 rounded-md"
@@ -90,7 +91,7 @@ export default function CampoAdicao() {
             {/* DROPDOWN - Conteúdo do dropdown */}
             <div
                 className={`
-                absolute right-0 z-10
+                absolute -right-2 z-10
                 bg-white 
                 w-64 mt-4 p-4 
                 border shadow-md rounded-md 
@@ -104,7 +105,7 @@ export default function CampoAdicao() {
             >
                 <div className="flex flex-col items-center gap-4">
                     <div className="flex justify-between items-center w-full">
-                        {rotulo('Adultos', '13 anos ou mais')}
+                        {rotulo('Adultos', '18 anos ou mais')}
                         {controle(viagem.viajantes_adultos, (valor) =>
                             atualizarAtributo('viajantes_adultos', valor),
                         )}
@@ -114,7 +115,7 @@ export default function CampoAdicao() {
                     <div className="w-full border"></div>
 
                     <div className="flex justify-between items-center w-full">
-                        {rotulo('Crianças', '0 a 12 anos')}
+                        {rotulo('Crianças', '0 a 17 anos')}
                         {controle(viagem.viajantes_criancas, (valor) =>
                             atualizarAtributo('viajantes_criancas', valor),
                         )}

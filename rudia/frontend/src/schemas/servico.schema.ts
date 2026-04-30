@@ -1,9 +1,6 @@
 import { z } from 'zod';
 import { UsuarioSchema } from './autenticacao.schema';
-import {
-    CategoriaParcialSchema,
-    TagSchema,
-} from './categoria-tag.schema';
+import { CategoriaParcialSchema, TagSchema } from './categoria-tag.schema';
 import { CidadeParcialSchema, SiglaUFSchema } from './cidade-estado.schema';
 import {
     AvaliacaoSchema,
@@ -105,7 +102,7 @@ export const ServicosCategoriaResponseSchema = z.object({
     categoria: CategoriaParcialSchema,
     filtros_aplicados: FiltrosServicoSchema,
     paginacao: PaginatorSchema,
-    servico: ServicoParcialSchema.array(),
+    servicos: ServicoParcialSchema.array(),
 });
 
 // Exportações dos Tipos DTO
