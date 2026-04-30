@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 import CategoriaNegocioForm from "@/components/proposta-servico/CategoriaNegocioForm";
@@ -12,19 +12,17 @@ import HorariosDiasSemanaForm from "@/components/proposta-servico/HorariosDiasSe
 import DescricaoForm from "@/components/proposta-servico/DescricaoForm";
 import TagsForm from "@/components/proposta-servico/TagsForm";
 import { registroPropostaServico } from "@/api/registro/proposta-servico.fetch";
+import { obterTagsCategoria } from "@/api/servico/categoria.fetch";
 import { useCategoriasServico } from "@/hooks/useCategoriasServico";
 import { useCidades } from "@/hooks/useCidades";
+import { TagDTO } from "@/schemas/categoria-tag.schema";
 import {
   DiaSemanaDTO,
   PropostaServicoRequestDTO,
   PropostaServicoRequestSchema,
 } from "@/schemas/proposta-servico.schema";
 
-type EnderecoFormState = PropostaServicoRequestDTO["endereco"] & {
-  bairro: string;
-  localidade: string;
-  uf: string;
-};
+type EnderecoFormState = PropostaServicoRequestDTO["endereco"];
 
 type FormularioPropostaServicoState = Omit<
   PropostaServicoRequestDTO,
@@ -47,9 +45,6 @@ const initialState: FormularioPropostaServicoState = {
     logradouro: "",
     numero: "",
     complemento: "",
-    bairro: "",
-    localidade: "",
-    uf: "",
   },
   imagem_capa: "",
   preco_minimo: 0,
@@ -67,13 +62,15 @@ export default function FormularioDeServico() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+  const [tagsDisponiveis, setTagsDisponiveis] = useState<TagDTO[]>([]);
+  const [carregandoTags, setCarregandoTags] = useState(false);
   const { categorias, carregando: carregandoCategorias } =
     useCategoriasServico();
   const { cidades, carregando: carregandoCidades } = useCidades();
 
   // Funções para atualizar campos específicos
   const setCategoria = (categoria: number) =>
-    setFormData((prev) => ({ ...prev, categoria }));
+    setFormData((prev) => ({ ...prev, categoria, tags: [] }));
   const setCidade = (cidade: number) =>
     setFormData((prev) => ({ ...prev, cidade }));
   const setEndereco = (endereco: EnderecoFormState) =>
@@ -103,6 +100,27 @@ export default function FormularioDeServico() {
           : null,
     }));
   };
+
+  useEffect(() => {
+    const carregarTags = async () => {
+      if (formData.categoria <= 0) {
+        setTagsDisponiveis([]);
+        return;
+      }
+
+      try {
+        setCarregandoTags(true);
+        const resposta = await obterTagsCategoria(formData.categoria);
+        setTagsDisponiveis(resposta.results);
+      } catch {
+        setTagsDisponiveis([]);
+      } finally {
+        setCarregandoTags(false);
+      }
+    };
+
+    carregarTags();
+  }, [formData.categoria]);
 
   // Dias da semana
   const toggleDay = (day: DiaSemanaDTO) => {
@@ -167,6 +185,15 @@ export default function FormularioDeServico() {
     min: formData.preco_minimo > 0 ? String(formData.preco_minimo) : "",
     max: formData.preco_maximo > 0 ? String(formData.preco_maximo) : "",
   };
+
+  const podeEnviarEtapa2 =
+    formData.preco_minimo > 0 &&
+    formData.preco_maximo > 0 &&
+    formData.preco_maximo >= formData.preco_minimo &&
+    formData.horarios.inicio.length > 0 &&
+    formData.horarios.fim.length > 0 &&
+    formData.horarios.dias.length > 0 &&
+    formData.descricao.trim().length > 0;
 
   return (
     <div className="min-h-screen bg-[#f5f5f2] flex flex-col items-center py-25 px-4 font-sans">
@@ -272,7 +299,12 @@ export default function FormularioDeServico() {
               onChange={setHorarios}
             />
             <DescricaoForm value={formData.descricao} onChange={setDescricao} />
-            <TagsForm value={formData.tags} onChange={setTags} />
+            <TagsForm
+              tagsDisponiveis={tagsDisponiveis}
+              carregando={carregandoTags}
+              value={formData.tags}
+              onChange={setTags}
+            />
             <div className="flex gap-4 w-full">
               <Button
                 variant="outline"
@@ -284,11 +316,16 @@ export default function FormularioDeServico() {
               <Button
                 className="flex-2 bg-orange-500 hover:bg-orange-600 text-white font-bold h-11 rounded-xl transition-all"
                 onClick={handleSubmit}
-                disabled={loading}
+                disabled={loading || !podeEnviarEtapa2}
               >
                 {loading ? "Enviando..." : "Enviar"}
               </Button>
             </div>
+            {!podeEnviarEtapa2 && (
+              <p className="text-xs text-gray-500 text-center mt-2">
+                Preencha descricao, faixa de preco e horarios para enviar.
+              </p>
+            )}
             {error && (
               <div className="text-red-500 text-center mt-2">{error}</div>
             )}
