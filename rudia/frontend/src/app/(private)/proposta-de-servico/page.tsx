@@ -21,6 +21,7 @@ import {
     PropostaServicoRequestDTO,
     PropostaServicoRequestSchema,
 } from '@/schemas/proposta-servico.schema';
+import Header from '@/components/layout/Header';
 
 type EnderecoFormState = PropostaServicoRequestDTO['endereco'];
 
@@ -200,160 +201,163 @@ export default function FormularioDeServico() {
         formData.descricao.trim().length > 0;
 
     return (
-        <div className="min-h-screen bg-[#f5f5f2] flex flex-col items-center py-25 px-4 font-sans">
-            <div className="text-center mb-8">
-                <h1 className="text-2xl font-bold text-gray-900">
-                    A Rudiá abre as portas para a sua empresa!
-                </h1>
-                <p className="text-sm text-gray-500 max-w-md mt-2">
-                    Fale-nos um pouco sobre a sua empresa para que possamos
-                    posicioná-la da melhor forma em nossa plataforma
-                </p>
-            </div>
-
-            <div className="bg-white rounded-2xl shadow-sm w-full max-w-2xl p-8 md:p-12">
-                <div className="relative flex items-center justify-between mb-8 w-full">
-                    <div className="absolute h-0.5 w-full bg-gray-200 top-1/2 -translate-y-1/2 z-0" />
-                    <div
-                        className="absolute h-0.5 bg-orange-500 top-1/2 -translate-y-1/2 z-0 transition-all duration-300"
-                        style={{ width: step === 1 ? '0%' : '100%' }}
-                    />
-                    <div
-                        className={`w-4 h-4 rounded-full z-10 transition-colors duration-300 ${step >= 1 ? 'bg-orange-500' : 'bg-gray-300'}`}
-                    />
-                    <div
-                        className={`w-4 h-4 rounded-full z-10 transition-colors duration-300 ${step === 2 ? 'bg-orange-500' : 'bg-gray-300'}`}
-                    />
+        <>
+            <Header />
+            <div className="min-h-screen bg-[#f5f5f2] flex flex-col items-center py-25 px-4 font-sans">
+                <div className="text-center mb-8">
+                    <h1 className="text-2xl font-bold text-gray-900">
+                        A Rudiá abre as portas para a sua empresa!
+                    </h1>
+                    <p className="text-sm text-gray-500 max-w-md mt-2">
+                        Fale-nos um pouco sobre a sua empresa para que possamos
+                        posicioná-la da melhor forma em nossa plataforma
+                    </p>
                 </div>
 
-                {step === 1 ? (
-                    <div className="space-y-6">
-                        <div className="space-y-2">
-                            <label
-                                htmlFor="nome-estabelecimento"
-                                className="text-lg font-semibold block text-center"
-                            >
-                                Nome do estabelecimento (Razao Social)
-                            </label>
-                            <input
-                                id="nome-estabelecimento"
-                                className="w-full border rounded-md px-3 py-2"
-                                placeholder="Digite o nome do servico"
-                                value={formData.nome}
-                                onChange={(event) =>
-                                    setNome(event.target.value)
-                                }
-                            />
-                        </div>
-
-                        <CategoriaNegocioForm
-                            value={formData.categoria}
-                            onChange={setCategoria}
-                            categorias={categorias}
-                            carregando={carregandoCategorias}
+                <div className="bg-white rounded-2xl shadow-sm w-full max-w-2xl p-8 md:p-12">
+                    <div className="relative flex items-center justify-between mb-8 w-full">
+                        <div className="absolute h-0.5 w-full bg-gray-200 top-1/2 -translate-y-1/2 z-0" />
+                        <div
+                            className="absolute h-0.5 bg-orange-500 top-1/2 -translate-y-1/2 z-0 transition-all duration-300"
+                            style={{ width: step === 1 ? '0%' : '100%' }}
                         />
-
-                        <CidadeAtuacaoForm
-                            value={formData.cidade}
-                            onChange={setCidade}
-                            cidades={cidades ? cidades?.results : []}
-                            carregando={carregandoCidades}
+                        <div
+                            className={`w-4 h-4 rounded-full z-10 transition-colors duration-300 ${step >= 1 ? 'bg-orange-500' : 'bg-gray-300'}`}
                         />
-
-                        <EnderecoEmpresaForm
-                            value={formData.endereco}
-                            onChange={setEndereco}
+                        <div
+                            className={`w-4 h-4 rounded-full z-10 transition-colors duration-300 ${step === 2 ? 'bg-orange-500' : 'bg-gray-300'}`}
                         />
-                        <UploadFotosNegocio
-                            value={formData.imagem_capa}
-                            onChange={setImagemCapa}
-                        />
-
-                        <Button
-                            onClick={() => setStep(2)}
-                            disabled={!podeIrParaEtapa2}
-                            className="w-full bg-green-600 hover:bg-green-700 text-white font-bold h-11 rounded-xl transition-all"
-                        >
-                            Continuar
-                        </Button>
                     </div>
-                ) : (
-                    <div className="space-y-6">
-                        <FaixaPrecoForm
-                            value={faixaPrecoValue}
-                            onChange={setFaixaPreco}
-                        />
 
-                        <div className="space-y-2">
-                            <label
-                                htmlFor="capacidade-maxima"
-                                className="text-lg font-semibold block text-center"
-                            >
-                                Capacidade maxima (Opcional)
-                            </label>
-                            <input
-                                id="capacidade-maxima"
-                                type="number"
-                                className="w-full border rounded-md px-3 py-2"
-                                placeholder="Ex: 50"
-                                value={formData.capacidade_maxima ?? ''}
-                                onChange={(event) =>
-                                    setCapacidadeMaxima(event.target.value)
-                                }
+                    {step === 1 ? (
+                        <div className="space-y-6">
+                            <div className="space-y-2">
+                                <label
+                                    htmlFor="nome-estabelecimento"
+                                    className="text-lg font-semibold block text-center"
+                                >
+                                    Nome do estabelecimento (Razao Social)
+                                </label>
+                                <input
+                                    id="nome-estabelecimento"
+                                    className="w-full border rounded-md px-3 py-2"
+                                    placeholder="Digite o nome do servico"
+                                    value={formData.nome}
+                                    onChange={(event) =>
+                                        setNome(event.target.value)
+                                    }
+                                />
+                            </div>
+
+                            <CategoriaNegocioForm
+                                value={formData.categoria}
+                                onChange={setCategoria}
+                                categorias={categorias}
+                                carregando={carregandoCategorias}
                             />
-                        </div>
 
-                        <HorariosDiasSemanaForm
-                            selectedDays={formData.horarios.dias}
-                            toggleDay={toggleDay}
-                            value={formData.horarios}
-                            onChange={setHorarios}
-                        />
-                        <DescricaoForm
-                            value={formData.descricao}
-                            onChange={setDescricao}
-                        />
-                        <TagsForm
-                            tagsDisponiveis={tagsDisponiveis}
-                            carregando={carregandoTags}
-                            value={formData.tags}
-                            onChange={setTags}
-                        />
-                        <div className="flex gap-4 w-full">
+                            <CidadeAtuacaoForm
+                                value={formData.cidade}
+                                onChange={setCidade}
+                                cidades={cidades ? cidades?.results : []}
+                                carregando={carregandoCidades}
+                            />
+
+                            <EnderecoEmpresaForm
+                                value={formData.endereco}
+                                onChange={setEndereco}
+                            />
+                            <UploadFotosNegocio
+                                value={formData.imagem_capa}
+                                onChange={setImagemCapa}
+                            />
+
                             <Button
-                                variant="outline"
-                                onClick={() => setStep(1)}
-                                className="flex-1 border-gray-300 text-gray-700 font-bold h-11 rounded-xl hover:bg-gray-100 transition-all"
+                                onClick={() => setStep(2)}
+                                disabled={!podeIrParaEtapa2}
+                                className="w-full bg-green-600 hover:bg-green-700 text-white font-bold h-11 rounded-xl transition-all"
                             >
-                                Voltar
-                            </Button>
-                            <Button
-                                className="flex-2 bg-orange-500 hover:bg-orange-600 text-white font-bold h-11 rounded-xl transition-all"
-                                onClick={handleSubmit}
-                                disabled={loading || !podeEnviarEtapa2}
-                            >
-                                {loading ? 'Enviando...' : 'Enviar'}
+                                Continuar
                             </Button>
                         </div>
-                        {!podeEnviarEtapa2 && (
-                            <p className="text-xs text-gray-500 text-center mt-2">
-                                Preencha descricao, faixa de preco e horarios
-                                para enviar.
-                            </p>
-                        )}
-                        {error && (
-                            <div className="text-red-500 text-center mt-2">
-                                {error}
+                    ) : (
+                        <div className="space-y-6">
+                            <FaixaPrecoForm
+                                value={faixaPrecoValue}
+                                onChange={setFaixaPreco}
+                            />
+
+                            <div className="space-y-2">
+                                <label
+                                    htmlFor="capacidade-maxima"
+                                    className="text-lg font-semibold block text-center"
+                                >
+                                    Capacidade maxima (Opcional)
+                                </label>
+                                <input
+                                    id="capacidade-maxima"
+                                    type="number"
+                                    className="w-full border rounded-md px-3 py-2"
+                                    placeholder="Ex: 50"
+                                    value={formData.capacidade_maxima ?? ''}
+                                    onChange={(event) =>
+                                        setCapacidadeMaxima(event.target.value)
+                                    }
+                                />
                             </div>
-                        )}
-                        {success && (
-                            <div className="text-green-600 text-center mt-2">
-                                Proposta enviada com sucesso!
+
+                            <HorariosDiasSemanaForm
+                                selectedDays={formData.horarios.dias}
+                                toggleDay={toggleDay}
+                                value={formData.horarios}
+                                onChange={setHorarios}
+                            />
+                            <DescricaoForm
+                                value={formData.descricao}
+                                onChange={setDescricao}
+                            />
+                            <TagsForm
+                                tagsDisponiveis={tagsDisponiveis}
+                                carregando={carregandoTags}
+                                value={formData.tags}
+                                onChange={setTags}
+                            />
+                            <div className="flex gap-4 w-full">
+                                <Button
+                                    variant="outline"
+                                    onClick={() => setStep(1)}
+                                    className="flex-1 border-gray-300 text-gray-700 font-bold h-11 rounded-xl hover:bg-gray-100 transition-all"
+                                >
+                                    Voltar
+                                </Button>
+                                <Button
+                                    className="flex-2 bg-orange-500 hover:bg-orange-600 text-white font-bold h-11 rounded-xl transition-all"
+                                    onClick={handleSubmit}
+                                    disabled={loading || !podeEnviarEtapa2}
+                                >
+                                    {loading ? 'Enviando...' : 'Enviar'}
+                                </Button>
                             </div>
-                        )}
-                    </div>
-                )}
+                            {!podeEnviarEtapa2 && (
+                                <p className="text-xs text-gray-500 text-center mt-2">
+                                    Preencha descricao, faixa de preco e
+                                    horarios para enviar.
+                                </p>
+                            )}
+                            {error && (
+                                <div className="text-red-500 text-center mt-2">
+                                    {error}
+                                </div>
+                            )}
+                            {success && (
+                                <div className="text-green-600 text-center mt-2">
+                                    Proposta enviada com sucesso!
+                                </div>
+                            )}
+                        </div>
+                    )}
+                </div>
             </div>
-        </div>
+        </>
     );
 }

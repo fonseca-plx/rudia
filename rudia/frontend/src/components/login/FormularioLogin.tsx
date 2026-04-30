@@ -38,12 +38,10 @@ export default function FormularioLogin({ ...props }: FormularioLoginProps) {
     });
 
     const logar = async (dados: LoginRequestDTO) => {
-        alert(JSON.stringify(dados));
-
-        // setCarregando(true);
-        // const response = await autenticar(dados);
-        // router.replace(redirectUrl ?? '/');
-        // setCarregando(false);
+        setCarregando(true);
+        await autenticar(dados);
+        router.replace(redirectUrl ?? '/');
+        setCarregando(false);
     };
 
     const textClass = 'text-xs';

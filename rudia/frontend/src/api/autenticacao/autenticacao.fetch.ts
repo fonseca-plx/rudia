@@ -4,7 +4,7 @@ import {
     REFRESH_TOKEN,
     USER_ID,
 } from '@/api/ApiConfig';
-import { fetchPadrao, obterTokens } from '@/api/UtilsApi';
+import { fetchPadrao, obterTokens, removerTokens } from '@/api/UtilsApi';
 import {
     LoginRequestDTO,
     LoginResponseSchema,
@@ -90,10 +90,4 @@ const guardarTokens = (tokens: TokensAutenticacao): void => {
 
     if (tokens.usuarioId)
         localStorage.setItem(USER_ID, tokens.usuarioId.toString());
-};
-
-const removerTokens = (): void => {
-    localStorage.removeItem(ACCESS_TOKEN);
-    localStorage.removeItem(REFRESH_TOKEN);
-    localStorage.removeItem(USER_ID);
 };

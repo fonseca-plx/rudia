@@ -42,8 +42,8 @@ export const UsuarioSchema = z.object({
     url_facebook: z.string().url().nullish(),
     url_x: z.string().url().nullish(),
     url_tiktok: z.string().url().nullish(),
-    date_joined: z.iso.datetime(),
-    last_login: z.string().nullish(),
+    date_joined: z.iso.datetime({ offset: true }),
+    last_login: z.iso.datetime({ offset: true }).nullish(),
     tipo_usuario: UsuarioTypeSchema,
     tipo_usuario_display: UsuarioDisplaySchema,
 });

@@ -2,11 +2,12 @@ import type { NextRequest } from 'next/server';
 // import { NextResponse } from 'next/server';
 // import { NOME_COOKIE_USUARIO } from './api/apiConfig';
 
+export const ROTAS_PUBLICAS = ['/', '/login', '/cadastro'];
+
 export function middleware(request: NextRequest) {
     // const cookie = request.cookies.get(NOME_COOKIE_USUARIO)?.value;
     // const estaLogado = Boolean(cookie);
 
-    // const rotasPublicas = ['/', '/login', '/cadastro'];
     // const pathname = request.nextUrl.pathname;
 
     // const ehRotaPublica = rotasPublicas.includes(pathname);

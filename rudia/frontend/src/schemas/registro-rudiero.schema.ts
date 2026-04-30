@@ -77,20 +77,24 @@ export const RegistroRudieroRequestSchema = z
         path: ['password_confirm'],
     });
 
+export const RegistroRudieroFormSchema = RegistroRudieroRequestSchema.omit({
+    username: true,
+});
+
 // Schema Zod para Respostas
 export const GeneroTypeSchema = z.enum(['M', 'F', 'O', 'N']);
 export const GeneroDisplaySchema = z.enum([
     'Masculino',
     'Feminino',
     'Outro',
-    'Prefiro Não Informa',
+    'Prefiro Não Informar',
 ]);
 
 export const RudieroSchema = UsuarioSchema.omit({
     tipo_usuario: true,
     tipo_usuario_display: true,
 }).extend({
-    data_nascimento: z.date(),
+    data_nascimento: z.iso.date(),
     genero: GeneroTypeSchema,
     genero_display: GeneroDisplaySchema,
 });
@@ -112,3 +116,5 @@ export type RegistroRudieroRequestDTO = z.infer<
 export type RegistroRudieroResponseDTO = z.infer<
     typeof RegistroRudieroResponseSchema
 >;
+
+export type RegistroRudieroFormDTO = z.infer<typeof RegistroRudieroFormSchema>;

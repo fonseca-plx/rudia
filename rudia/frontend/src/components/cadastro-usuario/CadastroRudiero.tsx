@@ -5,12 +5,12 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { UseFormReturn } from 'react-hook-form';
-import { RegistroRudieroRequestDTO } from '@/schemas/registro-rudiero.schema';
+import { RegistroRudieroFormDTO } from '@/schemas/registro-rudiero.schema';
 
 interface CadastroRudieroProps {
     voltar: () => void;
-    handleSubmit: (data: RegistroRudieroRequestDTO) => void;
-    form: UseFormReturn<RegistroRudieroRequestDTO>;
+    handleSubmit: (data: RegistroRudieroFormDTO) => void;
+    form: UseFormReturn<RegistroRudieroFormDTO>;
 }
 
 export default function CadastroRudiero({
@@ -81,7 +81,7 @@ export default function CadastroRudiero({
                             placeholder="Como devemos te chamar?"
                         />
                         {form.formState.errors.nome && (
-                            <p className="text-red-500 text-xs">
+                            <p className="text-red-500 text-xs mt-2 ml-1">
                                 {form.formState.errors.nome.message}
                             </p>
                         )}
@@ -96,7 +96,7 @@ export default function CadastroRudiero({
                             placeholder="seu@email.com"
                         />
                         {form.formState.errors.email && (
-                            <p className="text-red-500 text-xs">
+                            <p className="text-red-500 text-xs mt-2 ml-1">
                                 {form.formState.errors.email.message}
                             </p>
                         )}
@@ -111,11 +111,11 @@ export default function CadastroRudiero({
                             {...form.register('data_nascimento')}
                             max={maxBirthDateCalculate()}
                         />
-                        <p className="text-xs text-[#E56C00] font-medium mt-1">
+                        <p className="text-xs text-[#E56C00] font-medium mt-1 ml-1">
                             É necessário ter pelo menos 16 anos.
                         </p>
                         {form.formState.errors.data_nascimento && (
-                            <p className="text-red-500 text-xs">
+                            <p className="text-red-500 text-xs mt-2 ml-1">
                                 {form.formState.errors.data_nascimento.message}
                             </p>
                         )}
@@ -130,7 +130,7 @@ export default function CadastroRudiero({
                             placeholder="Crie uma senha forte"
                         />
                         {form.formState.errors.password && (
-                            <p className="text-red-500 text-xs">
+                            <p className="text-red-500 text-xs mt-2 ml-1">
                                 {form.formState.errors.password.message}
                             </p>
                         )}
@@ -145,14 +145,14 @@ export default function CadastroRudiero({
                             placeholder="Confirme sua senha"
                         />
                         {form.formState.errors.password_confirm && (
-                            <p className="text-red-500 text-xs">
+                            <p className="text-red-500 text-xs mt-2 ml-1">
                                 {form.formState.errors.password_confirm.message}
                             </p>
                         )}
                     </div>
                     <Button
                         type="submit"
-                        className="w-full bg-[#E56C00] hover:bg-[#CC6000] text-white font-semibold py-4 rounded-full transition-colors mt-6 shadow-md hover:shadow-lg"
+                        className="w-full bg-[#E56C00] hover:bg-[#CC6000] text-white font-semibold py-4 rounded-full transition-colors mt-6 shadow-md hover:shadow-lg cursor-pointer"
                     >
                         Concluir Cadastro
                     </Button>

@@ -1,6 +1,6 @@
 'use client';
 
-import { PropostaParceriaRequestDTO } from '@/schemas/proposta-parceria.schema';
+import { PropostaParceriaFormDTO } from '@/schemas/proposta-parceria.schema';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { UseFormReturn } from 'react-hook-form';
@@ -10,8 +10,8 @@ import { formatarCNPJ } from '@/lib/formatacao';
 
 interface CadastroParceiroProps {
     voltar: () => void;
-    handleSubmit: (data: PropostaParceriaRequestDTO) => void;
-    form: UseFormReturn<PropostaParceriaRequestDTO>;
+    handleSubmit: (data: PropostaParceriaFormDTO) => void;
+    form: UseFormReturn<PropostaParceriaFormDTO>;
 }
 
 export default function CadastroParceiro({
@@ -21,7 +21,10 @@ export default function CadastroParceiro({
 }: CadastroParceiroProps) {
     const handleCNPJChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const formatted = formatarCNPJ(e.target.value);
-        form.setValue('cnpj', formatted);
+        form.setValue('cnpj', formatted, {
+            shouldDirty: true,
+            shouldValidate: true,
+        });
     };
 
     return (
@@ -71,7 +74,7 @@ export default function CadastroParceiro({
                             placeholder="Nome do seu negócio"
                         />
                         {form.formState.errors.nome && (
-                            <p className="text-red-500 text-xs">
+                            <p className="text-red-500 text-xs mt-2 ml-1">
                                 {form.formState.errors.nome.message}
                             </p>
                         )}
@@ -86,7 +89,7 @@ export default function CadastroParceiro({
                             placeholder="contato@suaempresa.com"
                         />
                         {form.formState.errors.email && (
-                            <p className="text-red-500 text-xs">
+                            <p className="text-red-500 text-xs mt-2 ml-1">
                                 {form.formState.errors.email.message}
                             </p>
                         )}
@@ -99,12 +102,12 @@ export default function CadastroParceiro({
                             id="cnpj-input"
                             {...form.register('cnpj')}
                             onChange={handleCNPJChange}
-                            value={form.watch('cnpj')}
+                            value={form.watch('cnpj') ?? ''}
                             placeholder="00.000.000/0000-00"
                             maxLength={18}
                         />
                         {form.formState.errors.cnpj && (
-                            <p className="text-red-500 text-xs">
+                            <p className="text-red-500 text-xs mt-2 ml-1">
                                 {form.formState.errors.cnpj.message}
                             </p>
                         )}
@@ -119,7 +122,7 @@ export default function CadastroParceiro({
                             placeholder="Crie uma senha forte"
                         />
                         {form.formState.errors.password && (
-                            <p className="text-red-500 text-xs">
+                            <p className="text-red-500 text-xs mt-2 ml-1">
                                 {form.formState.errors.password.message}
                             </p>
                         )}
@@ -134,7 +137,7 @@ export default function CadastroParceiro({
                             placeholder="Confirme sua senha"
                         />
                         {form.formState.errors.password_confirm && (
-                            <p className="text-red-500 text-xs">
+                            <p className="text-red-500 text-xs mt-2 ml-1">
                                 {form.formState.errors.password_confirm.message}
                             </p>
                         )}

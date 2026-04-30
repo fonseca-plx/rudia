@@ -8,12 +8,12 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import SelecaoForm from './SelecaoForm';
 import {
-    RegistroRudieroRequestDTO,
-    RegistroRudieroRequestSchema,
+    RegistroRudieroFormDTO,
+    RegistroRudieroFormSchema,
 } from '@/schemas/registro-rudiero.schema';
 import {
-    PropostaParceriaRequestDTO,
-    PropostaParceriaRequestSchema,
+    PropostaParceriaFormDTO,
+    PropostaParceriaFormSchema,
 } from '@/schemas/proposta-parceria.schema';
 import CadastroRudiero from './CadastroRudiero';
 import CadastroParceiro from './CadastroParceiro';
@@ -24,12 +24,26 @@ export default function Cadastros() {
     );
     const router = useRouter();
 
-    const rudieroForm = useForm<RegistroRudieroRequestDTO>({
-        resolver: zodResolver(RegistroRudieroRequestSchema),
-    });
+    const rudieroForm = useForm<RegistroRudieroFormDTO>({
+        resolver: zodResolver(RegistroRudieroFormSchema),
+        defaultValues: {
+            nome: '',
+            email: '',
+            data_nascimento: '',
+            password: '',
+            password_confirm: '',
+        },
+    }); 
 
-    const parceiroForm = useForm<PropostaParceriaRequestDTO>({
-        resolver: zodResolver(PropostaParceriaRequestSchema),
+    const parceiroForm = useForm<PropostaParceriaFormDTO>({
+        resolver: zodResolver(PropostaParceriaFormSchema),
+        defaultValues: {
+            nome: '',
+            email: '',
+            cnpj: '',
+            password: '',
+            password_confirm: '',
+        },
     });
 
     const gerarUsername = (email: string) => {
@@ -38,7 +52,7 @@ export default function Cadastros() {
         return `${baseUsername}${randomSuffix}`;
     };
 
-    const handleRudieroSubmit = async (data: RegistroRudieroRequestDTO) => {
+    const handleRudieroSubmit = async (data: RegistroRudieroFormDTO) => {
         try {
             // Ajustar dados para a API
             await registroRudiero({
@@ -51,7 +65,7 @@ export default function Cadastros() {
         }
     };
 
-    const handleParceiroSubmit = async (data: PropostaParceriaRequestDTO) => {
+    const handleParceiroSubmit = async (data: PropostaParceriaFormDTO) => {
         try {
             // Ajustar dados para a API
             await registroPropostaParceria({

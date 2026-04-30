@@ -1,5 +1,10 @@
 import { z } from 'zod';
-import { ACCESS_TOKEN, REFRESH_TOKEN, URL_BASE_API } from './ApiConfig';
+import {
+    ACCESS_TOKEN,
+    REFRESH_TOKEN,
+    URL_BASE_API,
+    USER_ID,
+} from './ApiConfig';
 import { ApiError } from './ApiError';
 
 interface FetchPadraoParams<T> {
@@ -32,6 +37,8 @@ export const fetchPadrao = async <T>({
         );
     }
 
+    console.log('Resposta da API:', json);
+
     if (schema) {
         return schema.parse(json);
     }
@@ -60,4 +67,10 @@ export const obterHeaders = (authorization: boolean, options?: RequestInit) => {
     }
 
     return headers;
+};
+
+export const removerTokens = (): void => {
+    localStorage.removeItem(ACCESS_TOKEN);
+    localStorage.removeItem(REFRESH_TOKEN);
+    localStorage.removeItem(USER_ID);
 };

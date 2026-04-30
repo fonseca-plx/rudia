@@ -17,6 +17,7 @@ import {
 } from '@/api/autenticacao/autenticacao.fetch';
 import { UsuarioDTO } from '@/schemas/autenticacao.schema';
 import { ApiError } from '@/api/ApiError';
+import { obterTokens, removerTokens } from '@/api/UtilsApi';
 
 const AutenticacaoContext = createContext<IAutenticacaoContextType | undefined>(
     undefined,
@@ -52,11 +53,12 @@ export const AutenticacaoProvider = ({ children }: { children: ReactNode }) => {
     const desconectar: IAutenticacaoContextType['desconectar'] = async () => {
         try {
             await logout();
-
+            
             //          Remover cookie do usuário - Verificar se vai usar SSR
             //          document.cookie = `${NOME_COOKIE_USUARIO}=; path=/; max-age=0; samesite=lax`;
         } catch (err) {
             centralizarError(err);
+            removerTokens();
         }
     };
 
@@ -71,6 +73,11 @@ export const AutenticacaoProvider = ({ children }: { children: ReactNode }) => {
 
     useEffect(() => {
         const carregarUsuario = async () => {
+            if (!obterTokens('ACCESS')) {
+                setCarregando(false);
+                return;
+            }
+
             let usuarioAtual = null;
 
             try {

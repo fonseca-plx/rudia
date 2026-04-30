@@ -14,6 +14,10 @@ export const PropostaParceriaRequestSchema = RegistroRudieroRequestSchema.pick({
     cnpj: z.string().min(14, 'CNPJ inválido').max(18, 'CNPJ inválido'),
 });
 
+export const PropostaParceriaFormSchema = PropostaParceriaRequestSchema.omit({
+    username: true,
+});
+
 // Schema Zod para Respostas
 export const ParceiroSchema = UsuarioSchema.omit({
     tipo_usuario: true,
@@ -38,4 +42,8 @@ export type PropostaParceriaRequestDTO = z.infer<
 >;
 export type PropostaParceriaResponseDTO = z.infer<
     typeof PropostaParceriaResponseSchema
+>;
+
+export type PropostaParceriaFormDTO = z.infer<
+    typeof PropostaParceriaFormSchema
 >;
