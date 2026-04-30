@@ -55,7 +55,7 @@ dmypy.json
 # ----------------------
 # IDEs
 # ----------------------
-.vscode/*
+.vscode/
 !.vscode/settings.json
 !.vscode/extensions.json
 !.vscode/launch.json

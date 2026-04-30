@@ -3,6 +3,23 @@ import { CidadeDTO, ListaCidadesResponseDTO } from '@/schemas/cidade-estado.sche
 import { useEffect, useState } from 'react';
 
 // Observação: no momento apenas uma função para obter todas as cidades, futuramente colocar filtros
+const normalizarCidades = (dados: unknown): CidadeDTO[] => {
+  if (Array.isArray(dados)) {
+    return dados as CidadeDTO[];
+  }
+
+  if (
+    dados &&
+    typeof dados === "object" &&
+    "results" in dados &&
+    Array.isArray((dados as { results?: unknown }).results)
+  ) {
+    return (dados as { results: CidadeDTO[] }).results;
+  }
+
+  return [];
+};
+
 export function useCidades() {
     const [cidades, setCidades] = useState<ListaCidadesResponseDTO | null>(null);
     const [carregando, setCarregando] = useState(true);
