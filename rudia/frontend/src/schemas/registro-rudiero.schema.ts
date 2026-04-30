@@ -54,6 +54,23 @@ export const RegistroRudieroRequestSchema = z
         password_confirm: z
             .string()
             .nonempty('Confirme a senha digitando-a novamente.'),
+
+        data_nascimento: z
+            .string()
+            .nonempty('A Data de Nascimento é obrigatória')
+            .refine((value) => {
+                const date = new Date(value);
+                if (Number.isNaN(date.getTime())) {
+                    return false;
+                }
+                const today = new Date();
+                const adultDate = new Date(
+                    today.getFullYear() - 16,
+                    today.getMonth(),
+                    today.getDate(),
+                );
+                return date <= adultDate;
+            }, 'Você precisa ter 16 anos ou mais.'),
     })
     .refine((data) => data.password === data.password_confirm, {
         message: 'As Senhas digitadas não coincidem. Verifique a confirmação.',

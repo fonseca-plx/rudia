@@ -10,12 +10,15 @@ export const PropostaParceriaRequestSchema = RegistroRudieroRequestSchema.pick({
     password: true,
     password_confirm: true,
 }).extend({
-    // "nome": "Buggy Tour RN",
-    // "cnpj": "34567890000112",
+    nome: z.string().trim().nonempty('O Nome da Empresa é obrigatório.'),
+    cnpj: z.string().min(14, 'CNPJ inválido').max(18, 'CNPJ inválido'),
 });
 
 // Schema Zod para Respostas
-export const ParceiroSchema = UsuarioSchema.omit({ tipo_usuario: true, tipo_usuario_display: true }).extend({
+export const ParceiroSchema = UsuarioSchema.omit({
+    tipo_usuario: true,
+    tipo_usuario_display: true,
+}).extend({
     cnpj: z.string(),
     ativo: z.boolean(),
     data_admissao: z.string().nullish(),

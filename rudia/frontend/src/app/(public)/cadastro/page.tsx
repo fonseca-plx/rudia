@@ -1,5 +1,5 @@
-import RegisterPage from '@/components/cadastro-usuario/RegisterPage';
+import Cadastros from '@/components/cadastro-usuario/Cadastros';
 
-export default function Register() {
-  return <RegisterPage />;
+export default function PaginaCadastro() {
+    return <Cadastros />;
 }
