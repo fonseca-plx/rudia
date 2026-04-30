@@ -71,7 +71,7 @@ export default function FormularioLogin({ ...props }: FormularioLoginProps) {
     };
 
     return (
-        <div className={`flex flex-col h-[440px] space-y-5 ${props.className}`}>
+        <div className={`flex flex-col h-full space-y-5 ${props.className}`}>
             <Form {...form}>
                 {/* Cabeçalho do Formulário */}
                 <div className="flex flex-col gap-6 mb-6">
@@ -135,7 +135,7 @@ export default function FormularioLogin({ ...props }: FormularioLoginProps) {
                     <p className="flex gap-1 text-xs">
                         <span>Não possui uma conta?</span>
                         <Link
-                            href={carregando ? '#' : '/cadastro-rudiero'}
+                            href={carregando ? '#' : '/cadastro'}
                             className="text-amber-600"
                         >
                             Criar uma conta
