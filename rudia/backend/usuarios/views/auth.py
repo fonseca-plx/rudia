@@ -5,12 +5,13 @@ from rest_framework_simplejwt.views import TokenObtainPairView
 from rest_framework_simplejwt.tokens import RefreshToken
 from usuarios.serializers.auth import CustomTokenObtainPairSerializer
 from usuarios.serializers import UsuarioDetalheSerializer
-
+from usuarios.serializers import UsuarioAtualizacaoSerializer
 
 class LoginView(TokenObtainPairView):
     """
     Endpoint para login
-    POST /api/auth/login/    """
+    POST /api/auth/login/    
+    """
     serializer_class = CustomTokenObtainPairSerializer
     permission_classes = [permissions.AllowAny]
 
@@ -55,3 +56,24 @@ class UsuarioAtualView(APIView):
     def get(self, request):
         serializer = UsuarioDetalheSerializer(request.user)
         return Response({"user": serializer.data})
+
+
+class UsuarioAtualizarView(APIView):
+    """
+    Endpoint para atualizar dados do usuário autenticado
+    PATCH /api/auth/me/update/
+    """
+    permission_classes = [permissions.IsAuthenticated]
+    
+    def patch(self, request):
+        usuario = request.user
+            
+        serializer = UsuarioAtualizacaoSerializer(usuario, data=request.data, partial=True)
+
+        if serializer.is_valid():
+            serializer.save()
+            response_serializer = UsuarioDetalheSerializer(usuario)
+            return Response({"user": response_serializer.data}, status=status.HTTP_200_OK)
+            
+        return Response({"errors": serializer.errors}, status=status.HTTP_400_BAD_REQUEST)
+    

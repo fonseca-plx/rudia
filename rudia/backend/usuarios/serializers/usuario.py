@@ -102,3 +102,16 @@ class UsuarioDetalheSerializer(serializers.ModelSerializer):
             'last_login',
         ]
         read_only_fields = ['id', 'date_joined', 'last_login', 'tipo_usuario']
+
+class UsuarioAtualizacaoSerializer(serializers.ModelSerializer):
+    """Serializer para atualização de dados do usuário (Parceiro/Rudiero)"""
+    class Meta:
+        model = Usuario
+        fields = [
+            'telefone',
+            'foto_perfil',
+            'url_instagram',
+            'url_facebook',
+            'url_x',
+            'url_tiktok',
+        ]
