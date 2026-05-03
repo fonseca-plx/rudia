@@ -5,7 +5,6 @@ import ListaServicos from './AssetsServico/ListaServicos';
 import ModalCardServico from './ModalServico/ModalCardServico';
 import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada';
 import { useServicosPorCategoria } from '@/hooks/useServicosPorCategoria';
-import { useCategoriasServico } from '@/hooks/useCategoriasServico';
 import { useSelecaoServicosViagem } from '@/hooks/useSelecaoServicosViagem';
 import { HEADER_CONTEUDO_SERVICO } from './EtapaServicoUtils';
 import { useState } from 'react';
@@ -22,19 +21,12 @@ export default function EtapaCategoriaServico() {
     const { cidade_destino, viajantes_adultos, viajantes_criancas } = viagem;
     const { titulo, placeholder, categoria } = HEADER_CONTEUDO_SERVICO[etapa];
 
-    const { categorias, carregando: carregandoCategorias } =
-        useCategoriasServico();
-
     const { servicos, carregando: carregandoServicos } =
-        useServicosPorCategoria(
-            {
-                categoria:
-                    categorias.find((c) => c.nome === categoria)?.id ?? 0,
-                destino: cidade_destino ?? 0,
-                viajantes: viajantes_adultos + viajantes_criancas,
-            },
-            carregandoCategorias,
-        );
+        useServicosPorCategoria({
+            categoria: categoria,
+            destino: cidade_destino ?? 0,
+            viajantes: viajantes_adultos + viajantes_criancas,
+        });
 
     const { estaSelecionado } = useSelecaoServicosViagem(categoria);
 
@@ -47,7 +39,7 @@ export default function EtapaCategoriaServico() {
             <div className="flex flex-wrap w-[220px] md:w-[460px] lg:w-[700px] m-auto mt-8 gap-5">
                 <ListaServicos
                     servicos={servicos?.servicos}
-                    carregando={carregandoServicos || carregandoCategorias}
+                    carregando={carregandoServicos}
                     estaSelecionado={estaSelecionado}
                     onCardClick={setServicoSelecionado}
                 />

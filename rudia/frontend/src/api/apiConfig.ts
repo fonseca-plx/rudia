@@ -6,6 +6,7 @@ export const URL_BASE_API =
 export const ACCESS_TOKEN = process.env.ACCESS_TOKEN || 'access';
 export const REFRESH_TOKEN = process.env.REFRESH_TOKEN || 'refresh';
 export const USER_ID = process.env.USER_ID || 'user';
+export const USER_SESSION = process.env.USER_SESSION || 'user_session';
 
 // ENDPOINTS
 export const ENDPOINTS = {

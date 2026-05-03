@@ -30,7 +30,7 @@ export default function CardServico({
             aria-label={`Abrir detalhes do serviço ${servico.nome}`}
             aria-pressed={selecionado}
             className={`
-                w-[220px] h-[300px] p-0 gap-0 rounded-sm overflow-hidden cursor-pointer transition-transform duration-300 ease-in-out hover:-translate-y-1,
+                w-[220px] h-fit p-0 gap-0 rounded-sm overflow-hidden cursor-pointer transition-transform duration-300 ease-in-out hover:-translate-y-1,
                 ${selecionado && 'border-2 border-amber-600'},
                 ${className},
             `}
@@ -46,11 +46,11 @@ export default function CardServico({
                 />
             </figure>
             <CardHeader className="my-5 px-4 h-8">
-                <CardTitle className="text-foreground text-xl font-bold">
+                <CardTitle className="text-foreground text-lg">
                     {servico.nome}
                 </CardTitle>
             </CardHeader>
-            <CardContent className="flex items-center justify-between px-4 text-sm">
+            <CardContent className="flex items-center justify-between px-4 py-4 text-sm">
                 <div className="flex gap-0.5">
                     {EstrelasAvaliacao(servico.avaliacao_geral)}
                 </div>
