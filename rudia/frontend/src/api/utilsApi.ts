@@ -1,6 +1,7 @@
 import { z } from 'zod';
-import { ACCESS_TOKEN, REFRESH_TOKEN, URL_BASE_API } from './ApiConfig';
+import { URL_BASE_API } from './ApiConfig';
 import { ApiError } from './ApiError';
+import { obterTokens } from './autenticacao/utils';
 
 interface FetchPadraoParams<T> {
     resource: string;
@@ -30,20 +31,13 @@ export const fetchPadrao = async <T>({
             response.status,
             json,
         );
-    }
+    }   
 
     if (schema) {
         return schema.parse(json);
     }
 
     return json as T;
-};
-
-// Obter os tokens de acesso e refresh
-export const obterTokens = (type: 'ACCESS' | 'REFRESH') => {
-    return localStorage.getItem(
-        type === 'ACCESS' ? ACCESS_TOKEN : REFRESH_TOKEN,
-    );
 };
 
 // Obter o header da requisição

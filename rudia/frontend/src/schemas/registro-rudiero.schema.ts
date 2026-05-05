@@ -54,11 +54,32 @@ export const RegistroRudieroRequestSchema = z
         password_confirm: z
             .string()
             .nonempty('Confirme a senha digitando-a novamente.'),
+
+        data_nascimento: z
+            .string()
+            .nonempty('A Data de Nascimento é obrigatória')
+            .refine((value) => {
+                const date = new Date(value);
+                if (Number.isNaN(date.getTime())) {
+                    return false;
+                }
+                const today = new Date();
+                const adultDate = new Date(
+                    today.getFullYear() - 16,
+                    today.getMonth(),
+                    today.getDate(),
+                );
+                return date <= adultDate;
+            }, 'Você precisa ter 16 anos ou mais.'),
     })
     .refine((data) => data.password === data.password_confirm, {
         message: 'As Senhas digitadas não coincidem. Verifique a confirmação.',
         path: ['password_confirm'],
     });
+
+export const RegistroRudieroFormSchema = RegistroRudieroRequestSchema.omit({
+    username: true,
+});
 
 // Schema Zod para Respostas
 export const GeneroTypeSchema = z.enum(['M', 'F', 'O', 'N']);
@@ -66,14 +87,14 @@ export const GeneroDisplaySchema = z.enum([
     'Masculino',
     'Feminino',
     'Outro',
-    'Prefiro Não Informa',
+    'Prefiro Não Informar',
 ]);
 
 export const RudieroSchema = UsuarioSchema.omit({
     tipo_usuario: true,
     tipo_usuario_display: true,
 }).extend({
-    data_nascimento: z.date(),
+    data_nascimento: z.iso.date(),
     genero: GeneroTypeSchema,
     genero_display: GeneroDisplaySchema,
 });
@@ -95,3 +116,5 @@ export type RegistroRudieroRequestDTO = z.infer<
 export type RegistroRudieroResponseDTO = z.infer<
     typeof RegistroRudieroResponseSchema
 >;
+
+export type RegistroRudieroFormDTO = z.infer<typeof RegistroRudieroFormSchema>;

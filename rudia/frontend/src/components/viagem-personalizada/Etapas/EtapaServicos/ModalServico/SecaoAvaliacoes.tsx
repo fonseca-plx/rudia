@@ -6,38 +6,32 @@ import { AvaliacaoDTO } from '@/schemas/geral.schema';
 interface SecaoAvaliacoesProps {
     total: number;
     avaliacoes: AvaliacaoDTO[];
-    carregando: boolean;
-    erro: string | null;
 }
 
 export default function SecaoAvaliacoes({
     total,
     avaliacoes,
-    carregando,
-    erro,
 }: SecaoAvaliacoesProps) {
     return (
         <section className="space-y-2.5">
             <h2 className="text-lg font-bold">Avaliações ({total})</h2>
 
-            {carregando && (
-                <p className="text-sm text-muted-foreground">
-                    Carregando avaliações...
-                </p>
-            )}
-
-            {erro && <p className="text-sm text-destructive">{erro}</p>}
-
-            {!carregando && !erro && (
-                <div className="flex gap-3">
-                    {avaliacoes.slice(0, 3).map((avaliacao) => (
-                        <CardAvaliacao
-                            key={avaliacao.id}
-                            avaliacao={avaliacao}
-                        />
-                    ))}
-                </div>
-            )}
+            <div className="flex gap-3">
+                {avaliacoes.length > 0 ? (
+                    avaliacoes
+                        .slice(0, 3)
+                        .map((avaliacao) => (
+                            <CardAvaliacao
+                                key={avaliacao.id}
+                                avaliacao={avaliacao}
+                            />
+                        ))
+                ) : (
+                    <p className="text-sm text-muted-foreground">
+                        Este serviço ainda não possui avaliações.
+                    </p>
+                )}
+            </div>
         </section>
     );
 }

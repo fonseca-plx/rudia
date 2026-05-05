@@ -28,12 +28,12 @@ export const PaginatorSchema = z.object({
 
 export const AvaliacaoSchema = z.object({
     id: z.number(),
-    nota: z.number(),
+    nota: z.coerce.number(),
     comentario: z.string(),
     rudiero_username: z.string(),
     rudiero_nome: z.string(),
     rudiero_foto: z.string().nullish(),
-    data_avaliacao: z.iso.datetime(),
+    data_avaliacao: z.iso.datetime({ offset: true }),
 });
 
 // Quantidade de Avaliações para cada Tipo (⭐, ⭐, ⭐, ⭐, ⭐)

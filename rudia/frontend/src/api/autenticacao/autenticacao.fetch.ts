@@ -1,16 +1,17 @@
-import {
-    ENDPOINTS,
-    ACCESS_TOKEN,
-    REFRESH_TOKEN,
-    USER_ID,
-} from '@/api/ApiConfig';
-import { fetchPadrao, obterTokens } from '@/api/UtilsApi';
+import { ENDPOINTS } from '@/api/ApiConfig';
+import { fetchPadrao } from '@/api/UtilsApi';
 import {
     LoginRequestDTO,
     LoginResponseSchema,
     RefreshResponseSchema,
     UsuarioSchema,
 } from '@/schemas/autenticacao.schema';
+import {
+    encerrarSessao,
+    guardarTokens,
+    iniciarSessao,
+    obterTokens,
+} from './utils';
 
 export const login = async (data: LoginRequestDTO) => {
     const response = await fetchPadrao({
@@ -23,11 +24,17 @@ export const login = async (data: LoginRequestDTO) => {
         zodSchema: LoginResponseSchema,
     });
 
-    guardarTokens({
-        access: response.access,
-        refresh: response.refresh,
-        usuarioId: response.user.id,
-    });
+    iniciarSessao(
+        {
+            id: response.user.id,
+            username: response.user.username,
+        },
+        {
+            access: response.access,
+            refresh: response.refresh,
+            usuarioId: response.user.id,
+        },
+    );
 
     return response.user;
 };
@@ -44,7 +51,7 @@ export const logout = async () => {
         },
     });
 
-    removerTokens();
+    encerrarSessao();
 };
 
 export const refreshToken = async () => {
@@ -75,25 +82,4 @@ export const obterUsuarioAtual = () => {
         },
         zodSchema: UsuarioSchema,
     });
-};
-
-// Função auxiliar para guardar os tokens e o ID do usuário logado em LocalStorage
-interface TokensAutenticacao {
-    access: string;
-    refresh: string;
-    usuarioId?: number | string;
-}
-
-const guardarTokens = (tokens: TokensAutenticacao): void => {
-    localStorage.setItem(ACCESS_TOKEN, tokens.access);
-    localStorage.setItem(REFRESH_TOKEN, tokens.refresh);
-
-    if (tokens.usuarioId)
-        localStorage.setItem(USER_ID, tokens.usuarioId.toString());
-};
-
-const removerTokens = (): void => {
-    localStorage.removeItem(ACCESS_TOKEN);
-    localStorage.removeItem(REFRESH_TOKEN);
-    localStorage.removeItem(USER_ID);
 };

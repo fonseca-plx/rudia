@@ -17,6 +17,7 @@ import {
 } from '@/api/autenticacao/autenticacao.fetch';
 import { UsuarioDTO } from '@/schemas/autenticacao.schema';
 import { ApiError } from '@/api/ApiError';
+import { encerrarSessao, obterTokens } from '@/api/autenticacao/utils';
 
 const AutenticacaoContext = createContext<IAutenticacaoContextType | undefined>(
     undefined,
@@ -38,12 +39,6 @@ export const AutenticacaoProvider = ({ children }: { children: ReactNode }) => {
         try {
             const response = await login(data);
             setUsuario(response);
-
-            //          Definir cookie do usuário - Verificar se vai usar SSR
-            //             document.cookie = `${NOME_COOKIE_USUARIO}=${encodeURIComponent(JSON.stringify({
-            //                 id: resposta.usuario.id,
-            //                 username: resposta.usuario.username,
-            //             }))}; path=/; samesite=lax`;
         } catch (err) {
             centralizarError(err);
         }
@@ -52,11 +47,9 @@ export const AutenticacaoProvider = ({ children }: { children: ReactNode }) => {
     const desconectar: IAutenticacaoContextType['desconectar'] = async () => {
         try {
             await logout();
-
-            //          Remover cookie do usuário - Verificar se vai usar SSR
-            //          document.cookie = `${NOME_COOKIE_USUARIO}=; path=/; max-age=0; samesite=lax`;
+            setUsuario(null);
         } catch (err) {
-            centralizarError(err);
+            encerrarSessao();
         }
     };
 
@@ -71,6 +64,11 @@ export const AutenticacaoProvider = ({ children }: { children: ReactNode }) => {
 
     useEffect(() => {
         const carregarUsuario = async () => {
+            if (!obterTokens('ACCESS')) {
+                setCarregando(false);
+                return;
+            }
+
             let usuarioAtual = null;
 
             try {

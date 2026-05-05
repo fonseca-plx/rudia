@@ -1,6 +1,8 @@
+import { CategoriaTypeDTO } from "@/schemas/categoria-tag.schema";
+
 export const HEADER_CONTEUDO_SERVICO: Record<
     number,
-    { titulo: string; placeholder: string; categoria: string }
+    { titulo: string; placeholder: string; categoria: CategoriaTypeDTO }
 > = {
     2: {
         categoria: 'Hospedagem',

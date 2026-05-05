@@ -3,22 +3,28 @@ import {
     obterServicosPorCategoria,
 } from '@/api/servico/servico.fetch';
 import { ServicosCategoriaResponseDTO } from '@/schemas/servico.schema';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useCategoriasServico } from './useCategoriasServico';
 
-export function useServicosPorCategoria(
-    filtros: FiltrosServico,
-    bloqueado?: boolean,
-) {
+export function useServicosPorCategoria(filtros: FiltrosServico) {
     const [servicos, setServicos] = useState<
         ServicosCategoriaResponseDTO | undefined
     >(undefined);
     const [carregando, setCarregando] = useState(true);
     const [erro, setErro] = useState<string | null>(null);
 
+    const { categorias, carregando: carregandoCategorias } =
+        useCategoriasServico();
+
+    const { categoria, destino, viajantes } = filtros;
+    const categoriaId = useMemo(() => {
+        if (!categoria) return 0;
+        return categorias.find((c) => c.nome === categoria)?.id ?? 0;
+    }, [categorias, categoria]);
+
     useEffect(() => {
-        if (bloqueado) return;
-        if (!filtros.categoria || !filtros.destino || !filtros.viajantes)
-            return;
+        if (carregandoCategorias) return;
+        if (!categoriaId || !destino || !viajantes) return;
 
         async function carregarServicos() {
             try {
@@ -27,7 +33,9 @@ export function useServicosPorCategoria(
                 setServicos(undefined);
 
                 const resposta = await obterServicosPorCategoria({
-                    ...filtros,
+                    categoria: categoriaId,
+                    destino,
+                    viajantes,
                 });
 
                 setServicos(resposta);
@@ -39,7 +47,7 @@ export function useServicosPorCategoria(
         }
 
         carregarServicos();
-    }, [{ ...filtros }, bloqueado]);
+    }, [carregandoCategorias, categoriaId, destino, viajantes]);
 
     return { servicos, carregando, erro };
 }

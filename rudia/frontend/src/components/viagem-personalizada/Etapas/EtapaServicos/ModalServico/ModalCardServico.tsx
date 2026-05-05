@@ -16,18 +16,13 @@ export default function ModalCardServico({
     servicoId,
     onClose,
 }: ModalCardServicoProps) {
-    if (!servicoId) return null;
-
     const { servico } = useServicoPorId(servicoId);
 
     const { estaSelecionado, selecionarServico } = useSelecaoServicosViagem(
         servico?.categoria.nome ?? '',
     );
 
-    const { avaliacoes, carregando, erro } = useAvaliacoesServico(
-        servicoId,
-        servico?.links.avaliacoes,
-    );
+    if (!servicoId) return null;
 
     return (
         <Dialog open={!!servicoId} onOpenChange={onClose}>
@@ -57,9 +52,7 @@ export default function ModalCardServico({
 
                             <SecaoAvaliacoes
                                 total={servico.avaliacoes_resumo.total}
-                                avaliacoes={avaliacoes}
-                                carregando={carregando}
-                                erro={erro}
+                                avaliacoes={servico.ultimas_avaliacoes}
                             />
                         </div>
                     </>
