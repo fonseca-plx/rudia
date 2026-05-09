@@ -8,6 +8,7 @@ import {
     useReducer,
 } from 'react';
 import {
+    EtapasType,
     IViagemPersonalizadaContextType,
     ViagemPersonalizadaState,
 } from './types';
@@ -47,18 +48,18 @@ export const ViagemPersonalizadaProvider = ({
     }, [state]);
 
     const atualizarAtributo: IViagemPersonalizadaContextType['atualizarAtributo'] =
-        <C extends keyof ViagemPersonalizadaStateDTO>(
-            campo: C,
-            valor: ViagemPersonalizadaStateDTO[C],
-        ) =>
+        (campo, valor) =>
             dispatch({ type: 'ATUALIZAR_ATRIBUTO', payload: { campo, valor } });
 
     const atualizarEtapa: IViagemPersonalizadaContextType['atualizarEtapa'] = (
-        payload: number,
+        payload,
     ) => dispatch({ type: 'ATUALIZAR_ETAPA', payload });
 
     const resetViagemPersonalizada: IViagemPersonalizadaContextType['resetViagemPersonalizada'] =
         () => dispatch({ type: 'RESET_VIAGEM_PERSONALIZADA' });
+
+    const setError: IViagemPersonalizadaContextType['setError'] = (payload) =>
+        dispatch({ type: 'SET_ERROR', payload });
 
     return (
         <ViagemPersonalizadaContext.Provider
@@ -67,6 +68,7 @@ export const ViagemPersonalizadaProvider = ({
                 atualizarAtributo,
                 atualizarEtapa,
                 resetViagemPersonalizada,
+                setError,
             }}
         >
             {children}
@@ -79,7 +81,7 @@ export const useViagemPersonalizada = () => {
     if (!contexto)
         throw new Error(
             'useViagemPersonalizada deve ser usado dentro de um <ViagemPersonalizadaProvider>',
-        ); 
+        );
 
     return contexto;
 };

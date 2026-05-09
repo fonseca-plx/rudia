@@ -15,6 +15,14 @@ export const initialState: ViagemPersonalizadaState = {
         alimentacao: [],
         lazer: [],
     },
+    error: {
+        1: [],
+        2: [],
+        3: [],
+        4: [],
+        5: [],
+        6: [],
+    },
 };
 
 export const reducer = (
@@ -36,6 +44,8 @@ export const reducer = (
             return initialState;
         case 'LOAD_CACHE':
             return action.payload;
+        case 'SET_ERROR':
+            return { ...state, error: action.payload };
         default:
             return state;
     }
