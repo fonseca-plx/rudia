@@ -61,15 +61,16 @@ export default function EtapaDadosFinais() {
 
             cleanErros();
 
-            await salvarViagem(resultado.data);
+            const resposta = await salvarViagem(resultado.data);
 
-            if (erro) throw new Error(`${erro}`);
+            if (!resposta || erro) throw new Error(erro ?? 'Erro ao salvar');
 
             descartar();
-
-            alert(`${JSON.stringify(usuario)} - /${usuario?.username}`);
-
-            if (usuario?.username) router.push(`/${usuario.username}`);
+            
+            const destino = usuario?.username
+                ? `/${usuario.username}?toast=viagem-salva`
+                : '/';
+            router.push(destino);
         } catch (err) {
             // Centralizar a lógica de tratamento de erros
             console.error('Erro ao criar viagem:', err);
