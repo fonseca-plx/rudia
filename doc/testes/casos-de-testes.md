@@ -96,6 +96,11 @@ O documento foi estruturado para garantir clareza e facilitar a consulta aos tes
 | 23  | Empresa Psi        | Serviço válido          | 100       | 200       | 50         | 59123456 | Rua V      | 120    | ID válido   | Coerente      | (vazio)   | Lista válida | 08:00 | 18:00 | ["QUA"] | 1 imagem válida | ❌ Categoria obrigatória | -                | -      |
 | 24  | Empresa Omega      | Serviço válido          | 100       | 200       | 50         | 59123456 | Rua W      | 121    | ID válido   | Coerente      | ID válido | Lista válida | 08:00 | 18:00 | ["QUI"] | Base64 inválida | ❌ Imagem inválida        | -               | -      |
 | 25  | Empresa Alpha LTDA | Serviço válido          | 100       | 200       | 50         | 59123456 | Rua X      | 122    | ID válido   | Coerente      | ID válido | Lista válida | 08:00 | 18:00 | ["SEX"] | 1 imagem válida | ❌ Nome já cadastrado para o parceiro | -     | -      |
+| 26  | Nome com 256 caracteres | Serviço válido     | 100       | 200       | 50         | 59123456 | Rua Y      | 123    | ID válido   | Coerente      | ID válido | Lista válida | 08:00 | 18:00 | ["SAB"] | 1 imagem válida | ❌ Nome excede 255 caracteres | -          | -      |
+| 27  | Empresa Zeta 2     | Serviço válido          | 100       | 200       | 50         | 59123456 | Logradouro com 256 caracteres | 124 | ID válido | Coerente | ID válido | Lista válida | 08:00 | 18:00 | ["DOM"] | 1 imagem válida | ❌ Logradouro excede 255 caracteres | -   | -      |
+| 28  | Empresa Eta 2      | Serviço válido          | 100       | 200       | 50         | 59123456 | Rua Z      | 12345678901 | ID válido | Coerente | ID válido | Lista válida | 08:00 | 18:00 | ["SEG"] | 1 imagem válida | ❌ Número excede 10 caracteres | -        | -      |
+| 29  | Empresa Theta 2    | Serviço válido          | 100.999   | 200       | 50         | 59123456 | Rua AA     | 125    | ID válido   | Coerente      | ID válido | Lista válida | 08:00 | 18:00 | ["TER"] | 1 imagem válida | ❌ Preço mínimo com mais de 2 casas decimais | - | - |
+| 30  | Empresa Iota 2     | Serviço válido          | 100       | 10000000000 | 50       | 59123456 | Rua AB     | 126    | ID válido   | Coerente      | ID válido | Lista válida | 08:00 | 18:00 | ["QUA"] | 1 imagem válida | ❌ Preço máximo excede 10 dígitos | -      | -      |
 
 ### CDU 004 - Submeter Proposta de Parceria
 
