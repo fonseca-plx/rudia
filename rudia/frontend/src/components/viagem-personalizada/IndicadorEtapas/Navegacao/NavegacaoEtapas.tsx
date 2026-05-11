@@ -16,7 +16,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 export default function NavegacaoEtapas() {
     const {
-        state: { etapa, viagem, error },
+        state: { etapa, viagem },
     } = useViagemPersonalizada();
 
     const { podeAvancar, podeVoltar, avancar, voltar } = useNavegacaoEtapas();

@@ -68,7 +68,12 @@ export default function InputDestino() {
         <Select
             value={viagem.cidade_destino?.toString() ?? undefined}
             onValueChange={(cidadeId) =>
-                atualizarAtributo('cidade_destino', parseInt(cidadeId))
+                atualizarAtributo(
+                    'cidade_destino',
+                    cidadeId && !Number.isNaN(Number(cidadeId))
+                        ? parseInt(cidadeId)
+                        : null,
+                )
             }
             disabled={carregando || !!erro}
         >

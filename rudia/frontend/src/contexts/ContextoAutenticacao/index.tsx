@@ -85,7 +85,7 @@ export const AutenticacaoProvider = ({ children }: { children: ReactNode }) => {
                     }
                 }
             } finally {
-                setUsuario(usuarioAtual);
+                setUsuario(usuarioAtual?.user ?? null);
                 setCarregando(false);
             }
         };

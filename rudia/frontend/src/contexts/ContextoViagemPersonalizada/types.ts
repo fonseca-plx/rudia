@@ -8,15 +8,16 @@ export interface IViagemPersonalizadaContextType {
     ) => void;
     atualizarEtapa: (payload: number) => void;
     resetViagemPersonalizada: () => void;
-    setError: (payload: Record<EtapasType, string[]>) => void;
+    setErros: (
+        payload: Record<keyof ViagemPersonalizadaStateDTO, string[]>,
+    ) => void;
+    cleanErros: () => void;
 }
-
-export type EtapasType = 1 | 2 | 3 | 4 | 5 | 6;
 
 export interface ViagemPersonalizadaState {
     etapa: number;
     viagem: ViagemPersonalizadaStateDTO;
-    error: Record<EtapasType, string[]>;
+    erros: Record<keyof ViagemPersonalizadaStateDTO, string[]>;
 }
 
 export type AtualizarAtributoActionType<
@@ -35,4 +36,22 @@ export type ViagemPersonalizadaAction =
     | { type: 'ATUALIZAR_ETAPA'; payload: number }
     | { type: 'RESET_VIAGEM_PERSONALIZADA' }
     | { type: 'LOAD_CACHE'; payload: ViagemPersonalizadaState }
-    | { type: 'SET_ERROR'; payload: Record<EtapasType, string[]> };
+    | {
+          type: 'SET_ERROR';
+          payload: Record<keyof ViagemPersonalizadaStateDTO, string[]>;
+      }
+    | { type: 'CLEAR_ERRORS' };
+
+export const ErrosKeys: (keyof ViagemPersonalizadaStateDTO)[] = [
+    'nome',
+    'descricao',
+    'dias',
+    'cidade_destino',
+    'viajantes_adultos',
+    'viajantes_criancas',
+    'visibilidade',
+    'hospedagem',
+    'lazer',
+    'alimentacao',
+    'transporte',
+];

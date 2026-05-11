@@ -38,7 +38,7 @@ export const CriarViagemRequestSchema = z.object({
     viajantes_adultos: z.coerce
         .number()
         .int('A quantidade de adultos deve ser um valor inteiro.')
-        .min(1, 'Deve ter no mínimo 1 viajante adulto.'),
+        .min(1, 'A viagem deve ter pelo menos 1 viajante adulto.'),
 
     viajantes_criancas: z.coerce
         .number()
@@ -128,7 +128,9 @@ export type ServicosViagemDTO = z.infer<typeof ServicosViagemSchema>;
 
 export type ViagemDTO = z.infer<typeof ViagemSchema>;
 
-export type ViagemPersonalizadaStateDTO = z.infer<typeof ViagemPersonalizadaStateSchema>;
+export type ViagemPersonalizadaStateDTO = z.infer<
+    typeof ViagemPersonalizadaStateSchema
+>;
 
 export type CriarViagemRequestDTO = z.infer<typeof CriarViagemRequestSchema>;
 export type ViagemResponseDTO = z.infer<typeof ViagemResponseSchema>;

@@ -8,12 +8,10 @@ import {
     useReducer,
 } from 'react';
 import {
-    EtapasType,
     IViagemPersonalizadaContextType,
     ViagemPersonalizadaState,
 } from './types';
 import { initialState, reducer } from './reducer';
-import { ViagemPersonalizadaStateDTO } from '@/schemas/viagem.schema';
 
 const ViagemPersonalizadaContext = createContext<
     IViagemPersonalizadaContextType | undefined
@@ -58,8 +56,11 @@ export const ViagemPersonalizadaProvider = ({
     const resetViagemPersonalizada: IViagemPersonalizadaContextType['resetViagemPersonalizada'] =
         () => dispatch({ type: 'RESET_VIAGEM_PERSONALIZADA' });
 
-    const setError: IViagemPersonalizadaContextType['setError'] = (payload) =>
+    const setErros: IViagemPersonalizadaContextType['setErros'] = (payload) =>
         dispatch({ type: 'SET_ERROR', payload });
+
+    const cleanErros: IViagemPersonalizadaContextType['cleanErros'] = () =>
+        dispatch({ type: 'CLEAR_ERRORS' });
 
     return (
         <ViagemPersonalizadaContext.Provider
@@ -68,7 +69,8 @@ export const ViagemPersonalizadaProvider = ({
                 atualizarAtributo,
                 atualizarEtapa,
                 resetViagemPersonalizada,
-                setError,
+                setErros,
+                cleanErros,
             }}
         >
             {children}

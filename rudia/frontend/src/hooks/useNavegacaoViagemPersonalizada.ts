@@ -1,33 +1,53 @@
 'use client';
 
 import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada';
+import { CriarViagemRequestSchema } from '@/schemas/viagem.schema';
+import { z } from 'zod';
 
 export function useNavegacaoEtapas() {
     const {
-        state: { etapa, viagem, error },
+        state: { etapa, viagem, erros },
         atualizarEtapa,
-        setError,
+        setErros,
     } = useViagemPersonalizada();
 
     const { cidade_destino, dias, viajantes_adultos } = viagem;
 
+    const Etapa1Schema = CriarViagemRequestSchema.pick({
+        cidade_destino: true,
+        dias: true,
+        viajantes_adultos: true,
+    });
+
     const avancar = () => {
         if (etapa >= 6) return;
 
-        const errosEtapa1 = validarEtapa1();
+        const resultado = Etapa1Schema.safeParse({
+            cidade_destino,
+            dias,
+            viajantes_adultos,
+        });
 
         if (etapa === 1) {
-            if (errosEtapa1.length > 0) {
-                setError({
-                    ...error,
-                    1: [...errosEtapa1],
+            if (!resultado.success) {
+                const treeErrors = z.treeifyError(resultado.error);
+
+                setErros({
+                    ...erros,
+                    cidade_destino:
+                        treeErrors.properties?.cidade_destino?.errors ?? [],
+                    dias: treeErrors.properties?.dias?.errors ?? [],
+                    viajantes_adultos:
+                        treeErrors.properties?.viajantes_adultos?.errors ?? [],
                 });
                 return;
             }
 
-            setError({
-                ...error,
-                1: [],
+            setErros({
+                ...erros,
+                cidade_destino: [],
+                dias: [],
+                viajantes_adultos: [],
             });
         }
 
@@ -37,22 +57,6 @@ export function useNavegacaoEtapas() {
     const voltar = () => {
         if (etapa <= 1) return;
         atualizarEtapa(etapa - 1);
-    };
-
-    const validarEtapa1 = () => {
-        const errosEtapa1: string[] = [];
-
-        if (!cidade_destino)
-            errosEtapa1.push('O destino da viagem não foi selecionado');
-
-        if (!dias) errosEtapa1.push('A duração da viagem não foi informada');
-
-        if (viajantes_adultos < 1)
-            errosEtapa1.push(
-                'Pelo menos um viajante adulto deve ser adicionado',
-            );
-
-        return errosEtapa1;
     };
 
     return {
