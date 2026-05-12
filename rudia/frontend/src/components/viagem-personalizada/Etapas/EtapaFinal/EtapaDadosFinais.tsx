@@ -66,7 +66,7 @@ export default function EtapaDadosFinais() {
             if (!resposta || erro) throw new Error(erro ?? 'Erro ao salvar');
 
             descartar();
-            
+
             const destino = usuario?.username
                 ? `/${usuario.username}?toast=viagem-salva`
                 : '/';
