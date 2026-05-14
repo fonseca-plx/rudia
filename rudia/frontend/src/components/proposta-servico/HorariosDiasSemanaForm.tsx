@@ -7,19 +7,19 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { DiaSemanaDTO } from "@/schemas/proposta-servico.schema";
+import { DiaSemanaTypeDTO } from "@/schemas/servico.schema";
 
 interface Horarios {
   inicio: string;
   fim: string;
-  dias: DiaSemanaDTO[];
+  dias: DiaSemanaTypeDTO[];
 }
 
 interface HorariosDiasSemanaFormProps {
   value: Horarios;
   onChange: (value: Horarios) => void;
-  selectedDays: DiaSemanaDTO[];
-  toggleDay: (day: DiaSemanaDTO) => void;
+  selectedDays: DiaSemanaTypeDTO[];
+  toggleDay: (day: DiaSemanaTypeDTO) => void;
 }
 
 const horariosDisponiveis = Array.from({ length: 24 }, (_, hour) => {
@@ -27,7 +27,7 @@ const horariosDisponiveis = Array.from({ length: 24 }, (_, hour) => {
   return `${hourString}:00:00`;
 });
 
-const diasSemana: Array<{ value: DiaSemanaDTO; label: string }> = [
+const diasSemana: Array<{ value: DiaSemanaTypeDTO; label: string }> = [
   { value: "DOM", label: "Dom" },
   { value: "SEG", label: "Seg" },
   { value: "TER", label: "Ter" },
