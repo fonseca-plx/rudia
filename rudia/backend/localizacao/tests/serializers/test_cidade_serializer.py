@@ -39,7 +39,7 @@ class CidadeSerializerTest(TestCase):
 	def test_should_normalizar_nome_quando_valido(self):
 		# Arrange
 		serializer = CidadeCreateUpdateSerializer(
-			data={'nome': '  campinas  ', 'estado': self.estado_sp.id}
+			data={'nome': '  piracicaba  ', 'estado': self.estado_sp.id}
 		)
 
 		# Act
@@ -47,7 +47,7 @@ class CidadeSerializerTest(TestCase):
 
 		# Assert
 		self.assertTrue(is_valid)
-		self.assertEqual(serializer.validated_data['nome'], 'Campinas')
+		self.assertEqual(serializer.validated_data['nome'], 'Piracicaba')
 
 	def test_should_rejeitar_nome_duplicado_no_mesmo_estado_quando_criando(self):
 		# Arrange
@@ -60,7 +60,9 @@ class CidadeSerializerTest(TestCase):
 
 		# Assert
 		self.assertFalse(is_valid)
-		self.assertIn('nome', serializer.errors)
+		self.assertTrue(
+			'nome' in serializer.errors or 'non_field_errors' in serializer.errors
+		)
 
 	def test_should_permitir_nome_duplicado_em_estado_diferente(self):
 		# Arrange

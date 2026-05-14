@@ -15,14 +15,14 @@ class EstadoSerializerTest(TestCase):
 
 	def test_should_normalizar_sigla_quando_valida(self):
 		# Arrange
-		serializer = EstadoSerializer(data={'nome': 'Sao Paulo', 'sigla': ' sp '})
+		serializer = EstadoSerializer(data={'nome': 'Minas Gerais', 'sigla': ' mg '})
 
 		# Act
 		is_valid = serializer.is_valid()
 
 		# Assert
 		self.assertTrue(is_valid)
-		self.assertEqual(serializer.validated_data['sigla'], 'SP')
+		self.assertEqual(serializer.validated_data['sigla'], 'MG')
 
 	def test_should_rejeitar_sigla_com_tamanho_invalido(self):
 		# Arrange
@@ -48,14 +48,14 @@ class EstadoSerializerTest(TestCase):
 
 	def test_should_normalizar_nome_quando_valido(self):
 		# Arrange
-		serializer = EstadoSerializer(data={'nome': '  sao paulo  ', 'sigla': 'SP'})
+		serializer = EstadoSerializer(data={'nome': '  paraiba  ', 'sigla': 'PB'})
 
 		# Act
 		is_valid = serializer.is_valid()
 
 		# Assert
 		self.assertTrue(is_valid)
-		self.assertEqual(serializer.validated_data['nome'], 'Sao Paulo')
+		self.assertEqual(serializer.validated_data['nome'], 'Paraiba')
 
 	def test_should_ignorar_id_somente_leitura_quando_atualizacao_parcial(self):
 		# Arrange
