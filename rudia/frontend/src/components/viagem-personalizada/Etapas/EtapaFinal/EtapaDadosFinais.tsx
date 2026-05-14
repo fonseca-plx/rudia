@@ -27,6 +27,8 @@ export default function EtapaDadosFinais() {
 
     const { usuario } = useAutenticacao();
     const router = useRouter();
+    const toastKey = 'viagem-salva';
+    const sessionToastKey = 'rudia-toast';
 
     const { carregando, erro, salvar: salvarViagem } = useSalvarViagem();
 
@@ -67,9 +69,10 @@ export default function EtapaDadosFinais() {
 
             descartar();
 
-            const destino = usuario?.username
-                ? `/${usuario.username}?toast=viagem-salva`
-                : '/';
+            const destino = usuario?.username ? `/${usuario.username}` : '/';
+            if (usuario?.username)
+                sessionStorage.setItem(sessionToastKey, toastKey);
+            
             router.push(destino);
         } catch (err) {
             // Centralizar a lógica de tratamento de erros

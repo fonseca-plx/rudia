@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { COLORS, ToastKey } from './types';
+import { COLORS, SESSION_STORAGE_TOAST_KEY, ToastKey } from './utils';
 
 interface ToastProps {
     config: ToastKey;
@@ -29,7 +29,7 @@ export default function Toast({ config }: ToastProps) {
     if (!toastAtivo) return null;
 
     return (
-        <div className="bg-white flex items-center justify-center gap-2 w-fit pl-2 pr-6 py-2 shadow-lg rounded-full fixed transform -translate-x-1/2 left-1/2 top-4">
+        <div className="bg-white flex items-center justify-center gap-2 w-fit pl-2 pr-6 py-2 shadow-lg rounded-full fixed transform -translate-x-1/2 left-1/2 top-4 z-50">
             <div className={`${backgroundColor} ${textColor} p-2 rounded-full`}>
                 {toastAtivo.icone}
             </div>
