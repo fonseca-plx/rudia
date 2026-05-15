@@ -1,33 +1,27 @@
 import { z } from "zod";
-import { CategoriaParcialSchema, TagSchema } from "./categoria-tag.schema";
-import { CidadeParcialSchema } from "./cidade-estado.schema";
-import { ResumoAvalicoesSchema } from "./geral.schema";
-import {
-  DiaSemanaTypeSchema,
-  EnderecoSchema,
-  HorarioFuncionamentoSchema as HorarioFuncionamentoBaseSchema,
-  ServicoCompletoSchema,
-  ServicoRestFulLinksSchema,
-} from "./servico.schema";
+// import { CategoriaParcialSchema, TagSchema } from "./categoria-tag.schema";
+// import { CidadeParcialSchema } from "./cidade-estado.schema";
+// import { ResumoAvalicoesSchema } from "./geral.schema";
+import { ServicoCompletoSchema } from "./servico.schema";
 
-// Schema Zod para Requisições
-export const DiaSemanaSchema = DiaSemanaTypeSchema;
+// // Schema Zod para Requisições
+// export const DiaSemanaSchema = DiaSemanaTypeSchema;
 
-export const CategoriaServicoSchema = CategoriaParcialSchema;
+// export const CategoriaServicoSchema = CategoriaParcialSchema;
 
-export const TagServicoSchema = TagSchema;
+// export const TagServicoSchema = TagSchema;
 
-export const CidadeServicoSchema = CidadeParcialSchema;
+// export const CidadeServicoSchema = CidadeParcialSchema;
 
-export const EnderecoServicoSchema = EnderecoSchema;
+// export const EnderecoServicoSchema = EnderecoSchema;
 
-export const HorarioFuncionamentoSchema = HorarioFuncionamentoBaseSchema;
+// export const HorarioFuncionamentoSchema = HorarioFuncionamentoBaseSchema;
 
-export const ParceiroServicoSchema = ServicoCompletoSchema.shape.parceiro;
+// export const ParceiroServicoSchema = ServicoCompletoSchema.shape.parceiro;
 
-export const AvaliacoesResumoSchema = ResumoAvalicoesSchema;
+// export const AvaliacoesResumoSchema = ResumoAvalicoesSchema;
 
-export const ServicoLinksSchema = ServicoRestFulLinksSchema;
+// export const ServicoLinksSchema = ServicoRestFulLinksSchema;
 
 export const ServicoSchema = ServicoCompletoSchema;
 
@@ -109,18 +103,18 @@ export const PropostaServicoRequestSchema = z
 // Schema Zod para Respostas
 export const PropostaServicoResponseSchema = ServicoSchema;
 
-// Exportações dos Tipos DTO
-export type DiaSemanaDTO = z.infer<typeof DiaSemanaSchema>;
+// // Exportações dos Tipos DTO
+// export type DiaSemanaDTO = z.infer<typeof DiaSemanaSchema>;
 
-export type CategoriaServicoDTO = z.infer<typeof CategoriaServicoSchema>;
-export type TagServicoDTO = z.infer<typeof TagServicoSchema>;
-export type CidadeServicoDTO = z.infer<typeof CidadeServicoSchema>;
-export type EnderecoServicoDTO = z.infer<typeof EnderecoServicoSchema>;
-export type HorarioFuncionamentoDTO = z.infer<
-  typeof HorarioFuncionamentoSchema
->;
-export type ParceiroServicoDTO = z.infer<typeof ParceiroServicoSchema>;
-export type ServicoDTO = z.infer<typeof ServicoSchema>;
+// export type CategoriaServicoDTO = z.infer<typeof CategoriaServicoSchema>;
+// export type TagServicoDTO = z.infer<typeof TagServicoSchema>;
+// export type CidadeServicoDTO = z.infer<typeof CidadeServicoSchema>;
+// export type EnderecoServicoDTO = z.infer<typeof EnderecoServicoSchema>;
+// export type HorarioFuncionamentoDTO = z.infer<
+//   typeof HorarioFuncionamentoSchema
+// >;
+// export type ParceiroServicoDTO = z.infer<typeof ParceiroServicoSchema>;
+// export type ServicoDTO = z.infer<typeof ServicoSchema>;
 
 export type PropostaServicoRequestDTO = z.infer<
   typeof PropostaServicoRequestSchema
