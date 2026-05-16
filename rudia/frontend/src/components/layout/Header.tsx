@@ -6,15 +6,14 @@ import { ImagemUsuario } from "@/components/common/ImagemUsuario/ImagemUsuario";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import { useAutenticacao } from "@/contexts/ContextoAutenticacao";
-import { ContainerRudia } from "@/components/common/ContainerPadrao/ContainerRudia";
 
 export default function Header() {
   const { usuario } = useAutenticacao();
   const router = useRouter();
 
   return (
-    <header className="w-full py-4 bg-white shadow-md">
-      <ContainerRudia className="flex items-center justify-between">
+    <header className="w-full py-4 bg-white shadow-sm">
+      <div className="mx-auto w-full px-4 lg:px-12 flex items-center justify-between">
         {/* Esquerda — Logo */}
         <div className="flex">
           <Logo width={112} height={30} />
@@ -42,7 +41,7 @@ export default function Header() {
             </Button>
           )}
         </div>
-      </ContainerRudia>
+      </div>
     </header>
   );
 }

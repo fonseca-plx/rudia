@@ -7,7 +7,11 @@ type ContainerRudiaProps = {
 
 export function ContainerRudia({ children, className }: ContainerRudiaProps) {
   return (
-    <div className={`mx-auto w-full px-12 ${className ?? ""}`.trim()}>
+    <div
+      className={`mx-auto w-full px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24 ${
+        className ?? ""
+      }`.trim()}
+    >
       {children}
     </div>
   );
