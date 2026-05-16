@@ -55,14 +55,14 @@ export default function DepoimentosRudia() {
           }}
           className="w-full"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 items-center">
             {/* Coluna da Esquerda: Textos institucionais e as Setas do Shadcn */}
             <div className="flex flex-col justify-center h-full pr-4">
-              <h2 className="text-4xl md:text-5xl font-bold leading-tight mb-6 tracking-tight max-w-sm">
+              <h2 className="text-4xl md:text-4xl lg:text-5xl font-bold leading-tight mb-6 tracking-tight max-w-sm">
                 O que nossos rudieros estão dizendo
               </h2>
 
-              <p className="text-white/60 text-sm md:text-base font-light leading-relaxed mb-8 max-w-xs">
+              <p className="text-white/60 text-sm md:text-sm lg:text-base font-light leading-relaxed mb-8 max-w-xs">
                 Mais de 1 Bilhão de viagens realizadas com 1000% de satisfação
                 garantida.
               </p>
@@ -75,16 +75,16 @@ export default function DepoimentosRudia() {
             </div>
 
             {/* Coluna da Direita (Ocupa 2 espaços no grid no desktop): O Conteúdo do Carrossel */}
-            <div className="lg:col-span-2 w-full">
+            <div className="md:col-span-1 lg:col-span-2 w-full">
               <CarouselContent className="-ml-4">
                 {testimonials.map((item) => (
                   // basis-full em mobile (1 card por tela) e basis-[48%] em telas maiores (mostrando o início do próximo card)
                   <CarouselItem
                     key={item.id}
-                    className="pl-4 md:basis-full lg:basis-[49%] flex-shrink-0"
+                    className="pl-4 md:basis-full lg:basis-[49%] shrink-0"
                   >
                     {/* Estrutura interna do Card de Comentário */}
-                    <div className="bg-[#1F6639] border border-white/5 rounded-[1.5rem] p-8 h-[320px] flex flex-col justify-between shadow-lg">
+                    <div className="bg-[#1F6639] border border-white/5 rounded-3xl p-8 h-80 flex flex-col justify-between shadow-lg">
                       {/* Estrelas e Texto do Depoimento */}
                       <div>
                         {/* Renderizador de Estrelas Laranja */}
@@ -110,7 +110,7 @@ export default function DepoimentosRudia() {
                       {/* Informações do Autor / Avatar */}
                       <div className="flex items-center gap-4 mt-4">
                         {/* Avatar do Autor usando círculos coloridos simulando os placeholders da imagem */}
-                        <div className="w-12 h-12 rounded-full bg-[#FBC093] flex-shrink-0" />
+                        <div className="w-12 h-12 rounded-full bg-[#FBC093] shrink-0" />
 
                         <div className="flex flex-col">
                           <span className="font-semibold text-base text-white">

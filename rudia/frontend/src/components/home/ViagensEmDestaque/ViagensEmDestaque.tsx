@@ -9,7 +9,7 @@ export default function ViagensEmDestaque() {
       description:
         "Parrachos do RN são recifes que na maré baixa viram piscinas naturais de água cristalina, perfeitas pra relaxar, nadar e curtir a vida marinha. Um dos passeios mais incríveis do litoral potiguar.",
       image:
-        "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=80&w=800", // Substitua pela sua imagem local ou URL real dos parrachos
+        "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimages.musement.com%2Fcover%2F0094%2F85%2Fthumb_9384275_cover_header.jpeg&f=1&nofb=1&ipt=712bc664d8c13ad037bc345379837e5093534bb40b16492e639039119f5198d6",
     },
     {
       id: 2,
@@ -17,7 +17,7 @@ export default function ViagensEmDestaque() {
       description:
         "O Forte dos Reis Magos é um dos cartões-postais de Natal, com formato de estreela e vista incrível para o encontro do rio com o mar. Um passeio rápido e cheio de história no litoral potiguar.",
       image:
-        "https://images.unsplash.com/photo-1590001155093-a3c66ab0c3ff?auto=format&fit=crop&q=80&w=800", // Substitua pela sua imagem local ou URL real do forte
+        "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Firp.cdn-website.com%2Fde8cdb00%2Fdms3rep%2Fmulti%2Fforte-dos-reis-magos---giovanni-2017dji_0129_1_48860543408_o-min.jpg&f=1&nofb=1&ipt=cea39d974afdcdd5d32a9dea2e627aaab87a2c22d55589b7549b590a4c8c3b0a",
     },
   ];
 
@@ -34,7 +34,7 @@ export default function ViagensEmDestaque() {
           {trips.map((trip) => (
             <div
               key={trip.id}
-              className="relative overflow-hidden rounded-[2rem] aspect-[16/10] md:aspect-[16/9] group cursor-pointer"
+              className="relative overflow-hidden rounded-4xl aspect-16/10 md:aspect-video group cursor-pointer"
             >
               {/* Imagem de Fundo */}
               <img
@@ -44,7 +44,7 @@ export default function ViagensEmDestaque() {
               />
 
               {/* Gradiente Escuro para Legibilidade do Texto */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/40 to-transparent" />
 
               {/* Conteúdo do Card */}
               <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-8 text-white">

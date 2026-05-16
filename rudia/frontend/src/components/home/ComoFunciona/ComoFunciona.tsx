@@ -89,7 +89,7 @@ export default function ComoFunciona() {
             {/* Container da Imagem Principal */}
             <div className="relative w-[85%] aspect-3/4 rounded-3xl overflow-hidden shadow-sm">
               <img
-                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=800" // Substitua pela imagem real dos lençóis/dunas
+                src="https://i.pinimg.com/1200x/8f/7b/df/8f7bdfc14b437427ddfffc3fca2ab604.jpg"
                 alt="Dunas e lagoas"
                 className="w-full h-full object-cover"
               />
