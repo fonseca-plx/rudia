@@ -13,6 +13,7 @@ import HorariosDiasSemanaForm, {
 } from "@/components/proposta-servico/HorariosDiasSemanaForm";
 import DescricaoForm from "@/components/proposta-servico/DescricaoForm";
 import TagsForm from "@/components/proposta-servico/TagsForm";
+import PropostaSucessoModal from "@/components/proposta-servico/PropostaSucessoModal";
 import { registroPropostaServico } from "@/api/registro/proposta-servico.fetch";
 import { obterTagsCategoria } from "@/api/servico/categoria.fetch";
 import { useCategoriasServico } from "@/hooks/useCategoriasServico";
@@ -60,6 +61,7 @@ export default function FormularioDeServico() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+  const [modalVisible, setModalVisible] = useState(false);
   const [tagsDisponiveis, setTagsDisponiveis] = useState<TagDTO[]>([]);
   const [carregandoTags, setCarregandoTags] = useState(false);
   const { categorias, carregando: carregandoCategorias } =
@@ -144,9 +146,9 @@ export default function FormularioDeServico() {
         });
 
       await registroPropostaServico(payload);
+      // Mostrar modal de confirmação; limpar formulário apenas ao fechar o modal
       setSuccess(true);
-      setFormData(initialState);
-      setStep(1);
+      setModalVisible(true);
     } catch (e: unknown) {
       if (e instanceof Error) {
         setError(e.message);
@@ -194,7 +196,7 @@ export default function FormularioDeServico() {
   return (
     <>
       <Header />
-      <div className="min-h-screen bg-[#f5f5f2] flex flex-col items-center py-25 px-4 font-sans">
+      <div className="min-h-screen bg-[#f5f5f2] flex flex-col items-center py-8 px-4 font-sans">
         <div className="text-center mb-8">
           <h1 className="text-2xl font-bold text-gray-900">
             A Rudiá abre as portas para a sua empresa!
@@ -331,7 +333,7 @@ export default function FormularioDeServico() {
               {error && (
                 <div className="text-red-500 text-center mt-2">{error}</div>
               )}
-              {success && (
+              {success && !modalVisible && (
                 <div className="text-green-600 text-center mt-2">
                   Proposta enviada com sucesso!
                 </div>
@@ -340,6 +342,15 @@ export default function FormularioDeServico() {
           )}
         </div>
       </div>
+      <PropostaSucessoModal
+        visible={modalVisible}
+        onClose={() => {
+          setModalVisible(false);
+          setSuccess(false);
+          setFormData(initialState);
+          setStep(1);
+        }}
+      />
     </>
   );
 }
