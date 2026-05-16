@@ -1,0 +1,64 @@
+import { ContainerRudia } from "@/components/common/ContainerPadrao/ContainerRudia";
+import React from "react";
+
+export default function ViagensEmDestaque() {
+  const trips = [
+    {
+      id: 1,
+      title: "Parrachos",
+      description:
+        "Parrachos do RN são recifes que na maré baixa viram piscinas naturais de água cristalina, perfeitas pra relaxar, nadar e curtir a vida marinha. Um dos passeios mais incríveis do litoral potiguar.",
+      image:
+        "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=80&w=800", // Substitua pela sua imagem local ou URL real dos parrachos
+    },
+    {
+      id: 2,
+      title: "Forte dos Reis Magos",
+      description:
+        "O Forte dos Reis Magos é um dos cartões-postais de Natal, com formato de estreela e vista incrível para o encontro do rio com o mar. Um passeio rápido e cheio de história no litoral potiguar.",
+      image:
+        "https://images.unsplash.com/photo-1590001155093-a3c66ab0c3ff?auto=format&fit=crop&q=80&w=800", // Substitua pela sua imagem local ou URL real do forte
+    },
+  ];
+
+  return (
+    <ContainerRudia>
+      <section className="w-full py-8 font-sans">
+        {/* Título da Seção */}
+        <h2 className="text-3xl md:text-4xl font-bold text-black mb-6 tracking-tight">
+          Viagens em Destaque
+        </h2>
+
+        {/* Grid dos Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {trips.map((trip) => (
+            <div
+              key={trip.id}
+              className="relative overflow-hidden rounded-[2rem] aspect-[16/10] md:aspect-[16/9] group cursor-pointer"
+            >
+              {/* Imagem de Fundo */}
+              <img
+                src={trip.image}
+                alt={trip.title}
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+
+              {/* Gradiente Escuro para Legibilidade do Texto */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+
+              {/* Conteúdo do Card */}
+              <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-8 text-white">
+                <h3 className="text-2xl md:text-3.5xl font-bold mb-2 tracking-wide">
+                  {trip.title}
+                </h3>
+                <p className="text-sm md:text-base font-light text-white/90 leading-relaxed max-w-[95%]">
+                  {trip.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </ContainerRudia>
+  );
+}
