@@ -21,10 +21,14 @@ class TagsCategoriaView(APIView):
             # Verifica se a categoria existe
             categoria = Categoria.objects.get(id=categoria_id)
 
-            # Busca tags associadas à categoria via serviços
-            queryset = Tag.objects.filter(
-                servicos__categoria=categoria
-            ).distinct()
+            # # Busca tags associadas à categoria via serviços
+            # queryset = Tag.objects.filter(
+            #     servicos__categoria=categoria
+            # ).distinct()
+
+            # ! Usa o relacionamento direto Tag.categoria para listar todas as tags
+            # ! da categoria, mesmo quando ainda nao existem servicos cadastrados.
+            queryset = Tag.objects.filter(categoria=categoria)
 
             # Serializa os dados
             serializer = TagSerializer(
