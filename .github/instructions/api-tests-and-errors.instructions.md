@@ -28,6 +28,14 @@ applyTo: "**/tests/**/*.py, **/test_*.py"
 
 - Use `unittest.mock.patch` to isolate external services or network calls.
 
+## Authentication
+
+- Whenever a test requires authentication, create the user within `setUpTestData` or utilize a `UserFactory`.
+- Prefer using `self.client.force_authenticate(user=self.user)` for unit and view integration tests to avoid the overhead of generating real tokens for every test execution.
+- For every protected endpoint, it is mandatory to implement tests covering:
+   - **401 Unauthorized:** Requests sent without a token or user session.
+   - **403 Forbidden:** Authenticated users who lack permission to interact with that specific resource.
+
 ## Naming + structure
 
 - Test file names must start with `test_`.
