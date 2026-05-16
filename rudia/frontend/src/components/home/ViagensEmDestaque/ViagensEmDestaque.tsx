@@ -23,7 +23,7 @@ export default function ViagensEmDestaque() {
 
   return (
     <ContainerRudia>
-      <section className="w-full py-8 font-sans">
+      <section className="w-full my-12 md:my-16 lg:my-28 font-sans">
         {/* Título da Seção */}
         <h2 className="text-3xl md:text-4xl font-bold text-black mb-6 tracking-tight">
           Viagens em Destaque

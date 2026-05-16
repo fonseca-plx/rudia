@@ -5,7 +5,7 @@ import { ContainerRudia } from "../common/ContainerPadrao/ContainerRudia";
 export default function BannerADoRudia() {
   return (
     <ContainerRudia>
-      <div className="relative bg-[#FFE4CC] rounded-2xl overflow-hidden px-5 md:px-10 py-16 sm:py-18 lg:py-15 min-h-[240px] sm:min-h-[280px] lg:min-h-[316px] flex items-center">
+      <div className="my-12 md:my-16 lg:my-28 relative bg-[#FFE4CC] rounded-2xl overflow-hidden px-5 md:px-10 py-16 sm:py-18 lg:py-15 min-h-60 sm:min-h-[280px] lg:min-h-[316px] flex items-center">
         {/* A mais suave no mobile/tablet, normal no desktop */}
         <Image
           src="/imagens/AdoRudia.png"

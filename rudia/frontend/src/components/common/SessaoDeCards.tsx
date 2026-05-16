@@ -70,7 +70,7 @@ export const SessaoDeCards = ({ titulo, cards }: SessaoDeCardsProps) => {
   const resolvedCards = cards && cards.length > 0 ? cards : defaultCards;
 
   return (
-    <div className="w-full py-12 font-sans">
+    <div className="w-full my-12 md:my-16 lg:my-28 font-sans">
       <ContainerRudia>
         {titulo && (
           <h2 className="text-3xl md:text-4xl font-bold text-black mb-8 tracking-tight">

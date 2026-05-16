@@ -5,7 +5,7 @@ import { ContainerRudia } from "@/components/common/ContainerPadrao/ContainerRud
 export default function Hero() {
   return (
     <div className="mx-auto w-full px-4 lg:px-12">
-      <main className="mb-20 mt-8 relative flex min-h-[650px] items-center justify-center overflow-hidden rounded-[28px]">
+      <main className="mt-8 relative flex min-h-[650px] items-center justify-center overflow-hidden rounded-[28px]">
         <div className="absolute inset-0 -z-10">
           <Image
             src="/imagens/paisagem1.jpg"
