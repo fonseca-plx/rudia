@@ -1,4 +1,17 @@
-import { ViagemPersonalizadaState, ViagemPersonalizadaAction } from './types';
+import {
+    ErrosKeys,
+    ViagemPersonalizadaAction,
+    ViagemPersonalizadaState,
+} from './types';
+
+const criarErrosVazios = (): ViagemPersonalizadaState['erros'] =>
+    ErrosKeys.reduce<ViagemPersonalizadaState['erros']>(
+        (acc, key) => {
+            acc[key] = [];
+            return acc;
+        },
+        {} as ViagemPersonalizadaState['erros'],
+    );
 
 export const initialState: ViagemPersonalizadaState = {
     etapa: 1,
@@ -15,6 +28,7 @@ export const initialState: ViagemPersonalizadaState = {
         alimentacao: [],
         lazer: [],
     },
+    erros: criarErrosVazios(),
 };
 
 export const reducer = (
@@ -35,7 +49,24 @@ export const reducer = (
         case 'RESET_VIAGEM_PERSONALIZADA':
             return initialState;
         case 'LOAD_CACHE':
-            return action.payload;
+            return {
+                ...initialState,
+                ...action.payload,
+                viagem: {
+                    ...initialState.viagem,
+                    ...action.payload.viagem,
+                },
+                erros: {
+                    ...initialState.erros,
+                },
+            };
+        case 'SET_ERROR':
+            return { ...state, erros: action.payload };
+        case 'CLEAR_ERRORS':
+            return {
+                ...state,
+                erros: criarErrosVazios(),
+            };
         default:
             return state;
     }

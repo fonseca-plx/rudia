@@ -31,7 +31,7 @@ export const fetchPadrao = async <T>({
             response.status,
             json,
         );
-    }   
+    }
 
     if (schema) {
         return schema.parse(json);

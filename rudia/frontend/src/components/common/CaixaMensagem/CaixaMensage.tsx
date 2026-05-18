@@ -10,6 +10,8 @@ export default function CaixaMensagem({
     mensagens,
     status,
 }: CaixaMensagemProps) {
+    if (mensagens.length === 0) return null;
+
     const formatoMensagem: Record<
         'SUCESSO' | 'ERRO',
         { icone: ReactNode; estilo: string }
@@ -28,13 +30,15 @@ export default function CaixaMensagem({
         <div
             className={`
                 ${formatoMensagem[status].estilo}
-                flex justify-center items-center gap-2 m-auto
+                flex justify-center items-center gap-2 m-auto my-4
             `}
         >
             {formatoMensagem[status].icone}
-            {mensagens.map((mensagem, index) => (
-                <p key={index}>{mensagem}</p>
-            ))}
+            <div className='flex flex-col'>
+                {mensagens.map((mensagem, index) => (
+                    <p key={index}>{mensagem}</p>
+                ))}
+            </div>
         </div>
     );
 }

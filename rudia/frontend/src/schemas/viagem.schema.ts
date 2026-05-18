@@ -3,6 +3,7 @@ import { ServicoCompletoSchema } from './servico.schema';
 import { UsuarioSchema } from './autenticacao.schema';
 import { VisibilidadeTypeSchema } from './geral.schema';
 import { CidadeParcialSchema } from './cidade-estado.schema';
+import { CategoriaParcialSchema } from './categoria-tag.schema';
 
 // Schema Zod para Requisições
 export const CriarViagemRequestSchema = z.object({
@@ -38,7 +39,7 @@ export const CriarViagemRequestSchema = z.object({
     viajantes_adultos: z.coerce
         .number()
         .int('A quantidade de adultos deve ser um valor inteiro.')
-        .min(1, 'Deve ter no mínimo 1 viajante adulto.'),
+        .min(1, 'A viagem deve ter pelo menos 1 viajante adulto.'),
 
     viajantes_criancas: z.coerce
         .number()
@@ -87,6 +88,7 @@ export const ServicoViagemSchema = ServicoCompletoSchema.pick({
     imagem_capa_url: true,
 }).extend({
     parceiro: UsuarioSchema.pick({ id: true, username: true }),
+    categoria: z.union([CategoriaParcialSchema, z.string()]),
 });
 
 export const ServicosViagemSchema = z.object({
@@ -101,12 +103,12 @@ export const ViagemSchema = z.object({
     nome: z.string(),
     descricao: z.string(),
     dias: z.number(),
-    orcamento_total: z.number(),
+    orcamento_total: z.coerce.number(),
     viajantes_adultos: z.number(),
     viajantes_criancas: z.number(),
     total_viajantes: z.number(),
     visibilidade: VisibilidadeTypeSchema,
-    data_criacao: z.iso.datetime(),
+    data_criacao: z.iso.datetime({ offset: true }),
     rudiero: UsuarioSchema.pick({
         id: true,
         username: true,
@@ -128,7 +130,9 @@ export type ServicosViagemDTO = z.infer<typeof ServicosViagemSchema>;
 
 export type ViagemDTO = z.infer<typeof ViagemSchema>;
 
-export type ViagemPersonalizadaStateDTO = z.infer<typeof ViagemPersonalizadaStateSchema>;
+export type ViagemPersonalizadaStateDTO = z.infer<
+    typeof ViagemPersonalizadaStateSchema
+>;
 
 export type CriarViagemRequestDTO = z.infer<typeof CriarViagemRequestSchema>;
 export type ViagemResponseDTO = z.infer<typeof ViagemResponseSchema>;

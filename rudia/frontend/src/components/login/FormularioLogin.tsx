@@ -26,7 +26,7 @@ export default function FormularioLogin({ ...props }: FormularioLoginProps) {
     >('Escondida');
     const [carregando, setCarregando] = useState<boolean>(false);
 
-    const { autenticar } = useAutenticacao();
+    const { usuario, autenticar } = useAutenticacao();
 
     const router = useRouter();
     const searchParams = useSearchParams();
@@ -39,9 +39,19 @@ export default function FormularioLogin({ ...props }: FormularioLoginProps) {
 
     const logar = async (dados: LoginRequestDTO) => {
         setCarregando(true);
-        await autenticar(dados);
-        router.replace(redirectUrl ?? '/');
-        setCarregando(false);
+        try {
+            await autenticar(dados);
+            const destino = redirectUrl
+                ? redirectUrl
+                : usuario?.username
+                  ? `/${usuario.username}`
+                  : '/';
+            router.replace(destino);
+        } catch (err) {
+            console.error('Erro ao autenticar:', err);
+        } finally {
+            setCarregando(false);
+        }
     };
 
     const textClass = 'text-xs';

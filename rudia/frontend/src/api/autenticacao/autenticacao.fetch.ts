@@ -3,8 +3,8 @@ import { fetchPadrao } from '@/api/UtilsApi';
 import {
     LoginRequestDTO,
     LoginResponseSchema,
+    MeResponseSchema,
     RefreshResponseSchema,
-    UsuarioSchema,
 } from '@/schemas/autenticacao.schema';
 import {
     encerrarSessao,
@@ -80,6 +80,6 @@ export const obterUsuarioAtual = () => {
         options: {
             method: 'GET',
         },
-        zodSchema: UsuarioSchema,
+        zodSchema: MeResponseSchema,
     });
 };
