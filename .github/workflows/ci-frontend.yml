@@ -4,7 +4,7 @@ on:
   push:
     branches: [ "main", "hmg", "develop" ]
   pull_request:
-    branches: [ "main", "hmg" ]
+    branches: [ "main", "hmg", "develop" ]
 
 defaults:
   run:
