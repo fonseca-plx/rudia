@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from django.db.models import Avg, Count, Q
+from django.db.models import Avg
 from servicos.models import Servico
 from localizacao.serializers import EnderecoSerializer, CidadeResumoSerializer
 from usuarios.serializers.parceiro import ParceiroResumoSerializer

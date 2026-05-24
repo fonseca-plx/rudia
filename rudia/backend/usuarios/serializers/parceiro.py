@@ -125,7 +125,7 @@ class ParceiroResumoSerializer(serializers.Serializer):
     nome_fantasia = serializers.CharField(read_only=True)
     foto_perfil = serializers.SerializerMethodField(read_only=True)
     
-    def get_foto_perfil_url(self, obj):
+    def get_foto_perfil(self, obj):
         """Retorna URL completa da foto de perfil"""
         request = self.context.get('request')
         if obj.foto_perfil and request:
