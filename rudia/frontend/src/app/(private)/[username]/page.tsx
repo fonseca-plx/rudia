@@ -11,7 +11,7 @@ import { HeroPerfil } from '@/components/perfil/HeroPerfil';
 import { SecoesPerfil } from '@/components/perfil/SecoesPerfil';
 import { Spinner } from '@/components/ui/spinner';
 import { useAutenticacao } from '@/contexts/ContextoAutenticacao';
-import { useEffect, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 
 export default function UserProfilePage() {
@@ -40,13 +40,27 @@ export default function UserProfilePage() {
             router.replace(`/${usuario.username}`);
     }, [carregando, router, usuario, username]);
 
-    if (carregando) {
-        return (
+    const preRenderizacao: Record<
+        'CARREGANDO' | 'USUARIO_NÃO_ENCONTRADO',
+        ReactNode
+    > = {
+        CARREGANDO: (
             <div className="flex justify-center items-center w-full h-screen">
                 <Spinner className="size-16 text-amber-600" />
             </div>
-        );
-    }
+        ),
+        USUARIO_NÃO_ENCONTRADO: (
+            <div className="flex justify-center items-center w-full h-screen">
+                <h1 className="text-2xl">
+                    Não Foi Possivel Carregar as Informações do Usuário Logado
+                </h1>
+            </div>
+        ),
+    };
+
+    if (carregando) return preRenderizacao['CARREGANDO'];
+
+    if (!usuario) return preRenderizacao['USUARIO_NÃO_ENCONTRADO'];
 
     const tabs = [
         {
@@ -64,14 +78,15 @@ export default function UserProfilePage() {
 
             <div>
                 <HeaderPerfil
-                    nome={usuario?.nome}
-                    username={usuario?.username}
-                    fotoPerfil={usuario?.foto_perfil}
+                    nome={usuario.nome}
+                    username={usuario.username}
+                    fotoPerfil={usuario.foto_perfil}
+                    role={usuario.tipo_usuario}
                     redesSociais={{
-                        instagram: usuario?.url_instagram,
-                        facebook: usuario?.url_facebook,
-                        x: usuario?.url_x,
-                        tiktok: usuario?.url_tiktok,
+                        instagram: usuario.url_instagram,
+                        facebook: usuario.url_facebook,
+                        x: usuario.url_x,
+                        tiktok: usuario.url_tiktok,
                     }}
                 />
             </div>

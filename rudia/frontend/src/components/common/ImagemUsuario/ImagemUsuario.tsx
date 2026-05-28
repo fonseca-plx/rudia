@@ -1,23 +1,35 @@
-import React from "react";
+import { UsuarioTypeDTO } from '@/schemas/autenticacao.schema';
+import Image from 'next/image';
+import React from 'react';
 
-export const ImagemUsuario = () => {
-	return (
-		<div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center cursor-pointer">
-			<svg
-				xmlns="http://www.w3.org/2000/svg"
-				width="24"
-				height="24"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				strokeWidth="2"
-				strokeLinecap="round"
-				strokeLinejoin="round"
-				className="text-gray-500"
-			>
-				<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-				<circle cx="12" cy="7" r="4"></circle>
-			</svg>
-		</div>
-	);
+interface ImagemUsuarioProps {
+    username: string;
+    role: UsuarioTypeDTO;
+    fotoPerfil?: string | null;
+}
+
+export const ImagemUsuario = ({
+    username,
+    role,
+    fotoPerfil,
+}: ImagemUsuarioProps) => {
+    const fotoPerfilPadrao: Record<UsuarioTypeDTO, string> = {
+        RUDIERO: '/imagens/avatar_padrao/avatar_rudiero_m.png',
+        PARCEIRO: '/imagens/avatar_padrao/avatar_parceiro.png',
+        MODERADOR: '',
+        ADMINISTRADOR: '',
+    };
+
+    const fotoPerfilUsuario = !!fotoPerfil
+        ? fotoPerfil
+        : fotoPerfilPadrao[role];
+
+    return (
+        <Image
+            src={fotoPerfilUsuario}
+            alt={`Foto de perfil de @${username}`}
+            fill
+            className="rounded-full object-cover ring-4 ring-white dark:ring-zinc-900"
+        />
+    );
 };

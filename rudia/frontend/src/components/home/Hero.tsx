@@ -21,14 +21,14 @@ export default function Hero() {
             Preparado para a sua próxima viagem?
           </h1>
           <h2 className="text-[24px] font-medium md:text-2xl">
-            Crie um roteiro perfeito para um viagem inesquecível!
+            Crie uma viagem perfeita e inesquecível!
             <br />
             Comece nos dizendo o seu destino.
           </h2>
 
           <div className="mt-6">
             <button className="rounded-2xl bg-amber-600 px-6 py-3 text-base font-medium text-primary-foreground shadow-lg transition cursor-pointer">
-              Criar roteiro de viagem
+              Criar sua proxima aventura
             </button>
           </div>
         </section>
