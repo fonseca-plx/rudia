@@ -12,12 +12,13 @@ import {
 import { zodResolver } from '@hookform/resolvers/zod';
 import { EyeIcon, EyeOff, Mail } from 'lucide-react';
 import Link from 'next/link';
-import { useSearchParams, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { ReactNode, useState } from 'react';
 import { useForm } from 'react-hook-form';
 
 interface FormularioLoginProps {
     className?: string;
+    redirectUrl?: string;
 }
 
 export default function FormularioLogin({ ...props }: FormularioLoginProps) {
@@ -29,8 +30,7 @@ export default function FormularioLogin({ ...props }: FormularioLoginProps) {
     const { usuario, autenticar } = useAutenticacao();
 
     const router = useRouter();
-    const searchParams = useSearchParams();
-    const redirectUrl = searchParams.get('redirect');
+    const redirectUrl = props.redirectUrl;
 
     const form = useForm<LoginRequestDTO>({
         resolver: zodResolver(LoginRequestSchema),

@@ -1,12 +1,11 @@
 // URL BASE DA API
-export const URL_BASE_API =
-  process.env.URL_BASE_API || "http://127.0.0.1:8000/api";
+export const URL_BASE_API = "http://127.0.0.1:8000/api";
 
 // LOCAL STORAGE KEYS
-export const ACCESS_TOKEN = process.env.ACCESS_TOKEN || "access";
-export const REFRESH_TOKEN = process.env.REFRESH_TOKEN || "refresh";
-export const USER_ID = process.env.USER_ID || "user";
-export const USER_SESSION = process.env.USER_SESSION || "user_session";
+export const ACCESS_TOKEN = "access";
+export const REFRESH_TOKEN = "refresh";
+export const USER_ID = "user";
+export const USER_SESSION = "user_session";
 
 // ENDPOINTS
 export const ENDPOINTS = {
