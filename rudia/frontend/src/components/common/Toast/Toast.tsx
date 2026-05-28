@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { COLORS, SESSION_STORAGE_TOAST_KEY, ToastKey } from './utils';
+import { COLORS, ToastKey } from './utils';
 
 interface ToastProps {
     config: ToastKey;

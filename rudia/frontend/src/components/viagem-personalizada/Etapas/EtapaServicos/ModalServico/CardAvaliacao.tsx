@@ -20,7 +20,7 @@ export default function CardAvaliacao({ avaliacao }: CardAvaliacaoProps) {
             </CardHeader>
             <CardContent className="p-0 space-y-1 mt-3">
                 <blockquote className="text-xs h-12 overflow-auto">
-                    "{avaliacao.comentario}"
+                    &quot;{avaliacao.comentario}&quot;
                 </blockquote>
                 <div
                     className="flex justify-end gap-0.5"

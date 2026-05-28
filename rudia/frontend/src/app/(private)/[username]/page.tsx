@@ -38,7 +38,7 @@ export default function UserProfilePage() {
         if (!usuario) return router.replace('/login');
         if (usuario.username !== username)
             router.replace(`/${usuario.username}`);
-    }, [carregando, router, usuario?.username, username]);
+    }, [carregando, router, usuario, username]);
 
     if (carregando) {
         return (
