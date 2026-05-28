@@ -1,5 +1,6 @@
 // Card.tsx
 import { useState, type MouseEvent } from "react";
+import Image from "next/image";
 
 export interface CardProps {
   id: number;
@@ -48,10 +49,12 @@ export const Card = (props: UnifiedCardProps) => {
   return (
     <div className="flex flex-col group cursor-pointer">
       <div className="relative w-full aspect-[4/3] rounded-[1.5rem] overflow-hidden mb-4 shadow-sm">
-        <img
+        <Image
           src={image}
           alt={title}
-          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+          fill
+          className="object-cover transition-transform duration-300 group-hover:scale-105"
+          style={{ borderRadius: '1.5rem' }}
         />
 
         <button
@@ -83,9 +86,11 @@ export const Card = (props: UnifiedCardProps) => {
         </h3>
 
         <div className="flex items-center gap-2">
-          <img
+          <Image
             src={avatar}
             alt={username}
+            width={24}
+            height={24}
             className="w-6 h-6 rounded-full object-cover"
           />
           <span className="text-sm font-semibold text-gray-800">

@@ -1,5 +1,6 @@
 import { ContainerRudia } from "@/components/common/ContainerPadrao/ContainerRudia";
 import React from "react";
+import Image from "next/image";
 
 export default function ComoFunciona() {
   const steps = [
@@ -88,18 +89,22 @@ export default function ComoFunciona() {
           <div className="relative w-full max-w-md mx-auto lg:max-w-none flex justify-center lg:justify-end">
             {/* Container da Imagem Principal */}
             <div className="relative w-[85%] aspect-3/4 rounded-3xl overflow-hidden shadow-sm">
-              <img
+              <Image
                 src="https://i.pinimg.com/1200x/8f/7b/df/8f7bdfc14b437427ddfffc3fca2ab604.jpg"
                 alt="Dunas e lagoas"
-                className="w-full h-full object-cover"
+                fill
+                className="object-cover"
+                style={{ borderRadius: '1.5rem' }}
               />
             </div>
 
             {/* Card Flutuante 1 (Superior Esquerdo) */}
             <div className="absolute top-[15%] left-0 bg-white/95 backdrop-blur-sm rounded-full py-2 px-4 flex items-center gap-3 shadow-lg border border-gray-100/50 animate-fade-in">
-              <img
-                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150" // Substitua pelo avatar real
+              <Image
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150"
                 alt="Juaun Vitu"
+                width={40}
+                height={40}
                 className="w-10 h-10 rounded-full object-cover"
               />
               <div className="flex flex-col pr-2">
@@ -114,9 +119,11 @@ export default function ComoFunciona() {
 
             {/* Card Flutuante 2 (Centro Direito) */}
             <div className="absolute top-[45%] right-0 lg:-right-4 bg-white/95 backdrop-blur-sm rounded-full py-2 px-4 flex items-center gap-3 shadow-lg border border-gray-100/50">
-              <img
+              <Image
                 src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150"
                 alt="Juaun Vitu"
+                width={40}
+                height={40}
                 className="w-10 h-10 rounded-full object-cover"
               />
               <div className="flex flex-col pr-2">
@@ -131,9 +138,11 @@ export default function ComoFunciona() {
 
             {/* Card Flutuante 3 (Inferior Esquerdo) */}
             <div className="absolute bottom-[10%] left-[5%] bg-white/95 backdrop-blur-sm rounded-full py-2 px-4 flex items-center gap-3 shadow-lg border border-gray-100/50">
-              <img
+              <Image
                 src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150"
                 alt="Juaun Vitu"
+                width={40}
+                height={40}
                 className="w-10 h-10 rounded-full object-cover"
               />
               <div className="flex flex-col pr-2">

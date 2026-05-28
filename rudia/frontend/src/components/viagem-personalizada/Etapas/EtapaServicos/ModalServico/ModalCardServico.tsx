@@ -5,7 +5,6 @@ import SecaoAvaliacoes from './SecaoAvaliacoes';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { useServicoPorId } from '@/hooks/useServicosPorId';
 import { useSelecaoServicosViagem } from '@/hooks/useSelecaoServicosViagem';
-import { useAvaliacoesServico } from '@/hooks/useAvaliacoesServico';
 
 interface ModalCardServicoProps {
     servicoId: number | null;

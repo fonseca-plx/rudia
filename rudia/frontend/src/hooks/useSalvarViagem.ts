@@ -13,7 +13,7 @@ export function useSalvarViagem() {
         try {
             const resposta = await criarViagem(viagem);
             return resposta;
-        } catch (error) {
+        } catch {
             setErro('Erro ao salvar a viagem personalizada');
         } finally {
             setCarregando(false);

@@ -33,8 +33,20 @@ export const fetchPadrao = async <T>({
         );
     }
 
-    if (schema) {
-        return schema.parse(json);
+    const resultado = schema?.safeParse(json);
+
+    if (resultado) {
+        if (!resultado.success) {
+            // DEBUG
+            console.error('Erro de Payload: ', resultado.error);
+            throw new ApiError(
+                'A resposta da requisição está em formato irregular!',
+                400,
+                resultado.error,
+            );
+        }
+
+        return resultado.data;
     }
 
     return json as T;

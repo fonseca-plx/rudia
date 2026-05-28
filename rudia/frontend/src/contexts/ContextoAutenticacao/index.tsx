@@ -3,6 +3,7 @@
 import {
     createContext,
     ReactNode,
+    useCallback,
     useContext,
     useEffect,
     useMemo,
@@ -45,15 +46,16 @@ export const AutenticacaoProvider = ({ children }: { children: ReactNode }) => {
         }
     };
 
-    const desconectar: IAutenticacaoContextType['desconectar'] = async () => {
-        try {
-            await logout();
-            setUsuario(null);
-        } catch (err) {
-            centralizarError(err);
-            encerrarSessao();
-        }
-    };
+    const desconectar: IAutenticacaoContextType['desconectar'] =
+        useCallback(async () => {
+            try {
+                await logout();
+                setUsuario(null);
+            } catch (err) {
+                centralizarError(err);
+                encerrarSessao();
+            }
+        }, []);
 
     // Somente para DEBUG - Temporario
     const centralizarError = (err: unknown) => {
@@ -93,7 +95,7 @@ export const AutenticacaoProvider = ({ children }: { children: ReactNode }) => {
         };
 
         carregarUsuario();
-    }, []);
+    }, [desconectar]);
 
     return (
         <AutenticacaoContext.Provider

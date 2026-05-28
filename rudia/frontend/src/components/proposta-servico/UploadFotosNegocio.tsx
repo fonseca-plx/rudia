@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { UploadCloud, X } from "lucide-react";
 
 interface UploadFotosNegocioProps {
@@ -56,9 +57,11 @@ export default function UploadFotosNegocio({
 
       {value && (
         <div className="w-full flex items-center gap-3">
-          <img
+          <Image
             src={value}
             alt="Imagem selecionada"
+            width={112}
+            height={80}
             className="w-28 h-20 object-cover rounded-md border"
           />
           <div className="flex-1 text-left">
