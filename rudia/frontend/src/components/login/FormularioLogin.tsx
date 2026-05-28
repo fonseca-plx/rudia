@@ -12,12 +12,13 @@ import {
 import { zodResolver } from '@hookform/resolvers/zod';
 import { EyeIcon, EyeOff, Mail } from 'lucide-react';
 import Link from 'next/link';
-import { useSearchParams, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { ReactNode, useState } from 'react';
 import { useForm } from 'react-hook-form';
 
 interface FormularioLoginProps {
     className?: string;
+    redirectUrl?: string;
 }
 
 export default function FormularioLogin({ ...props }: FormularioLoginProps) {
@@ -26,11 +27,10 @@ export default function FormularioLogin({ ...props }: FormularioLoginProps) {
     >('Escondida');
     const [carregando, setCarregando] = useState<boolean>(false);
 
-    const { autenticar } = useAutenticacao();
+    const { usuario, autenticar } = useAutenticacao();
 
     const router = useRouter();
-    const searchParams = useSearchParams();
-    const redirectUrl = searchParams.get('redirect');
+    const redirectUrl = props.redirectUrl;
 
     const form = useForm<LoginRequestDTO>({
         resolver: zodResolver(LoginRequestSchema),
@@ -39,9 +39,19 @@ export default function FormularioLogin({ ...props }: FormularioLoginProps) {
 
     const logar = async (dados: LoginRequestDTO) => {
         setCarregando(true);
-        await autenticar(dados);
-        router.replace(redirectUrl ?? '/');
-        setCarregando(false);
+        try {
+            await autenticar(dados);
+            const destino = redirectUrl
+                ? redirectUrl
+                : usuario?.username
+                  ? `/${usuario.username}`
+                  : '/';
+            router.replace(destino);
+        } catch (err) {
+            console.error('Erro ao autenticar:', err);
+        } finally {
+            setCarregando(false);
+        }
     };
 
     const textClass = 'text-xs';

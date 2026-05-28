@@ -12,7 +12,6 @@ import {
     ViagemPersonalizadaState,
 } from './types';
 import { initialState, reducer } from './reducer';
-import { ViagemPersonalizadaStateDTO } from '@/schemas/viagem.schema';
 
 const ViagemPersonalizadaContext = createContext<
     IViagemPersonalizadaContextType | undefined
@@ -47,18 +46,21 @@ export const ViagemPersonalizadaProvider = ({
     }, [state]);
 
     const atualizarAtributo: IViagemPersonalizadaContextType['atualizarAtributo'] =
-        <C extends keyof ViagemPersonalizadaStateDTO>(
-            campo: C,
-            valor: ViagemPersonalizadaStateDTO[C],
-        ) =>
+        (campo, valor) =>
             dispatch({ type: 'ATUALIZAR_ATRIBUTO', payload: { campo, valor } });
 
     const atualizarEtapa: IViagemPersonalizadaContextType['atualizarEtapa'] = (
-        payload: number,
+        payload,
     ) => dispatch({ type: 'ATUALIZAR_ETAPA', payload });
 
     const resetViagemPersonalizada: IViagemPersonalizadaContextType['resetViagemPersonalizada'] =
         () => dispatch({ type: 'RESET_VIAGEM_PERSONALIZADA' });
+
+    const setErros: IViagemPersonalizadaContextType['setErros'] = (payload) =>
+        dispatch({ type: 'SET_ERROR', payload });
+
+    const cleanErros: IViagemPersonalizadaContextType['cleanErros'] = () =>
+        dispatch({ type: 'CLEAR_ERRORS' });
 
     return (
         <ViagemPersonalizadaContext.Provider
@@ -67,6 +69,8 @@ export const ViagemPersonalizadaProvider = ({
                 atualizarAtributo,
                 atualizarEtapa,
                 resetViagemPersonalizada,
+                setErros,
+                cleanErros,
             }}
         >
             {children}
@@ -79,7 +83,7 @@ export const useViagemPersonalizada = () => {
     if (!contexto)
         throw new Error(
             'useViagemPersonalizada deve ser usado dentro de um <ViagemPersonalizadaProvider>',
-        ); 
+        );
 
     return contexto;
 };

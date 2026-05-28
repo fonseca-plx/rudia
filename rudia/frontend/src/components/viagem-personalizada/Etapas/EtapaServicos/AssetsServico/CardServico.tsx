@@ -37,7 +37,7 @@ export default function CardServico({
         >
             <figure className="relative w-[220px] h-[180px]">
                 <Image
-                    src={servico.imagem_capa_url}
+                    src={servico.imagem_capa_url ?? ''}
                     alt={`Imagem do serviço ${servico.nome}`}
                     fill
                     unoptimized

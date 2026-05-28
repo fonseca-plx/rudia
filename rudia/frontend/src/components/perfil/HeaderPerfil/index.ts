@@ -1,0 +1,1 @@
+export { HeaderPerfil } from './HeaderPerfil';

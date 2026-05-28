@@ -83,17 +83,12 @@ export default function EnderecoEmpresaForm({
       </div>
 
       <div className="space-y-2">
-        <div className="space-y-2">
-          <Label>Número</Label>
-          <Input
-            placeholder="Nº"
-            value={value.numero}
-            onChange={(e) => onChange({ ...value, numero: e.target.value })}
-          />
-        </div>
-        <p className="text-xs text-gray-500">
-          A rua pode ser preenchida automaticamente ao informar o CEP.
-        </p>
+        <Label>Número</Label>
+        <Input
+          placeholder="Nº"
+          value={value.numero}
+          onChange={(e) => onChange({ ...value, numero: e.target.value })}
+        />
       </div>
     </>
   );

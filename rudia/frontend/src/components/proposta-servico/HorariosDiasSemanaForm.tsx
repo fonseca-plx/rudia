@@ -7,19 +7,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { DiaSemanaDTO } from "@/schemas/proposta-servico.schema";
+import { DiaSemanaTypeDTO } from "@/schemas/servico.schema";
 
-interface Horarios {
-  inicio: string;
-  fim: string;
-  dias: DiaSemanaDTO[];
+export interface HorarioDiaForm {
+  dia_semana: DiaSemanaTypeDTO;
+  hora_abertura: string;
+  hora_fechamento: string;
 }
 
 interface HorariosDiasSemanaFormProps {
-  value: Horarios;
-  onChange: (value: Horarios) => void;
-  selectedDays: DiaSemanaDTO[];
-  toggleDay: (day: DiaSemanaDTO) => void;
+  value: HorarioDiaForm[];
+  onChange: (value: HorarioDiaForm[]) => void;
 }
 
 const horariosDisponiveis = Array.from({ length: 24 }, (_, hour) => {
@@ -27,7 +25,7 @@ const horariosDisponiveis = Array.from({ length: 24 }, (_, hour) => {
   return `${hourString}:00:00`;
 });
 
-const diasSemana: Array<{ value: DiaSemanaDTO; label: string }> = [
+const diasSemana: Array<{ value: DiaSemanaTypeDTO; label: string }> = [
   { value: "DOM", label: "Dom" },
   { value: "SEG", label: "Seg" },
   { value: "TER", label: "Ter" },
@@ -40,46 +38,37 @@ const diasSemana: Array<{ value: DiaSemanaDTO; label: string }> = [
 export default function HorariosDiasSemanaForm({
   value,
   onChange,
-  selectedDays,
-  toggleDay,
 }: HorariosDiasSemanaFormProps) {
+  const selectedDays = value.map((item) => item.dia_semana);
+
+  const toggleDay = (day: DiaSemanaTypeDTO) => {
+    if (selectedDays.includes(day)) {
+      onChange(value.filter((item) => item.dia_semana !== day));
+      return;
+    }
+
+    onChange([
+      ...value,
+      { dia_semana: day, hora_abertura: "", hora_fechamento: "" },
+    ]);
+  };
+
+  const updateHorario = (
+    dia: DiaSemanaTypeDTO,
+    patch: Partial<HorarioDiaForm>,
+  ) => {
+    onChange(
+      value.map((item) =>
+        item.dia_semana === dia ? { ...item, ...patch } : item,
+      ),
+    );
+  };
+
   return (
     <div className="text-center space-y-4">
       <Label className="text-lg font-semibold block">
         Horários e Dias da Semana
       </Label>
-      <div className="grid grid-cols-2 gap-4">
-        <Select
-          value={value.inicio}
-          onValueChange={(v) => onChange({ ...value, inicio: v })}
-        >
-          <SelectTrigger className="w-full">
-            <SelectValue placeholder="00:00 h" />
-          </SelectTrigger>
-          <SelectContent>
-            {horariosDisponiveis.map((horario) => (
-              <SelectItem key={horario} value={horario}>
-                {horario}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <Select
-          value={value.fim}
-          onValueChange={(v) => onChange({ ...value, fim: v })}
-        >
-          <SelectTrigger className="w-full">
-            <SelectValue placeholder="00:00 h" />
-          </SelectTrigger>
-          <SelectContent>
-            {horariosDisponiveis.map((horario) => (
-              <SelectItem key={horario} value={horario}>
-                {horario}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
       <div className="flex justify-between gap-1">
         {diasSemana.map((day) => (
           <button
@@ -96,6 +85,60 @@ export default function HorariosDiasSemanaForm({
           </button>
         ))}
       </div>
+      {value.length > 0 && (
+        <div className="space-y-3">
+          {value.map((item) => {
+            const diaLabel =
+              diasSemana.find((day) => day.value === item.dia_semana)?.label ||
+              item.dia_semana;
+
+            return (
+              <div
+                key={item.dia_semana}
+                className="grid grid-cols-[64px_1fr_1fr] items-center gap-3"
+              >
+                <span className="text-sm font-medium text-gray-700 text-left">
+                  {diaLabel}
+                </span>
+                <Select
+                  value={item.hora_abertura}
+                  onValueChange={(v) =>
+                    updateHorario(item.dia_semana, { hora_abertura: v })
+                  }
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Abertura" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {horariosDisponiveis.map((horario) => (
+                      <SelectItem key={horario} value={horario}>
+                        {horario}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <Select
+                  value={item.hora_fechamento}
+                  onValueChange={(v) =>
+                    updateHorario(item.dia_semana, { hora_fechamento: v })
+                  }
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Fechamento" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {horariosDisponiveis.map((horario) => (
+                      <SelectItem key={horario} value={horario}>
+                        {horario}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

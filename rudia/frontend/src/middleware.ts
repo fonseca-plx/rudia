@@ -1,10 +1,10 @@
 import type { NextRequest } from 'next/server';
-import { NextResponse } from 'next/server';
-import { sessaoEstaAtiva } from '@/api/autenticacao/utils';
+// import { NextResponse } from 'next/server';
+// import { sessaoEstaAtiva } from '@/api/autenticacao/utils';
 
 export const ROTAS_PUBLICAS = ['/', '/login', '/cadastro'];
 
-export function middleware(request: NextRequest) {
+export function middleware(_request: NextRequest) {
     // const session = sessaoEstaAtiva(request);
     // const pathname = request.nextUrl.pathname;
     // const ehRotaPublica = ROTAS_PUBLICAS.includes(pathname);

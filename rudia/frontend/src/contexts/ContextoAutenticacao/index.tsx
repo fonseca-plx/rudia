@@ -41,6 +41,7 @@ export const AutenticacaoProvider = ({ children }: { children: ReactNode }) => {
             setUsuario(response);
         } catch (err) {
             centralizarError(err);
+            throw err;
         }
     };
 
@@ -49,6 +50,7 @@ export const AutenticacaoProvider = ({ children }: { children: ReactNode }) => {
             await logout();
             setUsuario(null);
         } catch (err) {
+            centralizarError(err);
             encerrarSessao();
         }
     };
@@ -85,7 +87,7 @@ export const AutenticacaoProvider = ({ children }: { children: ReactNode }) => {
                     }
                 }
             } finally {
-                setUsuario(usuarioAtual);
+                setUsuario(usuarioAtual?.user ?? null);
                 setCarregando(false);
             }
         };
