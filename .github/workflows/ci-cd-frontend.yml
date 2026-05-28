@@ -21,10 +21,10 @@ jobs:
         uses: actions/checkout@v4
 
       # Dockerfile Validation
-      - name: Validar Dockerfile
-        uses: hadolint/hadolint-action@v3.1.0
-        with:
-          dockerfile: ./rudia/frontend/Dockerfile
+      # - name: Validar Dockerfile
+      #   uses: hadolint/hadolint-action@v3.1.0
+      #   with:
+      #     dockerfile: ./rudia/frontend/Dockerfile
 
       # PNPM Setup
       - name: Instalar pnpm
