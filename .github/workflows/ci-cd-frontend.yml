@@ -2,10 +2,10 @@ name: CI/CD Frontend Rudiá
 
 on:
   push:
-    branches: ["main", "hmg"]
+    branches: [teste-pipeline-frontend]
 
   pull_request:
-    branches: ["main", "hmg"]
+    branches: [teste-pipeline-frontend]
 
 defaults:
   run:
