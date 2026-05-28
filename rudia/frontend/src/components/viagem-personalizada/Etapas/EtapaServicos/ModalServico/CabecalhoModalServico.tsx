@@ -24,7 +24,7 @@ export default function CabecalhoModalServico({
         <DialogHeader className="flex-row gap-4">
             <figure className="relative w-[200px]">
                 <Image
-                    src={servico.imagem_capa_url}
+                    src={servico.imagem_capa_url ?? ''}
                     alt={`Imagem do serviço ${servico.nome}`}
                     fill
                     unoptimized
