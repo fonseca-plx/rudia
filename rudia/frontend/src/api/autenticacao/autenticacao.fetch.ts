@@ -28,6 +28,7 @@ export const login = async (data: LoginRequestDTO) => {
         {
             id: response.user.id,
             username: response.user.username,
+            role: response.user.tipo_usuario,
         },
         {
             access: response.access,
