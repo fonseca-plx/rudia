@@ -13,7 +13,7 @@ const AUTH_ROUTES = ['/login', '/cadastro'];
 const RUDIERO_ROUTES = ['/viagem-personalizada'];
 const PARCEIRO_ROUTES = ['/proposta-de-servico'];
 
-const PUBLIC_ROUTES = ['/', '/login', '/cadastro'];
+// const PUBLIC_ROUTES = ['/', '/login', '/cadastro'];
 const PRIVATE_ROUTES = ['/viagem-personalizada', '/proposta-de-servico'];
 
 export function middleware(request: NextRequest) {
