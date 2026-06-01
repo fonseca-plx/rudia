@@ -2,7 +2,7 @@ name: CI/CD Frontend Rudiá
 
 on:
     push:
-        branches: ['main', 'hmg']
+        branches: ['main', 'hmg', 'infra/pipeline-de-ci-dockerização-do-frontend']
 
     pull_request:
         branches: ['main', 'hmg']
