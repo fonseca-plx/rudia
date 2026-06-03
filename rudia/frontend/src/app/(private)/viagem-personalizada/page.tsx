@@ -12,9 +12,9 @@ export default function PaginaCriarViagemPersonalizada() {
     const errosPorEtapa: Record<number, string[]> = {
         1: [...erros.cidade_destino, ...erros.dias, ...erros.viajantes_adultos],
         2: [...erros.hospedagem],
-        3: [...erros.transporte],
+        3: [...erros.lazer],
         4: [...erros.alimentacao],
-        5: [...erros.lazer],
+        5: [...erros.transporte],
         6: [],
     };
 
