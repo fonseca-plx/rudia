@@ -36,7 +36,7 @@ export default function EtapaCategoriaServico() {
 
             <AreaFiltros placeholder={placeholder} />
 
-            <div className="flex flex-wrap w-[220px] md:w-[460px] lg:w-[700px] m-auto mt-8 gap-5">
+            <div className="flex flex-wrap w-[220px] md:w-[460px] lg:w-[700px] h-screen m-auto mt-8 gap-5">
                 <ListaServicos
                     servicos={servicos?.servicos}
                     carregando={carregandoServicos}

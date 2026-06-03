@@ -54,7 +54,7 @@ class UsuarioAtualView(APIView):
     permission_classes = [permissions.IsAuthenticated]
     
     def get(self, request):
-        serializer = UsuarioDetalheSerializer(request.user)
+        serializer = UsuarioDetalheSerializer(request.user, context={'request': request})
         return Response({"user": serializer.data})
 
 
@@ -72,7 +72,7 @@ class UsuarioAtualizarView(APIView):
 
         if serializer.is_valid():
             serializer.save()
-            response_serializer = UsuarioDetalheSerializer(usuario)
+            response_serializer = UsuarioDetalheSerializer(usuario, context={'request': request})
             return Response({"user": response_serializer.data}, status=status.HTTP_200_OK)
             
         return Response({"errors": serializer.errors}, status=status.HTTP_400_BAD_REQUEST)

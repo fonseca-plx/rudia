@@ -7,16 +7,10 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import SelecaoForm from './SelecaoForm';
-import {
-    RegistroRudieroFormDTO,
-    RegistroRudieroFormSchema,
-} from '@/schemas/registro-rudiero.schema';
-import {
-    PropostaParceriaFormDTO,
-    PropostaParceriaFormSchema,
-} from '@/schemas/proposta-parceria.schema';
 import CadastroRudiero from './CadastroRudiero';
 import CadastroParceiro from './CadastroParceiro';
+import { RegistroRudieroRequestDTO, RegistroRudieroRequestSchema } from '@/schemas/registro-rudiero.schema';
+import { PropostaParceriaRequestDTO, PropostaParceriaRequestSchema } from '@/schemas/proposta-parceria.schema';
 
 export default function Cadastros() {
     const [tela, setTela] = useState<'SELECAO' | 'RUDIERO' | 'PARCEIRO'>(
@@ -24,9 +18,10 @@ export default function Cadastros() {
     );
     const router = useRouter();
 
-    const rudieroForm = useForm<RegistroRudieroFormDTO>({
-        resolver: zodResolver(RegistroRudieroFormSchema),
+    const rudieroForm = useForm<RegistroRudieroRequestDTO>({
+        resolver: zodResolver(RegistroRudieroRequestSchema),
         defaultValues: {
+            username: '',
             nome: '',
             email: '',
             data_nascimento: '',
@@ -35,9 +30,10 @@ export default function Cadastros() {
         },
     }); 
 
-    const parceiroForm = useForm<PropostaParceriaFormDTO>({
-        resolver: zodResolver(PropostaParceriaFormSchema),
+    const parceiroForm = useForm<PropostaParceriaRequestDTO>({
+        resolver: zodResolver(PropostaParceriaRequestSchema),
         defaultValues: {
+            username: '',
             nome: '',
             email: '',
             cnpj: '',
@@ -46,18 +42,11 @@ export default function Cadastros() {
         },
     });
 
-    const gerarUsername = (email: string) => {
-        const baseUsername = email.split('@')[0];
-        const randomSuffix = Math.random().toString(36).substring(2, 8);
-        return `${baseUsername}${randomSuffix}`;
-    };
-
-    const handleRudieroSubmit = async (data: RegistroRudieroFormDTO) => {
+    const handleRudieroSubmit = async (data: RegistroRudieroRequestDTO) => {
         try {
             // Ajustar dados para a API
             await registroRudiero({
                 ...data,
-                username: gerarUsername(data.email),
             });
             router.push('/login');
         } catch (error) {
@@ -65,12 +54,11 @@ export default function Cadastros() {
         }
     };
 
-    const handleParceiroSubmit = async (data: PropostaParceriaFormDTO) => {
+    const handleParceiroSubmit = async (data: PropostaParceriaRequestDTO) => {
         try {
             // Ajustar dados para a API
             await registroPropostaParceria({
                 ...data,
-                username: gerarUsername(data.email),
                 cnpj: data.cnpj.replace(/\D/g, ''), // Remover formatação do CNPJ
             });
             router.push('/login');

@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 interface TestimonialData {
     id: number;
     username: string;
@@ -28,9 +30,11 @@ export default function TestimonialCard({ data }: { data: TestimonialData }) {
 
             {/* Imagem */}
             <div className="w-full overflow-hidden rounded-lg">
-                <img
+                <Image
                     src={image}
                     alt="Publicação"
+                    width={600}
+                    height={240}
                     className="w-full h-60 object-cover"
                 />
             </div>

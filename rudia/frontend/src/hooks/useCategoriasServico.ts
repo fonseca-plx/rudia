@@ -18,7 +18,7 @@ export function useCategoriasServico() {
                 const categorias = resposta.results;
 
                 setCategorias(categorias);
-            } catch (error) {
+            } catch {
                 setErro('Ocorreu um erro ao buscar as categorias de serviço');
             } finally {
                 setCarregando(false);

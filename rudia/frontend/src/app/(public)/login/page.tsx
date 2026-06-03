@@ -1,9 +1,17 @@
-import FormularioLogin from "@/components/login/FormularioLogin";
+import FormularioLogin from '@/components/login/FormularioLogin';
 
-export default function Login() {
+interface LoginPageProps {
+    searchParams: Promise<{
+        redirect?: string;
+    }>;
+}
+
+export default async function Login({ searchParams }: LoginPageProps) {
+    const params = await searchParams;
+
     return (
         <div className="w-sm md:w-md lg:w-lg m-auto mt-16 p-12 border shadow-md rounded-md">
-            <FormularioLogin />
+            <FormularioLogin redirectUrl={params.redirect} />
         </div>
-    )
+    );
 }

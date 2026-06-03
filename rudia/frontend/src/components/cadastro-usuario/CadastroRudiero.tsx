@@ -5,12 +5,12 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { UseFormReturn } from 'react-hook-form';
-import { RegistroRudieroFormDTO } from '@/schemas/registro-rudiero.schema';
+import { RegistroRudieroRequestDTO } from '@/schemas/registro-rudiero.schema';
 
 interface CadastroRudieroProps {
     voltar: () => void;
-    handleSubmit: (data: RegistroRudieroFormDTO) => void;
-    form: UseFormReturn<RegistroRudieroFormDTO>;
+    handleSubmit: (data: RegistroRudieroRequestDTO) => void;
+    form: UseFormReturn<RegistroRudieroRequestDTO>;
 }
 
 export default function CadastroRudiero({
@@ -83,6 +83,20 @@ export default function CadastroRudiero({
                         {form.formState.errors.nome && (
                             <p className="text-red-500 text-xs mt-2 ml-1">
                                 {form.formState.errors.nome.message}
+                            </p>
+                        )}
+                    </div>
+                    <div>
+                        <Label className="block text-sm font-semibold mb-1.5 text-gray-700">
+                            Username
+                        </Label>
+                        <Input
+                            {...form.register('username')}
+                            placeholder="Escolha o seu @. Ex.: rudiero_123"
+                        />
+                        {form.formState.errors.username && (
+                            <p className="text-red-500 text-xs mt-2 ml-1">
+                                {form.formState.errors.username.message}
                             </p>
                         )}
                     </div>

@@ -58,11 +58,13 @@ export const LoginResponseSchema = RefreshResponseSchema.extend({
 });
 
 export const MeResponseSchema = z.object({
-  user: UsuarioSchema,
+    user: UsuarioSchema,
 });
 
 // Exportações dos Tipos DTO
 export type UsuarioDTO = z.infer<typeof UsuarioSchema>;
+
+export type UsuarioTypeDTO = z.infer<typeof UsuarioTypeSchema>;
 
 export type LoginRequestDTO = z.infer<typeof LoginRequestSchema>;
 export type LoginResponseDTO = z.infer<typeof LoginResponseSchema>;
