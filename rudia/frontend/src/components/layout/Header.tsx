@@ -8,7 +8,7 @@ import { useRouter } from 'next/navigation';
 import { useAutenticacao } from '@/contexts/ContextoAutenticacao';
 
 export default function Header() {
-    const { usuario } = useAutenticacao();
+    const { usuario, desconectar } = useAutenticacao();
     const router = useRouter();
 
     return (
@@ -33,11 +33,21 @@ export default function Header() {
                 {/* Direita — Usuário ou Botão de Login */}
                 <div className="flex">
                     {usuario ? (
-                        <ImagemUsuario
-                            username={usuario.username}
-                            role={usuario.tipo_usuario}
-                            fotoPerfil={usuario.foto_perfil ?? undefined}
-                        />
+                        <div className='flex items-center gap-3'>
+                            <a href={`/${usuario.username}`}>
+                                <figure className="relative w-12 h-12">
+                                    <ImagemUsuario
+                                        username={usuario.username}
+                                        role={usuario.tipo_usuario}
+                                        fotoPerfil={
+                                            usuario.foto_perfil ?? undefined
+                                        }
+                                        type="SMALL"
+                                    />
+                                </figure>
+                            </a>
+                            <Button onClick={desconectar} className='bg-amber-600 hover:bg-amber-700 cursor-pointer'>Sair</Button>
+                        </div>
                     ) : (
                         <Button
                             onClick={() => router.push('/login')}

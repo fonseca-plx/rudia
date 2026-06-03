@@ -11,8 +11,8 @@ interface AvatarPerfilProps {
 
 export function AvatarPerfil({ ...props }: AvatarPerfilProps) {
     return (
-        <figure className="relative w-32 h-32 -mt-8 shrink-0">
-            <ImagemUsuario {...props} />
+        <figure className="w-32 h-32 -mt-8 relative">
+            <ImagemUsuario {...props} type="LARGE" />
         </figure>
     );
 }

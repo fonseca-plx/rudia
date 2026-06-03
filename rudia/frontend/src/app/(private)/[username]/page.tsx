@@ -13,6 +13,8 @@ import { Spinner } from '@/components/ui/spinner';
 import { useAutenticacao } from '@/contexts/ContextoAutenticacao';
 import { ReactNode, useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
+import { UsuarioTypeDTO } from '@/schemas/autenticacao.schema';
+import Header from '@/components/layout/Header';
 
 export default function UserProfilePage() {
     const { usuario, carregando } = useAutenticacao();
@@ -62,17 +64,33 @@ export default function UserProfilePage() {
 
     if (!usuario) return preRenderizacao['USUARIO_NÃO_ENCONTRADO'];
 
-    const tabs = [
-        {
-            id: 'viagens',
-            label: 'Minhas Viagens',
-            conteudo: <div>Viagens Aqui</div>,
-        },
-    ];
+    const secoes: Record<
+        UsuarioTypeDTO,
+        { id: string; label: string; conteudo: ReactNode }[]
+    > = {
+        RUDIERO: [
+            {
+                id: 'Viagens',
+                label: 'Minhas Viagens',
+                conteudo: <div>Viagens Aqui!</div>,
+            },
+        ],
+        PARCEIRO: [
+            {
+                id: 'Serviços',
+                label: 'Meus Serviços',
+                conteudo: <div>Serviços Aqui</div>,
+            },
+        ],
+        MODERADOR: [],
+        ADMINISTRADOR: [],
+    };
 
     return (
         <main>
             {toastAtivo && <Toast config={toastAtivo} />}
+
+            <Header />
 
             <HeroPerfil />
 
@@ -91,7 +109,9 @@ export default function UserProfilePage() {
                 />
             </div>
 
-            <SecoesPerfil secoes={tabs} secaoPadraoId="viagens" />
+            <SecoesPerfil
+                secoes={secoes[usuario.tipo_usuario]}
+            />
         </main>
     );
 }

@@ -5,13 +5,10 @@ import { Secao } from './Utils';
 
 interface SecoesPerfilProps {
     secoes: Secao[];
-    secaoPadraoId?: string;
 }
 
-export function SecoesPerfil({ secoes, secaoPadraoId }: SecoesPerfilProps) {
-    const [secaoAtiva, setSecaoAtiva] = useState(secaoPadraoId ?? secoes[0]?.id);
-
-    const secaoAtual = secoes.find((s) => s.id === secaoAtiva);
+export function SecoesPerfil({ secoes }: SecoesPerfilProps) {
+    const secao = secoes[0];
 
     return (
         <section
@@ -23,44 +20,38 @@ export function SecoesPerfil({ secoes, secaoPadraoId }: SecoesPerfilProps) {
                     className="flex gap-1 border-b border-zinc-200 dark:border-zinc-800"
                     role="tablist"
                 >
-                    {secoes.map((secao) => {
-                        const estaAtiva = secaoAtiva === secao.id;
-                        return (
-                            <li key={secao.id} role="presentation">
-                                <button
-                                    type="button"
-                                    role="tab"
-                                    aria-selected={estaAtiva}
-                                    aria-controls={`painel-${secao.id}`}
-                                    id={`aba-${secao.id}`}
-                                    onClick={() => setSecaoAtiva(secao.id)}
-                                    className={`
+                    <li key={secao.id} role="presentation">
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={true}
+                            aria-controls={`painel-${secao.id}`}
+                            id={`aba-${secao.id}`}
+                            className={`
                                         relative px-4 py-3 text-sm font-medium cursor-pointer transition-colors duration-150
                                         ${
-                                            estaAtiva
+                                            true
                                                 ? 'text-amber-600 dark:text-amber-400'
                                                 : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200'
                                         }
                                     `}
-                                >
-                                    {secao.label}
-                                    {estaAtiva && (
-                                        <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-amber-600 dark:bg-amber-400 rounded-t-full" />
-                                    )}
-                                </button>
-                            </li>
-                        );
-                    })}
+                        >
+                            {secao.label}
+                            {true && (
+                                <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-amber-600 dark:bg-amber-400 rounded-t-full" />
+                            )}
+                        </button>
+                    </li>
                 </ol>
             </nav>
 
             <div
-                id={`painel-${secaoAtiva}`}
+                id={`painel-${secao.label}`}
                 role="tabpanel"
-                aria-labelledby={`aba-${secaoAtiva}`}
+                aria-labelledby={`aba-${secao.label}`}
                 className="mt-6"
             >
-                {secaoAtual?.conteudo}
+                {secao.conteudo}
             </div>
         </section>
     );

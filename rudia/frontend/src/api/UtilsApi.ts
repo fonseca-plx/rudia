@@ -39,6 +39,7 @@ export const fetchPadrao = async <T>({
         if (!resultado.success) {
             // DEBUG
             console.error('Erro de Payload: ', resultado.error);
+            console.error('JSON:', json);
             throw new ApiError(
                 'A resposta da requisição está em formato irregular!',
                 400,
