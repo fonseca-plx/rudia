@@ -83,6 +83,7 @@ class ParceiroRegistroSerializer(serializers.ModelSerializer):
 class ParceiroDetalheSerializer(serializers.ModelSerializer):
     """Serializer para visualização de detalhes do Parceiro"""
     proposta_status = serializers.SerializerMethodField()
+    foto_perfil = serializers.SerializerMethodField(read_only=True)
     
     class Meta:
         model = Parceiro
@@ -105,6 +106,13 @@ class ParceiroDetalheSerializer(serializers.ModelSerializer):
             'last_login',
         ]
         read_only_fields = ['id', 'ativo', 'data_admissao', 'date_joined', 'last_login']
+
+    def get_foto_perfil(self, obj):
+        """Retorna URL completa da foto de perfil"""
+        request = self.context.get('request')
+        if obj.foto_perfil and request:
+            return request.build_absolute_uri(obj.foto_perfil.url)
+        return None
     
     def get_proposta_status(self, obj):
         """Retorna o status da proposta mais recente"""

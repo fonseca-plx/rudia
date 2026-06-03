@@ -82,6 +82,7 @@ class RudieroDetalheSerializer(serializers.ModelSerializer):
         source='get_genero_display',
         read_only=True
     )
+    foto_perfil = serializers.SerializerMethodField(read_only=True)
     
     class Meta:
         model = Rudiero
@@ -103,6 +104,13 @@ class RudieroDetalheSerializer(serializers.ModelSerializer):
             'last_login',
         ]
         read_only_fields = ['id', 'date_joined', 'last_login']
+
+    def get_foto_perfil(self, obj):
+        """Retorna URL completa da foto de perfil"""
+        request = self.context.get('request')
+        if obj.foto_perfil and request:
+            return request.build_absolute_uri(obj.foto_perfil.url)
+        return None
 
 class RudieroResumoSerializer(serializers.ModelSerializer):
     """Serializer resumido de Rudiero (para uso em nested serializers)"""
