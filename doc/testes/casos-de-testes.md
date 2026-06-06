@@ -23,6 +23,7 @@ O documento foi estruturado para garantir clareza e facilitar a consulta aos tes
 
 * [CDU 01 - Criar Viagem Personalizada](./cdus/cdu-01.md)
 * [CDU 03 - Submeter Proposta de Serviço](./cdus/cdu-03.md)
+* [CDU 08 - Abrir Sessão](./cdus/cdu-08.md)
 * [CDU 18 - Montar Cronograma de Viagem](./cdus/cdu-18.md)
 * [CDU 19 - Gerenciar Minhas Viagens](./cdus/cdu-19.md)
 
@@ -91,14 +92,3 @@ O documento foi estruturado para garantir clareza e facilitar a consulta aos tes
 | uiteste | UI Teste | Vazio | SenhaForte1! | SenhaForte1! | Erro (E-mail é obrigatório). | - | - |
 | uiteste | UI Teste | ui@email.com | Vazio | SenhaForte1! | Erro (Senha é obrigatória). | - | - |
 | uiteste | UI Teste | ui@email.com | SenhaForte1! | Vazio | Erro (Confirmação obrigatória/Senhas não coincidem). | - | - |
-
-### CDU 008 - Abrir Sessão
-
-#### Fluxo Principal
-
-| Username | Senha | Resultado Esperado | Resultado Obtido | Situação |
-| -------- | ----- | ------------------ | ---------------- | -------- |
-| usuarioTeste | SenhaForte123! | Autenticação realizada com sucesso e uma nova sessão é iniciada | - | - |
-|  | SenhaForte123! | Erro (Campo de username vazio) | - | - |
-| usuarioTeste |  | Erro (Campo de senha vazio) | - | - |
-|  |  | Erro (Campos de senha e username vazios) | - | - |
