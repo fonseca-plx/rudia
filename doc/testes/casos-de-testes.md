@@ -24,6 +24,7 @@ O documento foi estruturado para garantir clareza e facilitar a consulta aos tes
 * [CDU 01 - Criar Viagem Personalizada](./cdus/cdu-01.md)
 * [CDU 03 - Submeter Proposta de Serviço](./cdus/cdu-03.md)
 * [CDU 08 - Abrir Sessão](./cdus/cdu-08.md)
+* [CDU 10 - Gerenciar Perfil] (./cdus/cdu-10.md)
 * [CDU 18 - Montar Cronograma de Viagem](./cdus/cdu-18.md)
 * [CDU 19 - Gerenciar Minhas Viagens](./cdus/cdu-19.md)
 
