@@ -1,10 +1,8 @@
-# 📌 Testes Funcionais - CDU-007 - Auto Cadastro
+# 📌 Testes Funcionais - CDU 07 - Auto Cadastro
 
 ## 📋 Tabela de Testes Planejados
 
-### 1.1 Fluxo Principal de Cadastro
-
-| Nome de usuário | Nome | Email | Senha | Confirmação de senha | Resultado Esperado | Resultado Obtido | Situação |
+| Nome de usuário | Nome | Email | Senha | Confirmação de senha | Resultado Esperado | Status | Observação |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | anasilva | Ana Silva | ana@email.com | SenhaForte1! | SenhaForte1! | Cadastro realizado com sucesso. | - | - |
 | joaopaulo | João Paulo | joao@email.com | SenhaForte1! | SenhaForte1! | Erro (Nome de usuário já está em uso). | - | - |

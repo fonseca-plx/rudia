@@ -2,6 +2,8 @@
 
 ## 📋 Tabela de Testes Planejados
 
+### 1.1 Visualizar Meus Serviços
+
 | Nº | Usuário Logado | Fluxo ou ação | Tipo de usuário | Possui serviço | Resultado Esperado | Status | Observação |
 |----|----------------|-----------------|----------------|-------------|--------------------|--------|------------|
 | 01 | empresa_a | Acessar Perfil > Meus Serviços | Parceiro | Sim | ✅ Cards dos serviços do parceiro empresa_a são exibidos com sucesso | - | - |
@@ -16,7 +18,7 @@
 ### 🎯 Planejados
 
 > **4 Testes Planejados** \
-> Valor de Cobertura: **100%**
+> Valor de Cobertura: **33%**
 
 ### 🛠️ Implementados
 

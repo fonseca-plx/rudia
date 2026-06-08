@@ -26,6 +26,7 @@ O documento foi estruturado para garantir clareza e facilitar a consulta aos tes
 * [CDU 07 -  Realizar Auto Cadastro de Rudiero](./cdus/cdu-07.md)
 * [CDU 08 - Abrir Sessão](./cdus/cdu-08.md)
 * [CDU 10 - Gerenciar Perfil](./cdus/cdu-10.md)
+* [CDU 11 - Gerenciar Perfil](./cdus/cdu-11.md)
 * [CDU 18 - Montar Cronograma de Viagem](./cdus/cdu-18.md)
 * [CDU 19 - Gerenciar Minhas Viagens](./cdus/cdu-19.md)
 
@@ -73,24 +74,3 @@ O documento foi estruturado para garantir clareza e facilitar a consulta aos tes
 | Perfil Administrador autenticado. Fila possui propostas. | Proposta P5 selecionada. | Botão "Recusar" acionado. | Texto inserido com 10.000 caracteres (excesso de limite). | Confirmar Operação. | Erro de validação de limite. Sistema impede falha de BD e avisa sobre limite de caracteres. |
 | Perfil Administrador autenticado. Fila possui propostas. | P6 já aprovada em outra aba simultaneamente. | Botão "Aprovar" acionado. | N/A | Confirmar Operação. | Erro de Concorrência. Rejeição da requisição por alteração prévia de status. Lista é atualizada. |
 | Perfil Administrador autenticado. Fila possui propostas. | Proposta P7 selecionada. | Botão "Aprovar" acionado. | N/A | Confirmar Operação. Falha simulada no SMTP. | Status alterado para 'aprovado'. Erro de e-mail não reverte aprovação; gera alerta para retentativa. |
-
-### CDU 007 - Auto Cadastro
-
-#### Fluxo Principal
-
-| Nome de usuário | Nome | Email | Senha | Confirmação de senha | Resultado Esperado | Resultado Obtido | Situação |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| anasilva | Ana Silva | ana@email.com | SenhaForte1! | SenhaForte1! | Cadastro realizado com sucesso. | - | - |
-| joaopaulo | João Paulo | joao@email.com | SenhaForte1! | SenhaForte1! | Erro (Nome de usuário já está em uso). | - | - |
-| mariacosta | Maria Costa | ana@email.com | SenhaForte1! | SenhaForte1! | Erro (E-mail já cadastrado). | - | - |
-| alex_valido | Al | alex@email.com | SenhaForte1! | SenhaForte1! | Erro (Nome não atinge limite mínimo). | - | - |
-| beto | Beto Carlos | beto@email.com | SenhaForte1! | SenhaForte1! | Erro (Nome de usuário não atinge limite mínimo). | - | - |
-| username12345678 | Nome Válido | teste@email.com | SenhaForte1! | SenhaForte1! | Erro (Nome de usuário excedeu limite). | - | - |
-| carlos_b | Carlos B. | carlos@email.com | Senha@1 | Senha@1 | Erro (Senha não atinge limite mínimo). | - | - |
-| carlos_b | Carlos B. | carlos@email.com | senhafraca1 | senhafraca1 | Erro (Senha fora do padrão exigido). | - | - |
-| diana_t | Diana T. | diana@email.com | SenhaForte1! | SenhaForte2@ | Erro (Senhas não coincidem). | - | - |
-| Vazio | UI Teste | ui@email.com | SenhaForte1! | SenhaForte1! | Erro (Nome de usuário é obrigatório). | - | - |
-| uiteste | Vazio | ui@email.com | SenhaForte1! | SenhaForte1! | Erro (Nome é obrigatório). | - | - |
-| uiteste | UI Teste | Vazio | SenhaForte1! | SenhaForte1! | Erro (E-mail é obrigatório). | - | - |
-| uiteste | UI Teste | ui@email.com | Vazio | SenhaForte1! | Erro (Senha é obrigatória). | - | - |
-| uiteste | UI Teste | ui@email.com | SenhaForte1! | Vazio | Erro (Confirmação obrigatória/Senhas não coincidem). | - | - |
