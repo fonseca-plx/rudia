@@ -3,8 +3,9 @@ from .registro import (
     RudieroRegistroView,
     ParceiroRegistroView,
     ModeradorRegistroView,
-    AdministradorRegistroView
+    AdministradorRegistroView,
 )
+from .rudiero import RudieroViagensView
 
 __all__ = [
     'LoginView',
@@ -15,4 +16,5 @@ __all__ = [
     'ParceiroRegistroView',
     'ModeradorRegistroView',
     'AdministradorRegistroView',
+    'RudieroViagensView',
 ]
