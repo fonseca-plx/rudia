@@ -63,7 +63,7 @@ export const ServicoCompletoSchema = z.object({
     preco_medio: z.coerce.number(),
     imagem_capa_url: z.url().nullish(),
     ativo: z.boolean(),
-    data_admissao: z.iso.datetime().nullish(),
+    data_admissao: z.iso.datetime({ offset: true }).nullish(),
     categoria: CategoriaParcialSchema,
     cidade: CidadeParcialSchema,
     parceiro: UsuarioSchema.pick({
