@@ -1,23 +1,23 @@
 'use client';
 
 import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada';
-import { CriarViagemRequestSchema } from '@/schemas/viagem.schema';
+import { Etapa1Schema } from '@/schemas/viagem.schema';
+import { useEffect } from 'react';
 import { z } from 'zod';
 
 export function useNavegacaoEtapas() {
     const {
         state: { etapa, viagem, erros },
+        resetEtapasServico,
         atualizarEtapa,
         setErros,
     } = useViagemPersonalizada();
 
     const { cidade_destino, dias, viajantes_adultos } = viagem;
 
-    const Etapa1Schema = CriarViagemRequestSchema.pick({
-        cidade_destino: true,
-        dias: true,
-        viajantes_adultos: true,
-    });
+    useEffect(() => {
+        resetEtapasServico();
+    }, [cidade_destino, dias, viajantes_adultos, resetEtapasServico]);
 
     const avancar = () => {
         if (etapa >= 6) return;

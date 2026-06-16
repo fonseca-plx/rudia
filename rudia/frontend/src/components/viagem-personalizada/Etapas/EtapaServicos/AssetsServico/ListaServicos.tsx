@@ -21,6 +21,14 @@ export default function ListaServicos({
         return <Spinner className="text-amber-600 size-10 w-full" />;
     }
 
+    if (servicos?.length === 0) {
+        return (
+            <p className="text-muted-foreground text-center text-2xl w-full">
+                Nenhum Serviço Encontrado!
+            </p>
+        );
+    }
+
     return (
         <>
             {servicos?.map((servico) => (

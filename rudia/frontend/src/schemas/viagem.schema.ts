@@ -72,6 +72,12 @@ export const CriarViagemRequestSchema = z.object({
         .nonempty('Selecione pelo menos uma opção de lazer.'),
 });
 
+export const Etapa1Schema = CriarViagemRequestSchema.pick({
+    cidade_destino: true,
+    dias: true,
+    viajantes_adultos: true,
+});
+
 export const ViagemPersonalizadaStateSchema = CriarViagemRequestSchema.extend({
     dias: z.number().int().nullable(),
     cidade_destino: z.number().int().nullable(),

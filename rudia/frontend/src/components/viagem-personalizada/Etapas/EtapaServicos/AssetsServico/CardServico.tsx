@@ -30,9 +30,9 @@ export default function CardServico({
             aria-label={`Abrir detalhes do serviço ${servico.nome}`}
             aria-pressed={selecionado}
             className={`
-                w-[220px] h-fit p-0 gap-0 rounded-sm overflow-hidden cursor-pointer transition-transform duration-300 ease-in-out hover:-translate-y-1,
-                ${selecionado && 'border-2 border-amber-600'},
-                ${className},
+                w-[220px] h-fit p-0 gap-0 rounded-sm overflow-hidden cursor-pointer transition-transform duration-300 ease-in-out hover:-translate-y-1
+                ${selecionado && 'border-2 border-amber-600'}
+                ${className}
             `}
         >
             <figure className="relative w-[220px] h-[180px]">
