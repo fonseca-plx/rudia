@@ -1,5 +1,8 @@
 'use client';
 
+import Header from '@/components/layout/Header';
+import ListaViagens from '@/components/perfil/ConteudoSecoes/ListaViagens';
+import ListaServicos from '@/components/perfil/ConteudoSecoes/ListaServicos';
 import Toast from '@/components/common/Toast/Toast';
 import {
     SESSION_STORAGE_TOAST_KEY,
@@ -14,7 +17,6 @@ import { useAutenticacao } from '@/contexts/ContextoAutenticacao';
 import { ReactNode, useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { UsuarioTypeDTO } from '@/schemas/autenticacao.schema';
-import Header from '@/components/layout/Header';
 
 export default function UserProfilePage() {
     const { usuario, carregando } = useAutenticacao();
@@ -72,14 +74,14 @@ export default function UserProfilePage() {
             {
                 id: 'Viagens',
                 label: 'Minhas Viagens',
-                conteudo: <div>Viagens Aqui!</div>,
+                conteudo: <ListaViagens usuarioId={usuario.id} />,
             },
         ],
         PARCEIRO: [
             {
                 id: 'Serviços',
                 label: 'Meus Serviços',
-                conteudo: <div>Serviços Aqui</div>,
+                conteudo: <ListaServicos usuarioId={usuario.id} />,
             },
         ],
         MODERADOR: [],
@@ -109,9 +111,7 @@ export default function UserProfilePage() {
                 />
             </div>
 
-            <SecoesPerfil
-                secoes={secoes[usuario.tipo_usuario]}
-            />
+            <SecoesPerfil secoes={secoes[usuario.tipo_usuario]} />
         </main>
     );
 }

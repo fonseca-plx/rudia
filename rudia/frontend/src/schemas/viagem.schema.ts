@@ -130,6 +130,18 @@ export const ViagemResponseSchema = z.object({
     viagem: ViagemSchema,
 });
 
+export const ListaViagensRudieroSchema = z.array(
+    ViagemSchema.pick({
+        id: true,
+        nome: true,
+        dias: true,
+        orcamento_total: true,
+        total_viajantes: true,
+        visibilidade: true,
+        cidade_destino: true,
+    }),
+);
+
 // Exportações dos Tipos DTO
 export type ServicoViagemDTO = z.infer<typeof ServicoViagemSchema>;
 export type ServicosViagemDTO = z.infer<typeof ServicosViagemSchema>;
@@ -142,3 +154,4 @@ export type ViagemPersonalizadaStateDTO = z.infer<
 
 export type CriarViagemRequestDTO = z.infer<typeof CriarViagemRequestSchema>;
 export type ViagemResponseDTO = z.infer<typeof ViagemResponseSchema>;
+export type ListaViagensRudieroDTO = z.infer<typeof ListaViagensRudieroSchema>;
