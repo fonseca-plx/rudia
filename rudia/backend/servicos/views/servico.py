@@ -1,7 +1,7 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status, permissions
-from django.db.models import Avg, Count
+from django.db.models import Avg, Count, F, ExpressionWrapper, DecimalField
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from servicos.models import Servico, Categoria
 from servicos.serializers import ServicoListaSerializer, ServicoDetalheSerializer, ServicoCreateSerializer
@@ -154,6 +154,8 @@ class ServicoCategoriasListView(APIView):
         Query Parameters:
         - destino: ID da cidade destino (opcional)
         - viajantes: Número de viajantes (filtra por capacidade_maxima >= viajantes) (opcional)
+        - search: Termo para busca por nome (opcional)
+        - order: Parâmetro de ordenação (opcional)
         - page: Número da página (padrão: 1)
         - size: Quantidade de itens por página (padrão: 10)
         """
@@ -176,6 +178,8 @@ class ServicoCategoriasListView(APIView):
             
             destino = request.query_params.get('destino')
             viajantes = request.query_params.get('viajantes')
+            search = request.query_params.get('search')
+            order = request.query_params.get('order')
             page = request.query_params.get('page', 1)
             size = request.query_params.get('size', 10)
             
@@ -205,8 +209,15 @@ class ServicoCategoriasListView(APIView):
                 'cidade__estado',
                 'parceiro'
             ).annotate(
-                avaliacao_geral=Avg('avaliacoes__nota')
+                avaliacao_geral=Avg('avaliacoes__nota'),
+                preco_medio=ExpressionWrapper(
+                    (F('preco_minimo') + F('preco_maximo')) / 2.0,
+                    output_field=DecimalField()
+                )
             )
+            
+            if search:
+                queryset = queryset.filter(nome__icontains=search)
             
             if destino:
                 try:
@@ -229,8 +240,22 @@ class ServicoCategoriasListView(APIView):
                         status=status.HTTP_400_BAD_REQUEST
                     )
             
-            # Ordenar por avaliação e data de admissão
-            queryset = queryset.order_by('-avaliacao_geral', '-data_admissao')
+            # Ordenar
+            if order == 'MAX_PRECO':
+                queryset = queryset.order_by('-preco_medio', '-data_admissao')
+            elif order == 'MIN_PRECO':
+                queryset = queryset.order_by('preco_medio', '-data_admissao')
+            elif order == 'RECENTE':
+                queryset = queryset.order_by('-data_admissao')
+            elif order == 'ANTIGO':
+                queryset = queryset.order_by('data_admissao')
+            elif order == 'MAIOR_AVALIACAO':
+                queryset = queryset.order_by('-avaliacao_geral', '-data_admissao')
+            elif order == 'MENOR_AVALIACAO':
+                queryset = queryset.order_by('avaliacao_geral', '-data_admissao')
+            else:
+                # Ordenar por avaliação e data de admissão (padrão)
+                queryset = queryset.order_by('-avaliacao_geral', '-data_admissao')
             
             # Verificar se existem resultados
             total_resultados = queryset.count()
@@ -259,6 +284,8 @@ class ServicoCategoriasListView(APIView):
                 'filtros_aplicados': {
                     'destino': int(destino) if destino else None,
                     'viajantes': int(viajantes) if viajantes else None,
+                    'search': search,
+                    'order': order,
                 },
                 'paginacao': {
                     'page': servicos_page.number,
