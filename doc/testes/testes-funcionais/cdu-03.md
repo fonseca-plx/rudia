@@ -65,27 +65,3 @@
 | 59 | Serviço 28 | Serviço Válido | R$ 100,00 | R$ 200,00 | - | 59070200 | Avenida Paraíba | 59 | - | Natal | Hospedagem | [TAG_H1] | (SEG, 08:00 - 12:00) | imagem1.png | ✅ Proposta Enviada com Sucesso | ✅ Bem Sucedido | Fluxo executado conforme esperado e proposta enviada. |
 | 60 | Serviço 29 | Serviço Inválido | R$ 100,00 | R$ 200,00 | - | 59070200 | Avenida Paraíba | 60 | - | Natal | Hospedagem | [TAG_H1] | (SEG, 08:00 - 12:00) | imagem1.png, imagem2.png | ❌ Apenas uma imagem deve ser adicionada | ✅ Bem Sucedido | Interface permite apenas uma imagem por proposta, substituindo automaticamente o arquivo anteriormente selecionado. |
 | 61 | Serviço 30 | Serviço Inválido | R$ 100,00 | R$ 200,00 | - | 59070200 | Avenida Paraíba | 61 | - | Natal | Hospedagem | [TAG_H1] | (SEG, 08:00 - 12:00) | imagem.mp3 | ❌ Formato indesejado | ✅ Bem Sucedido | Interface restringe o envio a arquivos de imagem compatíveis, impedindo a seleção de formatos não suportados. |
-
-<br>
-
-## 🔎 Cobertura dos Testes por Requisitos
-
-### 🎯 Planejados
-
-> **61 Testes Planejados** \
-> Valor de Cobertura: **100%**
-
-### 🛠️ Implementados
-
-> **0 Testes Implementados** \
-> Valor de Cobertura: **0%**
-
-### 🚀 Executados
-
-> **61 Testes Executados (MANUALMENTE)** \
-> Valor de Cobertura: **100%**
-
-### ✅ Bem-Sucedidos
-
-> **59 Testes Bem-Sucedidos** \
-> Valor de Cobertura: **98%**

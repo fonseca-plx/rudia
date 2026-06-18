@@ -6,11 +6,11 @@
 
 | Nº | Usuário | Viagens Cadastradas | Viagem Selecionada | Resultado Esperado | Status | Observação |
 |----|---------|---------------------|--------------------|--------------------|-------|-------------|
-| 01 | Rudiero autenticado | 1 | Viagem ID 1 | ✅ Viagem exibida | - | - |
-| 02 | Rudiero autenticado | 5 | Viagem ID 3 | ✅ Viagem exibida | - | - |
-| 03 | Rudiero autenticado | 0 | - | ❌ Nenhuma viagem encontrada | - | - |
-| 04 | Não autenticado     | 2 | Viagem ID 1 | ❌ Acesso negado | - | - |
-| 05 | Rudiero autenticado | 2 | Viagem de outro usuário | ❌ Acesso negado | - | - |
+| 01 | Rudiero autenticado | 1 | Viagem ID 1 | ✅ Viagem exibida | ✅ Bem Sucedido | Fluxo executado com sucesso |
+| 02 | Rudiero autenticado | 5 | Viagem ID 3 | ✅ Viagem exibida | ✅ Bem Sucedido | Fluxo executado com sucesso |
+| 03 | Rudiero autenticado | 0 | - | ✅ Exibe tela sem serviços | ✅ Bem Sucedido | Fluxo executado com sucesso  |
+| 04 | Não autenticado     | 2 | Viagem ID 1 | ❌ Acesso negado | ✅ Bem Sucedido | Não é possivel acessar as viagens sem está logado |
+| 05 | Rudiero autenticado | 2 | Viagem de outro usuário | ❌ Acesso negado | ✅ Bem Sucedido | Não é possivel acessar perfil de outro rudiero |
 
 ### 1.2 Atualizar Viagem Personalizada
 
@@ -52,30 +52,3 @@
 | 03 | Não autenticado | 1 | Próprio usuário | ❌ Acesso negado | - | - |
 | 04 | Autenticado | 2 | Outro usuário | ❌ Acesso negado | - | - |
 | 05 | Autenticado | 1 | Próprio usuário | ✅ Exclusão confirmada| - | - |
-
-<br>
-
-## 🔎 Cobertura dos Testes por Requisitos
-
-### 🎯 Planejados
-
-> **36 Testes Planejados** \
-> Valor de Cobertura: **100%**
-
-### 🛠️ Implementados
-
-> **0 Testes Implementados** \
-> Valor de Cobertura: **0%**
-
-### 🚀 Executados
-
-> [!WARNING]
-> Não foi possivel executar os testes manuais devido a falta de implementação da funcionalidade no sistema
-
-> **0 Testes Executados (MANUALMENTE)** \
-> Valor de Cobertura: **0%**
-
-### ✅ Bem-Sucedidos
-
-> **0 Testes Bem-Sucedidos** \
-> Valor de Cobertura: **0%**

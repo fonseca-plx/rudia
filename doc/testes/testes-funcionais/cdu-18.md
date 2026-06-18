@@ -19,30 +19,3 @@
 | 13 | 2 | 4 | Dia 1 (3 Serviços (2X cd.) - R$ 200,00 cd.) | R$ 200,00 | Dia 1 (R$ 1200,00) | R$ 1400,00 | ❌ Não está sendo contabilizado todos os dias no cronograma | - | - |
 | 14 | 2 | 4 | Dia 1 (1 Serviço de Hospedagem (2X cd.) - R$ 100,00 cd.), Dia 2 (0 Serviços) | R$ 300,00 | Dia 1 (R$ 200,00), Dia 2 (R$ 0,00) | R$ 500,00 | ❌ Foram selecionados serviços fora do escopo | - | - |
 | 15 | 2 | 4 | Dia 1 (1 Serviço (= Dia 2) (2X cd.) - R$ 50,00 cd.), Dia 2 (1 Serviço (= Dia 1) (1X cd.) - R$ 50,00 cd.) | R$ 200,00 | Dia 1 (R$ 100,00), Dia 2 (R$ 50,00) | R$ 350,00 | ✅ Cronograma Salvo com Sucesso | - | - |
-
-<br>
-
-## 🔎 Cobertura dos Testes por Requisitos
-
-### 🎯 Planejados
-
-> **15 Testes Planejados** \
-> Valor de Cobertura: **100%**
-
-### 🛠️ Implementados
-
-> **0 Testes Implementados** \
-> Valor de Cobertura: **0%**
-
-### 🚀 Executados
-
-> [!WARNING]
-> Não foi possivel executar os testes manuais devido a falta de implementação da funcionalidade no sistema
-
-> **0 Testes Executados (MANUALMENTE)** \
-> Valor de Cobertura: **0%**
-
-### ✅ Bem-Sucedidos
-
-> **0 Testes Bem-Sucedidos** \
-> Valor de Cobertura: **0%**

@@ -37,27 +37,3 @@
 | 31 | Mossoró | 2 | (adultos 2, crianças 0) | 1 | 1 | 1 | 1 | Tour Cultural RN | Exploração de pontos históricos e culturais | PRIVADO | ✅ Viagem Criada com Sucesso | ✅ Bem Sucedido | Fluxo executado conforme esperado e viagem criada com sucesso. |
 | 32 | Parnamirim | 2 | (adultos 2, crianças 0) | 1 | 1 | 1 | 1 | Viagem Urbana RN | Planejamento de passeio urbano completo | (vazio) | ❌ Visibilidade inválida |  ✅ Bem Sucedido | O campo Visibilidade possui uma opção padrão obrigatória, não permitindo que permaneça sem valor definido. |
 | 33 | Currais Novos | 2 | (adultos 2, crianças 0) | 1 | 1 | 1 | 1 | Viagem Alternativa RN | Roteiro alternativo com experiências locais | AMIGOS | ❌ Visibilidade inválida (fora do domínio) | ✅ Bem Sucedido | O campo Visibilidade utiliza opções pré-definidas, impossibilitando a seleção de valores fora do domínio permitido pelo sistema. |
-
-<br>
-
-## 🔎 Cobertura dos Testes por Requisitos
-
-### 🎯 Planejados
-
-> **33 Testes Planejados** \
-> Valor de Cobertura: **100%**
-
-### 🛠️ Implementados
-
-> **0 Testes Implementados** \
-> Valor de Cobertura: **0%**
-
-### 🚀 Executados
-
-> **33 Testes Executados (MANUALMENTE)** \
-> Valor de Cobertura: **100%**
-
-### ✅ Bem-Sucedidos
-
-> **33 Testes Bem-Sucedidos** \
-> Valor de Cobertura: **100%**
