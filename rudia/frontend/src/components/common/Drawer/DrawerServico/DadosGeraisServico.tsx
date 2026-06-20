@@ -2,6 +2,7 @@
 
 import { formatarData } from '@/lib/formatacao';
 import { TagDTO } from '@/schemas/categoria-tag.schema';
+import { Users } from 'lucide-react';
 
 interface DadosGeraisServicoProps {
     descricao: string;
@@ -26,7 +27,6 @@ export default function DadosGeraisServico({
 
     return (
         <div className="p-6 space-y-8">
-            {/* Descrição */}
             <section>
                 <h3 className="text-xl font-bold text-gray-900 mb-3">
                     Descrição
@@ -36,25 +36,9 @@ export default function DadosGeraisServico({
                 </p>
             </section>
 
-            {/* Capacidade */}
             <section className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-lg bg-[#FFF0E5] flex items-center justify-center text-[#E56C00]">
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="22"
-                        height="22"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                    >
-                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                        <circle cx="9" cy="7" r="4" />
-                        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                    </svg>
+                    <Users size={22} />
                 </div>
                 <div>
                     <h4 className="text-sm font-bold text-gray-900">
@@ -64,7 +48,6 @@ export default function DadosGeraisServico({
                 </div>
             </section>
 
-            {/* Tags */}
             {tags.length > 0 && (
                 <section>
                     <h4 className="text-sm font-bold text-gray-900 mb-3">
@@ -83,7 +66,6 @@ export default function DadosGeraisServico({
                 </section>
             )}
 
-            {/* Status */}
             <section className="flex justify-between items-center pt-2">
                 <div className="flex items-center gap-2">
                     <div
