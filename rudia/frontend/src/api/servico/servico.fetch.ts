@@ -32,7 +32,7 @@ export const obterServicosPorCategoria = async (filtros: FiltrosServico) => {
         filtros;
 
     return await fetchPadrao({
-        resource: `${ENDPOINTS.SERVICOS_POR_CATEGORIA}${categoria}?destino=${destino}&search=${search}&ordenacao=${ordenacao}&size=${paginacao.size}&page=${paginacao.page}`,
+        resource: `${ENDPOINTS.SERVICOS_POR_CATEGORIA}${categoria}?destino=${destino}&search=${search}&order=${ordenacao}&size=${paginacao.size}&page=${paginacao.page}`,
         authorization: false,
         options: {
             method: 'GET',
