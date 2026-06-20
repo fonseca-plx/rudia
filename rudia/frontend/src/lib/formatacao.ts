@@ -59,7 +59,23 @@ export const formatarFaixaPreco = (min: number, max: number): string => {
 // Formatar Localização dos Serviços - Natal, RN - Avenida Senador Salgado Filho, nº 1559
 export const formatarLocalizacao = (
     cidade: CidadeParcialDTO,
-    endereco: EnderecoDTO,
+    endereco?: EnderecoDTO,
 ): string => {
-    return `${cidade.nome}, ${cidade.estado_sigla} — ${endereco.endereco_completo}`;
+    return `${cidade.nome}, ${cidade.estado_sigla} ${endereco ? `— ${endereco.endereco_completo}` : ''}`;
+};
+
+// Formatar Viajantes - X viajante(s)
+export const formatarViajantes = (viajantes: number) => {
+    return `${viajantes} ${viajantes > 1 ? 'viajantes' : 'viajante'}`;
+};
+
+// Formatar Viajantes Adultos/Crianças - X adulto(s), X criança(s)
+export const formatarViajantesAdultosCriancas = (
+    viajantesAdultos: number,
+    viajantesCriancas: number,
+) => {
+    const adultos = `${viajantesAdultos} ${viajantesAdultos > 1 ? 'adultos' : 'adulto'}`;
+    const criancas = `${viajantesCriancas} ${viajantesCriancas > 1 ? 'crianças' : 'criança'}`;
+
+    return `${adultos}, ${criancas}`;
 };

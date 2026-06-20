@@ -17,7 +17,7 @@ const criarErrosVazios = (): ViagemPersonalizadaState['erros'] =>
 const initialFiltros: FiltrosServico = {
     search: '',
     ordenacao: null,
-    paginacao: { page: 1, size: 12 },
+    paginacao: { page: 1, size: 3 },
 };
 
 const initialServicos = {

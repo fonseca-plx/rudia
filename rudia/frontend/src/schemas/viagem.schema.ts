@@ -125,9 +125,12 @@ export const ViagemSchema = z.object({
     servicos: ServicosViagemSchema,
 });
 
-export const ViagemResponseSchema = z.object({
-    mensagem: z.string(),
+export const ViagemDetalheResponseSchema = z.object({
     viagem: ViagemSchema,
+});
+
+export const ViagemResponseSchema = ViagemDetalheResponseSchema.extend({
+    mensagem: z.string(),
 });
 
 export const ListaViagensRudieroSchema = z.array(
@@ -154,4 +157,5 @@ export type ViagemPersonalizadaStateDTO = z.infer<
 
 export type CriarViagemRequestDTO = z.infer<typeof CriarViagemRequestSchema>;
 export type ViagemResponseDTO = z.infer<typeof ViagemResponseSchema>;
+export type ViagemDetalheRespondeDTO = z.infer<typeof ViagemDetalheResponseSchema>;
 export type ListaViagensRudieroDTO = z.infer<typeof ListaViagensRudieroSchema>;

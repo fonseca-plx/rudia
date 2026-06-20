@@ -43,6 +43,8 @@ export function useServicosPorCategoria(filtros: FiltrosServico) {
                     paginacao: { page, size },
                 });
 
+                console.log(resposta.servicos);
+
                 setServicos(resposta);
             } catch {
                 setErro('Erro ao obter serviços');
