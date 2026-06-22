@@ -1,0 +1,6 @@
+# Tabelas Individuais - André Luiz
+
+| Código da Diretriz | Onde Ocorreu? (Página) | Descrição do Problema | Sugestão de Melhoria | Gravidade | Esforço de Alteração |
+| :----------------: | :--------------------: | :-------------------: | :------------------: | :-------: | :------------------: |
+| **FM5** | Criar Viagem (menu migalhade pao) | Para avançar entre as etapas (ex: da aba de "Hóspedes" para "Hospedagens"), o usuário precisa subir a tela e clicar em uma seta (>) localizada ao lado dos ícones de progresso no topo. Isso foge do padrão convencional de formulários em etapas na web, dificultando a descoberta da ação. | Inserir botões primários visíveis com o texto "Próxima Etapa" ou "Continuar" na parte inferior da tela, logo abaixo das listas de seleção. | Media | media |
+| **PU4** | Criar Viagem (Tela de Resumo) | Na última etapa ("Resumo do Roteiro"), o sistema exige que o usuário digite o "Nome da Viagem" e a "Descrição" do zero, entregando os campos vazios e não aproveitando a informação do destino que ele já preencheu na primeira aba ("Onde"). | Utilizar a diretriz de autopreenchimento (AF5) para sugerir automaticamente um título no input (ex: "Viagem para [Cidade Selecionada]"), permitindo a edição livre. | baixa | minimo |
