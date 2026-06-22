@@ -1,0 +1,86 @@
+name: rudia
+
+services:
+  backend:
+    image: docker.io/${DOCKERHUB_USERNAME:-seu-usuario}/rudia-backend:${BACKEND_VERSION:-1.0.0}
+    restart: unless-stopped
+    environment:
+      DEBUG: "0"
+      ALLOWED_HOSTS: ${API_HOST:-api.example.com},127.0.0.1,localhost
+      CSRF_TRUSTED_ORIGINS: https://${API_HOST:-api.example.com}
+      CORS_ALLOWED_ORIGINS: ${FRONTEND_ORIGIN:-https://frontend.example.com}
+      SECURE_HSTS_SECONDS: ${SECURE_HSTS_SECONDS:-0}
+      DB_ENGINE: django.db.backends.postgresql
+      DATABASE_NAME: ${POSTGRES_DB:-rudia}
+      DATABASE_USERNAME: ${POSTGRES_USER:-rudia}
+      DATABASE_HOST: postgres
+      DATABASE_PORT: "5432"
+      DJANGO_SECRET_KEY_FILE: /run/secrets/django_secret_key
+      DATABASE_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets:
+      - django_secret_key
+      - postgres_password
+    volumes:
+      - ${RUDIA_ROOT:-/opt/rudia}/data/static:/app/staticfiles
+      - ${RUDIA_ROOT:-/opt/rudia}/data/media:/app/media
+    expose:
+      - "8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    mem_limit: 768m
+    cpus: 1.0
+    networks:
+      - internal
+
+  nginx:
+    image: docker.io/${DOCKERHUB_USERNAME:-seu-usuario}/rudia-nginx:${NGINX_VERSION:-1.0.0}
+    restart: unless-stopped
+    environment:
+      NGINX_HOST: ${API_HOST:-api.example.com}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ${RUDIA_ROOT:-/opt/rudia}/certs:/etc/nginx/certs:ro
+      - ${RUDIA_ROOT:-/opt/rudia}/data/static:/var/www/static:ro
+      - ${RUDIA_ROOT:-/opt/rudia}/data/media:/var/www/media:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    mem_limit: 256m
+    cpus: 0.5
+    networks:
+      - internal
+
+  postgres:
+    image: postgres:17.5-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-rudia}
+      POSTGRES_USER: ${POSTGRES_USER:-rudia}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets:
+      - postgres_password
+    volumes:
+      - ${RUDIA_ROOT:-/opt/rudia}/data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-rudia} -d ${POSTGRES_DB:-rudia}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    mem_limit: 1g
+    cpus: 1.0
+    networks:
+      - internal
+
+networks:
+  internal:
+    driver: bridge
+
+secrets:
+  django_secret_key:
+    file: ${RUDIA_ROOT:-/opt/rudia}/secrets/django_secret_key
+  postgres_password:
+    file: ${RUDIA_ROOT:-/opt/rudia}/secrets/postgres_password
