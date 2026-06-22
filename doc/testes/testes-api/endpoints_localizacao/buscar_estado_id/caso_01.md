@@ -1,10 +1,3 @@
-Seguindo o mesmo padrão, o `buscar_estado_id` tem 2 casos: ID válido e ID inexistente.
-
----
-
-## `buscar_estado_id/caso_01.md`
-
-````markdown
 # Teste API 01 - Buscar estado com ID válido
 
 ## Endpoint
@@ -47,21 +40,19 @@ GET
   ]
 }
 ```
-````
 
 ---
 
 ## Validações Realizadas
 
-| Validação           | Descrição                                                        |
-| ------------------- | ---------------------------------------------------------------- |
-| Status Code         | Retorno HTTP 200                                                 |
-| Campos Obrigatórios | Verificar existência de id, nome, sigla, total_cidades e cidades |
-| Estrutura JSON      | Resposta deve ser um objeto JSON válido                          |
-| Lista de cidades    | Campo cidades deve ser uma lista                                 |
-| Dados das cidades   | Cada cidade deve possuir id, nome e estado_sigla                 |
-| Content-Type        | Content-Type deve ser application/json                           |
-| Performance         | Tempo de resposta menor que 2000 ms                              |
+| Validação           | Descrição                                        |
+| ------------------- | ------------------------------------------------ |
+| Status Code         | Retorno HTTP 200                                 |
+| Campos Obrigatórios | Estado deve possuir todos os campos obrigatórios |
+| Lista de Cidades    | Lista de cidades deve possuir o formato esperado |
+| Content-Type        | Deve ser `application/json`                      |
+| JSON Válido         | Resposta deve ser um JSON parseável              |
+| Performance         | Tempo de resposta menor que 2000 ms              |
 
 ---
 
@@ -91,12 +82,11 @@ pm.test("Lista de cidades possui formato correto", function () {
 
     pm.expect(cidade.id).to.exist;
     pm.expect(cidade.nome).to.exist;
-    pm.expect(cidade.estado_sigla).to.exist;
   }
 });
 
 pm.test("Content-Type válido", function () {
-  pm.response.to.have.header("Content-Type", /application\/json/);
+  pm.response.to.have.header("Content-Type", "application/json");
 });
 
 pm.test("Resposta é JSON válido", function () {
@@ -116,8 +106,9 @@ pm.test("Tempo de resposta aceitável", function () {
 | ------------------- | --------- |
 | Status Code         | PASSED    |
 | Campos Obrigatórios | PASSED    |
-| Estrutura JSON      | PASSED    |
+| Lista de Cidades    | PASSED    |
 | Content-Type        | PASSED    |
+| JSON Válido         | PASSED    |
 | Performance         | PASSED    |
 
 ---

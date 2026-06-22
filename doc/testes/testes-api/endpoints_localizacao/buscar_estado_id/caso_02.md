@@ -30,13 +30,14 @@ GET
 
 ## Validações Realizadas
 
-| Validação        | Descrição                                     |
-| ---------------- | --------------------------------------------- |
-| Status Code      | Retorno HTTP 404                              |
-| Mensagem de erro | Deve informar que o estado não foi encontrado |
-| Content-Type     | Content-Type deve ser application/json        |
-| Estrutura JSON   | Resposta deve possuir campo de erro           |
-| Performance      | Tempo de resposta menor que 2000 ms           |
+| Validação          | Descrição                                               |
+| ------------------ | ------------------------------------------------------- |
+| Status Code        | Retorno HTTP 404                                        |
+| Mensagem de Erro   | Resposta deve possuir mensagem informando o erro        |
+| Estado Inexistente | Mensagem deve indicar que o estado informado não existe |
+| Content-Type       | Deve ser `application/json`                             |
+| JSON Válido        | Resposta deve ser um JSON parseável                     |
+| Performance        | Tempo de resposta menor que 2000 ms                     |
 
 ---
 
@@ -60,7 +61,7 @@ pm.test("Mensagem informa estado inexistente", function () {
 });
 
 pm.test("Content-Type válido", function () {
-  pm.response.to.have.header("Content-Type", /application\/json/);
+  pm.response.to.have.header("Content-Type", "application/json");
 });
 
 pm.test("Resposta é JSON válido", function () {
@@ -76,13 +77,14 @@ pm.test("Tempo de resposta aceitável", function () {
 
 ## Resultado Obtido
 
-| Item             | Resultado |
-| ---------------- | --------- |
-| Status Code      | PASSED    |
-| Mensagem de erro | PASSED    |
-| Content-Type     | PASSED    |
-| Estrutura JSON   | PASSED    |
-| Performance      | PASSED    |
+| Item               | Resultado |
+| ------------------ | --------- |
+| Status Code        | PASSED    |
+| Mensagem de Erro   | PASSED    |
+| Estado Inexistente | PASSED    |
+| Content-Type       | PASSED    |
+| JSON Válido        | PASSED    |
+| Performance        | PASSED    |
 
 ---
 
