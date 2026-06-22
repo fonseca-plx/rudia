@@ -52,14 +52,15 @@ GET
 
 ## Validações Realizadas
 
-| Validação           | Descrição                                                       |
-| ------------------- | --------------------------------------------------------------- |
-| Status Code         | Retorno HTTP 200                                                |
-| Filtro por estado   | Todas as cidades retornadas devem pertencer ao estado informado |
-| Campos Obrigatórios | Verificar existência de id, nome, estado e total_imagens        |
-| Content-Type        | Content-Type deve ser application/json                          |
-| Estrutura JSON      | Resposta deve possuir count e results                           |
-| Performance         | Tempo de resposta menor que 2000 ms                             |
+| Validação             | Descrição                                                  |
+| --------------------- | ---------------------------------------------------------- |
+| Status Code           | Retorno HTTP 200                                           |
+| Estrutura da Resposta | Deve conter `count` e `results`                            |
+| Filtro por Estado     | Todas as cidades devem pertencer ao estado informado       |
+| Campos Obrigatórios   | Cidade deve conter `id`, `nome`, `estado`, `total_imagens` |
+| Content-Type          | Deve ser `application/json`                                |
+| JSON Válido           | Resposta deve ser um JSON parseável                        |
+| Performance           | Tempo de resposta menor que 2000 ms                        |
 
 ---
 
@@ -101,7 +102,7 @@ pm.test("Cidade possui campos obrigatórios", function () {
 });
 
 pm.test("Content-Type válido", function () {
-  pm.response.to.have.header("Content-Type", /application\/json/);
+  pm.response.to.have.header("Content-Type", "application/json");
 });
 
 pm.test("Resposta é JSON válido", function () {
@@ -117,14 +118,15 @@ pm.test("Tempo de resposta aceitável", function () {
 
 ## Resultado Obtido
 
-| Item                | Resultado |
-| ------------------- | --------- |
-| Status Code         | PASSED    |
-| Filtro por estado   | PASSED    |
-| Campos Obrigatórios | PASSED    |
-| Content-Type        | PASSED    |
-| Estrutura JSON      | PASSED    |
-| Performance         | PASSED    |
+| Item                  | Resultado |
+| --------------------- | --------- |
+| Status Code           | PASSED    |
+| Estrutura da Resposta | PASSED    |
+| Filtro por Estado     | PASSED    |
+| Campos Obrigatórios   | PASSED    |
+| Content-Type          | PASSED    |
+| JSON Válido           | PASSED    |
+| Performance           | PASSED    |
 
 ---
 

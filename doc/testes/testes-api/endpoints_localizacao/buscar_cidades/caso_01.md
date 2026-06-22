@@ -44,14 +44,15 @@ GET
 
 ## Validações Realizadas
 
-| Validação           | Descrição                                                |
-| ------------------- | -------------------------------------------------------- |
-| Status Code         | Retorno HTTP 200                                         |
-| Campos Obrigatórios | Verificar existência de id, nome, estado e total_imagens |
-| Content-Type        | Content-Type deve ser application/json                   |
-| Estrutura JSON      | Resposta deve possuir count e results                    |
-| Lista de cidades    | Results deve ser uma lista                               |
-| Performance         | Tempo de resposta menor que 2000 ms                      |
+| Validação             | Descrição                                                  |
+| --------------------- | ---------------------------------------------------------- |
+| Status Code           | Retorno HTTP 200                                           |
+| Estrutura da Resposta | Deve conter `count` e `results`                            |
+| Campos Obrigatórios   | Cidade deve conter `id`, `nome`, `estado`, `total_imagens` |
+| Estado da Cidade      | Estado deve possuir dados válidos                          |
+| Content-Type          | Deve ser `application/json`                                |
+| JSON Válido           | Resposta deve ser um JSON parseável                        |
+| Performance           | Tempo de resposta menor que 2000 ms                        |
 
 ---
 
@@ -93,7 +94,7 @@ pm.test("Estado da cidade possui dados válidos", function () {
 });
 
 pm.test("Content-Type válido", function () {
-  pm.response.to.have.header("Content-Type", /application\/json/);
+  pm.response.to.have.header("Content-Type", "application/json");
 });
 
 pm.test("Resposta é JSON válido", function () {
@@ -113,8 +114,10 @@ pm.test("Tempo de resposta aceitável", function () {
 | ------------------- | --------- |
 | Status Code         | PASSED    |
 | Campos Obrigatórios | PASSED    |
+| Estado da Cidade    | PASSED    |
 | Content-Type        | PASSED    |
 | Estrutura JSON      | PASSED    |
+| JSON Válido         | PASSED    |
 | Performance         | PASSED    |
 
 ---
