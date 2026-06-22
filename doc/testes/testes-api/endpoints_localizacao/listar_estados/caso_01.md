@@ -34,14 +34,15 @@ GET
 
 ## Validações Realizadas
 
-| Validação           | Descrição                                |
-| ------------------- | ---------------------------------------- |
-| Status Code         | Retorno HTTP 200                         |
-| Campos Obrigatórios | Verificar existência de id, nome e sigla |
-| Content-Type        | Content-Type deve ser application/json   |
-| Estrutura JSON      | Resposta deve possuir count e results    |
-| Lista de estados    | Results deve ser uma lista               |
-| Performance         | Tempo de resposta menor que 2000 ms      |
+| Validação             | Descrição                                           |
+| --------------------- | --------------------------------------------------- |
+| Status Code           | Retorno HTTP 200                                    |
+| Estrutura da Resposta | Deve conter a estrutura esperada da resposta        |
+| Campos Obrigatórios   | Estado deve possuir todos os campos obrigatórios    |
+| Sigla do Estado       | Sigla do estado deve possuir exatamente duas letras |
+| Content-Type          | Deve ser `application/json`                         |
+| JSON Válido           | Resposta deve ser um JSON parseável                 |
+| Performance           | Tempo de resposta menor que 2000 ms                 |
 
 ---
 
@@ -80,7 +81,7 @@ pm.test("Sigla do estado possui duas letras", function () {
 });
 
 pm.test("Content-Type válido", function () {
-  pm.response.to.have.header("Content-Type", /application\/json/);
+  pm.response.to.have.header("Content-Type", "application/json");
 });
 
 pm.test("Resposta é JSON válido", function () {
@@ -96,13 +97,15 @@ pm.test("Tempo de resposta aceitável", function () {
 
 ## Resultado Obtido
 
-| Item                | Resultado |
-| ------------------- | --------- |
-| Status Code         | PASSED    |
-| Campos Obrigatórios | PASSED    |
-| Content-Type        | PASSED    |
-| Estrutura JSON      | PASSED    |
-| Performance         | PASSED    |
+| Item                  | Resultado |
+| --------------------- | --------- |
+| Status Code           | PASSED    |
+| Estrutura da Resposta | PASSED    |
+| Campos Obrigatórios   | PASSED    |
+| Sigla do Estado       | PASSED    |
+| Content-Type          | PASSED    |
+| JSON Válido           | PASSED    |
+| Performance           | PASSED    |
 
 ---
 

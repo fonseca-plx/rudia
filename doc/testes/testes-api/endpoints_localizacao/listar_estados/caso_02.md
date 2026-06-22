@@ -29,14 +29,14 @@ GET
 
 ## Validações Realizadas
 
-| Validação             | Descrição                                         |
-| --------------------- | ------------------------------------------------- |
-| Status Code           | Retorno HTTP 200                                  |
-| Quantidade de estados | Campo count deve corresponder ao tamanho da lista |
-| Estrutura dos objetos | Cada estado deve possuir id, nome e sigla         |
-| Formato da sigla      | Sigla deve possuir 2 caracteres                   |
-| Content-Type          | Deve retornar application/json                    |
-| Performance           | Tempo de resposta menor que 2000 ms               |
+| Validação             | Descrição                                           |
+| --------------------- | --------------------------------------------------- |
+| Status Code           | Retorno HTTP 200                                    |
+| Quantidade de Estados | Quantidade de estados retornados deve estar correta |
+| Estrutura dos Estados | Todos os estados devem possuir estrutura válida     |
+| Content-Type          | Deve ser `application/json`                         |
+| JSON Válido           | Resposta deve ser um JSON parseável                 |
+| Performance           | Tempo de resposta menor que 2000 ms                 |
 
 ---
 
@@ -68,7 +68,7 @@ pm.test("Todos os estados possuem estrutura válida", function () {
 });
 
 pm.test("Content-Type válido", function () {
-  pm.response.to.have.header("Content-Type", /application\/json/);
+  pm.response.to.have.header("Content-Type", "application/json");
 });
 
 pm.test("Resposta é JSON válido", function () {
@@ -87,9 +87,10 @@ pm.test("Tempo de resposta aceitável", function () {
 | Item                  | Resultado |
 | --------------------- | --------- |
 | Status Code           | PASSED    |
-| Quantidade correta    | PASSED    |
-| Estrutura dos estados | PASSED    |
+| Quantidade de Estados | PASSED    |
+| Estrutura dos Estados | PASSED    |
 | Content-Type          | PASSED    |
+| JSON Válido           | PASSED    |
 | Performance           | PASSED    |
 
 ---
