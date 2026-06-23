@@ -18,13 +18,11 @@ GET
   "results": [
     {
       "id": 1,
-      "nome": "Rio Grande do Norte",
-      "sigla": "RN"
+      "nome": "Rio Grande do Norte"
     },
     {
       "id": 2,
-      "nome": "São Paulo",
-      "sigla": "SP"
+      "nome": "São Paulo"
     }
   ]
 }

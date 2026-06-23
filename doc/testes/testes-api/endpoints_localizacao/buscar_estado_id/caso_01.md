@@ -29,13 +29,11 @@ GET
   "cidades": [
     {
       "id": 1,
-      "nome": "Natal",
-      "estado_sigla": "RN"
+      "nome": "Natal"
     },
     {
       "id": 2,
-      "nome": "Mossoró",
-      "estado_sigla": "RN"
+      "nome": "Mossoró"
     }
   ]
 }

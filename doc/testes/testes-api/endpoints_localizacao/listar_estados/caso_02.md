@@ -18,8 +18,7 @@ GET
   "results": [
     {
       "id": 1,
-      "nome": "Rio Grande do Norte",
-      "sigla": "RN"
+      "nome": "Rio Grande do Norte"
     }
   ]
 }
