@@ -25,6 +25,6 @@ class Viagem(models.Model):
     
     class Meta:
         db_table = 'viagem'
-        ordering = ['nome', '-data_criacao']
+        ordering = ['-data_criacao']
         verbose_name = 'Viagem'
         verbose_name_plural = 'Viagens'

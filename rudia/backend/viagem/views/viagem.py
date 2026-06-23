@@ -99,7 +99,7 @@ class ViagemDetalheView(APIView):
                     {'error': 'Viagem não encontrada'},
                     status=status.HTTP_404_NOT_FOUND
                 )
-            serializer = ViagemDetalheSerializer(viagem)
+            serializer = ViagemDetalheSerializer(viagem, context={'request': request})
             return Response({'viagem': serializer.data}, status=status.HTTP_200_OK)
         except Exception as e:
             return Response(

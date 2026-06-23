@@ -1,5 +1,6 @@
 import {
     ErrosKeys,
+    FiltrosServico,
     ViagemPersonalizadaAction,
     ViagemPersonalizadaState,
 } from './types';
@@ -13,6 +14,19 @@ const criarErrosVazios = (): ViagemPersonalizadaState['erros'] =>
         {} as ViagemPersonalizadaState['erros'],
     );
 
+const initialFiltros: FiltrosServico = {
+    search: '',
+    ordenacao: null,
+    paginacao: { page: 1, size: 3 },
+};
+
+const initialServicos = {
+    hospedagem: null,
+    transporte: null,
+    alimentacao: [],
+    lazer: [],
+};
+
 export const initialState: ViagemPersonalizadaState = {
     etapa: 1,
     viagem: {
@@ -23,12 +37,10 @@ export const initialState: ViagemPersonalizadaState = {
         viajantes_criancas: 0,
         visibilidade: 'PRIVADO',
         cidade_destino: null,
-        hospedagem: null,
-        transporte: null,
-        alimentacao: [],
-        lazer: [],
+        ...initialServicos,
     },
     erros: criarErrosVazios(),
+    filtrosServico: initialFiltros,
 };
 
 export const reducer = (
@@ -44,28 +56,64 @@ export const reducer = (
                     [action.payload.campo]: action.payload.valor,
                 },
             };
+        case 'RESET_ETAPAS_SERVICO':
+            return {
+                ...state,
+                viagem: {
+                    ...state.viagem,
+                    ...initialServicos,
+                },
+            };
         case 'ATUALIZAR_ETAPA':
-            return { ...state, etapa: action.payload };
+            return {
+                ...state,
+                filtrosServico: initialFiltros,
+                etapa: action.payload,
+            };
         case 'RESET_VIAGEM_PERSONALIZADA':
             return initialState;
         case 'LOAD_CACHE':
             return {
                 ...initialState,
                 ...action.payload,
-                viagem: {
-                    ...initialState.viagem,
-                    ...action.payload.viagem,
-                },
-                erros: {
-                    ...initialState.erros,
+                viagem: { ...initialState.viagem, ...action.payload.viagem },
+                erros: criarErrosVazios(),
+                filtrosServico: {
+                    ...initialFiltros,
                 },
             };
         case 'SET_ERROR':
             return { ...state, erros: action.payload };
         case 'CLEAR_ERRORS':
+            return { ...state, erros: criarErrosVazios() };
+        case 'SET_SEARCH_BAR':
             return {
                 ...state,
-                erros: criarErrosVazios(),
+                filtrosServico: {
+                    ...state.filtrosServico,
+                    search: action.payload,
+                    paginacao: initialFiltros.paginacao,
+                },
+            };
+        case 'SET_ORDENACAO':
+            return {
+                ...state,
+                filtrosServico: {
+                    ...state.filtrosServico,
+                    ordenacao: action.payload,
+                    paginacao: initialFiltros.paginacao,
+                },
+            };
+        case 'SET_PAGINACAO':
+            return {
+                ...state,
+                filtrosServico: {
+                    ...state.filtrosServico,
+                    paginacao: {
+                        ...state.filtrosServico.paginacao,
+                        ...action.payload,
+                    },
+                },
             };
         default:
             return state;

@@ -24,7 +24,11 @@ export default function DrawerBase(props: DrawerProps) {
 
     const ComponenteDrawer =
         props.type === 'VIAGEM' ? (
-            <DrawerViagem />
+            <DrawerViagem 
+                onClose={props.onClose}
+                viagemId={props.viagemId}
+                onVerPerfilRudiero={props.verPerfilRudiero}
+            />
         ) : (
             <DrawerServico
                 onClose={props.onClose}
@@ -47,8 +51,8 @@ export default function DrawerBase(props: DrawerProps) {
                 fixed top-0 right-0 z-50
                 bg-white 
                 flex flex-col
-                w-full sm:w-[600px] h-full 
-                rounded-l-2xl sm:rounded-l-3xl overflow-hidden shadow-2xl
+                w-full sm:w-[500px] h-full 
+                rounded-l-md overflow-hidden shadow-2xl
                 transition-transform duration-300 animate-slide-in
             "
             >

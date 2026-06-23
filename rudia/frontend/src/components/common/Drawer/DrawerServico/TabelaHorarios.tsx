@@ -1,44 +1,13 @@
 'use client';
 
 import { HorarioFuncionamentoDTO } from '@/schemas/servico.schema';
+import { obterStatusHoje } from '../utils';
 
-interface HorariosProps {
+interface TabelaHorariosProps {
     horarios: HorarioFuncionamentoDTO[];
 }
 
-const DIA_SEMANA_INDEX: Record<string, number> = {
-    DOM: 0,
-    SEG: 1,
-    TER: 2,
-    QUA: 3,
-    QUI: 4,
-    SEX: 5,
-    SAB: 6,
-};
-
-function timeToMinutes(time: string): number {
-    const [hora, minuto] = time.split(':').map(Number);
-    return hora * 60 + minuto;
-}
-
-function getStatusHoje(
-    horario: HorarioFuncionamentoDTO,
-): 'aberto' | 'fechado' | null {
-    const hoje = new Date();
-    const diaAtual = hoje.getDay();
-    const minutosAgora = hoje.getHours() * 60 + hoje.getMinutes();
-
-    if (DIA_SEMANA_INDEX[horario.dia_semana] !== diaAtual) return null;
-
-    const abertura = timeToMinutes(horario.hora_abertura);
-    const fechamento = timeToMinutes(horario.hora_fechamento);
-
-    return minutosAgora >= abertura && minutosAgora <= fechamento
-        ? 'aberto'
-        : 'fechado';
-}
-
-export default function Horarios({ horarios }: HorariosProps) {
+export default function TabelaHorarios({ horarios }: TabelaHorariosProps) {
     return (
         <div className="p-6 space-y-8">
             <section>
@@ -48,14 +17,14 @@ export default function Horarios({ horarios }: HorariosProps) {
 
                 <ul className="space-y-1">
                     {horarios.map((horario) => {
-                        const status = getStatusHoje(horario);
-                        const isHoje = status !== null;
+                        const status = obterStatusHoje(horario);
+                        const ehHoje = status !== null;
 
                         return (
                             <li
                                 key={horario.id}
                                 className={`flex justify-between items-center gap-2 py-1.5 text-sm ${
-                                    isHoje
+                                    ehHoje
                                         ? 'bg-green-300/15 font-semibold rounded-full px-3'
                                         : 'text-gray-600 px-3'
                                 }`}

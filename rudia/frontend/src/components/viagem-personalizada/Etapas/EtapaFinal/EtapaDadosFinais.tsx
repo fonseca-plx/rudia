@@ -15,11 +15,13 @@ import {
 import { Check, Lock, Unlock, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { z } from 'zod';
+import { buscarErrosPorEtapa } from '@/lib/buscar-erros';
 
 export default function EtapaDadosFinais() {
     const {
         state: { viagem, erros },
         atualizarAtributo,
+        atualizarEtapa,
         resetViagemPersonalizada,
         setErros,
         cleanErros,
@@ -45,19 +47,23 @@ export default function EtapaDadosFinais() {
             const resultado = CriarViagemRequestSchema.safeParse(viagem);
             if (!resultado.success) {
                 const treeErrors = z.treeifyError(resultado.error);
-                setErros(
-                    ErrosKeys.reduce(
-                        (acc, key) => {
-                            acc[key] =
-                                treeErrors.properties?.[key]?.errors ?? [];
-                            return acc;
-                        },
-                        {} as Record<
-                            keyof ViagemPersonalizadaStateDTO,
-                            string[]
-                        >,
-                    ),
-                );
+                const errosMapeados = Object.fromEntries(
+                    ErrosKeys.map((key) => [
+                        key,
+                        treeErrors.properties?.[key]?.errors ?? [],
+                    ]),
+                ) as Record<keyof ViagemPersonalizadaStateDTO, string[]>;
+
+                setErros(errosMapeados);
+
+                const errosPorEtapa = buscarErrosPorEtapa(errosMapeados);
+
+                const etapaComErro = Object.entries(errosPorEtapa).find(
+                    ([, erros]) => erros.length > 0,
+                )?.[0];
+
+                if (etapaComErro) atualizarEtapa(Number(etapaComErro));
+
                 return;
             }
 
@@ -72,7 +78,7 @@ export default function EtapaDadosFinais() {
             const destino = usuario?.username ? `/${usuario.username}` : '/';
             if (usuario?.username)
                 sessionStorage.setItem(sessionToastKey, toastKey);
-            
+
             router.push(destino);
         } catch (err) {
             // Centralizar a lógica de tratamento de erros

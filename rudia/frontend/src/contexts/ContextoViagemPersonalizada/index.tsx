@@ -3,12 +3,15 @@
 import {
     createContext,
     ReactNode,
+    useCallback,
     useContext,
     useEffect,
     useReducer,
 } from 'react';
 import {
+    FiltrosServico,
     IViagemPersonalizadaContextType,
+    OrdenacaoViagem,
     ViagemPersonalizadaState,
 } from './types';
 import { initialState, reducer } from './reducer';
@@ -24,53 +27,48 @@ export const ViagemPersonalizadaProvider = ({
 }) => {
     const [state, dispatch] = useReducer(reducer, initialState);
 
-    // Carregar o cache da viagem personalizada a cada refresh de tela
     useEffect(() => {
         if (typeof window === 'undefined') return;
-
         const cache = localStorage.getItem('viagem_personalizada');
-        if (cache) {
-            try {
-                const dados: ViagemPersonalizadaState = JSON.parse(cache);
-                if (dados) dispatch({ type: 'LOAD_CACHE', payload: dados });
-            } catch (err) {
-                console.error(`Error ao recarregar os dados em cache: ${err}`);
-            }
+        if (!cache) return;
+        try {
+            const dados: ViagemPersonalizadaState = JSON.parse(cache);
+            if (dados) dispatch({ type: 'LOAD_CACHE', payload: dados });
+        } catch (err) {
+            console.error(`Erro ao recarregar cache: ${err}`);
         }
     }, []);
 
-    // Salvar o cache da viagem personalizada a cada mudança de estado
     useEffect(() => {
-        if (typeof window === 'undefined') return;
-        localStorage.setItem('viagem_personalizada', JSON.stringify(state));
+        if (typeof window !== 'undefined')
+            localStorage.setItem('viagem_personalizada', JSON.stringify(state));
     }, [state]);
-
-    const atualizarAtributo: IViagemPersonalizadaContextType['atualizarAtributo'] =
-        (campo, valor) =>
-            dispatch({ type: 'ATUALIZAR_ATRIBUTO', payload: { campo, valor } });
-
-    const atualizarEtapa: IViagemPersonalizadaContextType['atualizarEtapa'] = (
-        payload,
-    ) => dispatch({ type: 'ATUALIZAR_ETAPA', payload });
-
-    const resetViagemPersonalizada: IViagemPersonalizadaContextType['resetViagemPersonalizada'] =
-        () => dispatch({ type: 'RESET_VIAGEM_PERSONALIZADA' });
-
-    const setErros: IViagemPersonalizadaContextType['setErros'] = (payload) =>
-        dispatch({ type: 'SET_ERROR', payload });
-
-    const cleanErros: IViagemPersonalizadaContextType['cleanErros'] = () =>
-        dispatch({ type: 'CLEAR_ERRORS' });
 
     return (
         <ViagemPersonalizadaContext.Provider
             value={{
                 state,
-                atualizarAtributo,
-                atualizarEtapa,
-                resetViagemPersonalizada,
-                setErros,
-                cleanErros,
+                atualizarAtributo: (campo, valor) =>
+                    dispatch({
+                        type: 'ATUALIZAR_ATRIBUTO',
+                        payload: { campo, valor },
+                    }),
+                resetEtapasServico: useCallback(
+                    () => dispatch({ type: 'RESET_ETAPAS_SERVICO' }),
+                    [dispatch],
+                ),
+                atualizarEtapa: (payload) =>
+                    dispatch({ type: 'ATUALIZAR_ETAPA', payload }),
+                resetViagemPersonalizada: () =>
+                    dispatch({ type: 'RESET_VIAGEM_PERSONALIZADA' }),
+                setErros: (payload) => dispatch({ type: 'SET_ERROR', payload }),
+                cleanErros: () => dispatch({ type: 'CLEAR_ERRORS' }),
+                setSearchBar: (payload) =>
+                    dispatch({ type: 'SET_SEARCH_BAR', payload }),
+                setOrdenacao: (payload: OrdenacaoViagem | null) =>
+                    dispatch({ type: 'SET_ORDENACAO', payload }),
+                setPaginacao: (payload: Partial<FiltrosServico['paginacao']>) =>
+                    dispatch({ type: 'SET_PAGINACAO', payload }),
             }}
         >
             {children}
@@ -84,6 +82,5 @@ export const useViagemPersonalizada = () => {
         throw new Error(
             'useViagemPersonalizada deve ser usado dentro de um <ViagemPersonalizadaProvider>',
         );
-
     return contexto;
 };
