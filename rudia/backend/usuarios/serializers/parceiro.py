@@ -6,6 +6,11 @@ import re
 
 class ParceiroRegistroSerializer(serializers.ModelSerializer):
     """Serializer para registro de Parceiros com proposta automática"""
+    cnpj = serializers.CharField(
+        required=True,
+        max_length=18
+    )
+
     password = serializers.CharField(
         write_only=True,
         required=True,

@@ -40,8 +40,7 @@ class ParceiroModelTest(TestCase):
 
     def test_save_sets_tipo_usuario_correctly(self):
         parceiro = Parceiro.objects.get(id=self.parceiro.id)
-        # corrigir acesso
-        self.assertEqual(Usuario.tipo_usuario, Usuario.TipoUsuario.PARCEIRO)
+        self.assertEqual(parceiro.tipo_usuario, Usuario.TipoUsuario.PARCEIRO)
 
     def test_meta_ordering(self):
         ordering = Parceiro._meta.ordering
