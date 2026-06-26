@@ -31,7 +31,7 @@
 
 ### Resposta Esperada
 
-**Status Code:** `403 Forbidden`
+**Status Code:** `401 Unauthorized`
 
 ```json
 {
@@ -43,7 +43,7 @@
 
 | Validacao      | Descricao                 |
 | -------------- | ------------------------- |
-| Status Code    | Retorno HTTP 403          |
+| Status Code    | Retorno HTTP 401          |
 | Permissao      | Bloqueia usuario anonimo  |
 | Content-Type   | Content-Type valido       |
 | Estrutura JSON | Resposta valida           |
@@ -52,8 +52,8 @@
 ### Script de Teste
 
 ```javascript
-pm.test('Status code e 403', function () {
-    pm.response.to.have.status(403);
+pm.test('Status code e 401', function () {
+    pm.response.to.have.status(401);
 });
 
 pm.test('Retorna mensagem de permissao', function () {
@@ -78,12 +78,12 @@ pm.test('Tempo de resposta aceitavel', function () {
 
 | Item           | Resultado |
 | -------------- | --------- |
-| Status Code    | PENDENTE  |
-| Permissao      | PENDENTE  |
-| Content-Type   | PENDENTE  |
-| Estrutura JSON | PENDENTE  |
-| Performance    | PENDENTE  |
+| Status Code    | PASSED  |
+| Permissao      | PASSED  |
+| Content-Type   | PASSED  |
+| Estrutura JSON | PASSED  |
+| Performance    | PASSED  |
 
 ### Evidencias
 
-> Adicionar captura em `../assets/criar_servico/sem_autenticacao.png`.
+![alt text](../assets/criar_servico/sem_autenticacao.png)

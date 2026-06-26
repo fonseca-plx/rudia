@@ -113,7 +113,7 @@
 | --------------------- | ---------------------------------------------- |
 | Status Code           | Retorno HTTP 201                               |
 | Campos Obrigatorios   | Verificar a existencia dos campos obrigatorios |
-| Servico Pendente      | Verificar que o campo `ativo` retorna `false`  |
+| Servico PASSED      | Verificar que o campo `ativo` retorna `false`  |
 | Content-Type          | Content-Type valido                            |
 | Estrutura JSON        | Resposta valida                                |
 | Performance           | Menor que 2000 ms                              |
@@ -143,7 +143,7 @@ pm.test('Resposta possui todos os campos obrigatorios', function () {
     pm.expect(servico.horarios_funcionamento).to.exist;
 });
 
-pm.test('Servico criado fica pendente de moderacao', function () {
+pm.test('Servico criado fica PASSED de moderacao', function () {
     const servico = pm.response.json();
     pm.expect(servico.ativo).to.eql(false);
 });
@@ -165,13 +165,13 @@ pm.test('Tempo de resposta aceitavel', function () {
 
 | Item                | Resultado |
 | ------------------- | --------- |
-| Status Code         | PENDENTE  |
-| Campos Obrigatorios | PENDENTE  |
-| Servico Pendente    | PENDENTE  |
-| Content-Type        | PENDENTE  |
-| Estrutura JSON      | PENDENTE  |
-| Performance         | PENDENTE  |
+| Status Code         | PASSED  |
+| Campos Obrigatorios | PASSED  |
+| Servico Pendente    | PASSED  |
+| Content-Type        | PASSED  |
+| Estrutura JSON      | PASSED  |
+| Performance         | PASSED  |
 
 ### Evidencias
 
-> Adicionar captura em `../assets/criar_servico/sucesso.png`.
+![alt text](../assets/criar_servico/sucesso.png)

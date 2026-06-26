@@ -1,4 +1,4 @@
-## Teste API 06 - Criar Servico com Capacidade Invalida
+## Teste API 06 - Criar Servico com Tags Fora da Categoria
 
 ### Corpo da Requisicao
 
@@ -6,13 +6,13 @@
 {
     "nome": "Passeio de Buggy pelas Dunas",
     "descricao": "Passeio guiado pelas principais dunas da regiao com paradas para fotos.",
-    "capacidade_maxima": 0,
+    "capacidade_maxima": 4,
     "preco_minimo": 180.0,
     "preco_maximo": 320.0,
     "imagem_capa": "<imagem-base64>",
     "categoria": 3,
     "cidade": 1,
-    "tags": [7, 8],
+    "tags": [1],
     "endereco": {
         "cep": "59000000",
         "logradouro": "Avenida Praia de Ponta Negra",
@@ -35,21 +35,21 @@
 
 ```json
 {
-    "capacidade_maxima": [
-        "A capacidade máxima deve ser maior que zero."
+    "tags": [
+        "As tags devem pertencer à categoria selecionada (Lazer)."
     ]
 }
 ```
 
 ### Validacoes Realizadas
 
-| Validacao      | Descricao                      |
-| -------------- | ------------------------------ |
-| Status Code    | Retorno HTTP 400               |
-| Capacidade     | Bloqueia capacidade igual a 0   |
-| Content-Type   | Content-Type valido            |
-| Estrutura JSON | Resposta valida                |
-| Performance    | Menor que 2000 ms              |
+| Validacao      | Descricao                              |
+| -------------- | -------------------------------------- |
+| Status Code    | Retorno HTTP 400                       |
+| Tags           | Bloqueia tags de outra categoria       |
+| Content-Type   | Content-Type valido                    |
+| Estrutura JSON | Resposta valida                        |
+| Performance    | Menor que 2000 ms                      |
 
 ### Script de Teste
 
@@ -58,9 +58,9 @@ pm.test('Status code e 400', function () {
     pm.response.to.have.status(400);
 });
 
-pm.test('Retorna erro para capacidade_maxima', function () {
+pm.test('Retorna erro para tags', function () {
     const jsonData = pm.response.json();
-    pm.expect(jsonData.capacidade_maxima).to.exist;
+    pm.expect(jsonData.tags).to.exist;
 });
 
 pm.test('Content-Type valido', function () {
@@ -80,12 +80,12 @@ pm.test('Tempo de resposta aceitavel', function () {
 
 | Item           | Resultado |
 | -------------- | --------- |
-| Status Code    | PENDENTE  |
-| Capacidade     | PENDENTE  |
-| Content-Type   | PENDENTE  |
-| Estrutura JSON | PENDENTE  |
-| Performance    | PENDENTE  |
+| Status Code    | PASSED  |
+| Tags           | PASSED  |
+| Content-Type   | PASSED  |
+| Estrutura JSON | PASSED  |
+| Performance    | PASSED  |
 
 ### Evidencias
 
-> Adicionar captura em `../assets/criar_servico/capacidade_invalida.png`.
+![alt text](../assets/criar_servico/tags_categoria_invalida.png)

@@ -53,12 +53,12 @@ pm.test('Tempo de resposta aceitavel', function () {
 
 | Item            | Resultado |
 | --------------- | --------- |
-| Status Code     | PENDENTE  |
-| Disponibilidade | PENDENTE  |
-| Content-Type    | PENDENTE  |
-| Estrutura JSON  | PENDENTE  |
-| Performance     | PENDENTE  |
+| Status Code     | PASSED  |
+| Disponibilidade | PASSED  |
+| Content-Type    | PASSED  |
+| Estrutura JSON  | PASSED  |
+| Performance     | PASSED  |
 
 ### Evidencias
 
-> Adicionar captura em `../assets/buscar_servico_id/buscar_servico_inativo.png`.
+![Captura de Tela](../assets/buscar_servico_id/buscar_servico_inativo.png)

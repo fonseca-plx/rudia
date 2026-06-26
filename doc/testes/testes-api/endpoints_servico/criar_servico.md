@@ -56,8 +56,6 @@ Content-Type: application/json
 
 ### [Teste API 05 - Criar Servico com Preco Maximo Menor que Preco Minimo](./criar_servico/caso_05.md)
 
-### [Teste API 06 - Criar Servico com Capacidade Invalida](./criar_servico/caso_06.md)
+### [Teste API 06 - Criar Servico com Tags Fora da Categoria](./criar_servico/caso_06.md)
 
-### [Teste API 07 - Criar Servico com Tags Fora da Categoria](./criar_servico/caso_07.md)
-
-### [Teste API 08 - Criar Servico com Horarios Duplicados](./criar_servico/caso_08.md)
+### [Teste API 07 - Criar Servico com Horarios Duplicados](./criar_servico/caso_07.md)

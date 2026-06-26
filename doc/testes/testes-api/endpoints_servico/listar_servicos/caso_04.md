@@ -64,12 +64,12 @@ pm.test('Tempo de resposta aceitavel', function () {
 
 | Item           | Resultado |
 | -------------- | --------- |
-| Status Code    | PENDENTE  |
-| Limite         | PENDENTE  |
-| Content-Type   | PENDENTE  |
-| Estrutura JSON | PENDENTE  |
-| Performance    | PENDENTE  |
+| Status Code    | PASSED  |
+| Limite         | PASSED  |
+| Content-Type   | PASSED  |
+| Estrutura JSON | PASSED  |
+| Performance    | PASSED  |
 
 ### Evidencias
 
-> Adicionar captura em `../assets/listar_servicos/listar_servicos_size_limite.png`.
+![Captura de Tela](<../assets/listar_servicos/listar_servicos_size_limite.png>)

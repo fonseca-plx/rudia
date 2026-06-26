@@ -64,12 +64,12 @@ pm.test('Tempo de resposta aceitavel', function () {
 
 | Item           | Resultado |
 | -------------- | --------- |
-| Status Code    | PENDENTE  |
-| Parametros     | PENDENTE  |
-| Content-Type   | PENDENTE  |
-| Estrutura JSON | PENDENTE  |
-| Performance    | PENDENTE  |
+| Status Code    | PASSED  |
+| Parametros     | PASSED  |
+| Content-Type   | PASSED  |
+| Estrutura JSON | PASSED  |
+| Performance    | PASSED  |
 
 ### Evidencias
 
-> Adicionar captura em `../assets/listar_servicos/listar_servicos_parametros_invalidos.png`.
+![Captura de Tela](../assets/listar_servicos/listar_servicos_parametros_invalidos.png)

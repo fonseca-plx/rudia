@@ -78,12 +78,12 @@ pm.test('Tempo de resposta aceitavel', function () {
 
 | Item           | Resultado |
 | -------------- | --------- |
-| Status Code    | PENDENTE  |
-| Permissao      | PENDENTE  |
-| Content-Type   | PENDENTE  |
-| Estrutura JSON | PENDENTE  |
-| Performance    | PENDENTE  |
+| Status Code    | PASSED  |
+| Permissao      | PASSED  |
+| Content-Type   | PASSED  |
+| Estrutura JSON | PASSED  |
+| Performance    | PASSED  |
 
 ### Evidencias
 
-> Adicionar captura em `../assets/criar_servico/usuario_nao_parceiro.png`.
+![alt text](../assets/criar_servico/usuario_nao_parceiro.png)

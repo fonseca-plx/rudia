@@ -79,12 +79,12 @@ pm.test('Tempo de resposta aceitavel', function () {
 
 | Item              | Resultado |
 | ----------------- | --------- |
-| Status Code       | PENDENTE  |
-| Campo Obrigatorio | PENDENTE  |
-| Content-Type      | PENDENTE  |
-| Estrutura JSON    | PENDENTE  |
-| Performance       | PENDENTE  |
+| Status Code       | PASSED  |
+| Campo Obrigatorio | PASSED  |
+| Content-Type      | PASSED  |
+| Estrutura JSON    | PASSED  |
+| Performance       | PASSED  |
 
 ### Evidencias
 
-> Adicionar captura em `../assets/criar_servico/sem_nome.png`.
+![alt text](../assets/criar_servico/sem_nome.png)
