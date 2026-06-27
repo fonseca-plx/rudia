@@ -3,7 +3,6 @@ name: CI/CD Frontend Rudiá
 on:
     push:
         branches:
-            - infra/configurando-ambiente-de-produção-do-frontend-e-pipeline-de-cd
             - main
             - hmg
     pull_request:
