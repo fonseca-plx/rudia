@@ -37,6 +37,8 @@ jobs:
           --health-retries 10
 
     env:
+      BACKEND_IMAGE_REPOSITORY: rudiacorporativo/rudia-be
+      NGINX_IMAGE_REPOSITORY: rudiacorporativo/rudia-nginx
       DEBUG: "0"
       DJANGO_SECRET_KEY: ci-only-not-for-production
       ALLOWED_HOSTS: localhost,127.0.0.1
@@ -98,14 +100,14 @@ jobs:
       - name: Push immutable images
         if: github.event_name != 'pull_request'
         run: |
-          docker tag rudia-backend:${{ github.sha }} ${{ secrets.DOCKERHUB_USERNAME }}/rudia-backend:${{ github.sha }}
-          docker tag rudia-nginx:${{ github.sha }} ${{ secrets.DOCKERHUB_USERNAME }}/rudia-nginx:${{ github.sha }}
-          docker push ${{ secrets.DOCKERHUB_USERNAME }}/rudia-backend:${{ github.sha }}
-          docker push ${{ secrets.DOCKERHUB_USERNAME }}/rudia-nginx:${{ github.sha }}
+          docker tag rudia-backend:${{ github.sha }} "${BACKEND_IMAGE_REPOSITORY}:${{ github.sha }}"
+          docker tag rudia-nginx:${{ github.sha }} "${NGINX_IMAGE_REPOSITORY}:${{ github.sha }}"
+          docker push "${BACKEND_IMAGE_REPOSITORY}:${{ github.sha }}"
+          docker push "${NGINX_IMAGE_REPOSITORY}:${{ github.sha }}"
           if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
             version="${GITHUB_REF_NAME#backend-v}"
-            docker tag rudia-backend:${{ github.sha }} ${{ secrets.DOCKERHUB_USERNAME }}/rudia-backend:"${version}"
-            docker tag rudia-nginx:${{ github.sha }} ${{ secrets.DOCKERHUB_USERNAME }}/rudia-nginx:"${version}"
-            docker push ${{ secrets.DOCKERHUB_USERNAME }}/rudia-backend:"${version}"
-            docker push ${{ secrets.DOCKERHUB_USERNAME }}/rudia-nginx:"${version}"
+            docker tag rudia-backend:${{ github.sha }} "${BACKEND_IMAGE_REPOSITORY}:${version}"
+            docker tag rudia-nginx:${{ github.sha }} "${NGINX_IMAGE_REPOSITORY}:${version}"
+            docker push "${BACKEND_IMAGE_REPOSITORY}:${version}"
+            docker push "${NGINX_IMAGE_REPOSITORY}:${version}"
           fi

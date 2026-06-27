@@ -2,7 +2,7 @@ name: rudia
 
 services:
   backend:
-    image: docker.io/${DOCKERHUB_USERNAME:-seu-usuario}/rudia-backend:${BACKEND_VERSION:-1.0.0}
+    image: docker.io/${BACKEND_IMAGE_REPOSITORY:-rudiacorporativo/rudia-be}:${BACKEND_VERSION:-1.0.0}
     restart: unless-stopped
     environment:
       DEBUG: "0"
@@ -34,7 +34,7 @@ services:
       - internal
 
   nginx:
-    image: docker.io/${DOCKERHUB_USERNAME:-seu-usuario}/rudia-nginx:${NGINX_VERSION:-1.0.0}
+    image: docker.io/${NGINX_IMAGE_REPOSITORY:-rudiacorporativo/rudia-nginx}:${NGINX_VERSION:-1.0.0}
     restart: unless-stopped
     environment:
       NGINX_HOST: ${API_HOST:-api.example.com}
