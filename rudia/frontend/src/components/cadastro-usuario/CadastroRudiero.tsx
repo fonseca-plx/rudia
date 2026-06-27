@@ -6,17 +6,20 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { UseFormReturn } from 'react-hook-form';
 import { RegistroRudieroRequestDTO } from '@/schemas/registro-rudiero.schema';
+import CaixaMensagem from '../common/CaixaMensagem/CaixaMensage';
 
 interface CadastroRudieroProps {
     voltar: () => void;
     handleSubmit: (data: RegistroRudieroRequestDTO) => void;
     form: UseFormReturn<RegistroRudieroRequestDTO>;
+    erro: string | null;
 }
 
 export default function CadastroRudiero({
     voltar,
     handleSubmit,
     form,
+    erro,
 }: CadastroRudieroProps) {
     const maxBirthDateCalculate = () => {
         const today = new Date();
@@ -36,6 +39,7 @@ export default function CadastroRudiero({
 
     return (
         <div className="flex grow items-center justify-center p-6 md:p-12 fade-in">
+            {erro && <CaixaMensagem mensagens={[erro]} status="ERRO" />}
             <Card className="w-full max-w-md bg-white p-8 md:p-10 rounded-2xl shadow-xl border border-gray-100">
                 <Button
                     variant="ghost"

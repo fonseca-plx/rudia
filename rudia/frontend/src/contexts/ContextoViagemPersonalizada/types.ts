@@ -1,5 +1,10 @@
 import { ViagemPersonalizadaStateDTO } from '@/schemas/viagem.schema';
 
+// Erros
+
+export type CampoErro = keyof ViagemPersonalizadaStateDTO;
+export type ErrosFormulario = Record<CampoErro, string[]>;
+
 // Ordenação
 
 export type OrdenacaoViagem =
@@ -39,7 +44,8 @@ export interface FiltrosServico {
 export interface ViagemPersonalizadaState {
     etapa: number;
     viagem: ViagemPersonalizadaStateDTO;
-    erros: Record<keyof ViagemPersonalizadaStateDTO, string[]>;
+    erros: ErrosFormulario;
+    serverErro: string[];
     filtrosServico: FiltrosServico;
 }
 
@@ -47,16 +53,15 @@ export interface ViagemPersonalizadaState {
 
 export interface IViagemPersonalizadaContextType {
     state: ViagemPersonalizadaState;
-    atualizarAtributo: <C extends keyof ViagemPersonalizadaStateDTO>(
+    atualizarAtributo: <C extends CampoErro>(
         campo: C,
         valor: ViagemPersonalizadaStateDTO[C],
     ) => void;
     resetEtapasServico: () => void;
     atualizarEtapa: (payload: number) => void;
     resetViagemPersonalizada: () => void;
-    setErros: (
-        payload: Record<keyof ViagemPersonalizadaStateDTO, string[]>,
-    ) => void;
+    setErros: (payload: ErrosFormulario) => void;
+    setServerErro: (payload: string[]) => void;
     cleanErros: () => void;
     setSearchBar: (valor: string) => void;
     setOrdenacao: (valor: OrdenacaoViagem | null) => void;
@@ -66,8 +71,7 @@ export interface IViagemPersonalizadaContextType {
 // Actions
 
 export type AtualizarAtributoActionType<
-    C extends keyof ViagemPersonalizadaStateDTO =
-        keyof ViagemPersonalizadaStateDTO,
+    C extends CampoErro = CampoErro,
 > = {
     type: 'ATUALIZAR_ATRIBUTO';
     payload: { campo: C; valor: ViagemPersonalizadaStateDTO[C] };
@@ -80,8 +84,12 @@ export type ViagemPersonalizadaAction =
     | { type: 'RESET_VIAGEM_PERSONALIZADA' }
     | { type: 'LOAD_CACHE'; payload: ViagemPersonalizadaState }
     | {
-          type: 'SET_ERROR';
-          payload: Record<keyof ViagemPersonalizadaStateDTO, string[]>;
+          type: 'SET_ERRORS';
+          payload: ErrosFormulario;
+      }
+    | {
+          type: 'SET_SERVER_ERROR';
+          payload: string[];
       }
     | { type: 'CLEAR_ERRORS' }
     | { type: 'SET_SEARCH_BAR'; payload: string }
@@ -90,7 +98,7 @@ export type ViagemPersonalizadaAction =
 
 // Helpers
 
-export const ErrosKeys: (keyof ViagemPersonalizadaStateDTO)[] = [
+export const ErrosKeys: CampoErro[] = [
     'nome',
     'descricao',
     'dias',

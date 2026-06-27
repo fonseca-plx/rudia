@@ -7,17 +7,20 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { formatarCNPJ } from '@/lib/formatacao';
 import { PropostaParceriaRequestDTO } from '@/schemas/proposta-parceria.schema';
+import CaixaMensagem from '../common/CaixaMensagem/CaixaMensage';
 
 interface CadastroParceiroProps {
     voltar: () => void;
     handleSubmit: (data: PropostaParceriaRequestDTO) => void;
     form: UseFormReturn<PropostaParceriaRequestDTO>;
+    erro: string | null;
 }
 
 export default function CadastroParceiro({
     voltar,
     handleSubmit,
     form,
+    erro
 }: CadastroParceiroProps) {
     const handleCNPJChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const formatted = formatarCNPJ(e.target.value);
@@ -29,6 +32,7 @@ export default function CadastroParceiro({
 
     return (
         <div className="flex grow items-center justify-center p-6 md:p-12 fade-in">
+            {erro && <CaixaMensagem mensagens={[erro]} status="ERRO" />}
             <Card className="w-full max-w-md bg-white p-8 md:p-10 rounded-2xl shadow-xl border border-gray-100">
                 <Button
                     variant="ghost"

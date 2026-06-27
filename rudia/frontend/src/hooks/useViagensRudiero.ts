@@ -18,8 +18,7 @@ export function useViagensRudiero(id: number) {
 
                 setViagens(resposta);
             } catch (err) {
-                console.error(err);
-                setErro('Ocorreu um erro ao buscar os seus serviços');
+                setErro('Ocorreu um erro ao buscar as suas viagens');
             } finally {
                 setCarregando(false);
             }

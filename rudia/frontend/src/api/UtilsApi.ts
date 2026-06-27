@@ -24,8 +24,6 @@ export const fetchPadrao = async <T>({
     const json = await response.json().catch(() => {});
 
     if (!response.ok) {
-        // DEBUG
-        console.error('Erro na API:', json);
         throw new ApiError(
             'Ocorreu um erro na requisição!',
             response.status,
@@ -37,9 +35,6 @@ export const fetchPadrao = async <T>({
 
     if (resultado) {
         if (!resultado.success) {
-            // DEBUG
-            console.error('Erro de Payload: ', resultado.error);
-            console.error('JSON:', json);
             throw new ApiError(
                 'A resposta da requisição está em formato irregular!',
                 400,

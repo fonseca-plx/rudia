@@ -29,46 +29,93 @@ export const ViagemPersonalizadaProvider = ({
 
     useEffect(() => {
         if (typeof window === 'undefined') return;
+
         const cache = localStorage.getItem('viagem_personalizada');
         if (!cache) return;
+
         try {
             const dados: ViagemPersonalizadaState = JSON.parse(cache);
-            if (dados) dispatch({ type: 'LOAD_CACHE', payload: dados });
-        } catch (err) {
-            console.error(`Erro ao recarregar cache: ${err}`);
+            dispatch({ type: 'LOAD_CACHE', payload: dados });
+        } catch (error) {
+            console.error(
+                'Erro ao carregar cache da viagem personalizada.',
+                error,
+            );
         }
     }, []);
 
     useEffect(() => {
-        if (typeof window !== 'undefined')
-            localStorage.setItem('viagem_personalizada', JSON.stringify(state));
+        if (typeof window === 'undefined') return;
+
+        localStorage.setItem(
+            'viagem_personalizada',
+            JSON.stringify(state),
+        );
     }, [state]);
 
     return (
         <ViagemPersonalizadaContext.Provider
             value={{
                 state,
+
                 atualizarAtributo: (campo, valor) =>
                     dispatch({
                         type: 'ATUALIZAR_ATRIBUTO',
                         payload: { campo, valor },
                     }),
+
                 resetEtapasServico: useCallback(
                     () => dispatch({ type: 'RESET_ETAPAS_SERVICO' }),
-                    [dispatch],
+                    [],
                 ),
+
                 atualizarEtapa: (payload) =>
-                    dispatch({ type: 'ATUALIZAR_ETAPA', payload }),
+                    dispatch({
+                        type: 'ATUALIZAR_ETAPA',
+                        payload,
+                    }),
+
                 resetViagemPersonalizada: () =>
-                    dispatch({ type: 'RESET_VIAGEM_PERSONALIZADA' }),
-                setErros: (payload) => dispatch({ type: 'SET_ERROR', payload }),
-                cleanErros: () => dispatch({ type: 'CLEAR_ERRORS' }),
+                    dispatch({
+                        type: 'RESET_VIAGEM_PERSONALIZADA',
+                    }),
+
+                setErros: (payload) =>
+                    dispatch({
+                        type: 'SET_ERRORS',
+                        payload,
+                    }),
+
+                setServerErro: (payload) =>
+                    dispatch({
+                        type: 'SET_SERVER_ERROR',
+                        payload,
+                    }),
+
+                cleanErros: () =>
+                    dispatch({
+                        type: 'CLEAR_ERRORS',
+                    }),
+
                 setSearchBar: (payload) =>
-                    dispatch({ type: 'SET_SEARCH_BAR', payload }),
+                    dispatch({
+                        type: 'SET_SEARCH_BAR',
+                        payload,
+                    }),
+
                 setOrdenacao: (payload: OrdenacaoViagem | null) =>
-                    dispatch({ type: 'SET_ORDENACAO', payload }),
-                setPaginacao: (payload: Partial<FiltrosServico['paginacao']>) =>
-                    dispatch({ type: 'SET_PAGINACAO', payload }),
+                    dispatch({
+                        type: 'SET_ORDENACAO',
+                        payload,
+                    }),
+
+                setPaginacao: (
+                    payload: Partial<FiltrosServico['paginacao']>,
+                ) =>
+                    dispatch({
+                        type: 'SET_PAGINACAO',
+                        payload,
+                    }),
             }}
         >
             {children}
@@ -78,9 +125,12 @@ export const ViagemPersonalizadaProvider = ({
 
 export const useViagemPersonalizada = () => {
     const contexto = useContext(ViagemPersonalizadaContext);
-    if (!contexto)
+
+    if (!contexto) {
         throw new Error(
             'useViagemPersonalizada deve ser usado dentro de um <ViagemPersonalizadaProvider>',
         );
+    }
+
     return contexto;
 };
