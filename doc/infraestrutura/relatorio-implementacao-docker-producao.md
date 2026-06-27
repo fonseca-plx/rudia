@@ -3,7 +3,8 @@
 **Projeto:** Rudia  
 **Escopo:** Backend Django, Gunicorn, Nginx, PostgreSQL e automação de imagens  
 **Data:** 21 de junho de 2026  
-**Status:** Implementação concluída e validada localmente; publicação e implantação não executadas
+**Status:** Implementação concluída e validada localmente; suíte Django corrigida;
+publicação e implantação não executadas
 
 ## 1. Objetivo
 
@@ -424,7 +425,25 @@ restrita ou Azure Bastion. As portas 8000 e 5432 não devem ser abertas.
 | `nginx -t` com certificado temporário | Aprovado |
 | Testes dos health checks | 3 testes aprovados |
 | Testes dos health checks dentro da imagem | 3 testes aprovados |
-| Suíte Django completa | 204 executados; 14 falhas e 2 erros preexistentes |
+| Suíte Django completa | 219 testes aprovados após correções da suíte |
+
+Após a implementação inicial do ambiente Docker, a suíte completa ainda
+registrava falhas preexistentes fora do escopo de infraestrutura. Em 27 de
+junho de 2026, essas pendências foram tratadas para desbloquear a validação do
+pipeline de imagens:
+
+- inclusão de `python-dateutil` nas dependências do backend;
+- normalização de cálculos monetários e conversão de `Decimal` em serializers;
+- validação de capacidade máxima em serviços;
+- validações de nome, descrição e visibilidade na criação de viagens;
+- validações de nome, username, senha forte e data de nascimento em usuários;
+- aceitação e normalização de CNPJ formatado no cadastro de parceiros;
+- correção de teste de parceiro que comparava atributo da classe em vez da
+  instância.
+
+A verificação local de migrações indicou `No changes detected`, pois as
+alterações foram feitas em validações, serializers, dependências e testes, sem
+alteração de schema do banco.
 
 O `check --deploy` também foi executado e retornou três avisos esperados no
 ambiente local:
@@ -438,20 +457,11 @@ depois da validação do HTTPS.
 
 ## 15. Pendências conhecidas
 
-A suíte completa revelou problemas anteriores e fora do escopo desta
-implementação:
+As pendências anteriores da suíte Django foram corrigidas. O pipeline pode
+agora avançar para a validação completa de teste, build, scan e publicação de
+imagens.
 
-- dependência `python-dateutil` utilizada por teste, mas ausente de
-  `requirements.txt`;
-- divergências entre validações esperadas pelos testes e os models/serializers;
-- tratamento inconsistente de valores monetários e `Decimal`;
-- validações ausentes para nome, username, senha, datas e campos de viagem;
-- divergências nos testes de parceiro e CNPJ.
-
-Como o pipeline executa a suíte completa antes do build e do push, essas
-falhas impedem corretamente a publicação automática até serem corrigidas.
-
-Também permanecem como ações externas:
+Permanecem como ações externas para a implantação em nuvem:
 
 1. cadastrar `DOCKERHUB_USERNAME` e `DOCKERHUB_TOKEN` no GitHub;
 2. definir domínio e DNS da API;
@@ -470,6 +480,6 @@ superfície exposta, enquanto health checks, secrets por arquivo, scans de
 imagem, limites de recursos e rollback documentado tornam o processo de
 implantação mais seguro e operacionalmente previsível.
 
-A infraestrutura está pronta para a próxima etapa: corrigir a suíte legada,
-configurar os secrets externos, publicar as imagens no Docker Hub e validar o
-deploy em staging antes da Azure VM de produção.
+A infraestrutura está pronta para a próxima etapa: validar o workflow GitHub
+Actions, configurar os secrets externos, publicar as imagens no Docker Hub e
+validar o deploy em staging antes da Azure VM de produção.
