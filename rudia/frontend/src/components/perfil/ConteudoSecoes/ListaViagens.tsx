@@ -30,12 +30,14 @@ export default function ListaViagens({ usuarioId }: ListaViagensProps) {
             </div>
         );
 
-    const dadosCards = viagens?.map((viagem) => ({
-        id: viagem.id,
-        imagem: '/imagens/informativos/comunidade.png',
-        nome: viagem.nome,
-        preco: viagem.orcamento_total,
-    })) satisfies DadosCard[] | undefined;
+    const dadosCards = Array.isArray(viagens)
+        ? (viagens?.map((viagem) => ({
+              id: viagem.id,
+              imagem: '/imagens/informativos/comunidade.png',
+              nome: viagem.nome,
+              preco: viagem.orcamento_total,
+          })) satisfies DadosCard[] | undefined)
+        : undefined;
 
     return (
         <>

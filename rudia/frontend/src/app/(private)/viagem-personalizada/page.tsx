@@ -7,14 +7,16 @@ import { buscarErrosPorEtapa } from '@/lib/buscar-erros';
 
 export default function PaginaCriarViagemPersonalizada() {
     const {
-        state: { etapa, erros },
+        state: { etapa, erros, serverErro },
     } = useViagemPersonalizada();
 
     return (
         <>
             <IndicadorEtapas />
             <CaixaMensagem
-                mensagens={buscarErrosPorEtapa(erros)[etapa]}
+                mensagens={
+                    buscarErrosPorEtapa({ ...erros, server: serverErro })[etapa]
+                }
                 status="ERRO"
             />
             <ConteudoEtapaAtual />

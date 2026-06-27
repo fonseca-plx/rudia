@@ -17,6 +17,9 @@ import { useAutenticacao } from '@/contexts/ContextoAutenticacao';
 import { ReactNode, useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { UsuarioTypeDTO } from '@/schemas/autenticacao.schema';
+import Logo from '@/components/common/Logo/Logo';
+import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 
 export default function UserProfilePage() {
     const { usuario, carregando } = useAutenticacao();
@@ -54,10 +57,17 @@ export default function UserProfilePage() {
             </div>
         ),
         USUARIO_NÃO_ENCONTRADO: (
-            <div className="flex justify-center items-center w-full h-screen">
+            <div className="flex flex-col justify-center items-center w-full h-screen space-y-10">
+                <Logo width={200} height={200} />
                 <h1 className="text-2xl">
-                    Não Foi Possivel Carregar as Informações do Usuário Logado
+                    Não foi possivel acessar esse perfil!
                 </h1>
+                <Link
+                    href="/"
+                    className="flex items-center gap-2 bg-amber-600 text-white p-4 rounded-md shadow-md"
+                >
+                    <ArrowLeft className="size-6" /> Voltar para Home
+                </Link>
             </div>
         ),
     };

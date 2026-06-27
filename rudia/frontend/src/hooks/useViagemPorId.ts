@@ -25,8 +25,7 @@ export function useViagemPorId(id: number | null) {
 
                 setViagem(resposta.viagem);
             } catch (err) {
-                console.error(err);
-                setErro('Ocorreu um erro ao buscar o serviço');
+                setErro('Ocorreu um erro ao buscar a viagem');
             } finally {
                 setCarregando(false);
             }

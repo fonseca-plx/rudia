@@ -16,6 +16,8 @@ import { Check, Lock, Unlock, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { z } from 'zod';
 import { buscarErrosPorEtapa } from '@/lib/buscar-erros';
+import { ApiError } from '@/api/ApiError';
+import { criarErrosVazios } from '@/contexts/ContextoViagemPersonalizada/reducer';
 
 export default function EtapaDadosFinais() {
     const {
@@ -24,6 +26,7 @@ export default function EtapaDadosFinais() {
         atualizarEtapa,
         resetViagemPersonalizada,
         setErros,
+        setServerErro,
         cleanErros,
     } = useViagemPersonalizada();
 
@@ -32,13 +35,25 @@ export default function EtapaDadosFinais() {
     const toastKey = 'viagem-salva';
     const sessionToastKey = 'rudia-toast';
 
-    const { carregando, erro, salvar: salvarViagem } = useSalvarViagem();
+    const { carregando, salvar: salvarViagem } = useSalvarViagem();
 
     const { nome, descricao, visibilidade } = viagem;
 
     const VisibilidadeType: Record<VisibilidadeTypeDTO, VisibilidadeTypeDTO> = {
         PUBLICO: 'PUBLICO',
         PRIVADO: 'PRIVADO',
+    };
+
+    const irParaErro = (
+        erros: Record<keyof ViagemPersonalizadaStateDTO | 'server', string[]>,
+    ) => {
+        const errosPorEtapa = buscarErrosPorEtapa(erros);
+
+        const etapaComErro = Object.entries(errosPorEtapa).find(
+            ([, erros]) => erros.length > 0,
+        )?.[0];
+
+        if (etapaComErro) atualizarEtapa(Number(etapaComErro));
     };
 
     const salvar = async () => {
@@ -55,23 +70,13 @@ export default function EtapaDadosFinais() {
                 ) as Record<keyof ViagemPersonalizadaStateDTO, string[]>;
 
                 setErros(errosMapeados);
-
-                const errosPorEtapa = buscarErrosPorEtapa(errosMapeados);
-
-                const etapaComErro = Object.entries(errosPorEtapa).find(
-                    ([, erros]) => erros.length > 0,
-                )?.[0];
-
-                if (etapaComErro) atualizarEtapa(Number(etapaComErro));
-
+                irParaErro({ ...errosMapeados, server: [] });
                 return;
             }
 
             cleanErros();
 
-            const resposta = await salvarViagem(resultado.data);
-
-            if (!resposta || erro) throw new Error(erro ?? 'Erro ao salvar');
+            await salvarViagem(resultado.data);
 
             descartar();
 
@@ -81,8 +86,23 @@ export default function EtapaDadosFinais() {
 
             router.push(destino);
         } catch (err) {
-            // Centralizar a lógica de tratamento de erros
-            console.error('Erro ao criar viagem:', err);
+            if (err instanceof ApiError) {
+                if (err.status === 400) {
+                    const erros = err.data as Record<
+                        keyof ViagemPersonalizadaStateDTO,
+                        string[]
+                    >;
+
+                    setErros(erros);
+                    irParaErro({ ...erros, server: [] });
+
+                    return;
+                }
+            }
+
+            setServerErro([
+                'Estamos enfrentando problemas para salvar sua viagem!',
+            ]);
         }
     };
 
@@ -97,12 +117,13 @@ export default function EtapaDadosFinais() {
                     <Input
                         placeholder="Nome da Viagem"
                         value={nome}
-                        className="
+                        className={`
                             my-0
                             px-4 py-5
                             border border-muted-foreground
                             focus-visible:outline-none focus-visible:ring-0 focus-visible:border-muted-foreground
-                        "
+                            ${erros.nome.length > 0 && 'border-red-600'}
+                        `}
                         onChange={(e) =>
                             atualizarAtributo('nome', e.target.value)
                         }
@@ -117,12 +138,13 @@ export default function EtapaDadosFinais() {
                     <Textarea
                         placeholder="Descrição da Viagem"
                         value={descricao}
-                        className="
+                        className={`
                             min-h-64
                             px-4 py-3
                             border border-muted-foreground
                             focus-visible:outline-none focus-visible:ring-0 focus-visible:border-muted-foreground
-                        "
+                            ${erros.nome.length > 0 && 'border-red-600'}
+                        `}
                         onChange={(e) =>
                             atualizarAtributo('descricao', e.target.value)
                         }

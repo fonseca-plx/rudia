@@ -2,10 +2,16 @@ name: CI/CD Frontend Rudiá
 
 on:
     push:
-        branches: ['main', 'hmg']
-
+        branches:
+            - main
+            - hmg
     pull_request:
-        branches: ['main', 'hmg']
+        branches:
+            - main
+            - hmg
+
+env:
+    IMAGE_NAME: rudiacorporativo/rudia-fe
 
 defaults:
     run:
@@ -15,18 +21,15 @@ jobs:
     validate:
         name: Validate Frontend
         runs-on: ubuntu-24.04
-
         steps:
             - name: Checkout do código
               uses: actions/checkout@v4
 
-            # PNPM Setup
             - name: Instalar pnpm
               uses: pnpm/action-setup@v4
               with:
                   version: 9
 
-            # Node Setup
             - name: Configurar Node.js
               uses: actions/setup-node@v4
               with:
@@ -34,47 +37,26 @@ jobs:
                   cache: pnpm
                   cache-dependency-path: ./rudia/frontend/pnpm-lock.yaml
 
-            # Dependencies
             - name: Instalar dependências
               run: pnpm install --frozen-lockfile
 
-            # Lint
             - name: Executar lint
               run: pnpm run lint
 
-            # Next.js Build Validation
             - name: Validar build do Next.js
               run: pnpm run build
 
     build-and-push-image:
         name: Build and Push Docker Image
-
         runs-on: ubuntu-24.04
-
         needs: validate
-
-        # Executa SOMENTE em push
         if: github.event_name == 'push'
-
         permissions:
             contents: read
-
         steps:
             - name: Checkout do código
               uses: actions/checkout@v4
 
-            # Docker Hub Login
-            - name: Login no Docker Hub
-              uses: docker/login-action@v3
-              with:
-                  username: ${{ secrets.DOCKERHUB_USERNAME }}
-                  password: ${{ secrets.DOCKERHUB_TOKEN }}
-
-            # Buildx
-            - name: Configurar Docker Buildx
-              uses: docker/setup-buildx-action@v3
-
-            # Docker Metadata
             - name: Extrair metadados da imagem
               id: meta
               uses: docker/metadata-action@v5
@@ -84,15 +66,41 @@ jobs:
                       type=raw,value=latest
                       type=sha,prefix=sha-
 
-            # Build and Push
-            - name: Build and Push da imagem Docker
-              uses: docker/build-push-action@v5
+            - name: Login no Docker Hub
+              uses: docker/login-action@v3
+              with:
+                  username: ${{ secrets.DOCKERHUB_USERNAME }}
+                  password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+            - name: Configurar Docker Buildx
+              uses: docker/setup-buildx-action@v3
+
+            - name: Build e Push da imagem Docker
+              uses: docker/build-push-action@v6
               with:
                   context: ./rudia/frontend
                   file: ./rudia/frontend/Dockerfile
                   push: true
                   tags: ${{ steps.meta.outputs.tags }}
-
-                  # Cache do GitHub Actions
                   cache-from: type=gha
                   cache-to: type=gha,mode=max
+
+    deploy:
+        name: Deploy na VM
+        runs-on: ubuntu-24.04
+        needs: build-and-push-image
+        if: github.event_name == 'push'
+        steps:
+            - name: Deploy via SSH na VM
+              uses: appleboy/ssh-action@v1.0.3
+              with:
+                  host: ${{ secrets.VM_HOST_FE }}
+                  username: ${{ secrets.VM_USER_FE }}
+                  key: ${{ secrets.VM_SSH_KEY_FE }}
+                  command_timeout: 5m
+                  script: |
+                      set -euo pipefail
+                      cd ~/rudia
+                      docker compose pull frontend
+                      docker compose up -d --no-deps --remove-orphans frontend
+                      docker image prune -f

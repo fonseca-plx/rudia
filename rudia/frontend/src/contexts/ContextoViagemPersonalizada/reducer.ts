@@ -5,8 +5,8 @@ import {
     ViagemPersonalizadaState,
 } from './types';
 
-const criarErrosVazios = (): ViagemPersonalizadaState['erros'] =>
-    ErrosKeys.reduce<ViagemPersonalizadaState['erros']>(
+export const criarErrosVazios = (): ViagemPersonalizadaState['erros'] =>
+    ErrosKeys.reduce(
         (acc, key) => {
             acc[key] = [];
             return acc;
@@ -17,7 +17,10 @@ const criarErrosVazios = (): ViagemPersonalizadaState['erros'] =>
 const initialFiltros: FiltrosServico = {
     search: '',
     ordenacao: null,
-    paginacao: { page: 1, size: 3 },
+    paginacao: {
+        page: 1,
+        size: 3,
+    },
 };
 
 const initialServicos = {
@@ -40,6 +43,7 @@ export const initialState: ViagemPersonalizadaState = {
         ...initialServicos,
     },
     erros: criarErrosVazios(),
+    serverErro: [],
     filtrosServico: initialFiltros,
 };
 
@@ -56,6 +60,7 @@ export const reducer = (
                     [action.payload.campo]: action.payload.valor,
                 },
             };
+
         case 'RESET_ETAPAS_SERVICO':
             return {
                 ...state,
@@ -64,28 +69,49 @@ export const reducer = (
                     ...initialServicos,
                 },
             };
+
         case 'ATUALIZAR_ETAPA':
             return {
                 ...state,
-                filtrosServico: initialFiltros,
                 etapa: action.payload,
+                filtrosServico: initialFiltros,
             };
+
         case 'RESET_VIAGEM_PERSONALIZADA':
             return initialState;
+
         case 'LOAD_CACHE':
             return {
                 ...initialState,
                 ...action.payload,
-                viagem: { ...initialState.viagem, ...action.payload.viagem },
-                erros: criarErrosVazios(),
-                filtrosServico: {
-                    ...initialFiltros,
+                viagem: {
+                    ...initialState.viagem,
+                    ...action.payload.viagem,
                 },
+                erros: criarErrosVazios(),
+                serverErro: [],
+                filtrosServico: initialFiltros,
             };
-        case 'SET_ERROR':
-            return { ...state, erros: action.payload };
+
+        case 'SET_ERRORS':
+            return {
+                ...state,
+                erros: action.payload,
+            };
+
+        case 'SET_SERVER_ERROR':
+            return {
+                ...state,
+                serverErro: action.payload,
+            };
+
         case 'CLEAR_ERRORS':
-            return { ...state, erros: criarErrosVazios() };
+            return {
+                ...state,
+                erros: criarErrosVazios(),
+                serverErro: [],
+            };
+
         case 'SET_SEARCH_BAR':
             return {
                 ...state,
@@ -95,6 +121,7 @@ export const reducer = (
                     paginacao: initialFiltros.paginacao,
                 },
             };
+
         case 'SET_ORDENACAO':
             return {
                 ...state,
@@ -104,6 +131,7 @@ export const reducer = (
                     paginacao: initialFiltros.paginacao,
                 },
             };
+
         case 'SET_PAGINACAO':
             return {
                 ...state,
@@ -115,6 +143,7 @@ export const reducer = (
                     },
                 },
             };
+
         default:
             return state;
     }

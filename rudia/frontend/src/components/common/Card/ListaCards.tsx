@@ -35,7 +35,7 @@ export default function ListaCards({
         );
     }
 
-    if (dadosCards?.length === 0) {
+    if (!dadosCards || dadosCards.length === 0) {
         return (
             <p className="text-muted-foreground text-center text-2xl w-full">
                 {notFoundMessage}
