@@ -101,7 +101,7 @@ jobs:
                   command_timeout: 5m
                   script: |
                       set -euo pipefail
-                      cd /rudia
+                      cd ~/rudia
                       docker compose pull frontend
                       docker compose up -d --no-deps --remove-orphans frontend
                       docker image prune -f
