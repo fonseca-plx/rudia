@@ -25,8 +25,6 @@ export default function Header() {
                         <ActiveLink href="/viagem-personalizada">
                             Criar Viagem
                         </ActiveLink>
-                        <ActiveLink href="#">Descobrir</ActiveLink>
-                        <ActiveLink href="#">Comunidade</ActiveLink>
                     </nav>
                 </div>
 

@@ -3,10 +3,9 @@ name: CI/CD Frontend Rudiá
 on:
     push:
         branches:
+            - infra/configurando-ambiente-de-produção-do-frontend-e-pipeline-de-cd
             - main
             - hmg
-        tags:
-            - 'v*.*.*'
     pull_request:
         branches:
             - main
@@ -59,18 +58,14 @@ jobs:
             - name: Checkout do código
               uses: actions/checkout@v4
 
-            # Se for uma tag semântica (v1.2.3), inclui ela junto com :latest.
-            # Se for push de branch, sobe apenas :latest.
-            - name: Definir tags da imagem
-              id: tags
-              run: |
-                  IMAGE="${{ env.IMAGE_NAME }}"
-                  if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
-                    SEMVER="${GITHUB_REF_NAME#v}"
-                    echo "TAGS=${IMAGE}:${SEMVER},${IMAGE}:latest" >> $GITHUB_OUTPUT
-                  else
-                    echo "TAGS=${IMAGE}:latest" >> $GITHUB_OUTPUT
-                  fi
+            - name: Extrair metadados da imagem
+              id: meta
+              uses: docker/metadata-action@v5
+              with:
+                  images: rudiacorporativo/rudia-fe
+                  tags: |
+                      type=raw,value=latest
+                      type=sha,prefix=sha-
 
             - name: Login no Docker Hub
               uses: docker/login-action@v3
@@ -87,7 +82,7 @@ jobs:
                   context: ./rudia/frontend
                   file: ./rudia/frontend/Dockerfile
                   push: true
-                  tags: ${{ steps.tags.outputs.TAGS }}
+                  tags: ${{ steps.meta.outputs.tags }}
                   cache-from: type=gha
                   cache-to: type=gha,mode=max
 
