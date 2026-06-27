@@ -1,0 +1,64 @@
+## Teste API 03 - Buscar Servico com ID Inexistente
+
+### Parametros da URL
+
+#### `/api/servicos/999999/`
+
+### Resposta Esperada
+
+**Status Code:** `404 Not Found`
+
+```json
+{
+    "error": "Serviço com id 999999 não encontrado."
+}
+```
+
+### Validacoes Realizadas
+
+| Validacao      | Descricao                       |
+| -------------- | ------------------------------- |
+| Status Code    | Retorno HTTP 404                |
+| Mensagem       | Informa servico nao encontrado  |
+| Content-Type   | Content-Type valido             |
+| Estrutura JSON | Resposta valida                 |
+| Performance    | Menor que 2000 ms               |
+
+### Script de Teste
+
+```javascript
+pm.test('Status code e 404', function () {
+    pm.response.to.have.status(404);
+});
+
+pm.test('Retorna mensagem de servico nao encontrado', function () {
+    const jsonData = pm.response.json();
+    pm.expect(jsonData.error).to.include('Servico com id');
+});
+
+pm.test('Content-Type valido', function () {
+    pm.response.to.have.header('Content-Type', 'application/json');
+});
+
+pm.test('Resposta e JSON valido', function () {
+    pm.response.to.have.jsonBody();
+});
+
+pm.test('Tempo de resposta aceitavel', function () {
+    pm.expect(pm.response.responseTime).to.be.below(2000);
+});
+```
+
+### Resultado Obtido
+
+| Item           | Resultado |
+| -------------- | --------- |
+| Status Code    | PASSED  |
+| Mensagem       | PASSED  |
+| Content-Type   | PASSED  |
+| Estrutura JSON | PASSED  |
+| Performance    | PASSED  |
+
+### Evidencias
+
+![Captura de Tela](../assets/buscar_servico_id/buscar_servico_id_inexistente.png)

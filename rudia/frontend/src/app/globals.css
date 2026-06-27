@@ -140,3 +140,7 @@
   max-height: 100vh !important;
   color: #120f3d;
 }
+
+.theme {
+  background-color: var(--background);
+}

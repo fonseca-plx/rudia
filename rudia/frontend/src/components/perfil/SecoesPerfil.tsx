@@ -12,7 +12,7 @@ export function SecoesPerfil({ secoes }: SecoesPerfilProps) {
 
     return (
         <section
-            className="px-6 md:px-16 lg:px-36 mt-8"
+            className="px-6 md:px-16 lg:px-42 mt-8"
             aria-label="Conteúdo do perfil"
         >
             <nav aria-label="Seções do perfil">
