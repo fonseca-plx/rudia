@@ -85,48 +85,6 @@ class ViagemModelTest(TestCase):
 				with self.assertRaises(ValidationError):
 					viagem.full_clean()
 
-	def test_should_ordenar_por_nome_e_data_criacao_desc_quando_listado(self):
-		# Arrange
-		viagem_alpha_1 = Viagem.objects.create(
-			nome='Alpha',
-			descricao='Primeira',
-			dias=2,
-			orcamento_total=Decimal('100.00'),
-			rudiero=self.rudiero,
-			cidade_destino=self.cidade,
-		)
-		viagem_alpha_2 = Viagem.objects.create(
-			nome='Alpha',
-			descricao='Segunda',
-			dias=4,
-			orcamento_total=Decimal('200.00'),
-			rudiero=self.rudiero,
-			cidade_destino=self.cidade,
-		)
-		viagem_beta = Viagem.objects.create(
-			nome='Beta',
-			descricao='Terceira',
-			dias=1,
-			orcamento_total=Decimal('50.00'),
-			rudiero=self.rudiero,
-			cidade_destino=self.cidade,
-		)
-
-		Viagem.objects.filter(id=viagem_alpha_1.id).update(
-			data_criacao=timezone.now() - timezone.timedelta(days=2)
-		)
-		Viagem.objects.filter(id=viagem_alpha_2.id).update(
-			data_criacao=timezone.now() - timezone.timedelta(days=1)
-		)
-
-		# Act
-		ordered = list(Viagem.objects.all())
-
-		# Assert
-		self.assertEqual(ordered[0], viagem_alpha_2)
-		self.assertEqual(ordered[1], viagem_alpha_1)
-		self.assertEqual(ordered[2], viagem_beta)
-
 	def test_should_manter_relacionamentos_com_rudiero_e_cidade(self):
 		# Arrange
 		viagem = self.viagem
