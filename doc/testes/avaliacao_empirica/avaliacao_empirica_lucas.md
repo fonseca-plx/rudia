@@ -1,8 +1,8 @@
 ## Entrevista de Teste de Usabilidade (Avaliação Empírica)
 
 > **Nome do Projeto:** Rudiá \
-> **Modalidade:** Remoto \
-> **Ferramenta Utilizada:** Google Meet \
+> **Modalidade:** Presencial \
+> **Ferramenta Utilizada:** Computador \
 > **Data da Entrevista:** 28/06/2026 \
 > **Condutor:** Lucas Tales \
 > **Recrutador:** Marcos Alexandre
@@ -35,7 +35,7 @@
 
 > **Nome:** Levi Bernardo \
 > **Perfil Classificado:** INDIFERENTE \
-> **Familiaridade com o Sistema:** _Escolhe um entre: PRIMEIRO CONTATO
+> **Familiaridade com o Sistema:** PRIMEIRO CONTATO
 
 ---
 
