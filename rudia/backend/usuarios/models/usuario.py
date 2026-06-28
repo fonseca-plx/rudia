@@ -1,4 +1,5 @@
 from django.db import models
+from django.core.exceptions import ValidationError
 from django.contrib.auth.models import AbstractUser, UserManager
 
 class UsuarioManager(UserManager):
@@ -43,6 +44,22 @@ class Usuario(AbstractUser):
 
     def __str__(self) -> str:
         return f'@{self.username} ({self.get_tipo_usuario_display()})'
+
+    def clean(self):
+        super().clean()
+        errors = {}
+
+        if self.nome and len(self.nome) < 3:
+            errors['nome'] = 'O nome deve ter pelo menos 3 caracteres.'
+
+        if self.username:
+            if len(self.username) < 5:
+                errors['username'] = 'O username deve ter pelo menos 5 caracteres.'
+            elif len(self.username) > 15:
+                errors['username'] = 'O username deve ter no máximo 15 caracteres.'
+
+        if errors:
+            raise ValidationError(errors)
     
     class Meta:
         db_table = 'usuario'

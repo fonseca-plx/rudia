@@ -53,7 +53,7 @@ class ServicoCreateSerializer(serializers.ModelSerializer):
         
         # Valida capacidade
         capacidade_maxima = data.get('capacidade_maxima')
-        if capacidade_maxima and capacidade_maxima <= 0:
+        if capacidade_maxima is not None and capacidade_maxima <= 0:
             raise serializers.ValidationError({
                 'capacidade_maxima': 'A capacidade máxima deve ser maior que zero.'
             })
