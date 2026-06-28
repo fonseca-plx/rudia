@@ -265,6 +265,20 @@ Como o certificado é autoassinado, o App Service Next.js e os demais clientes
 precisam confiar explicitamente nele. A validação TLS não deve ser desabilitada
 globalmente com `NODE_TLS_REJECT_UNAUTHORIZED=0`.
 
+Em staging, enquanto o domínio público ainda não estiver registrado, o ambiente
+pode ser publicado diretamente pelo IP público da VM. Nesse caso, use o IP como
+identificador principal do certificado e também como `API_HOST`:
+
+```bash
+./scripts/generate-self-signed-cert.sh 203.0.113.10 203.0.113.10 /opt/rudia/certs
+```
+
+O certificado gerado conterá o IP no SAN, permitindo validar a API em
+`https://203.0.113.10/`. Como o certificado continuará autoassinado, navegadores
+e clientes HTTP precisarão aceitar ou confiar explicitamente nesse certificado.
+O HSTS deve permanecer desabilitado em staging sem domínio, com
+`SECURE_HSTS_SECONDS=0`.
+
 ## 10. Docker Compose de produção
 
 ### 10.1 Backend
@@ -301,15 +315,34 @@ As principais variáveis são:
 
 | Variável | Uso |
 |---|---|
-| `DOCKERHUB_USERNAME` | Namespace das imagens no Docker Hub |
+| `BACKEND_IMAGE_REPOSITORY` | Repositório da imagem Backend no Docker Hub |
+| `NGINX_IMAGE_REPOSITORY` | Repositório da imagem Nginx no Docker Hub |
 | `BACKEND_VERSION` | Tag imutável do backend |
 | `NGINX_VERSION` | Tag imutável do Nginx |
 | `RUDIA_ROOT` | Diretório persistente na VM |
-| `API_HOST` | Domínio público da API |
+| `API_HOST` | Domínio ou IP público da API |
 | `FRONTEND_ORIGIN` | Origem HTTPS autorizada no CORS |
 | `POSTGRES_DB` | Nome do banco |
 | `POSTGRES_USER` | Usuário do banco |
 | `SECURE_HSTS_SECONDS` | Tempo de HSTS, inicialmente zero |
+
+Para staging sem domínio, um `.env` mínimo pode usar o IP público da VM:
+
+```env
+BACKEND_IMAGE_REPOSITORY=rudiacorporativo/rudia-be
+NGINX_IMAGE_REPOSITORY=rudiacorporativo/rudia-nginx
+BACKEND_VERSION=1.0.0
+NGINX_VERSION=1.0.0
+RUDIA_ROOT=/opt/rudia
+API_HOST=203.0.113.10
+FRONTEND_ORIGIN=https://frontend-staging.example.com
+POSTGRES_DB=rudia
+POSTGRES_USER=rudia
+SECURE_HSTS_SECONDS=0
+```
+
+Quando o domínio definitivo for registrado, `API_HOST` deve ser atualizado para
+o domínio da API e um novo certificado deve ser emitido para esse nome.
 
 ## 11. Pipeline de imagens
 
@@ -356,6 +389,26 @@ docker compose run --rm backend cp -an /opt/rudia-media-seed/. /app/media/
 docker compose up -d backend nginx
 docker compose ps
 curl --cacert certs/rudia.crt https://api.example.com/health/ready/
+```
+
+Para staging de demonstração, os dados fictícios podem ser carregados após as
+migrações e antes da liberação da aplicação:
+
+```bash
+docker compose run --rm backend python manage.py loaddata mock.json
+```
+
+Essa carga deve ser tratada como etapa explícita de bootstrap do ambiente de
+staging, não como parte automática de toda atualização. Fixtures de demonstração
+podem criar ou sobrescrever dados e podem falhar se executadas repetidamente
+contra um banco já populado. Para recarregar uma demonstração do zero, prefira
+um procedimento controlado de recriação/restauração do banco de staging.
+
+Sem domínio, a verificação de saúde deve usar o IP público configurado em
+`API_HOST`:
+
+```bash
+curl --cacert certs/rudia.crt https://203.0.113.10/health/ready/
 ```
 
 ### 12.2 Atualização
@@ -464,7 +517,7 @@ imagens.
 Permanecem como ações externas para a implantação em nuvem:
 
 1. cadastrar `DOCKERHUB_USERNAME` e `DOCKERHUB_TOKEN` no GitHub;
-2. definir domínio e DNS da API;
+2. definir domínio e DNS da API para produção;
 3. provisionar a Azure VM e seu Network Security Group;
 4. integrar a VM ao Azure Key Vault com identidade gerenciada;
 5. gerar e distribuir a confiança do certificado autoassinado;
