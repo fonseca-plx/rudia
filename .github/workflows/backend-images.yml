@@ -73,7 +73,7 @@ jobs:
         run: docker build --tag rudia-nginx:${{ github.sha }} rudia/nginx
 
       - name: Scan backend image
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: rudia-backend:${{ github.sha }}
           format: table
@@ -82,7 +82,7 @@ jobs:
           ignore-unfixed: true
 
       - name: Scan Nginx image
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: rudia-nginx:${{ github.sha }}
           format: table
