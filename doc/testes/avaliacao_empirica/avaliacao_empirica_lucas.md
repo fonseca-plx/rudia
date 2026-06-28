@@ -82,7 +82,7 @@
 
 #### 5 - O que você menos gostou no sistema? (Pontos de Melhoria)
 
-> A parte das senhas. Deixar mais claro e simples.
+> A parte das senhas. Deixar mais claro e simples
 
 ---
 
