@@ -17,7 +17,7 @@ export default function Home() {
       <Hero />
       <ViagensEmDestaque />
       <ComoFunciona />
-      <SessaoDeCards titulo="Viagens da Comunidade" />
+      <SessaoDeCards titulo="Principais Serviços" />
       <BannerADoRudia />
       <DepoimentosRudia />
       {/* <TestimonialsSection /> */}

@@ -1,93 +1,55 @@
-// RoteirosDaComunidade.tsx
-import { Card, CardProps, LegacyCardProps } from "./Card";
+// SessaoDeCards.tsx
+import { useState } from "react";
+import { useServicos } from "@/hooks/useServicos";
+import ListaCards from "./Card/ListaCards";
 import { ContainerRudia } from "./ContainerPadrao/ContainerRudia";
+import { DadosCard } from "./Card/type";
+import DrawerBase from "./Drawer/Drawer";
 
-interface SessaoDeCardsProps {
-  titulo?: string;
-  cards?: Array<CardProps | LegacyCardProps>;
-}
+export const SessaoDeCards = ({ titulo }: { titulo: string }) => {
+  const [servicoSelecionado, setServicoSelecionado] = useState<number | null>(
+    null,
+  );
+  const { servicos, carregando, erro } = useServicos({ page: 1, size: 6 });
 
-const defaultCards: CardProps[] = [
-  {
-    id: 1,
-    title: "Praias de Natal",
-    image: "/imagens/informativos/lazer.png",
-    username: "Joao Silva",
-    avatar: "/imagens/avatar_padrao/avatar_rudiero_m.png",
-  },
-  {
-    id: 2,
-    title: "Comida de Rua em SP",
-    image: "/imagens/informativos/alimentacao.png",
-    username: "Maria Costa",
-    avatar: "/imagens/avatar_padrao/avatar_rudiero_f.png",
-  },
-  {
-    id: 3,
-    title: "Hospedagem em Foz",
-    image: "/imagens/informativos/hospedagem.png",
-    username: "Carlos Pereira",
-    avatar: "/imagens/avatar_padrao/avatar_rudiero_m.png",
-  },
-  {
-    id: 4,
-    title: "Transporte no Rio",
-    image: "/imagens/informativos/transporte.png",
-    username: "Ana Souza",
-    avatar: "/imagens/avatar_padrao/avatar_rudiero_f.png",
-  },
-  {
-    id: 5,
-    title: "Passeio em Curitiba",
-    image: "/imagens/informativos/lazer.png",
-    username: "Pedro Martins",
-    avatar: "/imagens/avatar_padrao/avatar_rudiero_m.png",
-  },
-  {
-    id: 6,
-    title: "Sabores da Bahia",
-    image: "/imagens/informativos/alimentacao.png",
-    username: "Juliana Lima",
-    avatar: "/imagens/avatar_padrao/avatar_rudiero_f.png",
-  },
-  {
-    id: 7,
-    title: "Descanso em Minas",
-    image: "/imagens/informativos/hospedagem.png",
-    username: "Lucas Fernandes",
-    avatar: "/imagens/avatar_padrao/avatar_rudiero_m.png",
-  },
-  {
-    id: 8,
-    title: "Aventura na Amazonia",
-    image: "/imagens/informativos/transporte.png",
-    username: "Beatriz Alves",
-    avatar: "/imagens/avatar_padrao/avatar_rudiero_f.png",
-  },
-];
-
-export const SessaoDeCards = ({ titulo, cards }: SessaoDeCardsProps) => {
-  const resolvedCards = cards && cards.length > 0 ? cards : defaultCards;
+  const dadosCards = servicos?.servicos
+    ? (servicos.servicos.map((servico) => ({
+        id: servico.id,
+        imagem: servico.imagem_capa_url || "/imagens/default-service.png",
+        nome: servico.nome,
+        preco: servico.preco_medio,
+      })) satisfies DadosCard[] | undefined)
+    : undefined;
 
   return (
-    <div className="w-full my-12 md:my-16 lg:my-28 font-sans">
-      <ContainerRudia>
-        {titulo && (
-          <h2 className="text-3xl md:text-4xl font-bold text-black mb-8 tracking-tight">
-            {titulo}
-          </h2>
-        )}
+    <>
+      <div className="w-full my-12 md:my-16 lg:my-28 font-sans">
+        <ContainerRudia>
+          {titulo && (
+            <h2 className="text-3xl md:text-4xl font-bold text-black mb-8 tracking-tight">
+              {titulo}
+            </h2>
+          )}
+          <ListaCards
+            dadosCards={dadosCards}
+            carregando={carregando}
+            onCardClick={setServicoSelecionado}
+            notFoundMessage="Nenhum serviço encontrado"
+            erroMessage={erro}
+            className="flex justify-center md:justify-start flex-wrap gap-5"
+          />
+        </ContainerRudia>
+      </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
-          {resolvedCards.map((card, index) => (
-            <Card
-              key={"title" in card ? card.id : (card.id ?? index)}
-              {...card}
-            />
-          ))}
-        </div>
-      </ContainerRudia>
-    </div>
+      {servicoSelecionado && (
+        <DrawerBase
+          type="SERVICO"
+          open={!!servicoSelecionado}
+          servicoId={servicoSelecionado}
+          onClose={() => setServicoSelecionado(null)}
+        />
+      )}
+    </>
   );
 };
 
