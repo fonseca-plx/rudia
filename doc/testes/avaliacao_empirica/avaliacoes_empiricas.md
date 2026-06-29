@@ -181,3 +181,7 @@ A maioria dos problemas identificados foi classificada como de **gravidade médi
 | Grande   |          0 |
 
 Os resultados indicam que a maior parte dos problemas pode ser corrigida com **baixo esforço de desenvolvimento**, sugerindo uma boa relação entre custo de implementação e melhoria na experiência do usuário.
+
+---
+
+### [Resumo Geral das Avaliações (Inspeção e Teste de Usabilidade)](../avaliacoes/relatorio_geral_avaliacoes.md)

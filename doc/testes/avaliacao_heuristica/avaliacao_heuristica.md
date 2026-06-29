@@ -87,3 +87,7 @@
 | 57 | **PS2** | Tela de Login | A informação sobre Política de Privacidade e Termos de Uso aparece apenas no rodapé da tela em fonte pequena e sem destaque, sem checkbox de aceite explícito no fluxo de cadastro, contrariando boas práticas de LGPD. | Tornar os links de Política de Privacidade e Termos de Uso mais visíveis e incluir um checkbox de aceite explícito no fluxo de cadastro. | Alta | Moderado |
 | 58 | **PS2** | Cadastro e Login | No formulário de cadastro/login é informado ao usuário que ao se cadastrar ele concorda com os termos de uso e política de privacidade porém os links para esses documentos não está funcionando | Elaborar os artefatos em questão (termos de uso e política de privacidade) e corrigir o funcionamento do link na interface | Alta | Moderado |
 | 59 | **PS2 / CO6** | Homepage (Footer) | Falta de transparência em dados | Inserir política real | Alta | Leve |
+
+<br>
+
+## 4. [Resumo Geral das Avaliações (Inspeção e Teste de Usabilidade)](../avaliacoes/relatorio_geral_avaliacoes.md)
