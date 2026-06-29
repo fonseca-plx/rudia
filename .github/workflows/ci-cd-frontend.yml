@@ -115,6 +115,11 @@ jobs:
                   script: |
                       set -euo pipefail
                       cd ~/rudia
+
+                      cat > .env << EOF
+                      API_URL=${{ secrets.API_URL }}
+                      EOF
+                      
                       IMAGE_TAG=${{ needs.build-and-push-image.outputs.version }} docker compose pull frontend
                       IMAGE_TAG=${{ needs.build-and-push-image.outputs.version }} docker compose up -d --no-deps --remove-orphans frontend
                       docker image prune -f
