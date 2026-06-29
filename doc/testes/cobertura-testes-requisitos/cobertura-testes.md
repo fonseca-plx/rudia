@@ -1,37 +1,88 @@
-## 📍 Requisitos Mapeados
+# Cobertura de Testes por Requisitos
 
-| ID | Requisito | Descrição | CDU Relacionado | Status |
-| -- | --------- | --------- | --------------- | ------ |
-| RF01 | **Realizar Auto Cadastro de Rudiero** | Permitir que um Rudiero crie uma conta na plataforma. | CDU 07 | ✅ Concluído |
-| RF02 | **Submeter Proposta de Parceria** | Permitir que um Parceiro envie uma proposta de parceria para análise e ingresso na plataforma. | CDU 04 | ✅ Concluído |
-| RF03 | **Submeter Proposta de Serviço** | Permitir que um Parceiro cadastre serviços para análise e posterior disponibilização na plataforma. | CDU 03 | ✅ Concluído |
-| RF04 | **Realizar Login** | Permitir que os usuários autenticados acessem suas contas na plataforma. | CDU 08 | ✅ Concluído |
-| RF05 | **Personalizar Perfil** | Permitir que os usuários atualizem informações e configurações de seus perfis. | CDU 10 | ❌ Pendente |
-| RF06 | **Criar Viagem Personalizada** | Permitir que um Rudiero crie uma viagem selecionando serviços disponibilizados pelos Parceiros. | CDU 01 | ✅ Concluído |
-| RF07 | **Montar Cronograma de Viagem** | Permitir que um Rudiero organize os serviços da viagem em um cronograma de acordo com a quantidade de dias definida. | CDU 18 | ❌ Pendente |
-| RF08 | **Filtrar e Ordenar Conteúdos** | Permitir a aplicação de filtros e critérios de ordenação na visualização de viagens e serviços. | CDU 01, CDU 11, CDU 19 | ✅ Concluído |
-| RF09 | **Analisar Proposta de Parceria** | Permitir que um Moderador avalie propostas de parceria submetidas pelos Parceiros. | CDU 06 | ❌ Pendente |
-| RF10 | **Analisar Proposta de Serviço** | Permitir que um Moderador avalie propostas de serviços submetidas pelos Parceiros antes de sua disponibilização aos Rudieros. | CDU 05  | ❌ Pendente |
+Este documento apresenta a cobertura dos testes funcionais em relação aos requisitos funcionais do sistema, permitindo acompanhar o estado da validação de cada funcionalidade implementada.
 
-## 🔎 Cobertura de Testes de Requisitos Geral
+---
 
-> **10 Requisitos Funcionais Mapeados** \
-> **179 Testes Funcionais Mapeados (TODOS OS CDUs Principais)** \
-> **126 Testes Funcionais Executados** \
-> **110 Testes Funcionais Bem Sucedidos**
+# Visão Geral da Cobertura
 
-* **Planejados:** 60%
-* **Implementados:** 0%
-* **Executados:** 42%
-* **Bem-sucedidos:** 36,54%
+Atualmente o projeto possui **10 Requisitos Funcionais (RFs)** identificados, distribuídos entre os principais Casos de Uso do sistema.
 
-## 🔎 Cobertura de Testes de Requisitos Individuais para cada CDU
+Até o momento foram planejados **179 casos de teste funcionais**, dos quais **126 já foram executados**, resultando em **110 testes aprovados**.
 
-### [CDU 01 - Criar Viagem Personalizada](./cdu-01.md)
-### [CDU 03 - Submeter Proposta de Serviço](./cdu-03.md)
-### [CDU 07 - Realizar Auto Cadastro de Rudiero](./cdu-07.md)
-### [CDU 08 - Abrir Sessão](./cdu-08.md)
-### [CDU 10 - Gerenciar Perfil](./cdu-10.md)
-### [CDU 11 - Gerenciar Meus Serviços](./cdu-11.md)
-### [CDU 18 - Montar Cronograma de Viagem](./cdu-18.md)
-### [CDU 19 - Gerenciar Minhas Viagens](./cdu-19.md)
+## Resumo Geral
+
+| Métrica                        |   Valor |
+| ------------------------------ | ------: |
+| Requisitos Funcionais Mapeados |  **10** |
+| Requisitos Concluídos          |   **6** |
+| Requisitos Pendentes           |   **4** |
+| Casos de Teste Planejados      | **179** |
+| Casos de Teste Executados      | **126** |
+| Casos de Teste Aprovados       | **110** |
+
+---
+
+# Indicadores de Cobertura
+
+| Indicador                             |  Cobertura |
+| ------------------------------------- | ---------: |
+| Requisitos Planejados                 |   **100%** |
+| Requisitos Implementados              |    **60%** |
+| Casos de Teste Executados             | **70,39%** |
+| Casos de Teste Aprovados              | **61,45%** |
+| Taxa de Sucesso dos Testes Executados | **87,30%** |
+
+> A taxa de sucesso considera apenas os testes efetivamente executados.
+
+---
+
+# Cobertura por Requisito
+
+| ID   | Requisito                         | Caso de Uso            | Situação     |
+| ---- | --------------------------------- | ---------------------- | ------------ |
+| RF01 | Realizar Auto Cadastro de Rudiero | CDU 07                 | ✅ Concluído |
+| RF02 | Submeter Proposta de Parceria     | CDU 04                 | ✅ Concluído |
+| RF03 | Submeter Proposta de Serviço      | CDU 03                 | ✅ Concluído |
+| RF04 | Realizar Login                    | CDU 08                 | ✅ Concluído |
+| RF05 | Personalizar Perfil               | CDU 10                 | ❌ Pendente  |
+| RF06 | Criar Viagem Personalizada        | CDU 01                 | ✅ Concluído |
+| RF07 | Montar Cronograma de Viagem       | CDU 18                 | ❌ Pendente  |
+| RF08 | Filtrar e Ordenar Conteúdos       | CDU 01, CDU 11, CDU 19 | ✅ Concluído |
+| RF09 | Analisar Proposta de Parceria     | CDU 06                 | ❌ Pendente  |
+| RF10 | Analisar Proposta de Serviço      | CDU 05                 | ❌ Pendente  |
+
+---
+
+# Distribuição dos Requisitos
+
+| Situação      | Quantidade |
+| ------------- | ---------: |
+| ✅ Concluídos |      **6** |
+| ❌ Pendentes  |      **4** |
+
+Isso representa uma cobertura de **60% dos requisitos funcionais** previstos para o sistema.
+
+---
+
+# Relatórios de Cobertura por Caso de Uso
+
+Cada Caso de Uso possui um relatório específico contendo:
+
+- requisitos cobertos;
+- cenários de teste;
+- casos de teste planejados;
+- casos executados;
+- evidências de execução;
+- resultados obtidos.
+
+## Casos de Uso
+
+- [CDU 01 - Criar Viagem Personalizada](./cdus-cobertos/cdu-01.md)
+- [CDU 03 - Submeter Proposta de Serviço](./cdus-cobertos/cdu-03.md)
+- [CDU 07 - Realizar Auto Cadastro de Rudiero](./cdus-cobertos/cdu-07.md)
+- [CDU 08 - Abrir Sessão](./cdus-cobertos/cdu-08.md)
+- [CDU 10 - Gerenciar Perfil](./cdus-cobertos/cdu-10.md)
+- [CDU 11 - Gerenciar Meus Serviços](./cdus-cobertos/cdu-11.md)
+- [CDU 18 - Montar Cronograma de Viagem](./cdus-cobertos/cdu-18.md)
+- [CDU 19 - Gerenciar Minhas Viagens](./cdus-cobertos/cdu-19.md)
