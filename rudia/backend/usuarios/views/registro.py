@@ -29,7 +29,7 @@ class RudieroRegistroView(generics.CreateAPIView):
         return Response(
             {
                 "message": "Rudiero cadastrado com sucesso!",
-                "rudiero": RudieroDetalheSerializer(rudiero).data
+                "rudiero": RudieroDetalheSerializer(rudiero, context={'request': request}).data
             },
             status=status.HTTP_201_CREATED
         )
@@ -51,7 +51,7 @@ class ParceiroRegistroView(generics.CreateAPIView):
         return Response(
             {
                 "message": "Cadastro realizado com sucesso! Sua proposta está em análise.",
-                "parceiro": ParceiroDetalheSerializer(parceiro).data
+                "parceiro": ParceiroDetalheSerializer(parceiro, context={'request': request}).data
             },
             status=status.HTTP_201_CREATED
         )
@@ -77,7 +77,7 @@ class ModeradorRegistroView(generics.CreateAPIView):
         return Response(
             {
                 "message": "Moderador cadastrado com sucesso!",
-                "moderador": UsuarioDetalheSerializer(moderador).data
+                "moderador": UsuarioDetalheSerializer(moderador, context={'request': request}).data
             },
             status=status.HTTP_201_CREATED
         )
@@ -108,7 +108,7 @@ class AdministradorRegistroView(generics.CreateAPIView):
         return Response(
             {
                 "message": "Administrador cadastrado com sucesso!",
-                "administrador": UsuarioDetalheSerializer(admin).data
+                "administrador": UsuarioDetalheSerializer(admin, context={'request': request}).data
             },
             status=status.HTTP_201_CREATED
         )

@@ -5,6 +5,7 @@ from drf_yasg.views import get_schema_view
 from drf_yasg import openapi
 from django.conf import settings
 from django.conf.urls.static import static
+from core import health
 
 schema_view = get_schema_view(
     openapi.Info(
@@ -21,6 +22,8 @@ schema_view = get_schema_view(
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path('health/live/', health.live, name='health-live'),
+    path('health/ready/', health.ready, name='health-ready'),
     path('api/usuarios/', include('usuarios.urls')),
     path('api/localizacao/', include('localizacao.urls')),
     path('api/avaliacoes/', include('avaliacoes.urls')),

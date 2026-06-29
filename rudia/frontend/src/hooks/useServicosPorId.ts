@@ -25,7 +25,6 @@ export function useServicoPorId(id: number | null) {
                 
                 setServico(resposta);
             } catch (err) {
-                console.error(err);
                 setErro('Ocorreu um erro ao buscar o serviço');
             } finally {
                 setCarregando(false);

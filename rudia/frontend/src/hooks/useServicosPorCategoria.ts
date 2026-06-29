@@ -16,7 +16,9 @@ export function useServicosPorCategoria(filtros: FiltrosServico) {
     const { categorias, carregando: carregandoCategorias } =
         useCategoriasServico();
 
-    const { categoria, destino, viajantes } = filtros;
+    const { categoria, destino, viajantes, search, ordenacao } = filtros;
+    const { page, size } = filtros.paginacao;
+
     const categoriaId = useMemo(() => {
         if (!categoria) return 0;
         return categorias.find((c) => c.nome === categoria)?.id ?? 0;
@@ -36,6 +38,9 @@ export function useServicosPorCategoria(filtros: FiltrosServico) {
                     categoria: categoriaId,
                     destino,
                     viajantes,
+                    search,
+                    ordenacao,
+                    paginacao: { page, size },
                 });
 
                 setServicos(resposta);
@@ -47,7 +52,16 @@ export function useServicosPorCategoria(filtros: FiltrosServico) {
         }
 
         carregarServicos();
-    }, [carregandoCategorias, categoriaId, destino, viajantes]);
+    }, [
+        carregandoCategorias,
+        categoriaId,
+        destino,
+        viajantes,
+        search,
+        ordenacao,
+        page,
+        size,
+    ]);
 
     return { servicos, carregando, erro };
 }

@@ -8,6 +8,8 @@ from usuarios.views import (
     LoginView,
     LogoutView,
     UsuarioAtualView,
+    UsuarioAtualizarView,
+    RudieroViagensView,
 )
 
 app_name = 'usuarios'
@@ -18,6 +20,7 @@ urlpatterns = [
     path('auth/logout/', LogoutView.as_view(), name='logout'),
     path('auth/refresh/', TokenRefreshView.as_view(), name='token-refresh'),
     path('auth/me/', UsuarioAtualView.as_view(), name='usuario-atual'),
+    path('auth/me/update/', UsuarioAtualizarView.as_view(), name='usuario-atualizar'),
 
     # Registro público
     path('rudieros/registro/', RudieroRegistroView.as_view(), name='rudiero-registro'),
@@ -26,4 +29,6 @@ urlpatterns = [
     # Registro restrito (admin)
     path('moderadores/registro/', ModeradorRegistroView.as_view(), name='moderador-registro'),
     path('administradores/registro/', AdministradorRegistroView.as_view(), name='admin-registro'),
+
+    path('rudieros/<int:user_id>/viagens/', RudieroViagensView.as_view(), name='rudiero-viagens'),
 ]

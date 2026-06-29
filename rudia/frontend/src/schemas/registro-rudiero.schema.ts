@@ -19,7 +19,7 @@ export const RegistroRudieroRequestSchema = z
             )
             .refine(
                 (v) => usernameRegex.test(v),
-                'O Username deve ter pelo menos 3 letras, e pode conter apenas letras e números (sem espaços ou caracteres especiais).',
+                'O Username deve ter pelo menos 3 letras, e pode conter apenas letras, números e _ (sem espaços ou caracteres especiais).',
             ),
 
         email: z.string().trim().nonempty('O E-mail é obrigatório.').email({
@@ -73,13 +73,9 @@ export const RegistroRudieroRequestSchema = z
             }, 'Você precisa ter 16 anos ou mais.'),
     })
     .refine((data) => data.password === data.password_confirm, {
-        message: 'As Senhas digitadas não coincidem. Verifique a confirmação.',
+        error: 'As Senhas digitadas não coincidem. Verifique a confirmação.',
         path: ['password_confirm'],
     });
-
-export const RegistroRudieroFormSchema = RegistroRudieroRequestSchema.omit({
-    username: true,
-});
 
 // Schema Zod para Respostas
 export const GeneroTypeSchema = z.enum(['M', 'F', 'O', 'N']);
@@ -116,5 +112,3 @@ export type RegistroRudieroRequestDTO = z.infer<
 export type RegistroRudieroResponseDTO = z.infer<
     typeof RegistroRudieroResponseSchema
 >;
-
-export type RegistroRudieroFormDTO = z.infer<typeof RegistroRudieroFormSchema>;

@@ -3,6 +3,7 @@ import { ServicoCompletoSchema } from './servico.schema';
 import { UsuarioSchema } from './autenticacao.schema';
 import { VisibilidadeTypeSchema } from './geral.schema';
 import { CidadeParcialSchema } from './cidade-estado.schema';
+import { CategoriaParcialSchema } from './categoria-tag.schema';
 
 // Schema Zod para Requisições
 export const CriarViagemRequestSchema = z.object({
@@ -38,7 +39,7 @@ export const CriarViagemRequestSchema = z.object({
     viajantes_adultos: z.coerce
         .number()
         .int('A quantidade de adultos deve ser um valor inteiro.')
-        .min(1, 'Deve ter no mínimo 1 viajante adulto.'),
+        .min(1, 'A viagem deve ter pelo menos 1 viajante adulto.'),
 
     viajantes_criancas: z.coerce
         .number()
@@ -71,6 +72,12 @@ export const CriarViagemRequestSchema = z.object({
         .nonempty('Selecione pelo menos uma opção de lazer.'),
 });
 
+export const Etapa1Schema = CriarViagemRequestSchema.pick({
+    cidade_destino: true,
+    dias: true,
+    viajantes_adultos: true,
+});
+
 export const ViagemPersonalizadaStateSchema = CriarViagemRequestSchema.extend({
     dias: z.number().int().nullable(),
     cidade_destino: z.number().int().nullable(),
@@ -87,6 +94,7 @@ export const ServicoViagemSchema = ServicoCompletoSchema.pick({
     imagem_capa_url: true,
 }).extend({
     parceiro: UsuarioSchema.pick({ id: true, username: true }),
+    categoria: z.union([CategoriaParcialSchema, z.string()]),
 });
 
 export const ServicosViagemSchema = z.object({
@@ -101,12 +109,12 @@ export const ViagemSchema = z.object({
     nome: z.string(),
     descricao: z.string(),
     dias: z.number(),
-    orcamento_total: z.number(),
+    orcamento_total: z.coerce.number(),
     viajantes_adultos: z.number(),
     viajantes_criancas: z.number(),
     total_viajantes: z.number(),
     visibilidade: VisibilidadeTypeSchema,
-    data_criacao: z.iso.datetime(),
+    data_criacao: z.iso.datetime({ offset: true }),
     rudiero: UsuarioSchema.pick({
         id: true,
         username: true,
@@ -117,10 +125,28 @@ export const ViagemSchema = z.object({
     servicos: ServicosViagemSchema,
 });
 
-export const ViagemResponseSchema = z.object({
-    mensagem: z.string(),
+export const ViagemDetalheResponseSchema = z.object({
     viagem: ViagemSchema,
 });
+
+export const ViagemResponseSchema = ViagemDetalheResponseSchema.extend({
+    mensagem: z.string(),
+});
+
+export const ListaViagensRudieroSchema = z.union([
+    z.array(
+        ViagemSchema.pick({
+            id: true,
+            nome: true,
+            dias: true,
+            orcamento_total: true,
+            total_viajantes: true,
+            visibilidade: true,
+            cidade_destino: true,
+        }),
+    ),
+    z.object({ mensagem: z.string() }),
+]);
 
 // Exportações dos Tipos DTO
 export type ServicoViagemDTO = z.infer<typeof ServicoViagemSchema>;
@@ -128,7 +154,13 @@ export type ServicosViagemDTO = z.infer<typeof ServicosViagemSchema>;
 
 export type ViagemDTO = z.infer<typeof ViagemSchema>;
 
-export type ViagemPersonalizadaStateDTO = z.infer<typeof ViagemPersonalizadaStateSchema>;
+export type ViagemPersonalizadaStateDTO = z.infer<
+    typeof ViagemPersonalizadaStateSchema
+>;
 
 export type CriarViagemRequestDTO = z.infer<typeof CriarViagemRequestSchema>;
 export type ViagemResponseDTO = z.infer<typeof ViagemResponseSchema>;
+export type ViagemDetalheRespondeDTO = z.infer<
+    typeof ViagemDetalheResponseSchema
+>;
+export type ListaViagensRudieroDTO = z.infer<typeof ListaViagensRudieroSchema>;

@@ -82,6 +82,7 @@ class UsuarioDetalheSerializer(serializers.ModelSerializer):
         source='get_tipo_usuario_display',
         read_only=True
     )
+    foto_perfil = serializers.SerializerMethodField(read_only=True)
     
     class Meta:
         model = Usuario
@@ -102,3 +103,23 @@ class UsuarioDetalheSerializer(serializers.ModelSerializer):
             'last_login',
         ]
         read_only_fields = ['id', 'date_joined', 'last_login', 'tipo_usuario']
+
+    def get_foto_perfil(self, obj):
+        """Retorna URL completa da foto de perfil"""
+        request = self.context.get('request')
+        if obj.foto_perfil and request:
+            return request.build_absolute_uri(obj.foto_perfil.url)
+        return None
+
+class UsuarioAtualizacaoSerializer(serializers.ModelSerializer):
+    """Serializer para atualização de dados do usuário (Parceiro/Rudiero)"""
+    class Meta:
+        model = Usuario
+        fields = [
+            'telefone',
+            'foto_perfil',
+            'url_instagram',
+            'url_facebook',
+            'url_x',
+            'url_tiktok',
+        ]

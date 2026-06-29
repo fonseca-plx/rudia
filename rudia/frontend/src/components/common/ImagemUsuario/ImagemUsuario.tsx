@@ -1,23 +1,45 @@
-import React from "react";
+import { UsuarioTypeDTO } from '@/schemas/autenticacao.schema';
+import { BriefcaseBusinessIcon, User2 } from 'lucide-react';
+import Image from 'next/image';
+import React, { ReactNode } from 'react';
 
-export const ImagemUsuario = () => {
-	return (
-		<div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center cursor-pointer">
-			<svg
-				xmlns="http://www.w3.org/2000/svg"
-				width="24"
-				height="24"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				strokeWidth="2"
-				strokeLinecap="round"
-				strokeLinejoin="round"
-				className="text-gray-500"
-			>
-				<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-				<circle cx="12" cy="7" r="4"></circle>
-			</svg>
-		</div>
-	);
+interface ImagemUsuarioProps {
+    username: string;
+    role: UsuarioTypeDTO;
+    fotoPerfil?: string | null;
+    type: 'SMALL' | 'LARGE';
+}
+
+export const ImagemUsuario = ({
+    username,
+    role,
+    fotoPerfil,
+    type,
+}: ImagemUsuarioProps) => {
+    const size = type === 'SMALL' ? 'size-8' : 'size-16';
+
+    const AvatarDefault: Record<UsuarioTypeDTO, ReactNode> = {
+        RUDIERO: <User2 className={`${size} text-amber-600`} />,
+        PARCEIRO: (
+            <BriefcaseBusinessIcon className={`${size} text-amber-600`} />
+        ),
+        ADMINISTRADOR: <User2 className={`${size} text-amber-600`} />,
+        MODERADOR: <User2 className={`${size} text-amber-600`} />,
+    };
+
+    if (!fotoPerfil)
+        return (
+            <div className="bg-white flex items-center justify-center size-full ring-2 ring-amber-600 rounded-full">
+                {AvatarDefault[role]}
+            </div>
+        );
+
+    return (
+        <Image
+            src={fotoPerfil}
+            alt={`Foto de perfil de @${username}`}
+            fill
+            className="rounded-full object-cover ring-2 ring-amber-600"
+        />
+    );
 };

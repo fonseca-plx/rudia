@@ -1,19 +1,25 @@
 'use client';
-
-import Header from '@/components/layout/Header';
+import CaixaMensagem from '@/components/common/CaixaMensagem/CaixaMensage';
 import ConteudoEtapaAtual from '@/components/viagem-personalizada/Etapas';
 import IndicadorEtapas from '@/components/viagem-personalizada/IndicadorEtapas';
-import { ViagemPersonalizadaProvider } from '@/contexts/ContextoViagemPersonalizada';
+import { useViagemPersonalizada } from '@/contexts/ContextoViagemPersonalizada';
+import { buscarErrosPorEtapa } from '@/lib/buscar-erros';
 
 export default function PaginaCriarViagemPersonalizada() {
+    const {
+        state: { etapa, erros, serverErro },
+    } = useViagemPersonalizada();
+
     return (
-        <ViagemPersonalizadaProvider>
-            <div className="flex flex-col w-fit m-auto my-28">
-                <Header />
-                <IndicadorEtapas />
-                {/* AQUI COLOCAR OS ERROS NA TELA PARA O USUÁRIO */}
-                <ConteudoEtapaAtual />
-            </div>
-        </ViagemPersonalizadaProvider>
+        <>
+            <IndicadorEtapas />
+            <CaixaMensagem
+                mensagens={
+                    buscarErrosPorEtapa({ ...erros, server: serverErro })[etapa]
+                }
+                status="ERRO"
+            />
+            <ConteudoEtapaAtual />
+        </>
     );
 }

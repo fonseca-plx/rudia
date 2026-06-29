@@ -9,14 +9,15 @@ export const PropostaParceriaRequestSchema = RegistroRudieroRequestSchema.pick({
     email: true,
     password: true,
     password_confirm: true,
-}).extend({
-    nome: z.string().trim().nonempty('O Nome da Empresa é obrigatório.'),
-    cnpj: z.string().min(14, 'CNPJ inválido').max(18, 'CNPJ inválido'),
-});
-
-export const PropostaParceriaFormSchema = PropostaParceriaRequestSchema.omit({
-    username: true,
-});
+})
+    .extend({
+        nome: z.string().trim().nonempty('O Nome da Empresa é obrigatório.'),
+        cnpj: z.string().min(14, 'CNPJ inválido').max(18, 'CNPJ inválido'),
+    })
+    .refine((data) => data.password === data.password_confirm, {
+        error: 'As Senhas digitadas não coincidem. Verifique a confirmação.',
+        path: ['password_confirm'],
+    });
 
 // Schema Zod para Respostas
 export const ParceiroSchema = UsuarioSchema.omit({
@@ -42,8 +43,4 @@ export type PropostaParceriaRequestDTO = z.infer<
 >;
 export type PropostaParceriaResponseDTO = z.infer<
     typeof PropostaParceriaResponseSchema
->;
-
-export type PropostaParceriaFormDTO = z.infer<
-    typeof PropostaParceriaFormSchema
 >;

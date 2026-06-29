@@ -13,6 +13,10 @@ DB_ENGINE="django.db.backends.postgresql"
 # Hosts permitidos (para dev pode ser localhost)
 ALLOWED_HOSTS="127.0.0.1,localhost"
 
+# Origens completas do frontend, separadas por vírgula
+CORS_ALLOWED_ORIGINS="http://localhost:3000"
+CSRF_TRUSTED_ORIGINS="http://localhost:3000"
+
 # Permite CORS de todos os domínios (apenas dev!)
 DJANGO_CORS_ALLOWED_ALL_ORIGINS=1
 

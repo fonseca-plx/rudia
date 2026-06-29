@@ -19,6 +19,23 @@ class ViagemCreateSerializer(serializers.ModelSerializer):
     - Orçamento é calculado automaticamente
     """
     
+    nome = serializers.CharField(
+        min_length=5,
+        max_length=150,
+        required=True
+    )
+
+    descricao = serializers.CharField(
+        min_length=10,
+        max_length=500,
+        required=True
+    )
+
+    visibilidade = serializers.ChoiceField(
+        choices=Viagem.Visibilidade.choices,
+        required=True
+    )
+    
     hospedagem = serializers.PrimaryKeyRelatedField(
         queryset=Servico.objects.filter(ativo=True),
         required=True,

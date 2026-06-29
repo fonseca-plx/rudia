@@ -1,5 +1,6 @@
 from rest_framework import serializers
-from django.db.models import Avg, Count, Q
+from django.db.models import Avg
+from decimal import Decimal
 from servicos.models import Servico
 from localizacao.serializers import EnderecoSerializer, CidadeResumoSerializer
 from usuarios.serializers.parceiro import ParceiroResumoSerializer
@@ -59,7 +60,9 @@ class ServicoDetalheSerializer(serializers.ModelSerializer):
     def get_preco_medio(self, obj):
         """Calcula a média entre preço mínimo e máximo"""
         if obj.preco_minimo is not None and obj.preco_maximo is not None:
-            preco_medio = (obj.preco_minimo + obj.preco_maximo) / 2
+            preco_minimo = Decimal(str(obj.preco_minimo))
+            preco_maximo = Decimal(str(obj.preco_maximo))
+            preco_medio = (preco_minimo + preco_maximo) / 2
             return round(float(preco_medio), 2)
         return 0
     
@@ -107,7 +110,7 @@ class ServicoDetalheSerializer(serializers.ModelSerializer):
         }
         
         return {
-            'media_geral': round(media, 1) if media else 0,
+            'media_geral': float(round(media, 1)) if media else 0,
             'total': total,
             'distribuicao': distribuicao
         }

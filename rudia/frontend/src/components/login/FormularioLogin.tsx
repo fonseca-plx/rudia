@@ -5,6 +5,7 @@ import Logo from '@/components/common/Logo/Logo';
 import { Button } from '@/components/ui/button';
 import { Form } from '@/components/ui/form';
 import { useAutenticacao } from '@/contexts/ContextoAutenticacao';
+import { handlerFormErrors } from '@/lib/forms';
 import {
     LoginRequestDTO,
     LoginRequestSchema,
@@ -12,12 +13,15 @@ import {
 import { zodResolver } from '@hookform/resolvers/zod';
 import { EyeIcon, EyeOff, Mail } from 'lucide-react';
 import Link from 'next/link';
-import { useSearchParams, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { ReactNode, useState } from 'react';
 import { useForm } from 'react-hook-form';
+import CaixaMensagem from '../common/CaixaMensagem/CaixaMensage';
+import { ApiError } from '@/api/ApiError';
 
 interface FormularioLoginProps {
     className?: string;
+    redirectUrl?: string;
 }
 
 export default function FormularioLogin({ ...props }: FormularioLoginProps) {
@@ -25,12 +29,12 @@ export default function FormularioLogin({ ...props }: FormularioLoginProps) {
         'Escondida' | 'Visivel'
     >('Escondida');
     const [carregando, setCarregando] = useState<boolean>(false);
+    const [erro, setErro] = useState<string | null>(null);
 
     const { autenticar } = useAutenticacao();
 
     const router = useRouter();
-    const searchParams = useSearchParams();
-    const redirectUrl = searchParams.get('redirect');
+    const redirectUrl = props.redirectUrl;
 
     const form = useForm<LoginRequestDTO>({
         resolver: zodResolver(LoginRequestSchema),
@@ -39,9 +43,29 @@ export default function FormularioLogin({ ...props }: FormularioLoginProps) {
 
     const logar = async (dados: LoginRequestDTO) => {
         setCarregando(true);
-        await autenticar(dados);
-        router.replace(redirectUrl ?? '/');
-        setCarregando(false);
+        try {
+            await autenticar(dados);
+            const destino = redirectUrl ? redirectUrl : '/';
+
+            router.replace(destino);
+        } catch (err) {
+            if (handlerFormErrors(err, form)) {
+                return;
+            }
+
+            if (err instanceof ApiError) {
+                if (err.status === 401) {
+                    setErro('E-mail ou Senha inválidos!');
+                    return;
+                }
+            }
+
+            setErro(
+                'Estamos enfrentando problemas para realizar seu cadastro.',
+            );
+        } finally {
+            setCarregando(false);
+        }
     };
 
     const textClass = 'text-xs';
@@ -70,9 +94,10 @@ export default function FormularioLogin({ ...props }: FormularioLoginProps) {
 
     return (
         <div className={`flex flex-col h-full space-y-5 ${props.className}`}>
+            {erro && <CaixaMensagem mensagens={[erro]} status="ERRO" />}
             <Form {...form}>
                 {/* Cabeçalho do Formulário */}
-                <div className="flex flex-col gap-6 mb-6">
+                <div className="flex flex-col gap-6 my-6">
                     <div className="m-auto">
                         <Logo width={150} height={75} />
                     </div>

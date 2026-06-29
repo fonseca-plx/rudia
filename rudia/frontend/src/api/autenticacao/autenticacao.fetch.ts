@@ -3,8 +3,8 @@ import { fetchPadrao } from '@/api/UtilsApi';
 import {
     LoginRequestDTO,
     LoginResponseSchema,
+    MeResponseSchema,
     RefreshResponseSchema,
-    UsuarioSchema,
 } from '@/schemas/autenticacao.schema';
 import {
     encerrarSessao,
@@ -28,6 +28,7 @@ export const login = async (data: LoginRequestDTO) => {
         {
             id: response.user.id,
             username: response.user.username,
+            role: response.user.tipo_usuario,
         },
         {
             access: response.access,
@@ -80,6 +81,6 @@ export const obterUsuarioAtual = () => {
         options: {
             method: 'GET',
         },
-        zodSchema: UsuarioSchema,
+        zodSchema: MeResponseSchema,
     });
 };

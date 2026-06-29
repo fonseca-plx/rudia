@@ -5,18 +5,21 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { UseFormReturn } from 'react-hook-form';
-import { RegistroRudieroFormDTO } from '@/schemas/registro-rudiero.schema';
+import { RegistroRudieroRequestDTO } from '@/schemas/registro-rudiero.schema';
+import CaixaMensagem from '../common/CaixaMensagem/CaixaMensage';
 
 interface CadastroRudieroProps {
     voltar: () => void;
-    handleSubmit: (data: RegistroRudieroFormDTO) => void;
-    form: UseFormReturn<RegistroRudieroFormDTO>;
+    handleSubmit: (data: RegistroRudieroRequestDTO) => void;
+    form: UseFormReturn<RegistroRudieroRequestDTO>;
+    erro: string | null;
 }
 
 export default function CadastroRudiero({
     voltar,
     handleSubmit,
     form,
+    erro,
 }: CadastroRudieroProps) {
     const maxBirthDateCalculate = () => {
         const today = new Date();
@@ -36,6 +39,7 @@ export default function CadastroRudiero({
 
     return (
         <div className="flex grow items-center justify-center p-6 md:p-12 fade-in">
+            {erro && <CaixaMensagem mensagens={[erro]} status="ERRO" />}
             <Card className="w-full max-w-md bg-white p-8 md:p-10 rounded-2xl shadow-xl border border-gray-100">
                 <Button
                     variant="ghost"
@@ -83,6 +87,20 @@ export default function CadastroRudiero({
                         {form.formState.errors.nome && (
                             <p className="text-red-500 text-xs mt-2 ml-1">
                                 {form.formState.errors.nome.message}
+                            </p>
+                        )}
+                    </div>
+                    <div>
+                        <Label className="block text-sm font-semibold mb-1.5 text-gray-700">
+                            Username
+                        </Label>
+                        <Input
+                            {...form.register('username')}
+                            placeholder="Escolha o seu @. Ex.: rudiero_123"
+                        />
+                        {form.formState.errors.username && (
+                            <p className="text-red-500 text-xs mt-2 ml-1">
+                                {form.formState.errors.username.message}
                             </p>
                         )}
                     </div>

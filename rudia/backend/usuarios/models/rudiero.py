@@ -1,4 +1,6 @@
 from django.db import models
+from django.core.exceptions import ValidationError
+from datetime import date
 from .usuario import Usuario
 
 class Rudiero(Usuario):
@@ -10,6 +12,13 @@ class Rudiero(Usuario):
 
     data_nascimento = models.DateField()
     genero = models.CharField(max_length=1, choices=Genero.choices, default=Genero.PREFIRO_NAO_INFORMAR)
+
+    def clean(self):
+        super().clean()
+        if self.data_nascimento and self.data_nascimento > date.today():
+            raise ValidationError({
+                'data_nascimento': 'A data de nascimento não pode estar no futuro.'
+            })
 
     def save(self, *args, **kwargs):
         self.tipo_usuario = Usuario.TipoUsuario.RUDIERO

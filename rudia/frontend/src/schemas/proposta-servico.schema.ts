@@ -1,8 +1,58 @@
 import { z } from "zod";
-import { SiglaUFSchema } from "./cidade-estado.schema";
+// import { CategoriaParcialSchema, TagSchema } from "./categoria-tag.schema";
+// import { CidadeParcialSchema } from "./cidade-estado.schema";
+// import { ResumoAvalicoesSchema } from "./geral.schema";
+import { ServicoCompletoSchema } from "./servico.schema";
 
-// Schema Zod para Requisições
-export const DiaSemanaSchema = z.enum([
+// // Schema Zod para Requisições
+// export const DiaSemanaSchema = DiaSemanaTypeSchema;
+
+// export const CategoriaServicoSchema = CategoriaParcialSchema;
+
+// export const TagServicoSchema = TagSchema;
+
+// export const CidadeServicoSchema = CidadeParcialSchema;
+
+// export const EnderecoServicoSchema = EnderecoSchema;
+
+// export const HorarioFuncionamentoSchema = HorarioFuncionamentoBaseSchema;
+
+// export const ParceiroServicoSchema = ServicoCompletoSchema.shape.parceiro;
+
+// export const AvaliacoesResumoSchema = ResumoAvalicoesSchema;
+
+// export const ServicoLinksSchema = ServicoRestFulLinksSchema;
+
+export const ServicoSchema = ServicoCompletoSchema;
+
+const HoraPayloadSchema = z
+  .string()
+  .regex(/^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/, "Hora invalida");
+
+const PrecoPayloadSchema = z.preprocess(
+  (value) => {
+    if (typeof value === "number" && Number.isFinite(value)) {
+      return value.toFixed(2);
+    }
+
+    if (typeof value === "string") {
+      const normalizado = value.trim().replace(",", ".");
+      if (normalizado === "") {
+        return normalizado;
+      }
+
+      const numero = Number(normalizado);
+      if (Number.isFinite(numero)) {
+        return numero.toFixed(2);
+      }
+    }
+
+    return value;
+  },
+  z.string().regex(/^\d+(?:\.\d{2})$/, "Preco invalido. Use formato 150.00"),
+);
+
+const DiaSemanaCreateSchema = z.enum([
   "DOM",
   "SEG",
   "TER",
@@ -12,132 +62,59 @@ export const DiaSemanaSchema = z.enum([
   "SAB",
 ]);
 
-export const CategoriaServicoSchema = z.object({
-  id: z.number(),
-  nome: z.string(),
-});
-
-export const TagServicoSchema = z.object({
-  id: z.number(),
-  nome: z.string(),
-});
-
-export const CidadeServicoSchema = z.object({
-  id: z.number(),
-  nome: z.string(),
-  estado_sigla: SiglaUFSchema,
-});
-
-export const EnderecoServicoSchema = z.object({
-  id: z.number().optional(),
-  cep: z.string().regex(/^\d{8}$/, "CEP deve conter 8 digitos numericos"),
-  logradouro: z.string(),
-  numero: z.string(),
-  complemento: z.string().nullish(),
-});
-
-export const HorarioFuncionamentoSchema = z.object({
-  id: z.number().optional(),
-  dia_semana: DiaSemanaSchema,
-  dia_semana_display: z.string(),
-  hora_abertura: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d:[0-5]\d$/),
-  hora_fechamento: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d:[0-5]\d$/),
-});
-
-export const ParceiroServicoSchema = z.object({
-  id: z.number(),
-  username: z.string(),
-  nome: z.string(),
-  cnpj: z.string(),
-});
-
-export const AvaliacoesResumoSchema = z.object({
-  media_geral: z.number(),
-  total: z.number(),
-  distribuicao: z.object({
-    cinco_estrelas: z.number(),
-    quatro_estrelas: z.number(),
-    tres_estrelas: z.number(),
-    dois_estrelas: z.number(),
-    uma_estrela: z.number(),
-  }),
-});
-
-export const ServicoLinksSchema = z
-  .object({
-    avaliacoes: z.string(),
-    categoria: z.string(),
-  })
-  .optional();
-
-export const ServicoSchema = z.object({
-  id: z.number(),
-  nome: z.string(),
-  descricao: z.string(),
-  capacidade_maxima: z.number().nullable(),
-  preco_minimo: z.string(),
-  preco_maximo: z.string(),
-  preco_medio: z.number(),
-  imagem_capa_url: z.string(),
-  ativo: z.boolean(),
-  data_admissao: z.string().nullish(),
-  categoria: CategoriaServicoSchema,
-  cidade: CidadeServicoSchema,
-  parceiro: ParceiroServicoSchema,
-  endereco: EnderecoServicoSchema,
-  tags: TagServicoSchema.array(),
-  horarios_funcionamento: HorarioFuncionamentoSchema.array(),
-  avaliacoes_resumo: AvaliacoesResumoSchema,
-  links: ServicoLinksSchema,
-});
-
 export const EnderecoCreateSchema = z.object({
-  cep: z.string().regex(/^\d{8}$/, "CEP deve conter 8 digitos numericos"),
-  logradouro: z.string().min(1),
-  numero: z.string().min(1),
-  complemento: z.string().optional(),
+  cep: z
+    .string()
+    .transform((value) => value.replace(/\D/g, ""))
+    .refine((value) => value.length === 8, {
+      message: "CEP deve conter 8 digitos numericos",
+    })
+    .transform((value) => value),
+  logradouro: z.string().trim().min(1),
+  numero: z.string().trim().min(1),
+  complemento: z.string().trim().optional(),
 });
 
 export const HorarioFuncionamentoCreateSchema = z.object({
-  dia_semana: DiaSemanaSchema,
-  hora_abertura: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d:[0-5]\d$/),
-  hora_fechamento: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d:[0-5]\d$/),
+  dia_semana: DiaSemanaCreateSchema,
+  hora_abertura: HoraPayloadSchema,
+  hora_fechamento: HoraPayloadSchema,
 });
 
-export const PropostaServicoRequestSchema = z.object({
-  nome: z.string().min(1),
-  descricao: z.string().min(1),
-  capacidade_maxima: z.number().nullable().optional(),
-  preco_minimo: z.number(),
-  preco_maximo: z.number(),
-  imagem_capa: z.string().min(1),
-  categoria: z.number(),
-  cidade: z.number(),
-  tags: z.array(z.number()),
-  endereco: EnderecoCreateSchema,
-  horarios_funcionamento: z.array(HorarioFuncionamentoCreateSchema).min(1),
-});
+export const PropostaServicoRequestSchema = z
+  .object({
+    nome: z.string().trim().min(1),
+    descricao: z.string().trim().min(1),
+    capacidade_maxima: z.number().positive().nullable().optional(),
+    preco_minimo: PrecoPayloadSchema,
+    preco_maximo: PrecoPayloadSchema,
+    imagem_capa: z.string().trim().min(1),
+    categoria: z.number().int().positive(),
+    cidade: z.number().int().positive(),
+    tags: z.array(z.number().int().positive()),
+    endereco: EnderecoCreateSchema,
+    horarios_funcionamento: z.array(HorarioFuncionamentoCreateSchema).min(1),
+  })
+  .refine((data) => Number(data.preco_maximo) >= Number(data.preco_minimo), {
+    message: "preco_maximo deve ser maior ou igual ao preco_minimo",
+    path: ["preco_maximo"],
+  });
 
 // Schema Zod para Respostas
-export const PropostaServicoResponseSchema = z
-  .object({
-    message: z.string().optional(),
-    servico: ServicoSchema.optional(),
-  })
-  .passthrough();
+export const PropostaServicoResponseSchema = ServicoSchema;
 
-// Exportações dos Tipos DTO
-export type DiaSemanaDTO = z.infer<typeof DiaSemanaSchema>;
+// // Exportações dos Tipos DTO
+// export type DiaSemanaDTO = z.infer<typeof DiaSemanaSchema>;
 
-export type CategoriaServicoDTO = z.infer<typeof CategoriaServicoSchema>;
-export type TagServicoDTO = z.infer<typeof TagServicoSchema>;
-export type CidadeServicoDTO = z.infer<typeof CidadeServicoSchema>;
-export type EnderecoServicoDTO = z.infer<typeof EnderecoServicoSchema>;
-export type HorarioFuncionamentoDTO = z.infer<
-  typeof HorarioFuncionamentoSchema
->;
-export type ParceiroServicoDTO = z.infer<typeof ParceiroServicoSchema>;
-export type ServicoDTO = z.infer<typeof ServicoSchema>;
+// export type CategoriaServicoDTO = z.infer<typeof CategoriaServicoSchema>;
+// export type TagServicoDTO = z.infer<typeof TagServicoSchema>;
+// export type CidadeServicoDTO = z.infer<typeof CidadeServicoSchema>;
+// export type EnderecoServicoDTO = z.infer<typeof EnderecoServicoSchema>;
+// export type HorarioFuncionamentoDTO = z.infer<
+//   typeof HorarioFuncionamentoSchema
+// >;
+// export type ParceiroServicoDTO = z.infer<typeof ParceiroServicoSchema>;
+// export type ServicoDTO = z.infer<typeof ServicoSchema>;
 
 export type PropostaServicoRequestDTO = z.infer<
   typeof PropostaServicoRequestSchema

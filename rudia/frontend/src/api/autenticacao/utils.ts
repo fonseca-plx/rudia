@@ -4,11 +4,13 @@ import {
     USER_ID,
     USER_SESSION,
 } from '@/api/ApiConfig';
+import { UsuarioTypeDTO } from '@/schemas/autenticacao.schema';
 import { NextRequest } from 'next/server';
 
 export interface UserSession {
     id: number | string;
     username: string;
+    role: UsuarioTypeDTO;
 }
 
 export interface AuthTokens {
@@ -41,7 +43,7 @@ export const removerTokens = (): void => {
 };
 
 // Funções auxiliares (Cookies)
-const converterCookieSessao = (value?: string) => {
+const converterCookieSessao = (value?: string): UserSession | null => {
     try {
         if (!value) return null;
 
@@ -93,4 +95,4 @@ export const iniciarSessao = (user: UserSession, tokens: AuthTokens) => {
 export const encerrarSessao = () => {
     removerCookieSessao();
     removerTokens();
-}
+};

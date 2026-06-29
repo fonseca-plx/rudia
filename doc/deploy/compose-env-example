@@ -1,0 +1,11 @@
+BACKEND_IMAGE_REPOSITORY=rudiacorporativo/rudia-be
+NGINX_IMAGE_REPOSITORY=rudiacorporativo/rudia-nginx
+BACKEND_VERSION=1.0.0
+NGINX_VERSION=1.0.0
+RUDIA_ROOT=/opt/rudia
+API_HOST=api.example.com
+FRONTEND_ORIGIN=https://frontend.example.com
+POSTGRES_DB=rudia
+POSTGRES_USER=rudia
+# Ative HSTS somente depois de validar o HTTPS em produção.
+SECURE_HSTS_SECONDS=0

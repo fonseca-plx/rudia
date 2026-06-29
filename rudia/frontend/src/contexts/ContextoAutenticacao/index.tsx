@@ -3,6 +3,7 @@
 import {
     createContext,
     ReactNode,
+    useCallback,
     useContext,
     useEffect,
     useMemo,
@@ -40,27 +41,19 @@ export const AutenticacaoProvider = ({ children }: { children: ReactNode }) => {
             const response = await login(data);
             setUsuario(response);
         } catch (err) {
-            centralizarError(err);
+            throw err;
         }
     };
 
-    const desconectar: IAutenticacaoContextType['desconectar'] = async () => {
-        try {
-            await logout();
-            setUsuario(null);
-        } catch (err) {
-            encerrarSessao();
-        }
-    };
-
-    // Somente para DEBUG - Temporario
-    const centralizarError = (err: unknown) => {
-        if (err instanceof ApiError) {
-            console.error(`Erro ${err.status}: ${err.message}`);
-        } else {
-            console.error('Erro desconhecido ou de rede:', err);
-        }
-    };
+    const desconectar: IAutenticacaoContextType['desconectar'] =
+        useCallback(async () => {
+            try {
+                await logout();
+                setUsuario(null);
+            } catch (err) {
+                encerrarSessao();
+            }
+        }, []);
 
     useEffect(() => {
         const carregarUsuario = async () => {
@@ -80,18 +73,17 @@ export const AutenticacaoProvider = ({ children }: { children: ReactNode }) => {
                         await refreshToken();
                         usuarioAtual = await obterUsuarioAtual();
                     } catch {
-                        console.error('Sessão expirado permanentemente');
                         await desconectar();
                     }
                 }
             } finally {
-                setUsuario(usuarioAtual);
+                setUsuario(usuarioAtual?.user ?? null);
                 setCarregando(false);
             }
         };
 
         carregarUsuario();
-    }, []);
+    }, [desconectar]);
 
     return (
         <AutenticacaoContext.Provider
