@@ -1,5 +1,5 @@
 // URL BASE DA API
-export const URL_BASE_API = "http://127.0.0.1:8000/api";
+export const URL_BASE_API = "https://102.133.145.163/api";
 
 // LOCAL STORAGE KEYS
 export const ACCESS_TOKEN = "access";
