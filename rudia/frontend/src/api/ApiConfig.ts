@@ -1,5 +1,5 @@
 // URL BASE DA API
-export const URL_BASE_API = "https://102.133.145.163/api";
+export const URL_BASE_API = process.env.API_URL || 'http://localhost:8000';
 
 // LOCAL STORAGE KEYS
 export const ACCESS_TOKEN = "access";
