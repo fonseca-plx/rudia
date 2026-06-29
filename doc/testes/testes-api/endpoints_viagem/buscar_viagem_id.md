@@ -7,10 +7,6 @@
 | Método HTTP  | GET                           |
 | Endpoint     | `/api/viagens/{id}/`          |
 | Autenticação | Bearer Token                  |
-<<<<<<< HEAD
-=======
-| Caso de Uso  | CDU XX - Exibir Viagem por ID |
->>>>>>> 832da81236d6154030e42e708e532ce5f493da09
 
 ### Cabeçalhos da Requisição
 
