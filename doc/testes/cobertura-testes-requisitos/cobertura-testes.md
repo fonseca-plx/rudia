@@ -27,13 +27,10 @@ Até o momento foram planejados **179 casos de teste funcionais**, dos quais **1
 
 | Indicador                             |  Cobertura |
 | ------------------------------------- | ---------: |
-| Requisitos Planejados                 |   **100%** |
-| Requisitos Implementados              |    **60%** |
+| Casos de Teste Planejados             |   **60%**  |
+| Casos de Teste Implementados          |    **0%**  |
 | Casos de Teste Executados             | **70,39%** |
-| Casos de Teste Aprovados              | **61,45%** |
-| Taxa de Sucesso dos Testes Executados | **87,30%** |
-
-> A taxa de sucesso considera apenas os testes efetivamente executados.
+| Casos de Teste Aprovados              | **87,30%** |
 
 ---
 
