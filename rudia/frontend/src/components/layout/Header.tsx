@@ -19,15 +19,6 @@ export default function Header() {
                     <Logo width={112} height={30} />
                 </div>
 
-                {/* Centro — Nav */}
-                <div className="flex items-center gap-10">
-                    <nav className="flex items-center gap-5">
-                        <ActiveLink href="/viagem-personalizada">
-                            Criar Viagem
-                        </ActiveLink>
-                    </nav>
-                </div>
-
                 {/* Direita — Usuário ou Botão de Login */}
                 <div className="flex">
                     {usuario ? (

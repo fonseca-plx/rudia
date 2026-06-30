@@ -31,7 +31,7 @@ export default function CadastroParceiro({
     };
 
     return (
-        <div className="flex grow items-center justify-center p-6 md:p-12 fade-in">
+        <div className="flex flex-col grow items-center justify-center gap-2 p-6 md:p-12 fade-in">
             {erro && <CaixaMensagem mensagens={[erro]} status="ERRO" />}
             <Card className="w-full max-w-md bg-white p-8 md:p-10 rounded-2xl shadow-xl border border-gray-100">
                 <Button
