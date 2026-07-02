@@ -52,16 +52,8 @@ export default function BannerADoRudia() {
           {/* Botão */}
           <div className="flex justify-center lg:justify-end items-center w-full">
             <Link
-              href="#"
-              className="
-								bg-orange-500 text-white font-medium 
-								px-5 py-3 
-								rounded-xl shadow 
-								hover:bg-orange-600 transition 
-								w-full sm:w-full lg:w-auto
-								text-center
-								text-lg
-							"
+              href="/cadastro"
+              className="bg-orange-500 text-white font-medium px-5 py-3 rounded-xl shadow hover:bg-orange-600 transition w-full sm:w-full lg:w-auto text-center text-lg"
             >
               Cadastre-se
             </Link>
