@@ -104,7 +104,7 @@ export default function ComoFunciona() {
             {/* Card Flutuante 1 (Superior Esquerdo) */}
             <div className="absolute top-[15%] left-0 bg-white/95 backdrop-blur-sm rounded-full py-2 px-4 flex items-center gap-3 shadow-lg border border-gray-100/50 animate-fade-in">
               <Image
-                src="/imagens/avatar_padrao/avatar_rudiero_m.png"
+                src="/imagens/avatar/carlos.jpg"
                 alt="Carlos Pereira"
                 width={40}
                 height={40}
@@ -123,7 +123,7 @@ export default function ComoFunciona() {
             {/* Card Flutuante 2 (Centro Direito) */}
             <div className="absolute top-[45%] right-0 lg:-right-4 bg-white/95 backdrop-blur-sm rounded-full py-2 px-4 flex items-center gap-3 shadow-lg border border-gray-100/50">
               <Image
-                src="/imagens/avatar_padrao/avatar_rudiero_f.png"
+                src="/imagens/avatar/ana.jpg"
                 alt="Ana Souza"
                 width={40}
                 height={40}
@@ -142,7 +142,7 @@ export default function ComoFunciona() {
             {/* Card Flutuante 3 (Inferior Esquerdo) */}
             <div className="absolute bottom-[10%] left-[5%] bg-white/95 backdrop-blur-sm rounded-full py-2 px-4 flex items-center gap-3 shadow-lg border border-gray-100/50">
               <Image
-                src="/imagens/avatar_padrao/avatar_rudiero_m.png"
+                src="/imagens/avatar/lucas.jpg"
                 alt="Lucas Fernandes"
                 width={40}
                 height={40}

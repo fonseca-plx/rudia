@@ -1,6 +1,5 @@
 import { UsuarioTypeDTO } from '@/schemas/autenticacao.schema';
 import { BriefcaseBusinessIcon, User2 } from 'lucide-react';
-import Image from 'next/image';
 import React, { ReactNode } from 'react';
 
 interface ImagemUsuarioProps {
@@ -35,11 +34,10 @@ export const ImagemUsuario = ({
         );
 
     return (
-        <Image
+        <img
             src={fotoPerfil}
             alt={`Foto de perfil de @${username}`}
-            fill
-            className="rounded-full object-cover ring-2 ring-amber-600"
+            className="w-full h-full rounded-full object-cover ring-2 ring-amber-600"
         />
     );
 };

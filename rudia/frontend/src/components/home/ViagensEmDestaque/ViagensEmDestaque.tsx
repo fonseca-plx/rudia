@@ -1,6 +1,5 @@
 import { ContainerRudia } from "@/components/common/ContainerPadrao/ContainerRudia";
 import React, { useState } from "react";
-import Image from "next/image";
 import { useServicos } from "@/hooks/useServicos";
 import { Spinner } from "@/components/ui/spinner";
 import DrawerBase from "@/components/common/Drawer/Drawer";
@@ -62,13 +61,12 @@ export default function ServicosEmDestaque() {
                 onClick={() => setServicoSelecionado(servico.id)}
               >
                 {/* Imagem de Fundo */}
-                <Image
+                <img
                   src={
                     servico.imagem_capa_url || "/imagens/default-service.png"
                   }
                   alt={servico.nome}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
 
                 {/* Gradiente Escuro para Legibilidade do Texto */}
