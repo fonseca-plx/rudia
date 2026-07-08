@@ -1,5 +1,5 @@
 // URL BASE DA API
-export const URL_BASE_API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+export const URL_BASE_API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
 
 // LOCAL STORAGE KEYS
 export const ACCESS_TOKEN = "access";
