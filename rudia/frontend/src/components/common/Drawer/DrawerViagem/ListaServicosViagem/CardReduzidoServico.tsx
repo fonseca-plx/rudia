@@ -19,7 +19,7 @@ export default function CardReduzidoServico({
     return (
         <div className="flex items-center gap-3 bg-amber-400/10 w-full p-2 shadow-md rounded-md">
             <figure className="relative w-15 h-15 rounded-md overflow-hidden">
-                <Image alt={`Serviço ${servico.nome}`} src={urlImagem} fill />
+                <img alt={`Serviço ${servico.nome}`} src={urlImagem} className='w-full h-full' />
             </figure>
             <div>
                 <span className="flex items-center gap-2">
