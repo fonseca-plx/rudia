@@ -1,0 +1,46 @@
+services:
+  backend:
+    build:
+      context: ../../rudia/backend
+      dockerfile: ../../.devcontainer/backend/Dockerfile
+    command: sleep infinity
+    volumes:
+      - ../../:/workspaces/Rudia:cached
+    working_dir: /workspaces/Rudia/rudia/backend
+    environment:
+      DEBUG: "1"
+      DJANGO_LOGLEVEL: "DEBUG"
+      DJANGO_SECRET_KEY: "django-insecure-dev-container-only"
+      DB_ENGINE: "django.db.backends.postgresql"
+      DATABASE_NAME: "rudia"
+      DATABASE_USERNAME: "postgres"
+      DATABASE_PASSWORD: "postgres"
+      DATABASE_HOST: "postgres"
+      DATABASE_PORT: "5432"
+      ALLOWED_HOSTS: "127.0.0.1,localhost"
+      CORS_ALLOWED_ORIGINS: "http://localhost:3000"
+      CSRF_TRUSTED_ORIGINS: "http://localhost:3000"
+      DJANGO_CORS_ALLOWED_ALL_ORIGINS: "1"
+      MOD_DEV: "1"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: rudia
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - rudia-devcontainer-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d rudia"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  rudia-devcontainer-postgres-data:
