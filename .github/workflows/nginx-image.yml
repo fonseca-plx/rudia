@@ -1,0 +1,57 @@
+name: Nginx image
+
+on:
+  pull_request:
+    paths:
+      - "rudia/nginx/**"
+      - ".github/workflows/nginx-image.yml"
+  push:
+    branches: [main]
+    tags: ["nginx-v*"]
+    paths:
+      - "rudia/nginx/**"
+      - ".github/workflows/nginx-image.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  IMAGE_REPOSITORY: rudiacorporativo/rudia-nginx
+
+jobs:
+  build-scan-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build Nginx image
+        run: docker build --tag rudia-nginx:${{ github.sha }} rudia/nginx
+
+      - name: Scan Nginx image
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: rudia-nginx:${{ github.sha }}
+          format: table
+          exit-code: "1"
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+
+      - name: Log in to Docker Hub
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Push immutable image
+        if: github.event_name != 'pull_request'
+        run: |
+          docker tag rudia-nginx:${{ github.sha }} "${IMAGE_REPOSITORY}:${{ github.sha }}"
+          docker push "${IMAGE_REPOSITORY}:${{ github.sha }}"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            version="${GITHUB_REF_NAME#nginx-v}"
+            docker tag rudia-nginx:${{ github.sha }} "${IMAGE_REPOSITORY}:${version}"
+            docker push "${IMAGE_REPOSITORY}:${version}"
+          fi

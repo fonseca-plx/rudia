@@ -1,25 +1,26 @@
-name: Backend container images
+name: Backend image
 
 on:
   pull_request:
     paths:
       - "rudia/backend/**"
-      - "rudia/nginx/**"
-      - ".github/workflows/backend-images.yml"
+      - ".github/workflows/backend-image.yml"
   push:
     branches: [main]
     tags: ["backend-v*"]
     paths:
       - "rudia/backend/**"
-      - "rudia/nginx/**"
-      - ".github/workflows/backend-images.yml"
+      - ".github/workflows/backend-image.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+env:
+  IMAGE_REPOSITORY: rudiacorporativo/rudia-be
+
 jobs:
-  test-build-scan:
+  test:
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -37,8 +38,6 @@ jobs:
           --health-retries 10
 
     env:
-      BACKEND_IMAGE_REPOSITORY: rudiacorporativo/rudia-be
-      NGINX_IMAGE_REPOSITORY: rudiacorporativo/rudia-nginx
       DEBUG: "0"
       DJANGO_SECRET_KEY: ci-only-not-for-production
       ALLOWED_HOSTS: localhost,127.0.0.1
@@ -66,25 +65,20 @@ jobs:
           python manage.py check
           python manage.py test
 
+  build-scan-push:
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
       - name: Build backend image
         run: docker build --tag rudia-backend:${{ github.sha }} rudia/backend
-
-      - name: Build Nginx image
-        run: docker build --tag rudia-nginx:${{ github.sha }} rudia/nginx
 
       - name: Scan backend image
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: rudia-backend:${{ github.sha }}
-          format: table
-          exit-code: "1"
-          severity: CRITICAL,HIGH
-          ignore-unfixed: true
-
-      - name: Scan Nginx image
-        uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          image-ref: rudia-nginx:${{ github.sha }}
           format: table
           exit-code: "1"
           severity: CRITICAL,HIGH
@@ -97,17 +91,13 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Push immutable images
+      - name: Push immutable image
         if: github.event_name != 'pull_request'
         run: |
-          docker tag rudia-backend:${{ github.sha }} "${BACKEND_IMAGE_REPOSITORY}:${{ github.sha }}"
-          docker tag rudia-nginx:${{ github.sha }} "${NGINX_IMAGE_REPOSITORY}:${{ github.sha }}"
-          docker push "${BACKEND_IMAGE_REPOSITORY}:${{ github.sha }}"
-          docker push "${NGINX_IMAGE_REPOSITORY}:${{ github.sha }}"
+          docker tag rudia-backend:${{ github.sha }} "${IMAGE_REPOSITORY}:${{ github.sha }}"
+          docker push "${IMAGE_REPOSITORY}:${{ github.sha }}"
           if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
             version="${GITHUB_REF_NAME#backend-v}"
-            docker tag rudia-backend:${{ github.sha }} "${BACKEND_IMAGE_REPOSITORY}:${version}"
-            docker tag rudia-nginx:${{ github.sha }} "${NGINX_IMAGE_REPOSITORY}:${version}"
-            docker push "${BACKEND_IMAGE_REPOSITORY}:${version}"
-            docker push "${NGINX_IMAGE_REPOSITORY}:${version}"
+            docker tag rudia-backend:${{ github.sha }} "${IMAGE_REPOSITORY}:${version}"
+            docker push "${IMAGE_REPOSITORY}:${version}"
           fi
