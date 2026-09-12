@@ -1,11 +1,11 @@
 services:
   backend:
     build:
-      context: ../../rudia/backend
-      dockerfile: ../../.devcontainer/backend/Dockerfile
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
     command: sleep infinity
     volumes:
-      - ../../:/workspaces/Rudia:cached
+      - ../:/workspaces/Rudia:cached
     working_dir: /workspaces/Rudia/rudia/backend
     environment:
       DEBUG: "1"
