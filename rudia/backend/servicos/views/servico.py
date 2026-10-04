@@ -1,12 +1,17 @@
-from rest_framework.views import APIView
+from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
+from django.db.models import Avg, Count, DecimalField, ExpressionWrapper, F
+from rest_framework import permissions, status
 from rest_framework.response import Response
-from rest_framework import status, permissions
-from django.db.models import Avg, Count, F, ExpressionWrapper, DecimalField
-from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
-from servicos.models import Servico, Categoria
-from servicos.serializers import ServicoListaSerializer, ServicoDetalheSerializer, ServicoCreateSerializer
-from servicos.permissions import IsParceiroOrReadOnly
+from rest_framework.views import APIView
+
 from avaliacoes.serializers import AvaliacaoSerializer
+from servicos.models import Categoria, Servico
+from servicos.permissions import IsParceiroOrReadOnly
+from servicos.serializers import (
+    ServicoCreateSerializer,
+    ServicoDetalheSerializer,
+    ServicoListaSerializer,
+)
 
 
 class ServicoView(APIView):
@@ -18,7 +23,7 @@ class ServicoView(APIView):
     POST /api/servicos/
     """
     permission_classes = [IsParceiroOrReadOnly]
-    
+
     def get(self, request):
         """
         Lista todos os serviços ativos
@@ -30,23 +35,23 @@ class ServicoView(APIView):
         try:
             page = request.query_params.get('page', 1)
             size = request.query_params.get('size', 10)
-            
+
             try:
                 page = int(page)
                 if page < 1:
                     page = 1
             except (ValueError, TypeError):
                 page = 1
-            
+
             try:
                 size = int(size)
                 if size < 1:
                     size = 10
-                elif size > 100:  
+                elif size > 100:
                     size = 100
             except (ValueError, TypeError):
                 size = 10
-            
+
             # Buscar serviços ativos com otimizações
             queryset = Servico.objects.filter(
                 ativo=True
@@ -58,23 +63,23 @@ class ServicoView(APIView):
             ).annotate(
                 avaliacao_geral=Avg('avaliacoes__nota')
             ).order_by('-data_admissao')
-            
+
             # Aplicar paginação
             paginator = Paginator(queryset, size)
-            
+
             try:
                 servicos_page = paginator.page(page)
             except PageNotAnInteger:
                 servicos_page = paginator.page(1)
             except EmptyPage:
                 servicos_page = paginator.page(paginator.num_pages)
-            
+
             serializer = ServicoListaSerializer(
                 servicos_page,
                 many=True,
                 context={'request': request}
             )
-            
+
             response_data = {
                 'paginacao': {
                     'page': servicos_page.number,
@@ -88,15 +93,15 @@ class ServicoView(APIView):
                 },
                 'servicos': serializer.data
             }
-            
+
             return Response(response_data, status=status.HTTP_200_OK)
-            
+
         except Exception as e:
             return Response(
-                {'error': f'Erro ao buscar serviços: {str(e)}'},
+                {'error': f'Erro ao buscar serviços: {e!s}'},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
-    
+
     def post(self, request):
         """
         Cria um novo serviço
@@ -108,27 +113,27 @@ class ServicoView(APIView):
             data=request.data,
             context={'request': request}
         )
-        
+
         if serializer.is_valid():
             try:
                 servico = serializer.save()
-                
+
                 # Retorna os dados completos do serviço criado
                 response_serializer = ServicoDetalheSerializer(
                     servico,
                     context={'request': request}
                 )
-                
+
                 return Response(
                     response_serializer.data,
                     status=status.HTTP_201_CREATED
                 )
             except Exception as e:
                 return Response(
-                    {'error': f'Erro ao criar serviço: {str(e)}'},
+                    {'error': f'Erro ao criar serviço: {e!s}'},
                     status=status.HTTP_500_INTERNAL_SERVER_ERROR
                 )
-        
+
         return Response(
             serializer.errors,
             status=status.HTTP_400_BAD_REQUEST
@@ -143,7 +148,7 @@ class ServicoCategoriasListView(APIView):
     GET /api/servicos/categoria/{categoria_id}/?destino=5&viajantes=4&page=1&size=10
     """
     permission_classes = [permissions.AllowAny]
-    
+
     def get(self, request, categoria_id):
         """
         Lista serviços filtrados por categoria
@@ -167,7 +172,7 @@ class ServicoCategoriasListView(APIView):
                     {'error': 'O ID da categoria deve ser um número inteiro.'},
                     status=status.HTTP_400_BAD_REQUEST
                 )
-            
+
             try:
                 categoria = Categoria.objects.get(id=categoria_id)
             except Categoria.DoesNotExist:
@@ -175,21 +180,21 @@ class ServicoCategoriasListView(APIView):
                     {'error': f'Categoria com id {categoria_id} não encontrada.'},
                     status=status.HTTP_404_NOT_FOUND
                 )
-            
+
             destino = request.query_params.get('destino')
             viajantes = request.query_params.get('viajantes')
             search = request.query_params.get('search')
             order = request.query_params.get('order')
             page = request.query_params.get('page', 1)
             size = request.query_params.get('size', 10)
-            
+
             try:
                 page = int(page)
                 if page < 1:
                     page = 1
             except (ValueError, TypeError):
                 page = 1
-            
+
             try:
                 size = int(size)
                 if size < 1:
@@ -198,7 +203,7 @@ class ServicoCategoriasListView(APIView):
                     size = 100
             except (ValueError, TypeError):
                 size = 10
-            
+
             # Query base: serviços ativos da categoria
             queryset = Servico.objects.filter(
                 ativo=True,
@@ -215,10 +220,10 @@ class ServicoCategoriasListView(APIView):
                     output_field=DecimalField()
                 )
             )
-            
+
             if search:
                 queryset = queryset.filter(nome__icontains=search)
-            
+
             if destino:
                 try:
                     destino_id = int(destino)
@@ -228,7 +233,7 @@ class ServicoCategoriasListView(APIView):
                         {'error': 'O parâmetro "destino" deve ser um número inteiro.'},
                         status=status.HTTP_400_BAD_REQUEST
                     )
-            
+
             if viajantes:
                 try:
                     num_viajantes = int(viajantes)
@@ -239,7 +244,7 @@ class ServicoCategoriasListView(APIView):
                         {'error': 'O parâmetro "viajantes" deve ser um número inteiro positivo.'},
                         status=status.HTTP_400_BAD_REQUEST
                     )
-            
+
             # Ordenar
             if order == 'MAX_PRECO':
                 queryset = queryset.order_by('-preco_medio', '-data_admissao')
@@ -256,26 +261,26 @@ class ServicoCategoriasListView(APIView):
             else:
                 # Ordenar por avaliação e data de admissão (padrão)
                 queryset = queryset.order_by('-avaliacao_geral', '-data_admissao')
-            
+
             # Verificar se existem resultados
             total_resultados = queryset.count()
-            
+
             # Aplicar paginação
             paginator = Paginator(queryset, size)
-            
+
             try:
                 servicos_page = paginator.page(page)
             except PageNotAnInteger:
                 servicos_page = paginator.page(1)
             except EmptyPage:
                 servicos_page = paginator.page(paginator.num_pages if paginator.num_pages > 0 else 1)
-            
+
             serializer = ServicoListaSerializer(
                 servicos_page,
                 many=True,
                 context={'request': request}
             )
-            
+
             response_data = {
                 'categoria': {
                     'id': categoria.id,
@@ -299,12 +304,12 @@ class ServicoCategoriasListView(APIView):
                 },
                 'servicos': serializer.data
             }
-            
+
             return Response(response_data, status=status.HTTP_200_OK)
-            
+
         except Exception as e:
             return Response(
-                {'error': f'Erro ao buscar serviços: {str(e)}'},
+                {'error': f'Erro ao buscar serviços: {e!s}'},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
 
@@ -316,7 +321,7 @@ class ServicoDetalheView(APIView):
     GET /api/servicos/{servico_id}/
     """
     permission_classes = [permissions.AllowAny]
-    
+
     def get(self, request, servico_id):
         """
         Retorna detalhes completos de um serviço específico
@@ -333,7 +338,7 @@ class ServicoDetalheView(APIView):
                     {'error': 'O ID do serviço deve ser um número inteiro.'},
                     status=status.HTTP_400_BAD_REQUEST
                 )
-            
+
             # Buscar serviço com otimizações
             try:
                 servico = Servico.objects.select_related(
@@ -353,22 +358,22 @@ class ServicoDetalheView(APIView):
                     {'error': f'Serviço com id {servico_id} não encontrado.'},
                     status=status.HTTP_404_NOT_FOUND
                 )
-            
+
             # Verificar se serviço está ativo
             if not servico.ativo:
                 return Response(
                     {'error': 'Este serviço não está disponível no momento.'},
                     status=status.HTTP_404_NOT_FOUND
                 )
-            
+
             # Serializar dados
             serializer = ServicoDetalheSerializer(servico, context={'request': request})
-            
+
             return Response(serializer.data, status=status.HTTP_200_OK)
-            
+
         except Exception as e:
             return Response(
-                {'error': f'Erro ao buscar serviço: {str(e)}'},
+                {'error': f'Erro ao buscar serviço: {e!s}'},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
 
@@ -381,7 +386,7 @@ class ServicoAvaliacoesView(APIView):
     GET /api/servicos/{servico_id}/avaliacoes/?page=2&size=10
     """
     permission_classes = [permissions.AllowAny]
-    
+
     def get(self, request, servico_id):
         """
         Lista avaliações de um serviço específico
@@ -402,7 +407,7 @@ class ServicoAvaliacoesView(APIView):
                     {'error': 'O ID do serviço deve ser um número inteiro.'},
                     status=status.HTTP_400_BAD_REQUEST
                 )
-            
+
             # Verificar se o serviço existe
             try:
                 servico = Servico.objects.only('id', 'nome').get(id=servico_id)
@@ -411,11 +416,11 @@ class ServicoAvaliacoesView(APIView):
                     {'error': f'Serviço com id {servico_id} não encontrado.'},
                     status=status.HTTP_404_NOT_FOUND
                 )
-            
+
             # Obter parâmetros de paginação
             page = request.query_params.get('page', 1)
             size = request.query_params.get('size', 5)
-            
+
             # Validar parâmetros de paginação
             try:
                 page = int(page)
@@ -423,7 +428,7 @@ class ServicoAvaliacoesView(APIView):
                     page = 1
             except (ValueError, TypeError):
                 page = 1
-            
+
             try:
                 size = int(size)
                 if size < 1:
@@ -432,35 +437,35 @@ class ServicoAvaliacoesView(APIView):
                     size = 100
             except (ValueError, TypeError):
                 size = 5
-            
+
             # Buscar avaliações do serviço
             avaliacoes_queryset = servico.avaliacoes.select_related(
                 'rudiero'
             ).order_by('-data_avaliacao')
-            
+
             # Calcular estatísticas
             stats = avaliacoes_queryset.aggregate(
                 media_geral=Avg('nota'),
                 total=Count('id')
             )
-            
+
             # Aplicar paginação
             paginator = Paginator(avaliacoes_queryset, size)
-            
+
             try:
                 avaliacoes_page = paginator.page(page)
             except PageNotAnInteger:
                 avaliacoes_page = paginator.page(1)
             except EmptyPage:
                 avaliacoes_page = paginator.page(paginator.num_pages if paginator.num_pages > 0 else 1)
-            
+
             # Serializar dados
             serializer = AvaliacaoSerializer(
                 avaliacoes_page,
                 many=True,
                 context={'request': request}
             )
-            
+
             # Montar resposta
             response_data = {
                 'servico': {
@@ -483,11 +488,11 @@ class ServicoAvaliacoesView(APIView):
                 },
                 'avaliacoes': serializer.data
             }
-            
+
             return Response(response_data, status=status.HTTP_200_OK)
-            
+
         except Exception as e:
             return Response(
-                {'error': f'Erro ao buscar avaliações: {str(e)}'},
+                {'error': f'Erro ao buscar avaliações: {e!s}'},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )

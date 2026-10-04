@@ -1,8 +1,9 @@
 from django.shortcuts import get_object_or_404
-from rest_framework.views import APIView
-from rest_framework.response import Response
 from rest_framework import status
-from usuarios.models import Usuario, Rudiero, Parceiro
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from usuarios.models import Rudiero
 from viagem.models import Viagem
 from viagem.serializers import ViagemListaSerializer
 

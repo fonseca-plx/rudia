@@ -1,6 +1,8 @@
-from django.db import models
 from django.contrib.contenttypes.fields import GenericRelation
+from django.db import models
+
 from .viagem import Viagem
+
 
 class Roteiro(models.Model):
     class Visibilidade(models.TextChoices):
@@ -16,7 +18,7 @@ class Roteiro(models.Model):
 
     def __str__(self):
         return f'Roteiro do dia {self.data_partida} da viagem {self.viagem.nome}'
-    
+
     class Meta:
         db_table = 'roteiro'
         ordering = ['viagem__nome', '-data_criacao']

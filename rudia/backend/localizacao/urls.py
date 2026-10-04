@@ -1,5 +1,6 @@
 from django.urls import path
-from .views import CidadeView, EstadoView, EstadoDetalheView
+
+from .views import CidadeView, EstadoDetalheView, EstadoView
 
 app_name = 'localizacao'
 

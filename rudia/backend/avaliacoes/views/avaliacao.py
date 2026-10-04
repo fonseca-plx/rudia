@@ -1,9 +1,10 @@
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from rest_framework import status, permissions
 from django.contrib.contenttypes.models import ContentType
+from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
 from django.db.models import Avg, Count
-from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
+from rest_framework import permissions, status
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
 from avaliacoes.models import Avaliacao
 from avaliacoes.serializers import AvaliacaoSerializer
 
@@ -16,7 +17,7 @@ class AvaliacaoListView(APIView):
     GET /api/avaliacoes/?tipo=roteiro&objeto_id=5&page=2&size=10
     """
     permission_classes = [permissions.AllowAny]
-    
+
     def get(self, request):
         """
         Lista todas as avaliações de um serviço ou roteiro específico
@@ -33,7 +34,7 @@ class AvaliacaoListView(APIView):
             objeto_id = request.query_params.get('objeto_id')
             page = request.query_params.get('page', 1)
             size = request.query_params.get('size', 5)
-            
+
             # Validar parâmetros obrigatórios
             if not tipo_objeto or not objeto_id:
                 return Response(
@@ -43,7 +44,7 @@ class AvaliacaoListView(APIView):
                     },
                     status=status.HTTP_400_BAD_REQUEST
                 )
-            
+
             # Validar tipo de objeto
             tipo_objeto = tipo_objeto.lower()
             if tipo_objeto not in ['servico', 'roteiro']:
@@ -53,7 +54,7 @@ class AvaliacaoListView(APIView):
                     },
                     status=status.HTTP_400_BAD_REQUEST
                 )
-            
+
             # Validar que objeto_id é um número
             try:
                 objeto_id = int(objeto_id)
@@ -62,7 +63,7 @@ class AvaliacaoListView(APIView):
                     {'error': 'O parâmetro "objeto_id" deve ser um número inteiro.'},
                     status=status.HTTP_400_BAD_REQUEST
                 )
-            
+
             # Validar parâmetros de paginação (usa valores padrão se inválidos)
             try:
                 page = int(page)
@@ -70,7 +71,7 @@ class AvaliacaoListView(APIView):
                     page = 1
             except (ValueError, TypeError):
                 page = 1  # Valor padrão
-            
+
             try:
                 size = int(size)
                 if size < 1:
@@ -79,7 +80,7 @@ class AvaliacaoListView(APIView):
                     size = 100
             except (ValueError, TypeError):
                 size = 5  # Valor padrão
-            
+
             # Obter o ContentType do modelo
             try:
                 if tipo_objeto == 'servico':
@@ -91,7 +92,7 @@ class AvaliacaoListView(APIView):
                     {'error': f'Tipo de objeto "{tipo_objeto}" não encontrado.'},
                     status=status.HTTP_400_BAD_REQUEST
                 )
-            
+
             # Verificar se o objeto existe
             model_class = content_type.model_class()
             if not model_class.objects.filter(pk=objeto_id).exists():
@@ -101,36 +102,36 @@ class AvaliacaoListView(APIView):
                     },
                     status=status.HTTP_404_NOT_FOUND
                 )
-            
+
             # Buscar avaliações
             avaliacoes_queryset = Avaliacao.objects.filter(
                 content_type=content_type,
                 object_id=objeto_id
             ).select_related('rudiero').order_by('-data_avaliacao')
-            
+
             # Calcular estatísticas (do total, não da página)
             stats = avaliacoes_queryset.aggregate(
                 media_nota=Avg('nota'),
                 total_avaliacoes=Count('id')
             )
-            
+
             # Aplicar paginação
             paginator = Paginator(avaliacoes_queryset, size)
-            
+
             try:
                 avaliacoes_page = paginator.page(page)
             except PageNotAnInteger:
                 avaliacoes_page = paginator.page(1)
             except EmptyPage:
                 avaliacoes_page = paginator.page(paginator.num_pages)
-            
+
             # Serializar dados da página atual
             serializer = AvaliacaoSerializer(
-                avaliacoes_page, 
+                avaliacoes_page,
                 many=True,
                 context={'request': request}
             )
-            
+
             # Montar resposta
             response_data = {
                 'tipo_objeto': tipo_objeto,
@@ -151,11 +152,11 @@ class AvaliacaoListView(APIView):
                 },
                 'avaliacoes': serializer.data
             }
-            
+
             return Response(response_data, status=status.HTTP_200_OK)
-            
+
         except Exception as e:
             return Response(
-                {'error': f'Erro ao buscar avaliações: {str(e)}'},
+                {'error': f'Erro ao buscar avaliações: {e!s}'},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )

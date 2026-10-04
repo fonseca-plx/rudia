@@ -1,15 +1,16 @@
 from django.urls import path
 from rest_framework_simplejwt.views import TokenRefreshView
+
 from usuarios.views import (
-    RudieroRegistroView,
-    ParceiroRegistroView,
-    ModeradorRegistroView,
     AdministradorRegistroView,
     LoginView,
     LogoutView,
-    UsuarioAtualView,
-    UsuarioAtualizarView,
+    ModeradorRegistroView,
+    ParceiroRegistroView,
+    RudieroRegistroView,
     RudieroViagensView,
+    UsuarioAtualizarView,
+    UsuarioAtualView,
 )
 
 app_name = 'usuarios'
@@ -25,7 +26,7 @@ urlpatterns = [
     # Registro público
     path('rudieros/registro/', RudieroRegistroView.as_view(), name='rudiero-registro'),
     path('parceiros/registro/', ParceiroRegistroView.as_view(), name='parceiro-registro'),
-    
+
     # Registro restrito (admin)
     path('moderadores/registro/', ModeradorRegistroView.as_view(), name='moderador-registro'),
     path('administradores/registro/', AdministradorRegistroView.as_view(), name='admin-registro'),

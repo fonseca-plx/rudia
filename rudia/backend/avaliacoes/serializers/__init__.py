@@ -1,13 +1,13 @@
 from .avaliacao import (
-    AvaliacaoSerializer,
     AvaliacaoCreateSerializer,
+    AvaliacaoPreviewSerializer,
     AvaliacaoResumoSerializer,
-    AvaliacaoPreviewSerializer
+    AvaliacaoSerializer,
 )
 
 __all__ = [
-    'AvaliacaoSerializer',
     'AvaliacaoCreateSerializer',
-    'AvaliacaoResumoSerializer',
     'AvaliacaoPreviewSerializer',
+    'AvaliacaoResumoSerializer',
+    'AvaliacaoSerializer',
 ]

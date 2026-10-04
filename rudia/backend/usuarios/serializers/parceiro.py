@@ -1,8 +1,11 @@
-from rest_framework import serializers
+import re
+
 from django.contrib.auth.password_validation import validate_password
+from rest_framework import serializers
+
 from moderacao.models import Proposta
 from usuarios.models import Parceiro
-import re
+
 
 class ParceiroRegistroSerializer(serializers.ModelSerializer):
     """Serializer para registro de Parceiros com proposta automática"""
@@ -22,7 +25,7 @@ class ParceiroRegistroSerializer(serializers.ModelSerializer):
         required=True,
         style={'input_type': 'password'}
     )
-    
+
     class Meta:
         model = Parceiro
         fields = [
@@ -52,16 +55,16 @@ class ParceiroRegistroSerializer(serializers.ModelSerializer):
         if Parceiro.objects.filter(email=value).exists():
             raise serializers.ValidationError("Este email já está em uso.")
         return value
-    
+
     def validate_cnpj(self, value):
         """Valida formato do CNPJ (apenas números, 14 dígitos)"""
         cnpj_numeros = re.sub(r'\D', '', value)
-        
+
         if len(cnpj_numeros) != 14:
             raise serializers.ValidationError("CNPJ deve conter 14 dígitos.")
-        
+
         return cnpj_numeros
-    
+
     def validate(self, attrs):
         """Valida que as senhas coincidem"""
         if attrs['password'] != attrs['password_confirm']:
@@ -69,27 +72,27 @@ class ParceiroRegistroSerializer(serializers.ModelSerializer):
                 "password_confirm": "As senhas não coincidem."
             })
         return attrs
-    
+
     def create(self, validated_data):
         """Cria um novo Parceiro e gera proposta para análise"""
         validated_data.pop('password_confirm')
         password = validated_data.pop('password')
         validated_data['ativo'] = False
-        
+
         parceiro = Parceiro.objects.create_user(
             password=password,
             **validated_data
         )
 
         Proposta.objects.create(content_object=parceiro)
-        
+
         return parceiro
-    
+
 class ParceiroDetalheSerializer(serializers.ModelSerializer):
     """Serializer para visualização de detalhes do Parceiro"""
     proposta_status = serializers.SerializerMethodField()
     foto_perfil = serializers.SerializerMethodField(read_only=True)
-    
+
     class Meta:
         model = Parceiro
         fields = [
@@ -118,7 +121,7 @@ class ParceiroDetalheSerializer(serializers.ModelSerializer):
         if obj.foto_perfil and request:
             return request.build_absolute_uri(obj.foto_perfil.url)
         return None
-    
+
     def get_proposta_status(self, obj):
         """Retorna o status da proposta mais recente"""
         proposta = obj.propostas.order_by('-data_criacao').first()
@@ -137,7 +140,7 @@ class ParceiroResumoSerializer(serializers.Serializer):
     username = serializers.CharField(read_only=True)
     nome_fantasia = serializers.CharField(read_only=True)
     foto_perfil = serializers.SerializerMethodField(read_only=True)
-    
+
     def get_foto_perfil(self, obj):
         """Retorna URL completa da foto de perfil"""
         request = self.context.get('request')

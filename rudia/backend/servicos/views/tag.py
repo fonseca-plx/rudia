@@ -1,9 +1,11 @@
-from rest_framework.views import APIView
-from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.permissions import AllowAny
-from servicos.models import Tag, Categoria
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from servicos.models import Categoria, Tag
 from servicos.serializers.tag import TagSerializer
+
 
 class TagsCategoriaView(APIView):
     """
@@ -45,6 +47,6 @@ class TagsCategoriaView(APIView):
             )
         except Exception as e:
             return Response(
-                {'error': f'Erro ao listar tags: {str(e)}'},
+                {'error': f'Erro ao listar tags: {e!s}'},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )

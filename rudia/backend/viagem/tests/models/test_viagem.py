@@ -2,11 +2,11 @@ from decimal import Decimal
 
 from django.core.exceptions import ValidationError
 from django.test import TestCase
-from django.utils import timezone
 
 from localizacao.models import Cidade, Estado
 from usuarios.models import Rudiero
 from viagem.models import Viagem
+
 
 class ViagemModelTest(TestCase):
 	@classmethod

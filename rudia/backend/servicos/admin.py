@@ -1,5 +1,6 @@
 from django.contrib import admin
-from .models import Servico, Categoria, Tag, HorarioFuncionamento, ImagemServico
+
+from .models import Categoria, HorarioFuncionamento, ImagemServico, Servico, Tag
 
 admin.site.register(Servico)
 admin.site.register(Categoria)

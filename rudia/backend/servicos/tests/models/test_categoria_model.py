@@ -1,6 +1,6 @@
-from django.test import TestCase
 from django.db import transaction
 from django.db.utils import IntegrityError
+from django.test import TestCase
 
 from servicos.models import Categoria
 

@@ -1,6 +1,7 @@
-from django.db import models
-from django.core.exceptions import ValidationError
 from django.contrib.auth.models import AbstractUser, UserManager
+from django.core.exceptions import ValidationError
+from django.db import models
+
 
 class UsuarioManager(UserManager):
     def create_superuser(self, username, email=None, password=None, **extra_fields):
@@ -8,12 +9,12 @@ class UsuarioManager(UserManager):
         extra_fields.setdefault('tipo_usuario', Usuario.TipoUsuario.ADMINISTRADOR)
         extra_fields.setdefault('is_staff', True)
         extra_fields.setdefault('is_superuser', True)
-        
+
         if extra_fields.get('is_staff') is not True:
             raise ValueError('Superuser deve ter is_staff=True.')
         if extra_fields.get('is_superuser') is not True:
             raise ValueError('Superuser deve ter is_superuser=True.')
-        
+
         return self.create_user(username, email, password, **extra_fields)
 
 class Usuario(AbstractUser):
@@ -22,7 +23,7 @@ class Usuario(AbstractUser):
         PARCEIRO = 'PARCEIRO', 'Parceiro'
         MODERADOR = 'MODERADOR', 'Moderador'
         ADMINISTRADOR = 'ADMINISTRADOR', 'Administrador'
-    
+
     nome = models.CharField(max_length=255)
     email = models.EmailField(unique=True)
     telefone = models.CharField(max_length=15, blank=True, null=True, unique=True)
@@ -60,7 +61,7 @@ class Usuario(AbstractUser):
 
         if errors:
             raise ValidationError(errors)
-    
+
     class Meta:
         db_table = 'usuario'
         ordering = ['username']

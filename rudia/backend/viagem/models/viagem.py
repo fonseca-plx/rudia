@@ -1,7 +1,9 @@
 from django.db import models
-from usuarios.models import Rudiero
+
 from localizacao.models import Cidade
 from servicos.models import Servico
+from usuarios.models import Rudiero
+
 
 class Viagem(models.Model):
     class Visibilidade(models.TextChoices):
@@ -19,10 +21,10 @@ class Viagem(models.Model):
     rudiero = models.ForeignKey(Rudiero, on_delete=models.CASCADE, related_name='viagens')
     cidade_destino = models.ForeignKey(Cidade, on_delete=models.CASCADE, related_name='viagens_destino')
     servicos = models.ManyToManyField(Servico, related_name='viagens')
-    
+
     def __str__(self):
         return f'{self.nome} - @{self.rudiero.username}'
-    
+
     class Meta:
         db_table = 'viagem'
         ordering = ['-data_criacao']

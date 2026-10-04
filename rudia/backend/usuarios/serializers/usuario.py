@@ -1,6 +1,8 @@
-from rest_framework import serializers
 from django.contrib.auth.password_validation import validate_password
+from rest_framework import serializers
+
 from usuarios.models import Usuario
+
 
 class UsuarioRegistroSerializer(serializers.ModelSerializer):
     """Serializer para registro de usuários (Administrador ou Moderador)"""
@@ -15,7 +17,7 @@ class UsuarioRegistroSerializer(serializers.ModelSerializer):
         required=True,
         style={'input_type': 'password'}
     )
-    
+
     class Meta:
         model = Usuario
         fields = [
@@ -47,7 +49,7 @@ class UsuarioRegistroSerializer(serializers.ModelSerializer):
         if Usuario.objects.filter(email=value).exists():
             raise serializers.ValidationError("Este email já está em uso.")
         return value
-    
+
     def validate_tipo_usuario(self, value):
         """Valida que apenas MODERADOR ou ADMINISTRADOR podem ser criados por este serializer"""
         if value not in [Usuario.TipoUsuario.MODERADOR, Usuario.TipoUsuario.ADMINISTRADOR]:
@@ -55,7 +57,7 @@ class UsuarioRegistroSerializer(serializers.ModelSerializer):
                 "Este endpoint só permite criar usuários do tipo MODERADOR ou ADMINISTRADOR."
             )
         return value
-    
+
     def validate(self, attrs):
         """Valida que as senhas coincidem"""
         if attrs['password'] != attrs['password_confirm']:
@@ -63,19 +65,19 @@ class UsuarioRegistroSerializer(serializers.ModelSerializer):
                 "password_confirm": "As senhas não coincidem."
             })
         return attrs
-    
+
     def create(self, validated_data):
         """Cria um novo usuário"""
         validated_data.pop('password_confirm')
         password = validated_data.pop('password')
-        
+
         usuario = Usuario.objects.create_user(
             password=password,
             **validated_data
         )
 
         return usuario
-    
+
 class UsuarioDetalheSerializer(serializers.ModelSerializer):
     """Serializer para visualização de detalhes do usuário"""
     tipo_usuario_display = serializers.CharField(
@@ -83,7 +85,7 @@ class UsuarioDetalheSerializer(serializers.ModelSerializer):
         read_only=True
     )
     foto_perfil = serializers.SerializerMethodField(read_only=True)
-    
+
     class Meta:
         model = Usuario
         fields = [

@@ -1,8 +1,9 @@
-from rest_framework import status
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from rest_framework.permissions import AllowAny
 from django.db.models import Count
+from rest_framework import status
+from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
 from localizacao.models import Cidade
 from localizacao.serializers import CidadeListaSerializer
 
@@ -14,7 +15,7 @@ class CidadeView(APIView):
     GET /api/localizacao/cidades/
     """
     permission_classes = [AllowAny]
-    
+
     def get(self, request):
         """
         Lista todas as cidades com informações básicas
@@ -29,33 +30,33 @@ class CidadeView(APIView):
             queryset = Cidade.objects.select_related('estado').annotate(
                 total_imagens=Count('imagens')
             )
-            
+
             # Filtros opcionais
             estado_id = request.query_params.get('estado')
             estado_sigla = request.query_params.get('estado_sigla')
             nome = request.query_params.get('nome')
-            
+
             if estado_id:
                 queryset = queryset.filter(estado_id=estado_id)
-            
+
             if estado_sigla:
                 queryset = queryset.filter(estado__sigla__iexact=estado_sigla)
-            
+
             if nome:
                 queryset = queryset.filter(nome__icontains=nome)
-            
+
             # Serializa os dados
             serializer = CidadeListaSerializer(
                 queryset,
                 many=True,
                 context={'request': request}
             )
-            
+
             return Response({
                 'count': queryset.count(),
                 'results': serializer.data
             }, status=status.HTTP_200_OK)
-            
+
         except Exception as e:
             return Response(
                 {

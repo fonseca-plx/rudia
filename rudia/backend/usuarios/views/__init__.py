@@ -1,20 +1,20 @@
-from .auth import LoginView, LogoutView, UsuarioAtualView, UsuarioAtualizarView
+from .auth import LoginView, LogoutView, UsuarioAtualizarView, UsuarioAtualView
 from .registro import (
-    RudieroRegistroView,
-    ParceiroRegistroView,
-    ModeradorRegistroView,
     AdministradorRegistroView,
+    ModeradorRegistroView,
+    ParceiroRegistroView,
+    RudieroRegistroView,
 )
 from .rudiero import RudieroViagensView
 
 __all__ = [
+    'AdministradorRegistroView',
     'LoginView',
     'LogoutView',
+    'ModeradorRegistroView',
+    'ParceiroRegistroView',
+    'RudieroRegistroView',
+    'RudieroViagensView',
     'UsuarioAtualView',
     'UsuarioAtualizarView',
-    'RudieroRegistroView',
-    'ParceiroRegistroView',
-    'ModeradorRegistroView',
-    'AdministradorRegistroView',
-    'RudieroViagensView',
 ]

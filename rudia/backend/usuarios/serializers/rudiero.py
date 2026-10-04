@@ -1,7 +1,10 @@
-from rest_framework import serializers
-from django.contrib.auth.password_validation import validate_password
 from datetime import date
+
+from django.contrib.auth.password_validation import validate_password
+from rest_framework import serializers
+
 from usuarios.models import Rudiero
+
 
 class RudieroRegistroSerializer(serializers.ModelSerializer):
     """Serializer para registro de Rudieros (auto-cadastro)"""
@@ -16,7 +19,7 @@ class RudieroRegistroSerializer(serializers.ModelSerializer):
         required=True,
         style={'input_type': 'password'}
     )
-    
+
     class Meta:
         model = Rudiero
         fields = [
@@ -46,36 +49,36 @@ class RudieroRegistroSerializer(serializers.ModelSerializer):
         if Rudiero.objects.filter(email=value).exists():
             raise serializers.ValidationError("Este email já está em uso.")
         return value
-    
+
     def validate_data_nascimento(self, value):
         idade_minima = 13
         today = date.today()
         idade = today.year - value.year - ((today.month, today.day) < (value.month, value.day))
-        
+
         if idade < idade_minima:
             raise serializers.ValidationError(
                 f"Você deve ter no mínimo {idade_minima} anos para se cadastrar."
             )
         return value
-    
+
     def validate(self, attrs):
         if attrs['password'] != attrs['password_confirm']:
             raise serializers.ValidationError({
                 "password_confirm": "As senhas não coincidem."
             })
         return attrs
-    
+
     def create(self, validated_data):
         validated_data.pop('password_confirm')
         password = validated_data.pop('password')
-        
+
         rudiero = Rudiero.objects.create_user(
             password=password,
             **validated_data
         )
 
         return rudiero
-    
+
 class RudieroDetalheSerializer(serializers.ModelSerializer):
     """Serializer para visualização de detalhes do Rudiero"""
     genero_display = serializers.CharField(
@@ -83,7 +86,7 @@ class RudieroDetalheSerializer(serializers.ModelSerializer):
         read_only=True
     )
     foto_perfil = serializers.SerializerMethodField(read_only=True)
-    
+
     class Meta:
         model = Rudiero
         fields = [
@@ -114,7 +117,7 @@ class RudieroDetalheSerializer(serializers.ModelSerializer):
 
 class RudieroResumoSerializer(serializers.ModelSerializer):
     """Serializer resumido de Rudiero (para uso em nested serializers)"""
-    
+
     class Meta:
         model = Rudiero
         fields = ['id', 'username', 'nome', 'email']

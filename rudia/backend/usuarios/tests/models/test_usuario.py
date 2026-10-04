@@ -1,7 +1,8 @@
-from django.test import TestCase
-from django.core.exceptions import ValidationError
-from usuarios.models import Usuario
 from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
+from django.test import TestCase
+
+from usuarios.models import Usuario
 
 
 class UsuarioModelTest(TestCase):
@@ -63,7 +64,7 @@ class UsuarioModelTest(TestCase):
     def test_ct04_nome_muito_curto(self):
         usuario = Usuario(
             username="alex_valido",
-            nome="Al",              
+            nome="Al",
             email="alex@email.com",
         )
         usuario.set_password("SenhaForte1!")
@@ -114,7 +115,7 @@ class UsuarioModelTest(TestCase):
     def test_ct08_senha_fora_do_padrao(self):
 
         with self.assertRaises(ValidationError):
-            validate_password("senhafraca1") 
+            validate_password("senhafraca1")
 
     # CT-09 – Senhas não coincidem
     def test_ct09_senhas_nao_coincidem(self):

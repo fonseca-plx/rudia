@@ -1,13 +1,14 @@
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from rest_framework import status
 from django.db.models import Prefetch
+from rest_framework import status
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from servicos.models import Servico
 from viagem.models import Viagem
+from viagem.permissions import IsRudieroOrReadOnly
 from viagem.serializers.viagem_create import ViagemCreateSerializer
 from viagem.serializers.viagem_detalhe import ViagemDetalheSerializer
-from viagem.permissions import IsRudieroOrReadOnly
-from rest_framework.permissions import IsAuthenticated
-from servicos.models import Servico
 
 
 class ViagemView(APIView):
@@ -17,7 +18,7 @@ class ViagemView(APIView):
     POST /api/viagens/
     """
     permission_classes = [IsRudieroOrReadOnly]
-    
+
     def post(self, request):
         """
         Cria uma nova viagem
@@ -28,11 +29,11 @@ class ViagemView(APIView):
             data=request.data,
             context={'request': request}
         )
-        
+
         if serializer.is_valid():
             try:
                 viagem = serializer.save()
-                
+
                 viagem_completa = Viagem.objects.select_related(
                     'rudiero',
                     'cidade_destino',
@@ -46,12 +47,12 @@ class ViagemView(APIView):
                         )
                     )
                 ).get(id=viagem.id)
-                
+
                 response_serializer = ViagemDetalheSerializer(
                     viagem_completa,
                     context={'request': request}
                 )
-                
+
                 return Response(
                     {
                         'viagem': response_serializer.data,
@@ -59,13 +60,13 @@ class ViagemView(APIView):
                     },
                     status=status.HTTP_201_CREATED
                 )
-                
+
             except Exception as e:
                 return Response(
-                    {'error': f'Erro ao criar viagem: {str(e)}'},
+                    {'error': f'Erro ao criar viagem: {e!s}'},
                     status=status.HTTP_500_INTERNAL_SERVER_ERROR
                 )
-        
+
         return Response(
             serializer.errors,
             status=status.HTTP_400_BAD_REQUEST
@@ -103,7 +104,7 @@ class ViagemDetalheView(APIView):
             return Response({'viagem': serializer.data}, status=status.HTTP_200_OK)
         except Exception as e:
             return Response(
-                {'error': f'Erro ao buscar viagem: {str(e)}'},
+                {'error': f'Erro ao buscar viagem: {e!s}'},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
 

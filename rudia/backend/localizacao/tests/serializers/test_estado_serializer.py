@@ -1,7 +1,11 @@
 from django.test import TestCase
 
 from localizacao.models import Cidade, Estado
-from localizacao.serializers import EstadoDetalheSerializer, EstadoResumoSerializer, EstadoSerializer
+from localizacao.serializers import (
+	EstadoDetalheSerializer,
+	EstadoResumoSerializer,
+	EstadoSerializer,
+)
 
 
 class EstadoSerializerTest(TestCase):

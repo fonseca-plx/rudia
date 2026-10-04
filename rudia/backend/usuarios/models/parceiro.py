@@ -1,6 +1,8 @@
-from django.db import models
 from django.contrib.contenttypes.fields import GenericRelation
+from django.db import models
+
 from .usuario import Usuario
+
 
 class Parceiro(Usuario):
     cnpj = models.CharField(max_length=14, unique=True)
@@ -14,7 +16,7 @@ class Parceiro(Usuario):
 
     def __str__(self) -> str:
         return f"Parceiro: @{self.username} - Ativo: {'SIM' if self.ativo else 'NÃO'}"
-    
+
     class Meta:
         db_table = 'parceiro'
         ordering = ['username']

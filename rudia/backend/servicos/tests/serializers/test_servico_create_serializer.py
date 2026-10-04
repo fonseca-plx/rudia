@@ -1,14 +1,14 @@
 import base64
 from types import SimpleNamespace
 
-from django.test import TestCase
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import TestCase
 from rest_framework.test import APIRequestFactory
 
-from servicos.models import Categoria, Tag, HorarioFuncionamento, Servico
-from servicos.serializers.servico_create import ServicoCreateSerializer
-from localizacao.models import Estado, Cidade, Endereco
+from localizacao.models import Cidade, Endereco, Estado
 from moderacao.models import Proposta
+from servicos.models import Categoria, HorarioFuncionamento, Servico, Tag
+from servicos.serializers.servico_create import ServicoCreateSerializer
 from usuarios.models import Parceiro
 
 

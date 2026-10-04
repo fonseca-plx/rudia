@@ -1,4 +1,5 @@
 from django.test import TestCase
+
 from usuarios.models import Usuario
 from usuarios.serializers import UsuarioRegistroSerializer
 

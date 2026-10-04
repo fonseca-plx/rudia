@@ -1,7 +1,9 @@
-from django.db import models
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
+from django.db import models
+
 from usuarios.models import Usuario
+
 
 class Proposta(models.Model):
     class StatusProposta(models.TextChoices):
@@ -11,8 +13,8 @@ class Proposta(models.Model):
 
     comentario_moderador = models.TextField(blank=True, null=True)
     status_proposta = models.CharField(
-        max_length=2, 
-        choices=StatusProposta.choices, 
+        max_length=2,
+        choices=StatusProposta.choices,
         default=StatusProposta.EM_ANALISE
     )
     data_criacao = models.DateTimeField(auto_now_add=True)

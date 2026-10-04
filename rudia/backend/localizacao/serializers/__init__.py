@@ -1,22 +1,12 @@
-from .estado import (
-    EstadoSerializer,
-    EstadoDetalheSerializer,
-    EstadoResumoSerializer
-)
 from .cidade import (
-    CidadeListaSerializer,
     CidadeCreateUpdateSerializer,
     CidadeDetalheSerializer,
-    CidadeResumoSerializer
+    CidadeListaSerializer,
+    CidadeResumoSerializer,
 )
-from .endereco import (
-    EnderecoSerializer,
-    EnderecoResumoSerializer
-)
-from .imagem_cidade import (
-    ImagemCidadeSerializer,
-    ImagemCidadeDetalheSerializer
-)
+from .endereco import EnderecoResumoSerializer, EnderecoSerializer
+from .estado import EstadoDetalheSerializer, EstadoResumoSerializer, EstadoSerializer
+from .imagem_cidade import ImagemCidadeDetalheSerializer, ImagemCidadeSerializer
 
 __all__ = [
     # Estado

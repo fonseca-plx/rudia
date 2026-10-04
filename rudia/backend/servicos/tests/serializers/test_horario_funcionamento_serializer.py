@@ -1,9 +1,9 @@
-from django.test import TestCase
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import TestCase
 
-from servicos.models import Categoria, Servico, HorarioFuncionamento
+from localizacao.models import Cidade, Endereco, Estado
+from servicos.models import Categoria, HorarioFuncionamento, Servico
 from servicos.serializers.horario_funcionamento import HorarioFuncionamentoSerializer
-from localizacao.models import Estado, Cidade, Endereco
 from usuarios.models import Parceiro
 
 

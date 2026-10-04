@@ -1,11 +1,12 @@
 from decimal import Decimal
+
+from django.contrib.contenttypes.models import ContentType
 from django.db import IntegrityError, transaction
 from django.test import TestCase
-from django.contrib.contenttypes.models import ContentType
 
 from avaliacoes.models import Avaliacao
-from usuarios.models import Rudiero
 from localizacao.models import Estado
+from usuarios.models import Rudiero
 
 
 class AvaliacaoModelTest(TestCase):

@@ -1,6 +1,8 @@
-from django.test import TestCase
 from django.db.utils import IntegrityError
+from django.test import TestCase
+
 from usuarios.models import Parceiro, Usuario
+
 
 class ParceiroModelTest(TestCase):
     @classmethod
