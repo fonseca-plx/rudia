@@ -94,7 +94,7 @@ class AvaliacaoCreateSerializer(serializers.ModelSerializer):
         except ObjectDoesNotExist:
             raise serializers.ValidationError({
                 'object_id': f'{content_type.model.title()} com id {object_id} não existe.'
-            })
+            }) from None
 
         return attrs
 

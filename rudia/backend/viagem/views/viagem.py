@@ -95,7 +95,7 @@ class ViagemDetalheView(APIView):
                 )
             try:
                 viagem = Viagem.objects.get(id=viagem_id)
-            except:
+            except Viagem.DoesNotExist:
                 return Response(
                     {'error': 'Viagem não encontrada'},
                     status=status.HTTP_404_NOT_FOUND

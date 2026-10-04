@@ -9,19 +9,15 @@ from .estado import EstadoDetalheSerializer, EstadoResumoSerializer, EstadoSeria
 from .imagem_cidade import ImagemCidadeDetalheSerializer, ImagemCidadeSerializer
 
 __all__ = [
-    # Estado
-    'EstadoSerializer',
-    'EstadoDetalheSerializer',
-    'EstadoResumoSerializer',
-    # Cidade
-    'CidadeListaSerializer',
     'CidadeCreateUpdateSerializer',
     'CidadeDetalheSerializer',
+    'CidadeListaSerializer',
     'CidadeResumoSerializer',
-    # Endereço
-    'EnderecoSerializer',
     'EnderecoResumoSerializer',
-    # Imagem Cidade
-    'ImagemCidadeSerializer',
+    'EnderecoSerializer',
+    'EstadoDetalheSerializer',
+    'EstadoResumoSerializer',
+    'EstadoSerializer',
     'ImagemCidadeDetalheSerializer',
+    'ImagemCidadeSerializer',
 ]

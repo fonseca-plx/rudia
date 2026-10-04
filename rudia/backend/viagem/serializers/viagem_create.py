@@ -143,7 +143,7 @@ class ViagemCreateSerializer(serializers.ModelSerializer):
         dias = data.get('dias')
         total_viajantes = data.get('viajantes_adultos', 0) + data.get('viajantes_criancas', 0)
 
-        todos_servicos = [hospedagem, transporte] + list(alimentacao) + list(lazer)
+        todos_servicos = [hospedagem, transporte, *alimentacao, *lazer]
 
         self._validar_categorias(hospedagem, transporte, alimentacao, lazer)
 
@@ -250,7 +250,7 @@ class ViagemCreateSerializer(serializers.ModelSerializer):
             rudiero=rudiero
         )
 
-        todos_servicos = [hospedagem, transporte] + list(alimentacao) + list(lazer)
+        todos_servicos = [hospedagem, transporte, *alimentacao, *lazer]
 
         viagem.servicos.set(todos_servicos)
 
