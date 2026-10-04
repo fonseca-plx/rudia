@@ -1,11 +1,12 @@
 from django.urls import path
+
 from .views import (
-    ServicoView,
+    CategoriaView,
+    ServicoAvaliacoesView,
     ServicoCategoriasListView,
     ServicoDetalheView,
-    ServicoAvaliacoesView,
-    CategoriaView,
-    TagsCategoriaView
+    ServicoView,
+    TagsCategoriaView,
 )
 
 app_name = 'servicos'

@@ -1,6 +1,9 @@
 from django.db import models
-from .roteiro import Roteiro
+
 from servicos.models import Servico
+
+from .roteiro import Roteiro
+
 
 class DiaRoteiro(models.Model):
     dia = models.PositiveIntegerField()

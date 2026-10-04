@@ -1,5 +1,7 @@
 from django.db import models
+
 from .servico import Servico
+
 
 class HorarioFuncionamento(models.Model):
     class DiaSemana(models.TextChoices):
@@ -18,7 +20,7 @@ class HorarioFuncionamento(models.Model):
 
     def __str__(self) -> str:
         return f'Horário de {self.servico.nome} - {self.get_dia_semana_display()}: {self.hora_abertura} às {self.hora_fechamento}'
-    
+
     class Meta:
         db_table = 'horario_funcionamento'
         ordering = ['servico__nome', 'dia_semana']

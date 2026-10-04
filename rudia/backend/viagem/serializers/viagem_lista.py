@@ -1,8 +1,8 @@
 from rest_framework import serializers
-from viagem.models import Viagem
+
 from localizacao.serializers import CidadeResumoSerializer
-from usuarios.serializers import RudieroResumoSerializer
-from servicos.serializers import ServicoResumoSerializer
+from viagem.models import Viagem
+
 
 class ViagemListaSerializer(serializers.ModelSerializer):
     cidade_destino = CidadeResumoSerializer(read_only=True)

@@ -1,9 +1,9 @@
-from .usuario import Usuario
-from .rudiero import Rudiero
 from .parceiro import Parceiro
+from .rudiero import Rudiero
+from .usuario import Usuario
 
 __all__ = [
-    'Usuario',
-    'Rudiero',
     'Parceiro',
+    'Rudiero',
+    'Usuario',
 ]

@@ -1,17 +1,17 @@
+from .categoria import CategoriaView
 from .servico import (
-    ServicoView,
+    ServicoAvaliacoesView,
     ServicoCategoriasListView,
     ServicoDetalheView,
-    ServicoAvaliacoesView
+    ServicoView,
 )
-from .categoria import CategoriaView
 from .tag import TagsCategoriaView
 
 __all__ = [
-    'ServicoView',
+    'CategoriaView',
+    'ServicoAvaliacoesView',
     'ServicoCategoriasListView',
     'ServicoDetalheView',
-    'ServicoAvaliacoesView',
-    'CategoriaView',
+    'ServicoView',
     'TagsCategoriaView',
 ]

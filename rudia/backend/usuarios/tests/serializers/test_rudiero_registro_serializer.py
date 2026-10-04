@@ -1,6 +1,8 @@
-from django.test import TestCase
 from datetime import date
+
 from dateutil.relativedelta import relativedelta
+from django.test import TestCase
+
 from usuarios.models import Rudiero
 from usuarios.serializers import RudieroRegistroSerializer
 

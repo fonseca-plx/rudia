@@ -1,8 +1,9 @@
 from django.test import TestCase
-from rest_framework.test import APIRequestFactory
+
 from moderacao.models import Proposta
-from usuarios.models import Parceiro 
+from usuarios.models import Parceiro
 from usuarios.serializers import ParceiroRegistroSerializer
+
 
 class ParceiroRegistroSerializerTest(TestCase):
     def setUp(self):
@@ -26,24 +27,24 @@ class ParceiroRegistroSerializerTest(TestCase):
 
     def test_validacao_email_duplicado(self):
         Parceiro.objects.create_user(
-            username='existente', 
-            email='teste@parceiro.com', 
+            username='existente',
+            email='teste@parceiro.com',
             password='123'
-        )        
+        )
         serializer = ParceiroRegistroSerializer(data=self.dados_validos)
         self.assertFalse(serializer.is_valid())
         self.assertIn('email', serializer.errors)
 
     def test_validacao_senhas_nao_coincidem(self):
         dados = self.dados_validos.copy()
-        dados['password_confirm'] = 'SenhaDiferente123!'        
+        dados['password_confirm'] = 'SenhaDiferente123!'
         serializer = ParceiroRegistroSerializer(data=dados)
         self.assertFalse(serializer.is_valid())
         self.assertIn('password_confirm', serializer.errors)
 
     def test_cnpj_limite_inferior_13_digitos(self):
         dados = self.dados_validos.copy()
-        dados['cnpj'] = '1234567890123' # 13 digitos 
+        dados['cnpj'] = '1234567890123' # 13 digitos
         serializer = ParceiroRegistroSerializer(data=dados)
         self.assertFalse(serializer.is_valid())
         self.assertIn('cnpj', serializer.errors)
@@ -57,7 +58,7 @@ class ParceiroRegistroSerializerTest(TestCase):
 
     def test_cnpj_limite_superior_15_digitos(self):
         dados = self.dados_validos.copy()
-        dados['cnpj'] = '123456789012345' 
+        dados['cnpj'] = '123456789012345'
         serializer = ParceiroRegistroSerializer(data=dados)
         self.assertFalse(serializer.is_valid())
         self.assertIn('cnpj', serializer.errors)

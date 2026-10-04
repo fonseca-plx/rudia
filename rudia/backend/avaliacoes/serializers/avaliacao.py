@@ -1,13 +1,15 @@
 from rest_framework import serializers
+
 from avaliacoes.models import Avaliacao
 from usuarios.serializers.usuario import UsuarioDetalheSerializer
+
 
 class AvaliacaoSerializer(serializers.ModelSerializer):
     """Serializer para detalhes de avaliações"""
     rudiero = UsuarioDetalheSerializer(read_only=True)
     objeto_avaliado = serializers.SerializerMethodField(read_only=True)
     tipo_objeto = serializers.SerializerMethodField(read_only=True)
-    
+
     class Meta:
         model = Avaliacao
         fields = [
@@ -20,21 +22,21 @@ class AvaliacaoSerializer(serializers.ModelSerializer):
             'objeto_avaliado',
         ]
         read_only_fields = ['id', 'data_avaliacao', 'rudiero']
-    
+
     def get_tipo_objeto(self, obj):
         """Retorna o tipo do objeto avaliado (Servico ou Roteiro)"""
         if obj.content_type:
             return obj.content_type.model
         return None
-    
+
     def get_objeto_avaliado(self, obj):
         """Retorna informações básicas do objeto avaliado"""
         if not obj.content_object:
             return None
-        
+
         content_obj = obj.content_object
         model_name = obj.content_type.model
-        
+
         # Se for Serviço
         if model_name == 'servico':
             return {
@@ -42,7 +44,7 @@ class AvaliacaoSerializer(serializers.ModelSerializer):
                 'nome': content_obj.nome,
                 'tipo': 'servico'
             }
-        
+
         # Se for Roteiro
         elif model_name == 'roteiro':
             return {
@@ -50,7 +52,7 @@ class AvaliacaoSerializer(serializers.ModelSerializer):
                 'nome': content_obj.nome,
                 'tipo': 'roteiro'
             }
-        
+
         # Fallback para outros tipos
         return {
             'id': obj.object_id,
@@ -60,7 +62,7 @@ class AvaliacaoSerializer(serializers.ModelSerializer):
 
 class AvaliacaoCreateSerializer(serializers.ModelSerializer):
     """Serializer para criação de avaliações"""
-    
+
     class Meta:
         model = Avaliacao
         fields = [
@@ -71,20 +73,20 @@ class AvaliacaoCreateSerializer(serializers.ModelSerializer):
             'object_id',
         ]
         read_only_fields = ['id']
-    
+
     def validate_nota(self, value):
         """Valida se a nota está entre 0 e 5"""
         if value < 0 or value > 5:
             raise serializers.ValidationError("A nota deve estar entre 0 e 5.")
         return value
-    
+
     def validate(self, attrs):
         """Valida se o objeto avaliado existe"""
         from django.core.exceptions import ObjectDoesNotExist
-        
+
         content_type = attrs.get('content_type')
         object_id = attrs.get('object_id')
-        
+
         # Verifica se o objeto existe
         model_class = content_type.model_class()
         try:
@@ -92,10 +94,10 @@ class AvaliacaoCreateSerializer(serializers.ModelSerializer):
         except ObjectDoesNotExist:
             raise serializers.ValidationError({
                 'object_id': f'{content_type.model.title()} com id {object_id} não existe.'
-            })
-        
+            }) from None
+
         return attrs
-    
+
     def create(self, validated_data):
         """Cria a avaliação com o rudiero do request"""
         # O rudiero será adicionado na view
@@ -105,7 +107,7 @@ class AvaliacaoCreateSerializer(serializers.ModelSerializer):
 class AvaliacaoResumoSerializer(serializers.ModelSerializer):
     """Serializer resumido de avaliação (para uso em nested serializers)"""
     rudiero_username = serializers.CharField(source='rudiero.username', read_only=True)
-    
+
     class Meta:
         model = Avaliacao
         fields = [
@@ -127,7 +129,7 @@ class AvaliacaoPreviewSerializer(serializers.Serializer):
     rudiero_nome = serializers.CharField(source='rudiero.nome', read_only=True)
     rudiero_foto = serializers.SerializerMethodField(read_only=True)
     data_avaliacao = serializers.DateTimeField(read_only=True)
-    
+
     def get_rudiero_foto(self, obj):
         """Retorna URL da foto do rudiero"""
         request = self.context.get('request')

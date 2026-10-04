@@ -1,17 +1,17 @@
 from decimal import Decimal
-from django.test import TestCase
+
 from django.contrib.contenttypes.models import ContentType
-from rest_framework.exceptions import ErrorDetail
+from django.test import TestCase
 
 from avaliacoes.models import Avaliacao
 from avaliacoes.serializers.avaliacao import (
-	AvaliacaoSerializer,
 	AvaliacaoCreateSerializer,
-	AvaliacaoResumoSerializer,
 	AvaliacaoPreviewSerializer,
+	AvaliacaoResumoSerializer,
+	AvaliacaoSerializer,
 )
-from usuarios.models import Rudiero
 from localizacao.models import Estado
+from usuarios.models import Rudiero
 
 
 class AvaliacaoSerializerTest(TestCase):

@@ -1,5 +1,7 @@
 from django.db import models
+
 from .servico import Servico
+
 
 class ImagemServico(models.Model):
     caminho_imagem = models.ImageField(upload_to='imagens_servicos/')
@@ -8,7 +10,7 @@ class ImagemServico(models.Model):
 
     def __str__(self) -> str:
         return f'Imagem do Serviço: {self.servico.nome}'
-    
+
     class Meta:
         db_table = 'imagem_servico'
         ordering = ['servico__nome']

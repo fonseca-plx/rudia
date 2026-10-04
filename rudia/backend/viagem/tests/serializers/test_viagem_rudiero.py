@@ -1,21 +1,23 @@
 from django.test import TestCase
-from viagem.serializers import ViagemListaSerializer
-from viagem.models import Viagem
-from usuarios.models import Rudiero
+
 from localizacao.models import Cidade, Estado
+from usuarios.models import Rudiero
+from viagem.models import Viagem
+from viagem.serializers import ViagemListaSerializer
+
 
 class ViagemListaSerializerTest(TestCase):
     def setUp(self):
         self.rudiero = Rudiero.objects.create(
             nome="Maria Rudiero",
-            username="mariarudiero123",        
-            email="maria@exemplo.com",         
+            username="mariarudiero123",
+            email="maria@exemplo.com",
             data_nascimento="1990-01-01"
         )
         self.estado_rs = Estado.objects.create(nome="Rio Grande do Sul", sigla="RS")
         self.cidade = Cidade.objects.create(
-            nome="Gramado", 
-            estado=self.estado_rs 
+            nome="Gramado",
+            estado=self.estado_rs
         )
         self.viagem = Viagem.objects.create(
             rudiero=self.rudiero,
@@ -32,7 +34,7 @@ class ViagemListaSerializerTest(TestCase):
     def test_serializer_contem_campos_esperados(self):
         data = self.serializer.data
         campos_esperados = {
-            'id', 'nome', 'dias', 'orcamento_total', 
+            'id', 'nome', 'dias', 'orcamento_total',
             'total_viajantes', 'visibilidade', 'cidade_destino'
         }
         self.assertEqual(set(data.keys()), campos_esperados)

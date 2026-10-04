@@ -1,5 +1,7 @@
 from django.db import models
+
 from .categoria import Categoria
+
 
 class Tag(models.Model):
     nome = models.CharField(max_length=50, unique=True)

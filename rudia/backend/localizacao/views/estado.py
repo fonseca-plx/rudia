@@ -1,9 +1,10 @@
-from rest_framework.views import APIView
-from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
 from localizacao.models import Estado
-from localizacao.serializers import EstadoSerializer, EstadoDetalheSerializer
+from localizacao.serializers import EstadoDetalheSerializer, EstadoSerializer
 
 
 class EstadoView(APIView):
@@ -36,10 +37,10 @@ class EstadoView(APIView):
 
         except Exception as e:
             return Response(
-                {'error': f'Erro ao listar estados: {str(e)}'},
+                {'error': f'Erro ao listar estados: {e!s}'},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
-        
+
 class EstadoDetalheView(APIView):
     """
     View para detalhes de um estado específico
@@ -71,6 +72,6 @@ class EstadoDetalheView(APIView):
             )
         except Exception as e:
             return Response(
-                {'error': f'Erro ao buscar estado: {str(e)}'},
+                {'error': f'Erro ao buscar estado: {e!s}'},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )

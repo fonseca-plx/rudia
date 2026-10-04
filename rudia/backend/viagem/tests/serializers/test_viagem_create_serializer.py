@@ -8,7 +8,7 @@ from rest_framework.test import APIRequestFactory
 
 from localizacao.models import Cidade, Endereco, Estado
 from servicos.models import Categoria, Servico
-from usuarios.models import Rudiero, Usuario, Parceiro
+from usuarios.models import Parceiro, Rudiero, Usuario
 from viagem.serializers import ViagemCreateSerializer
 
 

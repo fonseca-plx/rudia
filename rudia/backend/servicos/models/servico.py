@@ -1,9 +1,12 @@
-from django.db import models
-from usuarios.models import Parceiro
 from django.contrib.contenttypes.fields import GenericRelation
+from django.db import models
+
 from localizacao.models import Cidade, Endereco
+from usuarios.models import Parceiro
+
 from .categoria import Categoria
 from .tag import Tag
+
 
 class Servico(models.Model):
     nome = models.CharField(max_length=255)
@@ -25,7 +28,7 @@ class Servico(models.Model):
 
     def __str__(self) -> str:
         return f'{self.nome} - @{self.parceiro.username} - Ativo: {"SIM" if self.ativo else "NÃO"}'
-    
+
     class Meta:
         db_table = 'servico'
         ordering = ['nome']

@@ -1,5 +1,6 @@
 from django.contrib import admin
-from .models import Roteiro, Viagem, DiaRoteiro
+
+from .models import DiaRoteiro, Roteiro, Viagem
 
 # Register your models here.
 admin.site.register(Roteiro)

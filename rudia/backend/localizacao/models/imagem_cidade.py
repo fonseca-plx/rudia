@@ -1,5 +1,7 @@
 from django.db import models
+
 from .cidade import Cidade
+
 
 class ImagemCidade(models.Model):
     caminho_imagem = models.ImageField(upload_to='imagens_cidades/')
@@ -8,7 +10,7 @@ class ImagemCidade(models.Model):
 
     def __str__(self):
         return f'Imagem da Cidade {self.cidade.nome}'
-    
+
     class Meta:
         db_table = 'imagem_cidade'
         ordering = ['cidade__nome']

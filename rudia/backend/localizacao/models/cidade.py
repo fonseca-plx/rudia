@@ -1,5 +1,7 @@
 from django.db import models
+
 from .estado import Estado
+
 
 class Cidade(models.Model):
     nome = models.CharField(max_length=100)
@@ -7,7 +9,7 @@ class Cidade(models.Model):
 
     def __str__(self) -> str:
         return f'{self.nome} - {self.estado.sigla}'
-    
+
     class Meta:
         db_table = 'cidade'
         ordering = ['nome', 'estado__sigla']
@@ -15,7 +17,7 @@ class Cidade(models.Model):
         verbose_name_plural = 'Cidades'
         constraints = [
             models.UniqueConstraint(
-                fields=['nome', 'estado'], 
+                fields=['nome', 'estado'],
                 name='cidade_unico_nome_estado'
             )
         ]

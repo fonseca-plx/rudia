@@ -1,3 +1,3 @@
-from .viagem import ViagemView, ViagemDetalheView
+from .viagem import ViagemDetalheView, ViagemView
 
-__all__ = ['ViagemView', 'ViagemDetalheView']
+__all__ = ['ViagemDetalheView', 'ViagemView']

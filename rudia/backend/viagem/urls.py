@@ -1,5 +1,6 @@
 from django.urls import path
-from .views import ViagemView, ViagemDetalheView
+
+from .views import ViagemDetalheView, ViagemView
 
 app_name = 'viagem'
 

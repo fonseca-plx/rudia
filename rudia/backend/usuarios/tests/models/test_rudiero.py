@@ -1,6 +1,8 @@
-from django.test import TestCase
-from django.core.exceptions import ValidationError
 from datetime import date, timedelta
+
+from django.core.exceptions import ValidationError
+from django.test import TestCase
+
 from usuarios.models import Rudiero
 
 

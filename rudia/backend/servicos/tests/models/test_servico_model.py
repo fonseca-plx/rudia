@@ -1,10 +1,10 @@
-from django.test import TestCase
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db import transaction
 from django.db.utils import IntegrityError
-from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import TestCase
 
-from servicos.models import Servico, Categoria, Tag
-from localizacao.models import Estado, Cidade, Endereco
+from localizacao.models import Cidade, Endereco, Estado
+from servicos.models import Categoria, Servico, Tag
 from usuarios.models import Parceiro
 
 

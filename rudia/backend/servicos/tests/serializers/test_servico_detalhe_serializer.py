@@ -1,12 +1,12 @@
-from django.test import TestCase
-from django.core.files.uploadedfile import SimpleUploadedFile
 from django.contrib.contenttypes.models import ContentType
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import TestCase
 from rest_framework.test import APIRequestFactory
 
 from avaliacoes.models import Avaliacao
-from servicos.models import Categoria, Tag, HorarioFuncionamento, Servico
+from localizacao.models import Cidade, Endereco, Estado
+from servicos.models import Categoria, HorarioFuncionamento, Servico, Tag
 from servicos.serializers.servico_detalhe import ServicoDetalheSerializer
-from localizacao.models import Estado, Cidade, Endereco
 from usuarios.models import Parceiro, Rudiero
 
 

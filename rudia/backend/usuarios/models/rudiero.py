@@ -1,7 +1,10 @@
-from django.db import models
-from django.core.exceptions import ValidationError
 from datetime import date
+
+from django.core.exceptions import ValidationError
+from django.db import models
+
 from .usuario import Usuario
+
 
 class Rudiero(Usuario):
     class Genero(models.TextChoices):

@@ -1,4 +1,5 @@
 from django.contrib import admin
+
 from .models import Cidade, Endereco, Estado, ImagemCidade
 
 admin.site.register(Cidade)

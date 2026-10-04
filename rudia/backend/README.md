@@ -45,12 +45,30 @@ venv\Scripts\activate
 
 ## 📦 4. Instalar Dependências
 
-Com o ambiente virtual ativado, navegue até a pasta do backend e instale as dependências listadas no arquivo `requirements.txt`:
+Com o ambiente virtual ativado, navegue até a pasta do backend e instale as dependências de desenvolvimento. Esse arquivo inclui as dependências de runtime e o Ruff:
 
 ```bash
-cd pds-distribuido/backend
-pip install -r requirements.txt
+cd rudia/backend
+python -m pip install -r requirements-dev.txt
 ```
+
+Para instalar somente as dependências da aplicação, use `requirements.txt`. O Ruff não é incluído na imagem Docker de produção.
+
+### 4.1. Executar o Ruff
+
+Execute o lint a partir do diretório do backend:
+
+```bash
+ruff check .
+```
+
+Para revisar especificamente modernizações, código obsoleto/comentado e padrões Django:
+
+```bash
+ruff check . --select UP,ERA,DJ
+```
+
+O Ruff identifica padrões estáticos conhecidos. Ele não substitui `manage.py check`, os testes, um verificador de tipos ou a auditoria das dependências.
 
 ## 🗄️ 5. Configurar o Banco de Dados PostgreSQL
 
