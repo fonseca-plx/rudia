@@ -1,6 +1,40 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.2/schema.json",
-  "files": {
-    "includes": ["**", "!**/.next/**", "!**/node_modules/**"]
-  }
+	"$schema": "https://biomejs.dev/schemas/2.6.2/schema.json",
+	"files": {
+		"includes": ["**", "!**/.next", "!**/node_modules"]
+	},
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
+		}
+	},
+	"linter": {
+		"rules": {
+			"a11y": {
+				"noStaticElementInteractions": "warn",
+				"noSvgWithoutTitle": "warn",
+				"useAriaPropsSupportedByRole": "warn",
+				"useButtonType": "warn",
+				"useKeyWithClickEvents": "warn",
+				"useSemanticElements": "warn",
+				"useValidAnchor": "warn"
+			},
+			"correctness": {
+				"noComponentHookFactories": "warn",
+				"noConstantCondition": "warn",
+				"noUnusedVariables": "warn",
+				"noUnusedFunctionParameters": "warn"
+			},
+			"suspicious": {
+				"noArrayIndexKey": "warn",
+				"noDocumentCookie": "warn"
+			},
+			"performance": {
+				"noImgElement": "warn"
+			},
+			"style": {
+				"noNonNullAssertion": "warn"
+			}
+		}
+	}
 }

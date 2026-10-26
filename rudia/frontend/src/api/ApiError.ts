@@ -1,17 +1,17 @@
 export class ApiError extends Error {
-    public readonly status: number;
-    public readonly data: unknown;
+	public readonly status: number;
+	public readonly data: unknown;
 
-    constructor(message: string, status: number, data: unknown = null) {
-        super(message);
-        this.name = 'ApiError';
-        this.status = status;
-        this.data = data;
+	constructor(message: string, status: number, data: unknown = null) {
+		super(message);
+		this.name = "ApiError";
+		this.status = status;
+		this.data = data;
 
-        Object.setPrototypeOf(this, ApiError.prototype);
+		Object.setPrototypeOf(this, ApiError.prototype);
 
-        if (Error.captureStackTrace) {
-            Error.captureStackTrace(this, ApiError);
-        }
-    }
+		if (Error.captureStackTrace) {
+			Error.captureStackTrace(this, ApiError);
+		}
+	}
 }

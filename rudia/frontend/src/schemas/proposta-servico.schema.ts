@@ -26,79 +26,79 @@ import { ServicoCompletoSchema } from "./servico.schema";
 export const ServicoSchema = ServicoCompletoSchema;
 
 const HoraPayloadSchema = z
-  .string()
-  .regex(/^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/, "Hora invalida");
+	.string()
+	.regex(/^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/, "Hora invalida");
 
 const PrecoPayloadSchema = z.preprocess(
-  (value) => {
-    if (typeof value === "number" && Number.isFinite(value)) {
-      return value.toFixed(2);
-    }
+	(value) => {
+		if (typeof value === "number" && Number.isFinite(value)) {
+			return value.toFixed(2);
+		}
 
-    if (typeof value === "string") {
-      const normalizado = value.trim().replace(",", ".");
-      if (normalizado === "") {
-        return normalizado;
-      }
+		if (typeof value === "string") {
+			const normalizado = value.trim().replace(",", ".");
+			if (normalizado === "") {
+				return normalizado;
+			}
 
-      const numero = Number(normalizado);
-      if (Number.isFinite(numero)) {
-        return numero.toFixed(2);
-      }
-    }
+			const numero = Number(normalizado);
+			if (Number.isFinite(numero)) {
+				return numero.toFixed(2);
+			}
+		}
 
-    return value;
-  },
-  z.string().regex(/^\d+(?:\.\d{2})$/, "Preco invalido. Use formato 150.00"),
+		return value;
+	},
+	z.string().regex(/^\d+(?:\.\d{2})$/, "Preco invalido. Use formato 150.00"),
 );
 
 const DiaSemanaCreateSchema = z.enum([
-  "DOM",
-  "SEG",
-  "TER",
-  "QUA",
-  "QUI",
-  "SEX",
-  "SAB",
+	"DOM",
+	"SEG",
+	"TER",
+	"QUA",
+	"QUI",
+	"SEX",
+	"SAB",
 ]);
 
 export const EnderecoCreateSchema = z.object({
-  cep: z
-    .string()
-    .transform((value) => value.replace(/\D/g, ""))
-    .refine((value) => value.length === 8, {
-      message: "CEP deve conter 8 digitos numericos",
-    })
-    .transform((value) => value),
-  logradouro: z.string().trim().min(1),
-  numero: z.string().trim().min(1),
-  complemento: z.string().trim().optional(),
+	cep: z
+		.string()
+		.transform((value) => value.replace(/\D/g, ""))
+		.refine((value) => value.length === 8, {
+			message: "CEP deve conter 8 digitos numericos",
+		})
+		.transform((value) => value),
+	logradouro: z.string().trim().min(1),
+	numero: z.string().trim().min(1),
+	complemento: z.string().trim().optional(),
 });
 
 export const HorarioFuncionamentoCreateSchema = z.object({
-  dia_semana: DiaSemanaCreateSchema,
-  hora_abertura: HoraPayloadSchema,
-  hora_fechamento: HoraPayloadSchema,
+	dia_semana: DiaSemanaCreateSchema,
+	hora_abertura: HoraPayloadSchema,
+	hora_fechamento: HoraPayloadSchema,
 });
 
 export const PropostaServicoRequestSchema = z
-  .object({
-    nome: z.string().trim().min(1),
-    descricao: z.string().trim().min(1),
-    capacidade_maxima: z.number().positive().nullable().optional(),
-    preco_minimo: PrecoPayloadSchema,
-    preco_maximo: PrecoPayloadSchema,
-    imagem_capa: z.string().trim().min(1),
-    categoria: z.number().int().positive(),
-    cidade: z.number().int().positive(),
-    tags: z.array(z.number().int().positive()),
-    endereco: EnderecoCreateSchema,
-    horarios_funcionamento: z.array(HorarioFuncionamentoCreateSchema).min(1),
-  })
-  .refine((data) => Number(data.preco_maximo) >= Number(data.preco_minimo), {
-    message: "preco_maximo deve ser maior ou igual ao preco_minimo",
-    path: ["preco_maximo"],
-  });
+	.object({
+		nome: z.string().trim().min(1),
+		descricao: z.string().trim().min(1),
+		capacidade_maxima: z.number().positive().nullable().optional(),
+		preco_minimo: PrecoPayloadSchema,
+		preco_maximo: PrecoPayloadSchema,
+		imagem_capa: z.string().trim().min(1),
+		categoria: z.number().int().positive(),
+		cidade: z.number().int().positive(),
+		tags: z.array(z.number().int().positive()),
+		endereco: EnderecoCreateSchema,
+		horarios_funcionamento: z.array(HorarioFuncionamentoCreateSchema).min(1),
+	})
+	.refine((data) => Number(data.preco_maximo) >= Number(data.preco_minimo), {
+		message: "preco_maximo deve ser maior ou igual ao preco_minimo",
+		path: ["preco_maximo"],
+	});
 
 // Schema Zod para Respostas
 export const PropostaServicoResponseSchema = ServicoSchema;
@@ -117,8 +117,8 @@ export const PropostaServicoResponseSchema = ServicoSchema;
 // export type ServicoDTO = z.infer<typeof ServicoSchema>;
 
 export type PropostaServicoRequestDTO = z.infer<
-  typeof PropostaServicoRequestSchema
+	typeof PropostaServicoRequestSchema
 >;
 export type PropostaServicoResponseDTO = z.infer<
-  typeof PropostaServicoResponseSchema
+	typeof PropostaServicoResponseSchema
 >;

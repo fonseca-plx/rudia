@@ -1,12 +1,9 @@
-'use client';
-
-import { obterViagensRudiero } from '@/api/viagem/viagem.fetch';
-import { useEffect } from 'react';
+"use client";
 
 interface ListaServicosProps {
-    usuarioId: number;
+	usuarioId: number;
 }
 
 export default function ListaServicos({ usuarioId }: ListaServicosProps) {
-    return <div>Serviços</div>;
+	return <div>Serviços</div>;
 }

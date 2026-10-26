@@ -1,5 +1,6 @@
 // URL BASE DA API
-export const URL_BASE_API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
+export const URL_BASE_API =
+	process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
 
 // LOCAL STORAGE KEYS
 export const ACCESS_TOKEN = "access";
@@ -9,22 +10,22 @@ export const USER_SESSION = "user_session";
 
 // ENDPOINTS
 export const ENDPOINTS = {
-  LOGIN: "/usuarios/auth/login/",
-  REGISTRO_RUDIERO: "/usuarios/rudieros/registro/",
-  REGISTRO_PARCEIRO: "/usuarios/parceiros/registro/",
-  REGISTRO_MODERADOR: "/usuarios/moderadores/registro/",
-  REGISTRO_ADM: "/usuarios/administradores/registro/",
-  LOGOUT: "/usuarios/auth/logout/",
-  REFRESH: "/usuarios/auth/refresh/",
-  ME: "/usuarios/auth/me/",
+	LOGIN: "/usuarios/auth/login/",
+	REGISTRO_RUDIERO: "/usuarios/rudieros/registro/",
+	REGISTRO_PARCEIRO: "/usuarios/parceiros/registro/",
+	REGISTRO_MODERADOR: "/usuarios/moderadores/registro/",
+	REGISTRO_ADM: "/usuarios/administradores/registro/",
+	LOGOUT: "/usuarios/auth/logout/",
+	REFRESH: "/usuarios/auth/refresh/",
+	ME: "/usuarios/auth/me/",
 
-  CIDADES: "/localizacao/cidades/",
-  ESTADOS: "/localizacao/estados/",
+	CIDADES: "/localizacao/cidades/",
+	ESTADOS: "/localizacao/estados/",
 
-  SERVICO_POR_ID: "/servicos/",
-  SERVICOS_POR_CATEGORIA: "/servicos/categoria/",
-  CATEGORIAS_SERVICO: "/servicos/categorias/",
-  REGISTRO_SERVICO: "/servicos/",
+	SERVICO_POR_ID: "/servicos/",
+	SERVICOS_POR_CATEGORIA: "/servicos/categoria/",
+	CATEGORIAS_SERVICO: "/servicos/categorias/",
+	REGISTRO_SERVICO: "/servicos/",
 
-  VIAGEM: "/viagens/",
+	VIAGEM: "/viagens/",
 };

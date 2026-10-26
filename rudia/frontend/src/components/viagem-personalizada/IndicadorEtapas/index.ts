@@ -1,1 +1,1 @@
-export { default } from './IndicadorEtapas';
+export { default } from "./IndicadorEtapas";

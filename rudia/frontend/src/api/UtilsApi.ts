@@ -1,65 +1,61 @@
-import { z } from 'zod';
-import { URL_BASE_API } from './ApiConfig';
-import { ApiError } from './ApiError';
-import { obterTokens } from './autenticacao/utils';
+import type { z } from "zod";
+import { URL_BASE_API } from "./ApiConfig";
+import { ApiError } from "./ApiError";
+import { obterTokens } from "./autenticacao/utils";
 
 interface FetchPadraoParams<T> {
-    resource: string;
-    authorization: boolean;
-    options?: RequestInit;
-    zodSchema?: z.ZodType<T>;
+	resource: string;
+	authorization: boolean;
+	options?: RequestInit;
+	zodSchema?: z.ZodType<T>;
 }
 
 // Fetch de API padrão
 export const fetchPadrao = async <T>({
-    ...params
+	...params
 }: FetchPadraoParams<T>): Promise<T> => {
-    const { resource, authorization, options, zodSchema: schema } = params;
+	const { resource, authorization, options, zodSchema: schema } = params;
 
-    const response = await fetch(`${URL_BASE_API}${resource}`, {
-        ...options,
-        headers: obterHeaders(authorization, options),
-    });
+	const response = await fetch(`${URL_BASE_API}${resource}`, {
+		...options,
+		headers: obterHeaders(authorization, options),
+	});
 
-    const json = await response.json().catch(() => {});
+	const json = await response.json().catch(() => {});
 
-    if (!response.ok) {
-        throw new ApiError(
-            'Ocorreu um erro na requisição!',
-            response.status,
-            json,
-        );
-    }
+	if (!response.ok) {
+		throw new ApiError("Ocorreu um erro na requisição!", response.status, json);
+	}
 
-    const resultado = schema?.safeParse(json);
+	const resultado = schema?.safeParse(json);
 
-    if (resultado) {
-        if (!resultado.success) {
-            throw new ApiError(
-                'A resposta da requisição está em formato irregular!',
-                400,
-                resultado.error,
-            );
-        }
+	if (resultado) {
+		if (!resultado.success) {
+			throw new ApiError(
+				"A resposta da requisição está em formato irregular!",
+				400,
+				resultado.error,
+			);
+		}
 
-        return resultado.data;
-    }
+		return resultado.data;
+	}
 
-    return json as T;
+	return json as T;
 };
 
 // Obter o header da requisição
 export const obterHeaders = (authorization: boolean, options?: RequestInit) => {
-    const token = obterTokens('ACCESS');
+	const token = obterTokens("ACCESS");
 
-    const headers = new Headers({
-        'Content-Type': 'application/json',
-        ...options?.headers,
-    });
+	const headers = new Headers({
+		"Content-Type": "application/json",
+		...options?.headers,
+	});
 
-    if (authorization) {
-        headers.set('Authorization', token ? `Bearer ${token}` : '');
-    }
+	if (authorization) {
+		headers.set("Authorization", token ? `Bearer ${token}` : "");
+	}
 
-    return headers;
+	return headers;
 };

@@ -1,1 +1,1 @@
-export { default } from './ConteudoEtapaAtual';
+export { default } from "./ConteudoEtapaAtual";
