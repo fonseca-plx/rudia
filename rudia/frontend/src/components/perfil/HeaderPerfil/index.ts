@@ -1,1 +1,1 @@
-export { HeaderPerfil } from './HeaderPerfil';
+export { HeaderPerfil } from "./HeaderPerfil";

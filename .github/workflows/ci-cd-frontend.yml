@@ -2,9 +2,7 @@ name: CI/CD Frontend Rudiá
 
 on:
   push:
-    branches:
-      - main
-      - hmg
+    branches: ["**"]
     tags:
       - 'frontend-v[0-9]+.[0-9]+.[0-9]+'
   pull_request:
@@ -42,6 +40,9 @@ jobs:
 
       - name: Instalar dependências
         run: pnpm install --frozen-lockfile
+
+      - name: Executar Biome
+        run: pnpm exec biome check .
 
       - name: Executar lint
         run: pnpm run lint

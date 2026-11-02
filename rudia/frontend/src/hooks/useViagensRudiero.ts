@@ -1,31 +1,31 @@
-import { obterViagensRudiero } from '@/api/viagem/viagem.fetch';
-import { ListaViagensRudieroDTO } from '@/schemas/viagem.schema';
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
+import { obterViagensRudiero } from "@/api/viagem/viagem.fetch";
+import type { ListaViagensRudieroDTO } from "@/schemas/viagem.schema";
 
 export function useViagensRudiero(id: number) {
-    const [viagens, setViagens] = useState<ListaViagensRudieroDTO | null>(null);
-    const [carregando, setCarregando] = useState(true);
-    const [erro, setErro] = useState<string | null>(null);
+	const [viagens, setViagens] = useState<ListaViagensRudieroDTO | null>(null);
+	const [carregando, setCarregando] = useState(true);
+	const [erro, setErro] = useState<string | null>(null);
 
-    useEffect(() => {
-        const carregarServico = async () => {
-            try {
-                setViagens(null);
-                setCarregando(true);
-                setErro(null);
+	useEffect(() => {
+		const carregarServico = async () => {
+			try {
+				setViagens(null);
+				setCarregando(true);
+				setErro(null);
 
-                const resposta = await obterViagensRudiero(id);
+				const resposta = await obterViagensRudiero(id);
 
-                setViagens(resposta);
-            } catch (err) {
-                setErro('Ocorreu um erro ao buscar as suas viagens');
-            } finally {
-                setCarregando(false);
-            }
-        };
+				setViagens(resposta);
+			} catch (_err) {
+				setErro("Ocorreu um erro ao buscar as suas viagens");
+			} finally {
+				setCarregando(false);
+			}
+		};
 
-        carregarServico();
-    }, [id]);
+		carregarServico();
+	}, [id]);
 
-    return { viagens, carregando, erro };
+	return { viagens, carregando, erro };
 }

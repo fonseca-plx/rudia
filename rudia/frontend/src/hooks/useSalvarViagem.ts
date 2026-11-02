@@ -1,23 +1,21 @@
-'use client';
+"use client";
 
-import { criarViagem } from '@/api/viagem/viagem.fetch';
-import { CriarViagemRequestDTO } from '@/schemas/viagem.schema';
-import { useState } from 'react';
+import { useState } from "react";
+import { criarViagem } from "@/api/viagem/viagem.fetch";
+import type { CriarViagemRequestDTO } from "@/schemas/viagem.schema";
 
 export function useSalvarViagem() {
-    const [carregando, setCarregando] = useState(false);
+	const [carregando, setCarregando] = useState(false);
 
-    async function salvar(viagem: CriarViagemRequestDTO) {
-        setCarregando(true);
+	async function salvar(viagem: CriarViagemRequestDTO) {
+		setCarregando(true);
 
-        try {
-            await criarViagem(viagem);
-        } catch (err) {
-            throw err;
-        } finally {
-            setCarregando(false);
-        }
-    }
+		try {
+			await criarViagem(viagem);
+		} finally {
+			setCarregando(false);
+		}
+	}
 
-    return { salvar, carregando };
+	return { salvar, carregando };
 }

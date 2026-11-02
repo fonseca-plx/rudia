@@ -1,32 +1,32 @@
-import { obterCategoriasServico } from '@/api/servico/categoria.fetch';
-import { CategoriaDTO } from '@/schemas/categoria-tag.schema';
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
+import { obterCategoriasServico } from "@/api/servico/categoria.fetch";
+import type { CategoriaDTO } from "@/schemas/categoria-tag.schema";
 
 export function useCategoriasServico() {
-    const [categorias, setCategorias] = useState<CategoriaDTO[]>([]);
-    const [carregando, setCarregando] = useState<boolean>(true);
-    const [erro, setErro] = useState<string | null>(null);
+	const [categorias, setCategorias] = useState<CategoriaDTO[]>([]);
+	const [carregando, setCarregando] = useState<boolean>(true);
+	const [erro, setErro] = useState<string | null>(null);
 
-    useEffect(() => {
-        const carregarCategorias = async () => {
-            try {
-                setCarregando(true);
-                setErro(null);
-                setCategorias([]);
+	useEffect(() => {
+		const carregarCategorias = async () => {
+			try {
+				setCarregando(true);
+				setErro(null);
+				setCategorias([]);
 
-                const resposta = await obterCategoriasServico();
-                const categorias = resposta.results;
+				const resposta = await obterCategoriasServico();
+				const categorias = resposta.results;
 
-                setCategorias(categorias);
-            } catch {
-                setErro('Ocorreu um erro ao buscar as categorias de serviço');
-            } finally {
-                setCarregando(false);
-            }
-        };
+				setCategorias(categorias);
+			} catch {
+				setErro("Ocorreu um erro ao buscar as categorias de serviço");
+			} finally {
+				setCarregando(false);
+			}
+		};
 
-        carregarCategorias();
-    }, []);
+		carregarCategorias();
+	}, []);
 
-    return { categorias, carregando, erro };
+	return { categorias, carregando, erro };
 }

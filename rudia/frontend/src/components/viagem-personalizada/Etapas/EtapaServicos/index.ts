@@ -1,1 +1,1 @@
-export { default } from './EtapaCategoriaServico';
+export { default } from "./EtapaCategoriaServico";

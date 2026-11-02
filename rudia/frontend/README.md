@@ -5,7 +5,6 @@ Este guia detalha o passo a passo para configurar, instalar e executar a aplica�
 ## 🛠️ 1. Pré-requisitos
 
 Antes de iniciar, certifique-se de ter as seguintes tecnologias instaladas no seu sistema:
-
 - **Git**: Para clonar o repositório.
 - **Node.js**: Ambiente de execução necessário (recomendamos a versão **18.17+** ou superior).
 - **pnpm**: O gerenciador de pacotes adotado para este projeto frontend.
