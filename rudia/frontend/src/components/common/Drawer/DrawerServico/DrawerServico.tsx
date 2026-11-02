@@ -148,7 +148,7 @@ export default function DrawerServico({
 								<ImagemUsuario
 									type="SMALL"
 									username={parceiro.username}
-									role="PARCEIRO"
+									tipoUsuario="PARCEIRO"
 									fotoPerfil={parceiro.foto_perfil}
 								/>
 							</div>

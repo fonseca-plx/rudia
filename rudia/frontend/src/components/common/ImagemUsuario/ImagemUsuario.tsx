@@ -4,14 +4,14 @@ import type { UsuarioTypeDTO } from "@/schemas/autenticacao.schema";
 
 interface ImagemUsuarioProps {
 	username: string;
-	role: UsuarioTypeDTO;
+	tipoUsuario: UsuarioTypeDTO;
 	fotoPerfil?: string | null;
 	type: "SMALL" | "LARGE";
 }
 
 export const ImagemUsuario = ({
 	username,
-	role,
+	tipoUsuario,
 	fotoPerfil,
 	type,
 }: ImagemUsuarioProps) => {
@@ -27,7 +27,7 @@ export const ImagemUsuario = ({
 	if (!fotoPerfil)
 		return (
 			<div className="bg-white flex items-center justify-center size-full ring-2 ring-amber-600 rounded-full">
-				{AvatarDefault[role]}
+				{AvatarDefault[tipoUsuario]}
 			</div>
 		);
 

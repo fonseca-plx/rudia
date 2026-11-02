@@ -108,7 +108,7 @@ export default function UserProfilePage() {
 					nome={usuario.nome}
 					username={usuario.username}
 					fotoPerfil={usuario.foto_perfil}
-					role={usuario.tipo_usuario}
+					tipoUsuario={usuario.tipo_usuario}
 					redesSociais={{
 						instagram: usuario.url_instagram,
 						facebook: usuario.url_facebook,

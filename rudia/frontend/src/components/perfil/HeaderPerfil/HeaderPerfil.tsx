@@ -9,7 +9,7 @@ interface HeaderPerfilProps {
 	nome: string | null;
 	username: string;
 	fotoPerfil?: string | null;
-	role: UsuarioTypeDTO;
+	tipoUsuario: UsuarioTypeDTO;
 	redesSociais: {
 		instagram?: string | null;
 		facebook?: string | null;
@@ -22,10 +22,10 @@ export function HeaderPerfil({
 	nome,
 	username,
 	fotoPerfil,
-	role,
+	tipoUsuario,
 	redesSociais = {},
 }: HeaderPerfilProps) {
-	const avatarProps = { username, role, fotoPerfil };
+	const avatarProps = { username, tipoUsuario, fotoPerfil };
 
 	return (
 		<section

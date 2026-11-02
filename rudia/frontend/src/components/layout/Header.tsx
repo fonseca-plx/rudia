@@ -26,7 +26,7 @@ export default function Header() {
 								<figure className="relative w-12 h-12">
 									<ImagemUsuario
 										username={usuario.username}
-										role={usuario.tipo_usuario}
+										tipoUsuario={usuario.tipo_usuario}
 										fotoPerfil={usuario.foto_perfil ?? undefined}
 										type="SMALL"
 									/>

@@ -5,7 +5,7 @@ import type { UsuarioTypeDTO } from "@/schemas/autenticacao.schema";
 
 interface AvatarPerfilProps {
 	username: string;
-	role: UsuarioTypeDTO;
+	tipoUsuario: UsuarioTypeDTO;
 	fotoPerfil?: string | null;
 }
 
