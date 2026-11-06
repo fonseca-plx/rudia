@@ -3,9 +3,20 @@ from rest_framework import serializers
 
 from usuarios.models import Usuario
 
+COMMON_USER_FIELDS = [
+    'username',
+    'email',
+    'nome',
+    'telefone',
+    'foto_perfil',
+    'url_instagram',
+    'url_facebook',
+    'url_x',
+    'url_tiktok',
+]
 
-class UsuarioRegistroSerializer(serializers.ModelSerializer):
-    """Serializer para registro de usuários (Administrador ou Moderador)"""
+
+class UsuarioRegistroBaseSerializer(serializers.ModelSerializer):
     password = serializers.CharField(
         write_only=True,
         required=True,
@@ -18,21 +29,41 @@ class UsuarioRegistroSerializer(serializers.ModelSerializer):
         style={'input_type': 'password'}
     )
 
+    def validate(self, attrs):
+        if attrs['password'] != attrs['password_confirm']:
+            raise serializers.ValidationError({
+                'password_confirm': 'As senhas não coincidem.'
+            })
+        return attrs
+
+    def create(self, validated_data):
+        validated_data.pop('password_confirm')
+        password = validated_data.pop('password')
+        return self.Meta.model.objects.create_user(
+            password=password,
+            **validated_data
+        )
+
+
+class UsuarioDetalheBaseSerializer(serializers.ModelSerializer):
+    foto_perfil = serializers.SerializerMethodField(read_only=True)
+
+    def get_foto_perfil(self, obj):
+        request = self.context.get('request')
+        if obj.foto_perfil and request:
+            return request.build_absolute_uri(obj.foto_perfil.url)
+        return None
+
+
+class UsuarioRegistroSerializer(UsuarioRegistroBaseSerializer):
+    """Serializer para registro de usuários (Administrador ou Moderador)"""
     class Meta:
         model = Usuario
         fields = [
             'id',
-            'username',
-            'email',
+            *COMMON_USER_FIELDS,
             'password',
             'password_confirm',
-            'nome',
-            'telefone',
-            'foto_perfil',
-            'url_instagram',
-            'url_facebook',
-            'url_x',
-            'url_tiktok',
             'tipo_usuario',
         ]
         read_only_fields = ['id']
@@ -58,60 +89,23 @@ class UsuarioRegistroSerializer(serializers.ModelSerializer):
             )
         return value
 
-    def validate(self, attrs):
-        """Valida que as senhas coincidem"""
-        if attrs['password'] != attrs['password_confirm']:
-            raise serializers.ValidationError({
-                "password_confirm": "As senhas não coincidem."
-            })
-        return attrs
-
-    def create(self, validated_data):
-        """Cria um novo usuário"""
-        validated_data.pop('password_confirm')
-        password = validated_data.pop('password')
-
-        usuario = Usuario.objects.create_user(
-            password=password,
-            **validated_data
-        )
-
-        return usuario
-
-class UsuarioDetalheSerializer(serializers.ModelSerializer):
+class UsuarioDetalheSerializer(UsuarioDetalheBaseSerializer):
     """Serializer para visualização de detalhes do usuário"""
     tipo_usuario_display = serializers.CharField(
         source='get_tipo_usuario_display',
         read_only=True
     )
-    foto_perfil = serializers.SerializerMethodField(read_only=True)
-
     class Meta:
         model = Usuario
         fields = [
             'id',
-            'username',
-            'email',
-            'nome',
-            'telefone',
-            'foto_perfil',
-            'url_instagram',
-            'url_facebook',
-            'url_x',
-            'url_tiktok',
+            *COMMON_USER_FIELDS,
             'tipo_usuario',
             'tipo_usuario_display',
             'date_joined',
             'last_login',
         ]
         read_only_fields = ['id', 'date_joined', 'last_login', 'tipo_usuario']
-
-    def get_foto_perfil(self, obj):
-        """Retorna URL completa da foto de perfil"""
-        request = self.context.get('request')
-        if obj.foto_perfil and request:
-            return request.build_absolute_uri(obj.foto_perfil.url)
-        return None
 
 class UsuarioAtualizacaoSerializer(serializers.ModelSerializer):
     """Serializer para atualização de dados do usuário (Parceiro/Rudiero)"""

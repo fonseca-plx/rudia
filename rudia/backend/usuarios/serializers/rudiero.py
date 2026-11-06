@@ -1,40 +1,24 @@
 from datetime import date
 
-from django.contrib.auth.password_validation import validate_password
 from rest_framework import serializers
 
 from usuarios.models import Rudiero
+from usuarios.serializers.usuario import (
+    COMMON_USER_FIELDS,
+    UsuarioDetalheBaseSerializer,
+    UsuarioRegistroBaseSerializer,
+)
 
 
-class RudieroRegistroSerializer(serializers.ModelSerializer):
+class RudieroRegistroSerializer(UsuarioRegistroBaseSerializer):
     """Serializer para registro de Rudieros (auto-cadastro)"""
-    password = serializers.CharField(
-        write_only=True,
-        required=True,
-        validators=[validate_password],
-        style={'input_type': 'password'}
-    )
-    password_confirm = serializers.CharField(
-        write_only=True,
-        required=True,
-        style={'input_type': 'password'}
-    )
-
     class Meta:
         model = Rudiero
         fields = [
             'id',
-            'username',
-            'email',
+            *COMMON_USER_FIELDS,
             'password',
             'password_confirm',
-            'nome',
-            'telefone',
-            'foto_perfil',
-            'url_instagram',
-            'url_facebook',
-            'url_x',
-            'url_tiktok',
             'data_nascimento',
             'genero',
         ]
@@ -61,45 +45,17 @@ class RudieroRegistroSerializer(serializers.ModelSerializer):
             )
         return value
 
-    def validate(self, attrs):
-        if attrs['password'] != attrs['password_confirm']:
-            raise serializers.ValidationError({
-                "password_confirm": "As senhas não coincidem."
-            })
-        return attrs
-
-    def create(self, validated_data):
-        validated_data.pop('password_confirm')
-        password = validated_data.pop('password')
-
-        rudiero = Rudiero.objects.create_user(
-            password=password,
-            **validated_data
-        )
-
-        return rudiero
-
-class RudieroDetalheSerializer(serializers.ModelSerializer):
+class RudieroDetalheSerializer(UsuarioDetalheBaseSerializer):
     """Serializer para visualização de detalhes do Rudiero"""
     genero_display = serializers.CharField(
         source='get_genero_display',
         read_only=True
     )
-    foto_perfil = serializers.SerializerMethodField(read_only=True)
-
     class Meta:
         model = Rudiero
         fields = [
             'id',
-            'username',
-            'email',
-            'nome',
-            'telefone',
-            'foto_perfil',
-            'url_instagram',
-            'url_facebook',
-            'url_x',
-            'url_tiktok',
+            *COMMON_USER_FIELDS,
             'data_nascimento',
             'genero',
             'genero_display',
@@ -107,13 +63,6 @@ class RudieroDetalheSerializer(serializers.ModelSerializer):
             'last_login',
         ]
         read_only_fields = ['id', 'date_joined', 'last_login']
-
-    def get_foto_perfil(self, obj):
-        """Retorna URL completa da foto de perfil"""
-        request = self.context.get('request')
-        if obj.foto_perfil and request:
-            return request.build_absolute_uri(obj.foto_perfil.url)
-        return None
 
 class RudieroResumoSerializer(serializers.ModelSerializer):
     """Serializer resumido de Rudiero (para uso em nested serializers)"""

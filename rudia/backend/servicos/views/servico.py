@@ -1,10 +1,10 @@
-from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
 from django.db.models import Avg, Count, DecimalField, ExpressionWrapper, F
 from rest_framework import permissions, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from avaliacoes.serializers import AvaliacaoSerializer
+from core.pagination import get_page, get_pagination_data, get_pagination_params
 from servicos.models import Categoria, Servico
 from servicos.permissions import IsParceiroOrReadOnly
 from servicos.serializers import (
@@ -64,15 +64,7 @@ class ServicoView(APIView):
                 avaliacao_geral=Avg('avaliacoes__nota')
             ).order_by('-data_admissao')
 
-            # Aplicar paginação
-            paginator = Paginator(queryset, size)
-
-            try:
-                servicos_page = paginator.page(page)
-            except PageNotAnInteger:
-                servicos_page = paginator.page(1)
-            except EmptyPage:
-                servicos_page = paginator.page(paginator.num_pages)
+            paginator, servicos_page = get_page(queryset, page, size)
 
             serializer = ServicoListaSerializer(
                 servicos_page,
@@ -265,15 +257,7 @@ class ServicoCategoriasListView(APIView):
             # Verificar se existem resultados
             total_resultados = queryset.count()
 
-            # Aplicar paginação
-            paginator = Paginator(queryset, size)
-
-            try:
-                servicos_page = paginator.page(page)
-            except PageNotAnInteger:
-                servicos_page = paginator.page(1)
-            except EmptyPage:
-                servicos_page = paginator.page(paginator.num_pages if paginator.num_pages > 0 else 1)
+            paginator, servicos_page = get_page(queryset, page, size)
 
             serializer = ServicoListaSerializer(
                 servicos_page,
@@ -421,22 +405,7 @@ class ServicoAvaliacoesView(APIView):
             page = request.query_params.get('page', 1)
             size = request.query_params.get('size', 5)
 
-            # Validar parâmetros de paginação
-            try:
-                page = int(page)
-                if page < 1:
-                    page = 1
-            except (ValueError, TypeError):
-                page = 1
-
-            try:
-                size = int(size)
-                if size < 1:
-                    size = 5
-                elif size > 100:
-                    size = 100
-            except (ValueError, TypeError):
-                size = 5
+            page, size = get_pagination_params(page, size)
 
             # Buscar avaliações do serviço
             avaliacoes_queryset = servico.avaliacoes.select_related(
@@ -449,15 +418,7 @@ class ServicoAvaliacoesView(APIView):
                 total=Count('id')
             )
 
-            # Aplicar paginação
-            paginator = Paginator(avaliacoes_queryset, size)
-
-            try:
-                avaliacoes_page = paginator.page(page)
-            except PageNotAnInteger:
-                avaliacoes_page = paginator.page(1)
-            except EmptyPage:
-                avaliacoes_page = paginator.page(paginator.num_pages if paginator.num_pages > 0 else 1)
+            paginator, avaliacoes_page = get_page(avaliacoes_queryset, page, size)
 
             # Serializar dados
             serializer = AvaliacaoSerializer(
@@ -476,16 +437,7 @@ class ServicoAvaliacoesView(APIView):
                     'media_geral': round(stats['media_geral'], 1) if stats['media_geral'] else 0,
                     'total': stats['total']
                 },
-                'paginacao': {
-                    'page': avaliacoes_page.number,
-                    'size': size,
-                    'total_pages': paginator.num_pages,
-                    'total_items': paginator.count,
-                    'has_next': avaliacoes_page.has_next(),
-                    'has_previous': avaliacoes_page.has_previous(),
-                    'next_page': avaliacoes_page.next_page_number() if avaliacoes_page.has_next() else None,
-                    'previous_page': avaliacoes_page.previous_page_number() if avaliacoes_page.has_previous() else None,
-                },
+                'paginacao': get_pagination_data(avaliacoes_page, size, paginator),
                 'avaliacoes': serializer.data
             }
 
