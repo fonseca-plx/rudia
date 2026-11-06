@@ -1,5 +1,4 @@
 from django.contrib.contenttypes.models import ContentType
-from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
 from django.db.models import Avg, Count
 from rest_framework import permissions, status
 from rest_framework.response import Response
@@ -7,6 +6,7 @@ from rest_framework.views import APIView
 
 from avaliacoes.models import Avaliacao
 from avaliacoes.serializers import AvaliacaoSerializer
+from core.pagination import get_page, get_pagination_data, get_pagination_params
 
 
 class AvaliacaoListView(APIView):
@@ -64,22 +64,7 @@ class AvaliacaoListView(APIView):
                     status=status.HTTP_400_BAD_REQUEST
                 )
 
-            # Validar parâmetros de paginação (usa valores padrão se inválidos)
-            try:
-                page = int(page)
-                if page < 1:
-                    page = 1
-            except (ValueError, TypeError):
-                page = 1  # Valor padrão
-
-            try:
-                size = int(size)
-                if size < 1:
-                    size = 5  # Valor padrão
-                elif size > 100:  # Limite máximo de itens por página
-                    size = 100
-            except (ValueError, TypeError):
-                size = 5  # Valor padrão
+            page, size = get_pagination_params(page, size)
 
             # Obter o ContentType do modelo
             try:
@@ -115,15 +100,7 @@ class AvaliacaoListView(APIView):
                 total_avaliacoes=Count('id')
             )
 
-            # Aplicar paginação
-            paginator = Paginator(avaliacoes_queryset, size)
-
-            try:
-                avaliacoes_page = paginator.page(page)
-            except PageNotAnInteger:
-                avaliacoes_page = paginator.page(1)
-            except EmptyPage:
-                avaliacoes_page = paginator.page(paginator.num_pages)
+            paginator, avaliacoes_page = get_page(avaliacoes_queryset, page, size)
 
             # Serializar dados da página atual
             serializer = AvaliacaoSerializer(
@@ -140,16 +117,7 @@ class AvaliacaoListView(APIView):
                     'media_nota': round(stats['media_nota'], 1) if stats['media_nota'] else 0,
                     'total_avaliacoes': stats['total_avaliacoes']
                 },
-                'paginacao': {
-                    'page': avaliacoes_page.number,
-                    'size': size,
-                    'total_pages': paginator.num_pages,
-                    'total_items': paginator.count,
-                    'has_next': avaliacoes_page.has_next(),
-                    'has_previous': avaliacoes_page.has_previous(),
-                    'next_page': avaliacoes_page.next_page_number() if avaliacoes_page.has_next() else None,
-                    'previous_page': avaliacoes_page.previous_page_number() if avaliacoes_page.has_previous() else None,
-                },
+                'paginacao': get_pagination_data(avaliacoes_page, size, paginator),
                 'avaliacoes': serializer.data
             }
 

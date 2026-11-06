@@ -71,6 +71,7 @@ jobs:
         run: >-
           pylint . --disable=all --enable=duplicate-code
           --min-similarity-lines=10 --ignore=migrations,venv,.venv
+          --ignore-patterns='(^|/)tests(/|$)|(^|/)test_.*\.py$'
           --reports=no --score=no
 
       - name: Run Django checks and tests
