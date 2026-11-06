@@ -66,6 +66,13 @@ jobs:
         working-directory: rudia/backend
         run: ruff check .
 
+      - name: Run Pylint duplicate code check
+        working-directory: rudia/backend
+        run: >-
+          pylint . --disable=all --enable=duplicate-code
+          --min-similarity-lines=10 --ignore=migrations,venv,.venv
+          --reports=no --score=no
+
       - name: Run Django checks and tests
         working-directory: rudia/backend
         run: |
