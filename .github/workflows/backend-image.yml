@@ -102,8 +102,9 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/uml"
           pyreverse -o puml -p rudia -d "$RUNNER_TEMP/uml" \
-            --ignore migrations,tests,venv,.venv \
-            usuarios localizacao servicos avaliacoes viagem moderacao core
+            usuarios.models localizacao.models servicos.models \
+            avaliacoes.models viagem.models moderacao.models
+          sed -i '/^class "Meta" as .*{$/,/^}$/d' "$RUNNER_TEMP/uml/classes_rudia.puml"
 
       - name: Render class diagram (SVG)
         run: >-
