@@ -80,6 +80,47 @@ jobs:
           python manage.py check
           python manage.py test
 
+  diagrama-classes:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            rudia/backend/requirements.txt
+            rudia/backend/requirements-dev.txt
+
+      - name: Install pyreverse
+        run: pip install -r rudia/backend/requirements-dev.txt
+
+      - name: Generate class diagram (PlantUML)
+        working-directory: rudia/backend
+        run: |
+          mkdir -p "$RUNNER_TEMP/uml"
+          pyreverse -o puml -p rudia -d "$RUNNER_TEMP/uml" \
+            usuarios.models localizacao.models servicos.models \
+            avaliacoes.models viagem.models moderacao.models
+          sed -i '/^class "Meta" as .*{$/,/^}$/d' "$RUNNER_TEMP/uml/classes_rudia.puml"
+
+      - name: Render class diagram (SVG)
+        run: >-
+          docker run --rm -v "$RUNNER_TEMP/uml":/data plantuml/plantuml:1.2025.10
+          -tsvg /data/classes_rudia.puml
+
+      - name: Upload class diagram
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagrama-classes-backend
+          path: |
+            ${{ runner.temp }}/uml/classes_rudia.puml
+            ${{ runner.temp }}/uml/classes_rudia.svg
+          if-no-files-found: error
+          retention-days: 30
+
   build-scan-push:
     needs: test
     if: github.event_name == 'pull_request'
