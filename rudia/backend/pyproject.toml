@@ -11,8 +11,11 @@ exclude = [
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "W"]
-extend-select = ["B", "DJ", "ERA", "I", "RUF", "UP"]
+extend-select = ["B", "C90", "DJ", "ERA", "I", "PLR", "RET", "RUF", "SIM", "UP"]
 ignore = ["W291", "W293", "DJ012"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
 
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**/*.py" = ["W191", "RUF001", "RUF002", "RUF003"]
