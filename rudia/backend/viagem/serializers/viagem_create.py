@@ -197,11 +197,13 @@ class ViagemCreateSerializer(serializers.ModelSerializer):
 
         for servico in servicos:
             # Só valida se o serviço tem capacidade_maxima definida
-            if servico.capacidade_maxima is not None:
-                if servico.capacidade_maxima < total_viajantes:
-                    servicos_capacidade_insuficiente.append(
-                        f'{servico.nome} (capacidade: {servico.capacidade_maxima})'
-                    )
+            if (
+                servico.capacidade_maxima is not None
+                and servico.capacidade_maxima < total_viajantes
+            ):
+                servicos_capacidade_insuficiente.append(
+                    f'{servico.nome} (capacidade: {servico.capacidade_maxima})'
+                )
 
         if servicos_capacidade_insuficiente:
             raise serializers.ValidationError({

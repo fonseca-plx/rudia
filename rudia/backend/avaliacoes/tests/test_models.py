@@ -54,9 +54,8 @@ class AvaliacaoModelTest(TestCase):
 		}
 
 		# Act + Assert
-		with transaction.atomic():
-			with self.assertRaises(IntegrityError):
-				Avaliacao.objects.create(**data)
+		with transaction.atomic(), self.assertRaises(IntegrityError):
+			Avaliacao.objects.create(**data)
 
 	def test_should_ordenar_por_data_avaliacao_desc_quando_listado(self):
 		# Arrange

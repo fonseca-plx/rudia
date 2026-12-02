@@ -33,9 +33,8 @@ class EnderecoModelTest(TestCase):
 		}
 
 		# Act + Assert
-		with transaction.atomic():
-			with self.assertRaises(IntegrityError):
-				Endereco.objects.create(**data)
+		with transaction.atomic(), self.assertRaises(IntegrityError):
+			Endereco.objects.create(**data)
 
 	def test_should_permitir_mesmo_logradouro_com_numero_diferente(self):
 		# Arrange

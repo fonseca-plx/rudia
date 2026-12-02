@@ -26,9 +26,8 @@ class CidadeModelTest(TestCase):
 		data = {'nome': 'Alpha', 'estado': self.estado_sp}
 
 		# Act + Assert
-		with transaction.atomic():
-			with self.assertRaises(IntegrityError):
-				Cidade.objects.create(**data)
+		with transaction.atomic(), self.assertRaises(IntegrityError):
+			Cidade.objects.create(**data)
 
 	def test_should_permitir_mesmo_nome_em_estado_diferente(self):
 		# Arrange

@@ -6,6 +6,8 @@ from rest_framework import serializers
 from moderacao.models import Proposta
 from usuarios.models import Parceiro
 
+TAMANHO_CNPJ = 14
+
 
 class ParceiroRegistroSerializer(serializers.ModelSerializer):
     """Serializer para registro de Parceiros com proposta automática"""
@@ -60,7 +62,7 @@ class ParceiroRegistroSerializer(serializers.ModelSerializer):
         """Valida formato do CNPJ (apenas números, 14 dígitos)"""
         cnpj_numeros = re.sub(r'\D', '', value)
 
-        if len(cnpj_numeros) != 14:
+        if len(cnpj_numeros) != TAMANHO_CNPJ:
             raise serializers.ValidationError("CNPJ deve conter 14 dígitos.")
 
         return cnpj_numeros

@@ -4,6 +4,8 @@ from rest_framework import serializers
 
 from localizacao.models import Endereco
 
+TAMANHO_CEP = 8
+
 
 class EnderecoSerializer(serializers.ModelSerializer):
     """Serializer para Endereço"""
@@ -32,7 +34,7 @@ class EnderecoSerializer(serializers.ModelSerializer):
     @staticmethod
     def format_cep(cep):
         """Formata CEP para exibição (12345678 -> 12345-678)"""
-        if len(cep) == 8 and cep.isdigit():
+        if len(cep) == TAMANHO_CEP and cep.isdigit():
             return f"{cep[:5]}-{cep[5:]}"
         return cep
 
@@ -41,7 +43,7 @@ class EnderecoSerializer(serializers.ModelSerializer):
         # Remove caracteres não numéricos
         cep = re.sub(r'\D', '', value)
 
-        if len(cep) != 8:
+        if len(cep) != TAMANHO_CEP:
             raise serializers.ValidationError("CEP deve conter 8 dígitos.")
 
         return cep

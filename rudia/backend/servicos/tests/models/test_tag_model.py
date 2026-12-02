@@ -35,9 +35,8 @@ class TagModelTest(TestCase):
 		}
 
 		# Act + Assert
-		with transaction.atomic():
-			with self.assertRaises(IntegrityError):
-				Tag.objects.create(**data)
+		with transaction.atomic(), self.assertRaises(IntegrityError):
+			Tag.objects.create(**data)
 
 	def test_should_exigir_nome_categoria_unico_quando_duplicado(self):
 		# Arrange
@@ -48,9 +47,8 @@ class TagModelTest(TestCase):
 		}
 
 		# Act + Assert
-		with transaction.atomic():
-			with self.assertRaises(IntegrityError):
-				Tag.objects.create(**data)
+		with transaction.atomic(), self.assertRaises(IntegrityError):
+			Tag.objects.create(**data)
 
 	def test_should_ordenar_por_nome_e_categoria_quando_listado(self):
 		# Arrange

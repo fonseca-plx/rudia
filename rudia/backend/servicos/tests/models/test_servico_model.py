@@ -100,9 +100,8 @@ class ServicoModelTest(TestCase):
 		}
 
 		# Act + Assert
-		with transaction.atomic():
-			with self.assertRaises(IntegrityError):
-				Servico.objects.create(**data)
+		with transaction.atomic(), self.assertRaises(IntegrityError):
+			Servico.objects.create(**data)
 
 	def test_should_permitir_mesmo_nome_para_parceiro_diferente(self):
 		# Arrange

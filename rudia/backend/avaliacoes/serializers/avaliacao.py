@@ -3,6 +3,9 @@ from rest_framework import serializers
 from avaliacoes.models import Avaliacao
 from usuarios.serializers.usuario import UsuarioDetalheSerializer
 
+NOTA_MINIMA = 0
+NOTA_MAXIMA = 5
+
 
 class AvaliacaoSerializer(serializers.ModelSerializer):
     """Serializer para detalhes de avaliações"""
@@ -46,7 +49,7 @@ class AvaliacaoSerializer(serializers.ModelSerializer):
             }
 
         # Se for Roteiro
-        elif model_name == 'roteiro':
+        if model_name == 'roteiro':
             return {
                 'id': content_obj.id,
                 'nome': content_obj.nome,
@@ -76,7 +79,7 @@ class AvaliacaoCreateSerializer(serializers.ModelSerializer):
 
     def validate_nota(self, value):
         """Valida se a nota está entre 0 e 5"""
-        if value < 0 or value > 5:
+        if value < NOTA_MINIMA or value > NOTA_MAXIMA:
             raise serializers.ValidationError("A nota deve estar entre 0 e 5.")
         return value
 

@@ -25,18 +25,16 @@ class EstadoModelTest(TestCase):
 		data = {'nome': 'Sao Paulo', 'sigla': 'XX'}
 
 		# Act + Assert
-		with transaction.atomic():
-			with self.assertRaises(IntegrityError):
-				Estado.objects.create(**data)
+		with transaction.atomic(), self.assertRaises(IntegrityError):
+			Estado.objects.create(**data)
 
 	def test_should_exigir_sigla_unica_quando_duplicada(self):
 		# Arrange
 		data = {'nome': 'Paraiba', 'sigla': 'SP'}
 
 		# Act + Assert
-		with transaction.atomic():
-			with self.assertRaises(IntegrityError):
-				Estado.objects.create(**data)
+		with transaction.atomic(), self.assertRaises(IntegrityError):
+			Estado.objects.create(**data)
 
 	def test_should_ordenar_por_nome_quando_listado(self):
 		# Arrange
