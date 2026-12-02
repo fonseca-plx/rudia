@@ -2,6 +2,10 @@ from django.contrib.auth.models import AbstractUser, UserManager
 from django.core.exceptions import ValidationError
 from django.db import models
 
+NOME_TAMANHO_MINIMO = 3
+USERNAME_TAMANHO_MINIMO = 5
+USERNAME_TAMANHO_MAXIMO = 15
+
 
 class UsuarioManager(UserManager):
     def create_superuser(self, username, email=None, password=None, **extra_fields):
@@ -50,13 +54,13 @@ class Usuario(AbstractUser):
         super().clean()
         errors = {}
 
-        if self.nome and len(self.nome) < 3:
+        if self.nome and len(self.nome) < NOME_TAMANHO_MINIMO:
             errors['nome'] = 'O nome deve ter pelo menos 3 caracteres.'
 
         if self.username:
-            if len(self.username) < 5:
+            if len(self.username) < USERNAME_TAMANHO_MINIMO:
                 errors['username'] = 'O username deve ter pelo menos 5 caracteres.'
-            elif len(self.username) > 15:
+            elif len(self.username) > USERNAME_TAMANHO_MAXIMO:
                 errors['username'] = 'O username deve ter no máximo 15 caracteres.'
 
         if errors:

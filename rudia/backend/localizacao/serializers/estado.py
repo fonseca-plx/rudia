@@ -2,6 +2,8 @@ from rest_framework import serializers
 
 from localizacao.models import Estado
 
+TAMANHO_SIGLA = 2
+
 
 class EstadoSerializer(serializers.ModelSerializer):
     """Serializer para listagem e criação de Estados"""
@@ -16,7 +18,7 @@ class EstadoSerializer(serializers.ModelSerializer):
         """Valida e normaliza a sigla do estado"""
         sigla = value.upper().strip()
 
-        if len(sigla) != 2:
+        if len(sigla) != TAMANHO_SIGLA:
             raise serializers.ValidationError("A sigla deve ter exatamente 2 caracteres.")
 
         if not sigla.isalpha():

@@ -18,6 +18,35 @@ class AvaliacaoListView(APIView):
     """
     permission_classes = [permissions.AllowAny]
 
+    @staticmethod
+    def _validar_parametros(tipo_objeto, objeto_id):
+        """
+        Valida os parâmetros "tipo" e "objeto_id".
+
+        Retorna (tipo_objeto, objeto_id, erro), onde erro é None quando os
+        parâmetros são válidos ou o corpo da resposta 400 caso contrário.
+        """
+        if not tipo_objeto or not objeto_id:
+            return tipo_objeto, objeto_id, {
+                'error': 'Os parâmetros "tipo" e "objeto_id" são obrigatórios.',
+                'exemplo': '/api/avaliacoes/?tipo=servico&objeto_id=1'
+            }
+
+        tipo_objeto = tipo_objeto.lower()
+        if tipo_objeto not in ['servico', 'roteiro']:
+            return tipo_objeto, objeto_id, {
+                'error': 'O parâmetro "tipo" deve ser "servico" ou "roteiro".'
+            }
+
+        try:
+            objeto_id = int(objeto_id)
+        except ValueError:
+            return tipo_objeto, objeto_id, {
+                'error': 'O parâmetro "objeto_id" deve ser um número inteiro.'
+            }
+
+        return tipo_objeto, objeto_id, None
+
     def get(self, request):
         """
         Lista todas as avaliações de um serviço ou roteiro específico
@@ -35,34 +64,9 @@ class AvaliacaoListView(APIView):
             page = request.query_params.get('page', 1)
             size = request.query_params.get('size', 5)
 
-            # Validar parâmetros obrigatórios
-            if not tipo_objeto or not objeto_id:
-                return Response(
-                    {
-                        'error': 'Os parâmetros "tipo" e "objeto_id" são obrigatórios.',
-                        'exemplo': '/api/avaliacoes/?tipo=servico&objeto_id=1'
-                    },
-                    status=status.HTTP_400_BAD_REQUEST
-                )
-
-            # Validar tipo de objeto
-            tipo_objeto = tipo_objeto.lower()
-            if tipo_objeto not in ['servico', 'roteiro']:
-                return Response(
-                    {
-                        'error': 'O parâmetro "tipo" deve ser "servico" ou "roteiro".'
-                    },
-                    status=status.HTTP_400_BAD_REQUEST
-                )
-
-            # Validar que objeto_id é um número
-            try:
-                objeto_id = int(objeto_id)
-            except ValueError:
-                return Response(
-                    {'error': 'O parâmetro "objeto_id" deve ser um número inteiro.'},
-                    status=status.HTTP_400_BAD_REQUEST
-                )
+            tipo_objeto, objeto_id, erro = self._validar_parametros(tipo_objeto, objeto_id)
+            if erro:
+                return Response(erro, status=status.HTTP_400_BAD_REQUEST)
 
             page, size = get_pagination_params(page, size)
 

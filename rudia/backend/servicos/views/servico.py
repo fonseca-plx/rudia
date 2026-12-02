@@ -13,6 +13,17 @@ from servicos.serializers import (
     ServicoListaSerializer,
 )
 
+# Mapeia o parâmetro "order" para os campos de ordenação do queryset
+ORDENACOES_SERVICO = {
+    'MAX_PRECO': ('-preco_medio', '-data_admissao'),
+    'MIN_PRECO': ('preco_medio', '-data_admissao'),
+    'RECENTE': ('-data_admissao',),
+    'ANTIGO': ('data_admissao',),
+    'MAIOR_AVALIACAO': ('-avaliacao_geral', '-data_admissao'),
+    'MENOR_AVALIACAO': ('avaliacao_geral', '-data_admissao'),
+}
+ORDENACAO_SERVICO_PADRAO = ('-avaliacao_geral', '-data_admissao')
+
 
 class ServicoView(APIView):
     """
@@ -36,21 +47,7 @@ class ServicoView(APIView):
             page = request.query_params.get('page', 1)
             size = request.query_params.get('size', 10)
 
-            try:
-                page = int(page)
-                if page < 1:
-                    page = 1
-            except (ValueError, TypeError):
-                page = 1
-
-            try:
-                size = int(size)
-                if size < 1:
-                    size = 10
-                elif size > 100:
-                    size = 100
-            except (ValueError, TypeError):
-                size = 10
+            page, size = get_pagination_params(page, size, default_size=10)
 
             # Buscar serviços ativos com otimizações
             queryset = Servico.objects.filter(
@@ -73,16 +70,7 @@ class ServicoView(APIView):
             )
 
             response_data = {
-                'paginacao': {
-                    'page': servicos_page.number,
-                    'size': size,
-                    'total_pages': paginator.num_pages,
-                    'total_items': paginator.count,
-                    'has_next': servicos_page.has_next(),
-                    'has_previous': servicos_page.has_previous(),
-                    'next_page': servicos_page.next_page_number() if servicos_page.has_next() else None,
-                    'previous_page': servicos_page.previous_page_number() if servicos_page.has_previous() else None,
-                },
+                'paginacao': get_pagination_data(servicos_page, size, paginator),
                 'servicos': serializer.data
             }
 
@@ -180,21 +168,7 @@ class ServicoCategoriasListView(APIView):
             page = request.query_params.get('page', 1)
             size = request.query_params.get('size', 10)
 
-            try:
-                page = int(page)
-                if page < 1:
-                    page = 1
-            except (ValueError, TypeError):
-                page = 1
-
-            try:
-                size = int(size)
-                if size < 1:
-                    size = 10
-                elif size > 100:
-                    size = 100
-            except (ValueError, TypeError):
-                size = 10
+            page, size = get_pagination_params(page, size, default_size=10)
 
             # Query base: serviços ativos da categoria
             queryset = Servico.objects.filter(
@@ -237,25 +211,9 @@ class ServicoCategoriasListView(APIView):
                         status=status.HTTP_400_BAD_REQUEST
                     )
 
-            # Ordenar
-            if order == 'MAX_PRECO':
-                queryset = queryset.order_by('-preco_medio', '-data_admissao')
-            elif order == 'MIN_PRECO':
-                queryset = queryset.order_by('preco_medio', '-data_admissao')
-            elif order == 'RECENTE':
-                queryset = queryset.order_by('-data_admissao')
-            elif order == 'ANTIGO':
-                queryset = queryset.order_by('data_admissao')
-            elif order == 'MAIOR_AVALIACAO':
-                queryset = queryset.order_by('-avaliacao_geral', '-data_admissao')
-            elif order == 'MENOR_AVALIACAO':
-                queryset = queryset.order_by('avaliacao_geral', '-data_admissao')
-            else:
-                # Ordenar por avaliação e data de admissão (padrão)
-                queryset = queryset.order_by('-avaliacao_geral', '-data_admissao')
-
-            # Verificar se existem resultados
-            total_resultados = queryset.count()
+            queryset = queryset.order_by(
+                *ORDENACOES_SERVICO.get(order, ORDENACAO_SERVICO_PADRAO)
+            )
 
             paginator, servicos_page = get_page(queryset, page, size)
 
@@ -276,16 +234,7 @@ class ServicoCategoriasListView(APIView):
                     'search': search,
                     'order': order,
                 },
-                'paginacao': {
-                    'page': servicos_page.number,
-                    'size': size,
-                    'total_pages': paginator.num_pages,
-                    'total_items': total_resultados,
-                    'has_next': servicos_page.has_next(),
-                    'has_previous': servicos_page.has_previous(),
-                    'next_page': servicos_page.next_page_number() if servicos_page.has_next() else None,
-                    'previous_page': servicos_page.previous_page_number() if servicos_page.has_previous() else None,
-                },
+                'paginacao': get_pagination_data(servicos_page, size, paginator),
                 'servicos': serializer.data
             }
 

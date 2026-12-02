@@ -1,11 +1,12 @@
 from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
 
+TAMANHO_MAXIMO_PAGINA = 100
+
 
 def get_pagination_params(page, size, default_size=5):
     try:
         page = int(page)
-        if page < 1:
-            page = 1
+        page = max(page, 1)
     except (ValueError, TypeError):
         page = 1
 
@@ -13,8 +14,8 @@ def get_pagination_params(page, size, default_size=5):
         size = int(size)
         if size < 1:
             size = default_size
-        elif size > 100:
-            size = 100
+        elif size > TAMANHO_MAXIMO_PAGINA:
+            size = TAMANHO_MAXIMO_PAGINA
     except (ValueError, TypeError):
         size = default_size
 
