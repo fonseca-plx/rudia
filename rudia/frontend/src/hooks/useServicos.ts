@@ -33,7 +33,7 @@ export function useServicos(filtros: FiltrosUseServicos = {}) {
 			}
 		}
 
-		carregarServicos();
+		void carregarServicos();
 	}, [page, size]);
 
 	return { servicos, carregando, erro };

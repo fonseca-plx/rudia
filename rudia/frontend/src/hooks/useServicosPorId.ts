@@ -31,7 +31,7 @@ export function useServicoPorId(id: number | null) {
 			}
 		};
 
-		carregarServico();
+		void carregarServico();
 	}, [id]);
 
 	return { servico, carregando, erro };

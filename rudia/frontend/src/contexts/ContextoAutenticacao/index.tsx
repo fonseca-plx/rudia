@@ -78,7 +78,7 @@ export const AutenticacaoProvider = ({ children }: { children: ReactNode }) => {
 			}
 		};
 
-		carregarUsuario();
+		void carregarUsuario();
 	}, [desconectar]);
 
 	return (

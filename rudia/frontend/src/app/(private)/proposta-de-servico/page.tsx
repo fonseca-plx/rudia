@@ -118,7 +118,7 @@ export default function FormularioDeServico() {
 			}
 		};
 
-		carregarTags();
+		void carregarTags();
 	}, [formData.categoria]);
 
 	// Envio do formulário

@@ -24,7 +24,7 @@ export function useViagensRudiero(id: number) {
 			}
 		};
 
-		carregarServico();
+		void carregarServico();
 	}, [id]);
 
 	return { viagens, carregando, erro };

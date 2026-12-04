@@ -25,7 +25,7 @@ export function useCategoriasServico() {
 			}
 		};
 
-		carregarCategorias();
+		void carregarCategorias();
 	}, []);
 
 	return { categorias, carregando, erro };
