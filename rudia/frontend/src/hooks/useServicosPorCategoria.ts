@@ -51,7 +51,7 @@ export function useServicosPorCategoria(filtros: FiltrosServico) {
 			}
 		}
 
-		carregarServicos();
+		void carregarServicos();
 	}, [
 		carregandoCategorias,
 		categoriaId,

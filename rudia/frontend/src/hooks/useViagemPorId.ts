@@ -31,7 +31,7 @@ export function useViagemPorId(id: number | null) {
 			}
 		};
 
-		carregarViagem();
+		void carregarViagem();
 	}, [id]);
 
 	return { viagem, carregando, erro };

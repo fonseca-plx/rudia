@@ -30,7 +30,7 @@ export function useCidades() {
 			}
 		};
 
-		carregarCidades();
+		void carregarCidades();
 	}, []);
 
 	return { cidades, carregando, erro };

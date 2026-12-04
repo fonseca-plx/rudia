@@ -33,7 +33,7 @@ export function useAvaliacoesServico(
 			}
 		}
 
-		carregarAvaliacoes();
+		void carregarAvaliacoes();
 	}, [servicoId, avaliacoesUrl]);
 
 	return { avaliacoes, carregando, erro };
